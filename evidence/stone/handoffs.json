@@ -1,0 +1,69 @@
+{
+  "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+  "carry": [
+    {
+      "order": 1,
+      "box": 0,
+      "first_lift_s": 44.46050000003256,
+      "deck_handoff_s": 53.21050000007434,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    },
+    {
+      "order": 2,
+      "box": 5,
+      "first_lift_s": 62.141500000116984,
+      "deck_handoff_s": 69.31150000015121,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    },
+    {
+      "order": 3,
+      "box": 1,
+      "first_lift_s": 84.14050000022202,
+      "deck_handoff_s": 90.26150000025125,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    },
+    {
+      "order": 4,
+      "box": 6,
+      "first_lift_s": 97.66150000028658,
+      "deck_handoff_s": 103.405000000314,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    },
+    {
+      "order": 5,
+      "box": 2,
+      "first_lift_s": 117.46050000038112,
+      "deck_handoff_s": 123.28250000040892,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    },
+    {
+      "order": 6,
+      "box": 7,
+      "first_lift_s": 135.34050000024422,
+      "deck_handoff_s": 145.23450000001026,
+      "paired_and_aloft_fraction": 1.0,
+      "interruptions": 0
+    }
+  ],
+  "bow": {
+    "peak_s": 30.92,
+    "signed_mm": [
+      12.399892823764262,
+      12.405585089725738
+    ],
+    "before_29s_mm": [
+      0.0031726852485480794,
+      0.0031726852484925683
+    ],
+    "unloaded_34s_mm": [
+      0.003172685238972406,
+      0.003172685239027917
+    ],
+    "definition": "Midpoint relative to the instantaneous endpoint chord in the moving tray XY plane."
+  }
+}

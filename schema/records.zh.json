@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "C10",
+    "source_id": "STONE-01",
+    "version": "1.1.0",
+    "language": "zh",
+    "batch": "stone",
+    "scenario": "stone-tray-packing",
+    "title": "Stone 双腕撑开折叠纸托并装入六盒",
+    "task": {
+      "description": "先从叠盘抽出最上层折托，搬到工作区。两腕从内侧撑开短端，观察四角解叠、长边先立起及撤手回弹。依次移入五盒，拨开缝隙后斜插第六盒。整理成排并撤手，六盒须在托内自立。",
+      "initial": "桌面为 z=0，x 向右，y 远离操作者。左侧 11 层折托，右侧两排各 5 盒。重力沉降 0.48 s 后计时。五条参考共用种子 0 和同一初始位姿。主片为 success，另有同源时序拟合 paced 和三条失败示范。盒号从 0 起算，成功次序为 0、5、1、6、2、7。",
+      "boundary": "每腕驱动三平移、三转动及一个夹距。25 Hz 下只输入双腕增量。指距、接触力、托盘角度和盒位姿由积分得到。手臂可达性用代理几何检查，片中白色臂仅为示意。200 s 超时。所有纸托及商品盒根部均自由，桌面有边界，重力沿 −z。"
+    },
+    "entities": [
+      {
+        "id": "wrists",
+        "class": "articulated",
+        "name": "双腕与两套夹爪",
+        "state": "腕位姿、速度、驱动杆角、实际指距与力矩",
+        "standardization": "2F-85 为候选标准件",
+        "geometry_evidence": "公开连杆网格与重建的腕部范围，夹距上限 85 mm",
+        "material_hypothesis": "刚性连杆、限矩闭链",
+        "unresolved": "实机型号、整臂关节轨迹和传动间隙"
+      },
+      {
+        "id": "pads",
+        "class": "tet_3d",
+        "name": "四片指垫",
+        "state": "法向力、滑移及接触斑",
+        "standardization": "依附指爪的易损件",
+        "geometry_evidence": "约 37.5 × 22 × 8 mm，未取得实物图纸",
+        "material_hypothesis": "推测弹性防滑层，仿真用有限垫面和软接触近似",
+        "unresolved": "胶层纹理、磨损和压力分布，未离散四面体"
+      },
+      {
+        "id": "tray",
+        "class": "shell_2d",
+        "name": "目标纸托和主折痕",
+        "state": "自由位姿、四折角、净开口与托底反力",
+        "standardization": "非标模切纸托",
+        "geometry_evidence": "折轴间距 450 × 250 mm，高 52 mm，壁厚 3 mm，底厚 4 mm，均为先验",
+        "material_hypothesis": "印刷纸板，刚性底板与被动折轴",
+        "unresolved": "刀模、纸纹、含水率和底板翘曲"
+      },
+      {
+        "id": "corners",
+        "class": "shell_2d",
+        "name": "四角斜折翼",
+        "state": "斜折角、接缝拉伸与自接触",
+        "standardization": "与纸托相连的角片",
+        "geometry_evidence": "腕视角可见角片，选用 1.5 mm 厚三角翼",
+        "material_hypothesis": "同纸折叠，以弹性接缝传力",
+        "unresolved": "胶线、锁舌位置和剥离强度"
+      },
+      {
+        "id": "walls",
+        "class": "shell_2d",
+        "name": "两条长侧壁",
+        "state": "局部转角、中点弦距和卸载残余",
+        "standardization": "同一纸托的一部分",
+        "geometry_evidence": "每侧下部 24% 连续，上部 6 格、13 个有质量的碰撞三角面",
+        "material_hypothesis": "根部回弹及相邻折面间的弹性弯曲",
+        "unresolved": "局部屈曲与不可逆压痕"
+      },
+      {
+        "id": "stack",
+        "class": "shell_2d",
+        "name": "下方 10 个备用折托",
+        "state": "沉降、跟随和相对滑移",
+        "standardization": "同类叠放件",
+        "geometry_evidence": "按视频估层数，每个简化为四折轴",
+        "material_hypothesis": "纸板间摩擦接触",
+        "unresolved": "实物预压、厚度散差与层间压密"
+      },
+      {
+        "id": "cartons",
+        "class": "shell_2d",
+        "name": "10 个带载商品盒",
+        "state": "位姿、倾角、上下侧压量与交接历史",
+        "standardization": "商品规格待核",
+        "geometry_evidence": "候选外形 78.74 × 238.76 × 344.17 mm，单盒 0.84 kg",
+        "material_hypothesis": "纸壳与内容物合并惯量，四个被动滑面近似侧压",
+        "unresolved": "装载状态、质心、压溃和内袋移动"
+      },
+      {
+        "id": "table",
+        "class": "rigid",
+        "name": "工作台和近沿",
+        "state": "支撑力、力矩和越边距离",
+        "standardization": "固定夹具",
+        "geometry_evidence": "1.8 × 0.736 m，近沿 y=−0.350 m",
+        "material_hypothesis": "假设刚性表面和干摩擦",
+        "unresolved": "平整度、表面涂层和实际摩擦"
+      }
+    ],
+    "physics": {
+      "behavior": "抽盘时，层间摩擦决定下层是否跟随。两垫外推短端，角部拉力带起长边。长边受压时中点弯出，撤载后回弹。装盒时双垫摩擦承担重力，托底逐渐接管。六盒名义总厚 472.44 mm，直立内宽约 447 mm，25.44 mm 差值依赖尺寸假设。末盒插入要求侧壁外弯、邻盒转动及盒侧压缩。失抓后支撑位置决定倾倒、搭桥或越沿。",
+      "proposed_model": "旧版四板用相邻折角差弹簧耦合，容易同步翻起。新版让梯形短板通过斜折翼和零原长弹性接缝传力，刚度 1800 N/m、阻尼 0.55 N·s/m，约 1.2 mm 后被动限伸。主折角以两稳态中点为零，记偏角 u、半间距 h，势能 V=k(u²−h²)²/(4h²)，另加黏性阻尼、干摩擦和过折回弹。长边上部用离散折面与板内连接，约 0.9 mm 后限伸。盒侧上下行程 16.5/11 mm，刚度 2200/1700 N/m，阻尼 9/12 N·s/m。",
+      "omissions": "实体分类描述实物的主导响应。求解采用降阶折面、折轴和接触。底板可整体滑移和转动，自身不弯曲。未建模纸纹、塑性折损、湿度、胶接破坏、盒内重排、垫层老化和整臂伺服延时。不能据此判定无损或长期蠕变。"
+    },
+    "stages": [
+      {
+        "id": "draw",
+        "window_s": [
+          0,
+          6.68
+        ],
+        "phase": "抽出顶托",
+        "command": "左腕勾住近边向近沿拉",
+        "interaction_force": "左垫向 −y 牵引，下层提供法向支撑和反向摩擦",
+        "expected_response": "上盘露边，下层留在原位附近",
+        "readout": "带载抽出 97.1 mm，最近备用盘峰移 0.35 mm"
+      },
+      {
+        "id": "transfer",
+        "window_s": [
+          6.68,
+          18.28
+        ],
+        "phase": "悬提落桌",
+        "command": "夹紧边缘，抬起、转向、放下",
+        "interaction_force": "双垫切向力抗重力，落桌后转为桌面法向力",
+        "expected_response": "自由托离堆后平放",
+        "readout": "带载搬运约 0.613 m，持续悬提支撑 2.48 s"
+      },
+      {
+        "id": "erect",
+        "window_s": [
+          18.28,
+          23.24
+        ],
+        "phase": "双腕撑开",
+        "command": "两手伸入，沿弧线向外推短端",
+        "interaction_force": "两短端承受反向水平推力，折翼受拉并带动长边",
+        "expected_response": "长边先立起，短端随后越过势垒",
+        "readout": "审计记录同时加载 2.512 s，主折角均值差峰值 26.37°"
+      },
+      {
+        "id": "square",
+        "window_s": [
+          23.24,
+          39.6
+        ],
+        "phase": "压长边并卸载",
+        "command": "从内侧压长边中段后撤回",
+        "interaction_force": "外向垫力与根部回弹力矩相抗",
+        "expected_response": "中部鼓出再收回，空盘自持",
+        "readout": "两侧峰值弦距 12.40/12.41 mm，空盘无手自持最长 10.8 s"
+      },
+      {
+        "id": "first",
+        "window_s": [
+          39.6,
+          55
+        ],
+        "phase": "首盒交接",
+        "command": "夹起首盒，入托再松指",
+        "interaction_force": "双垫向上摩擦力转交托底，横向反力拖动纸托",
+        "expected_response": "盒站稳且托盘允许滑动",
+        "readout": "44.46 s 提离，53.21 s 交接，盘移约 44.5 mm"
+      },
+      {
+        "id": "middle",
+        "window_s": [
+          55,
+          124.88
+        ],
+        "phase": "连续装四盒",
+        "command": "两排交替取盒，逐只卸载",
+        "interaction_force": "垫面承载、邻盒侧压和托底向上支撑",
+        "expected_response": "已有盒保持直立，累计五次交接",
+        "readout": "新增交接时刻为 69.31、90.26、103.41、123.28 s"
+      },
+      {
+        "id": "gap",
+        "window_s": [
+          124.88,
+          130.4
+        ],
+        "phase": "拨缝",
+        "command": "左手推前两盒上部",
+        "interaction_force": "横推产生绕底角的力矩，重力和摩擦限制转动",
+        "expected_response": "上缘净空扩大，可在卸力后回闭",
+        "readout": "名义上缘间距由 38.51 增至 135.57 mm，未扣局部压缩"
+      },
+      {
+        "id": "insert",
+        "window_s": [
+          130.4,
+          148.24
+        ],
+        "phase": "末盒斜插",
+        "command": "右手提起第六盒，倾斜对准缝隙后下降",
+        "interaction_force": "邻盒和托边挤压盒侧，切向摩擦阻碍下滑",
+        "expected_response": "入口受压，重量平滑转交托底",
+        "readout": "135.34 s 提离，145.23 s 完成第六次交接"
+      },
+      {
+        "id": "settle",
+        "window_s": [
+          148.24,
+          159.08
+        ],
+        "phase": "整理撤手",
+        "command": "整理成排，手爪退出后保持",
+        "interaction_force": "重力经六盒和托底传给桌面",
+        "expected_response": "库存稳定，托内六盒紧排自立",
+        "readout": "末 0.8 s 手部零接触，桌面平均承托 50.695 N"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "stack",
+        "parameter": "叠层摩擦和预压",
+        "unit": "1, N",
+        "prior_source": "层间系数 0.48 为初猜，未测预压",
+        "response": "抽盘起滑、下层跟随",
+        "video_constraint": "标记相对位移可见，预压与摩擦耦合",
+        "additional_test": "称重后分预载抽拉，留出一个层数",
+        "reject_if": "留出组的起滑趋势或跟随方向相反"
+      },
+      {
+        "id": "grip",
+        "parameter": "垫面摩擦和夹力",
+        "unit": "1, N",
+        "prior_source": "指垫系数 0.90，实际法向力未知",
+        "response": "夹起、在手滑移、失触",
+        "video_constraint": "可量指距和相对位移，质量和摩擦不可分",
+        "additional_test": "测空载开口，在不同已知重量下缓慢减夹力",
+        "reject_if": "同一夹力曲线不能解释独立载荷的起滑顺序"
+      },
+      {
+        "id": "crease",
+        "parameter": "主折痕刚度与损耗",
+        "unit": "N·m/rad, N·m",
+        "prior_source": "短端 k=0.15，长边乘 0.52，干摩擦参数 0.012",
+        "response": "越势垒、回折和自持",
+        "video_constraint": "可见回弹，无法从角速度单独识别折矩",
+        "additional_test": "同纸试片多速往复加载并记录残余角",
+        "reject_if": "同角同速的力矩随历史系统漂移"
+      },
+      {
+        "id": "seam",
+        "parameter": "角片形状与接缝刚度",
+        "unit": "mm, N/m",
+        "prior_source": "角片 1.5 mm，连接 1800 N/m 为结构假设",
+        "response": "短端带起长边的相位差",
+        "video_constraint": "蓝带余量约束展开顺序，遮挡和腕姿影响宽度",
+        "additional_test": "拆托量刀模与胶线，跟踪两端角点并测力",
+        "reject_if": "无对应传力结构，或先后关系只能靠穿透获得"
+      },
+      {
+        "id": "bow",
+        "parameter": "长边弯曲与残余量",
+        "unit": "N, mm",
+        "prior_source": "六格折面离散，材料刚度待测",
+        "response": "中点弦距随载荷变化",
+        "video_constraint": "单视角混合透视和真实弯曲",
+        "additional_test": "固定底板，做中点及偏心加载，双目量卸载曲线",
+        "reject_if": "细化后挠曲不收敛或实测回弹反向"
+      },
+      {
+        "id": "slide",
+        "parameter": "桌面摩擦与托盘质量",
+        "unit": "1, kg",
+        "prior_source": "桌面系数 0.44，托底 0.085 kg 为先验",
+        "response": "首盒落入时盘的滑移和偏航",
+        "video_constraint": "已知标记尺度可估位移，接触冲量未知",
+        "additional_test": "分测空托拖动、盒底滑动与首盒交接",
+        "reject_if": "必须随动作阶段切换摩擦参数"
+      },
+      {
+        "id": "fit",
+        "parameter": "盒厚、重量和侧压曲线",
+        "unit": "mm, kg, N/m",
+        "prior_source": "候选盒宽 78.74 mm，质量 0.84 kg，上下刚度 2200/1700 N/m",
+        "response": "拨缝、斜插力和回闭",
+        "video_constraint": "可量上缘间距，难分局部侧压和整体倾斜",
+        "additional_test": "称重并压测上下段，留出一组倾斜插入角",
+        "reject_if": "依赖超行程、深穿透或隐藏支撑才能入托"
+      },
+      {
+        "id": "dwell",
+        "parameter": "撤手后漂移",
+        "unit": "mm, s",
+        "prior_source": "0.8 s 为计分窗，另观察 30 s",
+        "response": "慢回弹和迟发失稳",
+        "video_constraint": "镜头时长限制漂移估计",
+        "additional_test": "延长拍摄，同步测托底法向力",
+        "reject_if": "撤手即失稳或底部长期悬空"
+      },
+      {
+        "id": "loss",
+        "parameter": "失触与二次支撑",
+        "unit": "s, N",
+        "prior_source": "仿真接触史和桌沿几何",
+        "response": "翻倒、横搭、越沿自由飞行",
+        "video_constraint": "可见前后顺序，遮挡期无法识别支撑力",
+        "additional_test": "用低位接料保护，同步拍摄并记录腕力及桌面反力",
+        "reject_if": "越界早于事件，搭桥无持续支撑，或空中仍有接触力"
+      }
+    ],
+    "acceptance": {
+      "task": "同一初态连续积分，抽盘带载位移须超过 50 mm，双侧对向加载至少 40 ms，空托离手自持至少 160 ms。每盒须夹持、提离并搬运，交接时托底承重至少达自重 30% 且双垫仍接触至少 8 ms。末态六盒处于变形后的下部轮廓内，底隙小于 1.5 mm，支撑大于自重 45%，倾角小于 4°，主折角距直立小于 8°。再核朝向、紧排、低速、库存、托底平放和撤手，连续 20 步通过。",
+      "physics": {
+        "verification": "3.17 归档中，从归一化动作重跑五条参考，校对 15,301 个转移，再用独立加载的 XML 从头积分。四条主轨在 0.25、0.3125、0.4、0.5 ms 下共 16 次保持机理。相对标称轨迹，掉落盒心最大偏差 47.01 mm。1 ms 时四条均越界。38 项局部试验含 5 项越界，0.5 ms 下长边由 6 细化到 12 格，压弯峰值约 12.38–12.46 mm。4.1 CPU 的 15,302 步独立重算完全一致。GPU 双计分逐步核对，另以双精度几何检查退化接触。另从真实约束行重建方程，核验  320 个牛顿方向并逐次检查 23,851 次停止决策。",
+        "validation": "实拍只支持部分响应。模板左腕长边蓝带降至初值 20% 时，短边剩余比例为实拍 75%、旧版 0%、新版 78.3%。短边滞后时间分别为 0.90、0、1.76 s。另 97 段中双腕均可测的 38 段全部长边在先。12 段留出末态的盒顶跨度与盘沿跨度比为 1.119–1.276，仿真 1.025 低于该区间。缺实物测力、独立签核及可公开原片，实物确认未定。",
+        "uncertainty_quantification": "3.17 归档中，项目以 Uncertainty Qualification 界定适用范围。16 个种子共享配对初态和参数，在假设的 ±1% 与 ±8% 扰动下做 96 次试验，73 次机理相符，2 次有效但结果不同，21 次越界。±1% 同测固定动作与反馈，±8% 只测反馈。保留全部分母，未估计真实生产概率。4.1 GPU 重复首盒交接，原生碰撞优化版 19/20，修正版 20/20。固定种子仍存在浮点规约差异。并行回放在落盒时出现腕力分量相差 11.47 N 的样本。某次撤手末步，盒 1 的持续支撑判据丢失。复测只能检验类似机理，不能补回原始载荷。视频时序正例相对 CPU 的位置 RMS 为 0.0728 mm，跌落轨迹峰差为 18.36 mm，出现在 140.20 s 的 box7。微米级冻结姿态通过不能外推到任意夹持。同一局部区域的 196,608 次 GPU 几何扰动中，原两轴初筛漏掉 13 处深度矛盾。完整分离轴复核后，严格组拒绝 50 次，sat 拒绝 0 次。不能据此估计真机故障率。",
+        "dynamics": "3.17 归档中，从每个自由子树的动量变化扣除重力和接触冲量。四条主轨每控制窗单轴等效力残差小于 0.001 N，关键窗单轴力矩残差不超过 0.00311 N·m。主片末段桌面反力 50.695 N，与托盘和六盒总重相符。搭桥时下侧压量超 11 mm 软限位 0.287 mm，仍在 0.5 mm 允许余量内，须对该处单独实测。4.1 GPU 的 21 棵自由树按 40 ms 核对线动量，五轨最大轴向等效力残差 0.01793 N。"
+      },
+      "anti_cheat": [
+        {
+          "path": "按帧驱动纸托或把盒焊到手上",
+          "check": "核查 14 个驱动目标只属于腕爪，11 个托和 10 个盒根部自由，禁外力、运动捕捉体与载荷重力补偿。只给腕指令重算全态哈希。"
+        },
+        {
+          "path": "用盒撑盘或夹着盒等到终帧",
+          "check": "先要求空盘自持。逐子步核对承载交接，末窗禁手接触并另延长 30 s。"
+        },
+        {
+          "path": "靠穿透、撕开接缝或过量侧压挤入",
+          "check": "接触深度上限 1.6 mm，角缝 3 mm，板内连接 2.5 mm，上下侧压不超过 17/11.5 mm。保留首次越界，拒绝 23 组动作对照中的 9 组。"
+        },
+        {
+          "path": "根据脚本名标失败，或用阶段快照充当整段成功",
+          "check": "按提离、接触、倾角和越沿事件重判。tip 和 bridge 的末步是示范截断，Gym 仍可恢复。完整评估须从 reset 开始。"
+        },
+        {
+          "path": "向策略泄露状态或把越界样本丢出分母",
+          "check": "只输入传感器观测，禁用 info、种子、折角真值和示范标签。用相同留出起点比较三种策略并计入越界。"
+        },
+        {
+          "path": "跳过碰撞、容忍失夹缺帧或只报告快的片段",
+          "check": "完整测速绑定同初态、同一动作哈希与 80 个子步。保留所有拒绝项，每步检查握持与支撑重叠。局部吞吐单列。"
+        }
+      ],
+      "calibration": "专家应先核对实物刀模、胶线、装载与折痕往复曲线，再复核同一组参数能否解释滑移、回弹与插入力。暂无正式签核。现有方法依据为候选夹爪几何和匿名图像统计。蓝带消退按每段前五个样本中位数定基线并要求持续过阈值。遮挡、投影和腕姿都可能改变读数。实物样本数仅计可核验台架测量。",
+      "mechanisms": {
+        "success": "3.17 归档中，success 和时序拟合 paced 各用 3,977 步完成六次载荷交接，159.08 s 达标。两条共用前 990 步。额外保持 30 s 的最大盒心漂移分别为 0.520 和 0.681 mm。取消整理只剩 4 盒达标，单独取消最后挤压仍成功。",
+        "failure": "3.17 归档中，tip 在 50.12 s 右手失触，50.36 s 越过 62°，随后由左爪非垫部位支撑。bridge 在 98.64 s 记录右手失触，盒未提离，脱手后桌面和盘沿共同承重 2.2 s，末段分别为 4.224 和 4.016 N。drop 在 139.80 s 失触，连续 9 个无接触窗共 0.36 s，140.16 s 越桌终止，未观测着地。4.1 CPU 与修正 GPU 的倾倒、搭桥及滑脱事件分别在 50.32、98.92、139.84 s，越桌在 140.20 s。",
+        "counterfactual": "3.17 归档中，只改腕动作并保持同一物理配置。取消斜推的水平分量，倾角峰值降至 40.56°。浅夹后改直提，峰值仅 1.70°。取消前冲俯转且保持 71 mm 夹距指令，观察窗末仍有接触。对照只检验相关事件能否消失，未要求整段恢复成功。4.1 GPU 重做四项动作干预，三种指定失效均消失，取消整理使合格数由 6 降至 4。"
+      },
+      "rl": {
+        "observation": "全任务用 54 维本体观测，含腕爪位置、速度、控制目标和两腕六维力矩传感器，可加头部和双腕 RGB。835 维真值仅供诊断。开盘子任务用 34 维阶段、上次深度、双腕图像特征和力矩。4.1 GPU 的策略输入是 54 维本体量。GPU Gym 支持独立只读 RGB 渲染，标定的三路图像观测从 CPU 入口获取。",
+        "action": "全任务 14 维归一化增量，左右腕依次为 dx、dy、dz、偏航、俯仰、夹距、滚转。开盘在脚本接近后做两次四选一，依次选择插指深度与跟随弧长。",
+        "reward_constraints": "全任务按抽盘、开盘、抓取、装入和保持的势函数差计分，扣动作成本，成功加 12，失败终止扣 5，越界撤销已有正进度。也可用稀疏成功奖励。开盘按成功、越界或普通失败计终值，再扣峰值垫力成本。GPU 采用势函数差。设备接口在终止的同一步重置，超时估值读取重置前的观测。",
+        "evaluation": "3.17 归档中，训练种子 1200–1263，各覆盖 16 对动作，共 1,024 条。留出 7200–7263，在相同 64 个起点上，拟合 Q 迭代、固定最佳动作和随机动作分别成功 60、40、6 次，越界 4、20、25 次。测试全任务时需另外留出未见布局、材质和整段真机任务。4.1 CPU 沿用冻结策略与原留出集，三组分别成功 59、40、6 次，越界 5、20、25 次。GPU 有 11 次完整训练测试，共执行 275 次策略更新、140,800 个转移。逐次重算动作、优势与权重。另 5 次因异常中断并单列，重跑不覆盖原记录。仅验证训练流程。",
+        "status": "已评估双腕撑开子任务。全任务提供可训练 Gymnasium 接口、示范与 23 个阶段起点。六盒成功来自参考控制器，未训练端到端装箱策略。"
+      }
+    },
+    "channels": [
+      {
+        "key": "draw_y",
+        "label": "抽盘位移",
+        "unit": "mm",
+        "instrument": "顶视标记和标尺",
+        "definition": "上盘相对下一层向近沿的位移取正",
+        "proposed_min_hz": 120
+      },
+      {
+        "key": "gap_r",
+        "label": "右夹距",
+        "unit": "mm",
+        "instrument": "指端编码器与量块",
+        "definition": "实测垫面间距，张开为正，与控制目标分开记录",
+        "proposed_min_hz": 250
+      },
+      {
+        "key": "pad_n",
+        "label": "单垫法向力",
+        "unit": "N",
+        "instrument": "薄型测力片",
+        "definition": "每片垫压向物体为正，分别记录左右和两指",
+        "proposed_min_hz": 1000
+      },
+      {
+        "key": "wrist_fz",
+        "label": "腕部竖向力",
+        "unit": "N",
+        "instrument": "双腕六轴力传感器",
+        "definition": "换算至世界系并扣工具自重，手对物体向上取正",
+        "proposed_min_hz": 1000
+      },
+      {
+        "key": "fold_q",
+        "label": "主折角",
+        "unit": "deg",
+        "instrument": "双目角标",
+        "definition": "各面相对内折平面为 0°，向上为正，直立 90°",
+        "proposed_min_hz": 240
+      },
+      {
+        "key": "fold_m",
+        "label": "折痕力矩",
+        "unit": "N·m",
+        "instrument": "转矩台和角编码器",
+        "definition": "扣除夹具重力矩，促使展开为正",
+        "proposed_min_hz": 1000
+      },
+      {
+        "key": "lag",
+        "label": "短端消退时差",
+        "unit": "s",
+        "instrument": "同步腕部 RGB",
+        "definition": "各带连续至少 0.12 s 低于或等于基线 20% 的首时刻，取短减长，缺失标删失",
+        "proposed_min_hz": 60
+      },
+      {
+        "key": "bow",
+        "label": "长边中点弦距",
+        "unit": "mm",
+        "instrument": "双目跟踪三点",
+        "definition": "在托盘系投影，中点偏离两端连线向外为正",
+        "proposed_min_hz": 240
+      },
+      {
+        "key": "compression",
+        "label": "盒侧压量",
+        "unit": "mm",
+        "instrument": "压板位移计",
+        "definition": "上、下两段分别用未加载宽度减当前宽度",
+        "proposed_min_hz": 500
+      },
+      {
+        "key": "deck_fz",
+        "label": "托底支撑力",
+        "unit": "N",
+        "instrument": "分区力台",
+        "definition": "竖向反力向上为正，扣空托载荷并与双垫时钟同步",
+        "proposed_min_hz": 1000
+      },
+      {
+        "key": "tilt",
+        "label": "盒体倾角",
+        "unit": "deg",
+        "instrument": "同步多视角标记",
+        "definition": "盒轴与世界竖直向上夹角，直立为零",
+        "proposed_min_hz": 240
+      },
+      {
+        "key": "edge_y",
+        "label": "越沿距离",
+        "unit": "mm",
+        "instrument": "侧视高速相机",
+        "definition": "近沿 y 减盒心 y，正值表示盒心已越沿",
+        "proposed_min_hz": 240
+      }
+    ],
+    "protocols": [
+      {
+        "id": "stone-v1",
+        "solver": "MuJoCo 3.17.0",
+        "href": "evidence/stone/protocol.json",
+        "sha256": "09be29b9a9192f77ee1177c06621c81392ef967e5941ca0cd8e026af42cca94c"
+      },
+      {
+        "id": "stone-41",
+        "solver": "MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0",
+        "href": "evidence/stone/protocol-4.1.json",
+        "sha256": "d33e054e7f052714ddedd907dbaae78f1907480c6e5bff8def2addbc03d14ed6"
+      }
+    ],
+    "solver_plan": [
+      {
+        "layer": "配置 · 已实现",
+        "target": "折角、壁面弯曲与双垫摩擦",
+        "change": "保留原生 Newton 求解、椭圆摩擦锥和 implicitfast 积分。用板内接缝和被动折轴替代相邻角同步，控制频率 25 Hz，标称步长 0.5 ms。",
+        "regression": "复验 38 项板面工况、四条主轨七档步长、双侧功和六盒交接。禁止为某一轨单独改摩擦。"
+      },
+      {
+        "layer": "外部适配 · 已诊断",
+        "target": "高速碰撞和接缝峰值",
+        "change": "hold2 每个控制窗采样速度。当单步估计位移大于板厚 1/8，全系统切至 0.25 ms。连续三个低速窗后恢复，保持腕目标和门限。",
+        "regression": "核对相同动作的接缝、冲量、事件及额外子步数。公布的转移仍采用固定步长。"
+      },
+      {
+        "layer": "内核 · 条件建议",
+        "target": "有记忆的折损和各向异性",
+        "change": "先用循环加载排除几何和单值弹性误差。若存在不可逆残余角，先试带历史变量的被动本构。只有现有接口无法稳定积分时才评估内核扩展。",
+        "regression": "同试片核对回线面积、残余角、卸载功和网格收敛，再回归三种失败及干预对照。"
+      },
+      {
+        "layer": "数值验证 · 已复算",
+        "target": "稀疏消元漏填充或错误提前停止",
+        "change": "八个任务初态重建椭圆锥反力和 Hessian。跳过分解前独立核对步长、改善量和梯度。",
+        "regression": "逐次验证 23,851 次停止决策。用双精度重解 320 个方向，最大范数向后误差 1.88e-09。"
+      },
+      {
+        "layer": "外部适配 · 已验证",
+        "target": "多项式刚度与腕传感器",
+        "change": "布局由内存副本导入 Newton。校验映射后使用原始 MJCF 编译物积分，保留全部物理几何。",
+        "regression": "逐项核对 28 组参数、关节顺序、4 个传感器和 78 个显式接触对。"
+      },
+      {
+        "layer": "CUDA 内核 · 已验证",
+        "target": "牛顿方向与凸体退化接触",
+        "change": "每次前向重建雅可比支撑图，每次迭代重算数值。原生碰撞和局部修正版分别计时与判定。",
+        "regression": "对照稠密解、17 个冻结姿态与 170 组微移。检查每个子步的交接、外力和冲量。"
+      },
+      {
+        "layer": "接触 · 已复核",
+        "target": "搬运失夹和探索时的反向法向",
+        "change": "以实时几何筛查反向见证点。对小凸网格从多个初始方向重搜，保留原有接触容差、双垫门槛和落座要求。",
+        "regression": "旧批次 97 个失夹姿态，早期修正通过 26 个，现版通过 97 个和 970 次微移。另复核两个探索姿态及 20 次微移。"
+      },
+      {
+        "layer": "接触 · 已复核",
+        "target": "相邻纸盒异常深穿透",
+        "change": "小凸网格的原始深度超过几何投影上界时，独立复核面法向与棱边叉积。只接受与几何相符的重搜结果。保留 1.6 mm 拒绝线。",
+        "regression": "三次异常在原始 EPA 下约为 6.89 mm，双精度几何为 3.70 至 4.74 µm。三种配置各测 45 个姿态，另三种实验配置各测 117 个。六个真实超限姿态的接触行完整保留。"
+      },
+      {
+        "layer": "多世界 · 已复核",
+        "target": "重复发射空线程块与凸体分支发散",
+        "change": "每个物理子步从约束重新构图，保留全部填充。粗筛按最多 32 个世界分组。",
+        "regression": "33 和 64 个世界各取三类初态，与原生 NXN 逐项比候选和接触行。整盘按所有世界逐一验收。"
+      },
+      {
+        "layer": "接触 · 拒绝重放",
+        "target": "训练中出现穿透误报和反向法向",
+        "change": "先在完整场景复现拒绝。独立分离轴确认相交后，重新初始化 GJK/EPA。保留坐标系、压入量和受力检查。",
+        "regression": "两组共 50 个姿态。深度组裁剪后接触与原生一致，反向组原始姿态法向点积从 -0.999987 变为 1.000000。仅验证局部碰撞。"
+      },
+      {
+        "layer": "接触 · 深度低估",
+        "target": "薄网格近平行接触的 EPA 结果偏浅",
+        "change": "对穿透高估和低估执行相同的分离轴与二次搜索检查，另将所有裁剪点与 CPU 逐点配对，独立检查理想凸表面。",
+        "regression": "重放 learn14 的两条拒绝记录。四点接触的 CPU 和 GPU 最大位置差为 0.036 µm。理想表面残差分别为 20.67 与 20.66 µm，均未通过 2 µm 检查。"
+      }
+    ],
+    "engines": [
+      {
+        "id": "mujoco",
+        "engine": "MuJoCo",
+        "version": "3.17.0",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "Newton",
+          "elliptic",
+          "implicitfast",
+          "Gymnasium 1.4.0"
+        ],
+        "evidence_ids": [
+          "mechanisms",
+          "paced",
+          "steps",
+          "checks",
+          "rl"
+        ],
+        "scope": "自由折托、闭链夹爪与商品盒，固定步长的完整双腕任务和开盘训练。",
+        "result": "两条相关成功参考，三种接触失效。策略测试仅覆盖撑开。步长和材料变化均可改变结果。",
+        "local_changes": "使用发行版，未改内核。新增斜折翼与壁面离散、限速控制、接触审计和 Gym 接口。"
+      },
+      {
+        "id": "hold-two",
+        "engine": "MuJoCo",
+        "version": "3.17.0",
+        "revision": null,
+        "status": "diagnostic",
+        "components": [
+          "hold2",
+          "global substepping"
+        ],
+        "evidence_ids": [
+          "adaptive"
+        ],
+        "scope": "外部速度触发的整场子步调度。15 个诊断组合包括不同阻抗比和较缓的搭桥动作。",
+        "result": "搭桥在 impratio 18 和 22 的固定步长试验超出板内接缝上限，启用调度后两项保留事件且通过。标称搭桥细化 15/2532 个控制窗。",
+        "local_changes": "Python 调度器同步改变全局步长、驱动插值和审计时长，未改接触内核。不能据此保证任意策略稳定。"
+      },
+      {
+        "id": "mujoco-41",
+        "engine": "MuJoCo",
+        "version": "4.1.0",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "CPU",
+          "implicitfast",
+          "elliptic",
+          "Gymnasium 1.4.0"
+        ],
+        "evidence_ids": [
+          "runner41",
+          "model",
+          "cpu41",
+          "rl41"
+        ],
+        "scope": "4.1 双精度参考。两条正例、三条负例及冻结开盘策略。",
+        "result": "15,302 步观测与奖励逐步通过。原 XML 独立积分的位置与速度最大偏差均为零。跌落轨多保持 40 ms。",
+        "local_changes": "发行版内核。按版本读取 23 个新断点和传感器。"
+      },
+      {
+        "id": "newton-baseline",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": null,
+        "status": "diagnostic",
+        "components": [
+          "MuJoCo Warp 4.1.0",
+          "Warp 1.20.1",
+          "baseline"
+        ],
+        "evidence_ids": [
+          "bridge41",
+          "cuda41",
+          "samples41"
+        ],
+        "scope": "固定 0.5 ms 原生接触。对视频时序动作做单世界计时对照。",
+        "result": "search8 两次均完成六盒。整段 RTF 中位数 0.454。首次共卡且任务未通过的记录单独保留。",
+        "local_changes": "Newton 为布局与控制提供映射，物理参数使用原始编译模型。逐子步调用 SolverMuJoCo。"
+      },
+      {
+        "id": "newton-symbolic",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": null,
+        "status": "diagnostic",
+        "components": [
+          "MuJoCo Warp 4.1.0",
+          "Warp 1.20.1",
+          "symbolic",
+          "Schur"
+        ],
+        "evidence_ids": [
+          "cuda41",
+          "samples41",
+          "kernel41",
+          "audit41"
+        ],
+        "scope": "保留原生碰撞，固定初态和视频时序动作，含主机计分和记录。",
+        "result": "search8 两次通过，整段 RTF 中位数 0.815，配对提速 1.79×。首盒 20 次短窗中合格 19 次。",
+        "local_changes": "重排碰撞流与约束调度，依据当前雅可比做稀疏分块消元，保留数值填充。"
+      },
+      {
+        "id": "newton-sat-bidir",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": null,
+        "status": "tested_task",
+        "components": [
+          "MuJoCo Warp 4.1.0",
+          "Warp 1.20.1",
+          "sat_bidir",
+          "CUDA Graphs"
+        ],
+        "evidence_ids": [
+          "cuda41",
+          "samples41",
+          "bridge41",
+          "kernel41",
+          "collision41",
+          "mesh41",
+          "depth41",
+          "depthtest41",
+          "depthdata41",
+          "manifold41",
+          "grip41",
+          "tensor41",
+          "audit41",
+          "cadence41",
+          "sweep41",
+          "fault41",
+          "movie41",
+          "frames41"
+        ],
+        "scope": "主机与设备分别复核五条完整示范。两条成功，三条复现指定失效。",
+        "result": "双计分与动量组覆盖 1,224,160 子步，无溢出或零法向。另按五条示范核对设备与主机计分，最大奖励差 2.04e-07。设备计分整段 RTF 中位数 0.982。另做同记录量反序对照，耗时中位数由 355.76 s 降至 162.28 s，提速 2.19×。另在接触算法固定时，四次整程对照均通过，优化约束求解后吞吐从 15.27 提高至 24.58 步/秒（1.609×）。另用 25 Hz 固定时钟实测两轮，计入积压后按期率为 56.32% / 57.41%，最大迟到 37370.20 ms。均未计策略推理。",
+        "local_changes": "在 symbolic 上修复首见证点重合、EPA 漏检和零法向。小凸网格发生反向接触时，使用独立分离轴检查深度与方向，重搜见证点。对网格间异常深穿透做双精度复核。交接与穿透判据不变。"
+      },
+      {
+        "id": "newton-sat-bidir-grouped",
+        "engine": "Newton",
+        "version": "1.9.0",
+        "revision": null,
+        "status": "diagnostic",
+        "components": [
+          "MuJoCo Warp 4.1.0",
+          "Warp 1.20.1",
+          "sat_bidir_grouped",
+          "CUDA Graphs"
+        ],
+        "evidence_ids": [
+          "parallel41",
+          "cohort41",
+          "schedule41",
+          "qualify41",
+          "samples41",
+          "cuda41",
+          "explore41",
+          "learn41",
+          "rejected41",
+          "fault41",
+          "batches41",
+          "history41",
+          "learner41",
+          "prereset41",
+          "witness41",
+          "diagnostic41",
+          "support41",
+          "probes41",
+          "incident41",
+          "mesh41",
+          "depthtest41",
+          "systems41",
+          "rebuild41"
+        ],
+        "scope": "64 个并行世界交替使用两套成功参考。三种调度正反序各一次。另测局部交接、混合课程重置与策略更新。",
+        "result": "同初态重复，sat_bidir、sat_bidir64、sat_bidir_grouped 分别完成 128/128、127/128、128/128。每秒转移数中位数为 232.1、302.0 和 523.7。sat_bidir_grouped 对 sat_bidir 同组整段倍率 2.256×。对照组 sat_bidir64 第 34 号世界在 49.9215 s 失去首盒的双侧夹持记录。CPU 与分离轴复算均显示指垫压入 88.24 µm，GPU 该侧无接触行。这次漏检归为数值问题，相关测速对照不报告倍率。保留了较早各组的所有失败记录。早期 batch3 第四轮世界 22 的盒 1 末步失去持续支撑。第五轮有一次显卡共用采样。本组在撤手阶段核对 225,068 组前一步已合格的盒子与控制周期，持续支撑未达标 0 次。每个世界只截取首次支撑丢失。复查了 0 组失力样本与 6 组固定对照，每组有三个子步的姿态和接触。",
+        "local_changes": "沿用 sat_bidir 的接触和计分。按本步约束组织消元队列和稀疏初始化，跨世界按几何对分组。"
+      }
+    ],
+    "video": {
+      "source": "evidence/video/C10.mp4",
+      "sha256": "009a219a45aca384262023fad0b72bcd0c7546d32329415b5dca81f07fc84dc7",
+      "duration_s": 159.2,
+      "fps": 12.5,
+      "clock": "evidence/stone/success-clock.csv",
+      "thumbnail": "evidence/video/C10.jpg",
+      "kind": "archived_simulation",
+      "release_item": null,
+      "clock_scope": "主片取自 success。12.5 fps 共 1,990 帧，帧 i 对应控制步 min(2i,3977)。沉降后为 0 s，成片末帧 159.12 s 对应仿真 159.08 s。",
+      "projection_scope": "全片为仿真。角部对照按同一短端角度配对，两版腕轨迹不同。实拍仅有匿名汇总，图像几何不能单独确认接触力。"
+    },
+    "status": {
+      "physical_validation": "inconclusive",
+      "rl": "tested",
+      "real_samples": 0,
+      "simulation_trials": 15
+    },
+    "decision": {
+      "priority": "targeted_validation",
+      "native": "MuJoCo 4.1.0 与 Newton / MJWarp 均能以被动斜折翼和接触反力撑开纸托并完成六盒交接。GPU 训练版含局部接触修正。",
+      "blocker": "缺实物刀模和测力，末态盒顶展开不足，搭桥压量接近上限。GPU 单精度在相切接触处仍有不确定性。",
+      "witness": "两条相关成功参考与三条失败示范在 4.1 的 CPU 和 GPU 上各复核一次。冻结开盘策略在相同留出起点上由 3.17 的 60/64 变为 4.1 的 59/64。",
+      "first_test": "拆一只托复核斜折与胶线，同步测双侧折角、撑开力和卸载残余。"
+    },
+    "evidence": [
+      {
+        "id": "reruns",
+        "kind": "simulation_result",
+        "href": "evidence/stone/reproduction.json",
+        "label": "独立复算",
+        "note": "从初态复算五条轨迹和四组干预，记录完整轨迹哈希。"
+      },
+      {
+        "id": "runner",
+        "kind": "code",
+        "href": "runners/stone/stone/reproduce.py",
+        "label": "复现入口",
+        "note": "从归一化腕命令积分，也可独立加载 XML 复核动量。"
+      },
+      {
+        "id": "model",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/scenes/gusset/full.xml",
+        "label": "完整 MJCF",
+        "note": "按相对路径引用夹爪网格。模型和动作摘要见协议。"
+      },
+      {
+        "id": "assets",
+        "kind": "method_reference",
+        "href": "runners/stone/stone/assets/robotiq_2f85/provenance.json",
+        "label": "候选夹爪来源",
+        "note": "保留 ROS-Industrial 许可和逐文件哈希。实机型号待确认。"
+      },
+      {
+        "id": "dataset",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset/dataset/manifest.json",
+        "label": "动作与转移",
+        "note": "四条主轨共 11,324 步，含示范截断标记。"
+      },
+      {
+        "id": "fit-input",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset/paced/manifest.json",
+        "label": "拟合版动作",
+        "note": "另 3,977 步，复用 success 数组键。"
+      },
+      {
+        "id": "starts",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset/starts/verified.json",
+        "label": "阶段起点",
+        "note": "23 个起点恢复验证，仅供课程训练。"
+      },
+      {
+        "id": "mechanisms",
+        "kind": "simulation_result",
+        "href": "evidence/stone/mechanisms.json",
+        "label": "载荷与失效事件",
+        "note": "主轨逐窗动力学、倾角、搭桥支撑及自由飞行。"
+      },
+      {
+        "id": "handoffs",
+        "kind": "simulation_result",
+        "href": "evidence/stone/handoffs.json",
+        "label": "交接与弯曲",
+        "note": "六次提离和托底接管，30.92 s 的长边峰值弯曲。"
+      },
+      {
+        "id": "paced",
+        "kind": "simulation_result",
+        "href": "evidence/stone/paced-summary.json",
+        "label": "同源时序拟合",
+        "note": "按同一示范拟合抓放时间，未作为独立留出。"
+      },
+      {
+        "id": "steps",
+        "kind": "simulation_result",
+        "href": "evidence/stone/steps.csv",
+        "label": "七档步长",
+        "note": "四条主轨共 28 次，区分事件一致、状态一致及越界。"
+      },
+      {
+        "id": "checks",
+        "kind": "simulation_result",
+        "href": "evidence/stone/tests.json",
+        "label": "折面离散和对照",
+        "note": "38 项局部试验，从折托起点运行。"
+      },
+      {
+        "id": "controls",
+        "kind": "simulation_result",
+        "href": "evidence/stone/interventions.csv",
+        "label": "23 组动作干预",
+        "note": "列出更改的轴、时间窗、越界项与结果。"
+      },
+      {
+        "id": "sweep",
+        "kind": "simulation_result",
+        "href": "evidence/stone/perturbations.csv",
+        "label": "96 次扰动",
+        "note": "按相同种子配对，越界保留在分母。"
+      },
+      {
+        "id": "summary",
+        "kind": "simulation_result",
+        "href": "evidence/stone/validation.json",
+        "label": "分组统计",
+        "note": "含失败对照和拨缝时的上缘净空估计。"
+      },
+      {
+        "id": "adaptive",
+        "kind": "simulation_result",
+        "href": "evidence/stone/adaptive.csv",
+        "label": "速度触发的全局子步",
+        "note": "固定步长与 hold2 的诊断，light 指较缓搭桥动作。"
+      },
+      {
+        "id": "energy",
+        "kind": "simulation_result",
+        "href": "evidence/stone/energy_0.5ms.json",
+        "label": "开盘能量",
+        "note": "前 990 步分段功与能量残差。"
+      },
+      {
+        "id": "statics",
+        "kind": "simulation_result",
+        "href": "evidence/stone/statics.json",
+        "label": "静力可行性",
+        "note": "冻结几何上求可行接触力，仅检验支撑可能性。"
+      },
+      {
+        "id": "tempo",
+        "kind": "simulation_result",
+        "href": "evidence/stone/tempo.csv",
+        "label": "展开节奏",
+        "note": "改变撑开时长，记录蓝带和越界。"
+      },
+      {
+        "id": "images",
+        "kind": "method_reference",
+        "href": "evidence/stone/image-priors.json",
+        "label": "匿名图像约束",
+        "note": "单段参考、另 97 段和 12 个末态的图像诊断。无原片、绝对测力或专家签核。"
+      },
+      {
+        "id": "media",
+        "kind": "simulation_source",
+        "href": "evidence/stone/media.json",
+        "label": "仿真视频和时钟",
+        "note": "五部仿真片的哈希、关键帧和时钟。旧版仅留对照与源摘要。"
+      },
+      {
+        "id": "learning",
+        "kind": "code",
+        "href": "runners/stone/stone/train_opening.py",
+        "label": "开盘训练",
+        "note": "离线有限时域拟合 Q 迭代及配对评估。"
+      },
+      {
+        "id": "rl",
+        "kind": "rl_result",
+        "href": "runners/stone/stone/reports/gusset/opening/metrics.json",
+        "label": "开盘策略评估",
+        "note": "64 个配对留出起点，含固定和随机基线。"
+      },
+      {
+        "id": "policy-tests",
+        "kind": "rl_result",
+        "href": "evidence/stone/transfer.json",
+        "label": "开盘策略敏感性",
+        "note": "冻结策略后细化步长并扩大材料扰动。"
+      },
+      {
+        "id": "cpu41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/verified.json",
+        "label": "4.1 独立核验",
+        "note": "23 个课程断点与回放核验。逐轨数据见 4.1 协议。"
+      },
+      {
+        "id": "movie41",
+        "kind": "simulation_result",
+        "href": "evidence/stone/cpu-cuda.mp4",
+        "label": "4.1 双端同步回放",
+        "note": "左侧为 CPU，右侧为 CUDA。九段片段包含斜折翼撑开和三种失效。"
+      },
+      {
+        "id": "frames41",
+        "kind": "simulation_result",
+        "href": "evidence/stone/cpu-cuda.csv",
+        "label": "逐帧时钟与最大位置差",
+        "note": "按帧列出对应控制步以及差异最大的托底或纸盒。"
+      },
+      {
+        "id": "rl41",
+        "kind": "rl_result",
+        "href": "runners/stone/stone/reports/gusset41/opening/metrics.json",
+        "label": "4.1 冻结策略留出集",
+        "note": "沿用原策略与 64 个留出种子，仅评估开盘。"
+      },
+      {
+        "id": "cuda41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+        "label": "GPU 实测与拒绝记录",
+        "note": "整程筛选、机理、交接与并行吞吐分别记录。"
+      },
+      {
+        "id": "samples41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/samples.npz",
+        "label": "GPU 分步读数",
+        "note": "包含时长、独占采样、位姿差、判定标记和奖励。"
+      },
+      {
+        "id": "batches41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/batches.npz",
+        "label": "多世界历史与腕力",
+        "note": "逐盒交接、整盘计时与两套指令的峰差窗口。"
+      },
+      {
+        "id": "history41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/history.npz",
+        "label": "早期并行历史",
+        "note": "含 batch1 和 batch2 的读数及失夹诊断。"
+      },
+      {
+        "id": "witness41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/witnessed.npz",
+        "label": "并行回放与撤手见证",
+        "note": "逐盒记录及首个支撑丢失时的积分前姿态、接触点与对照。"
+      },
+      {
+        "id": "prereset41",
+        "kind": "rl_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/pre_reset.npz",
+        "label": "重置前观测",
+        "note": "逐步保留自重置前观测，以便重算回报。"
+      },
+      {
+        "id": "diagnostic41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/diagnostics.npz",
+        "label": "方程和接触抽查",
+        "note": "保存重建牛顿方向、凸网格扰动和盒底碰撞试验所需的原始记录。"
+      },
+      {
+        "id": "support41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/support_checks.py",
+        "label": "支撑丢失复核",
+        "note": "冻结积分前姿态，核对设备接触、双精度间距与独立分离轴投影。"
+      },
+      {
+        "id": "learner41",
+        "kind": "rl_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/learners.npz",
+        "label": "训练原始记录",
+        "note": "保留各轮观测、动作、优势及权重，用于独立复算。"
+      },
+      {
+        "id": "load41-17",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support17.npz",
+        "label": "撤手载荷 batch4/1 · checked",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-18",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support18.npz",
+        "label": "撤手载荷 batch4/2 · checked64",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-19",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support19.npz",
+        "label": "撤手载荷 batch4/3 · grouped",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-20",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support20.npz",
+        "label": "撤手载荷 batch4/4 · grouped",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-21",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support21.npz",
+        "label": "撤手载荷 batch4/5 · checked64",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-22",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support22.npz",
+        "label": "撤手载荷 batch4/6 · checked",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-23",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support23.npz",
+        "label": "撤手载荷 batch5/1 · sat_bidir",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-24",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support24.npz",
+        "label": "撤手载荷 batch5/2 · sat_bidir64",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-25",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support25.npz",
+        "label": "撤手载荷 batch5/3 · sat_bidir_grouped",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-26",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support26.npz",
+        "label": "撤手载荷 batch5/4 · sat_bidir_grouped",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-27",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support27.npz",
+        "label": "撤手载荷 batch5/5 · sat_bidir64",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "load41-28",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/support28.npz",
+        "label": "撤手载荷 batch5/6 · sat_bidir",
+        "note": "逐子步保留撤手阶段全部托底力。"
+      },
+      {
+        "id": "mesh41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/mesh_depth.py",
+        "label": "网格接触深度复核",
+        "note": "用独立轴投影检查接触深度，矛盾无法解决时拒绝转移。"
+      },
+      {
+        "id": "depth41",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset41/ccd/depth/cases.json",
+        "label": "插盒穿透样本",
+        "note": "由三次异常保存的积分前姿态，包含原始世界号和子步索引。"
+      },
+      {
+        "id": "depthdata41",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset41/ccd/depth/cases.npz",
+        "label": "插盒原始坐标",
+        "note": "用原始积分前坐标复现碰撞。"
+      },
+      {
+        "id": "depthtest41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/verify_depth.py",
+        "label": "网格接触回放",
+        "note": "独立复核目标接触，检查深穿透对照是否原样保留。"
+      },
+      {
+        "id": "probes41",
+        "kind": "simulation_result",
+        "href": "runners/stone/stone/reports/gusset41/gpu/probes.npz",
+        "label": "重置前接触记录",
+        "note": "独立插盒和撤手窗口。保存对照和异常周期全部子步。"
+      },
+      {
+        "id": "systems41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/systems.py",
+        "label": "牛顿停止与方向检查",
+        "note": "依据停止前的状态核查跳过分解是否合理，用双精度重解方向。"
+      },
+      {
+        "id": "rebuild41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/rebuild.py",
+        "label": "牛顿方程重建",
+        "note": "依据约束行和摩擦状态独立复算惯性、反力与 Hessian。"
+      },
+      {
+        "id": "incident41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/incidents.py",
+        "label": "重置与支撑复查",
+        "note": "重建动作目标和事件集合，按子步核对全部 65 组载荷。"
+      },
+      {
+        "id": "collision41",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset41/ccd/cases.json",
+        "label": "退化接触样本",
+        "note": "主集 13 个姿态。另有 2 个相邻盒切触和 2 个大凸包样本。"
+      },
+      {
+        "id": "runner41",
+        "kind": "code",
+        "href": "runners/stone/stone/v41.py",
+        "label": "4.1 参考生成与校验",
+        "note": "从动作积分并复核 XML、奖励与末态。"
+      },
+      {
+        "id": "bridge41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/bridge.py",
+        "label": "Newton 与 MJWarp 接入",
+        "note": "保留原始 MJCF、校验映射及系数。"
+      },
+      {
+        "id": "kernel41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/symbolic.py",
+        "label": "稀疏牛顿方向",
+        "note": "按当前约束行构造消元顺序。"
+      },
+      {
+        "id": "tensor41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/tensor.py",
+        "label": "纯设备训练接口",
+        "note": "设备奖励、终止与同一步局部重置。"
+      },
+      {
+        "id": "audit41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/evidence.py",
+        "label": "离线交叉核验",
+        "note": "复算同动作配对、计时、接触和计分证据。"
+      },
+      {
+        "id": "manifold41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/manifold.py",
+        "label": "退化接触修正",
+        "note": "重排重合首点，仅在几何条件满足时重试。"
+      },
+      {
+        "id": "cadence41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/cadence.py",
+        "label": "25 Hz 周期测量",
+        "note": "以起始时钟为准逐步计算迟到时间。"
+      },
+      {
+        "id": "sweep41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/verify_sweep.py",
+        "label": "网格接触扰动",
+        "note": "逐一核算异常与未修正的深接触。"
+      },
+      {
+        "id": "fault41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/verify_faults.py",
+        "label": "同姿态接触复算",
+        "note": "从重置前记录恢复拒绝姿态，检查深度、法向和两侧微移。"
+      },
+      {
+        "id": "rejected41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/verify_rejected.py",
+        "label": "被拒绝的训练更新",
+        "note": "错误日志与带完整姿态的样本分开核对。"
+      },
+      {
+        "id": "grip41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/grip_checks.py",
+        "label": "交接失夹复算",
+        "note": "从实际接触力重建指垫合力，按冻结姿态另算双精度间隙、方向和作用点。"
+      },
+      {
+        "id": "explore41",
+        "kind": "simulation_source",
+        "href": "runners/stone/stone/reports/gusset41/ccd/exploration/cases.json",
+        "label": "探索接触样本",
+        "note": "两个触发接触错误位的探索姿态来自种子 204 与 205。"
+      },
+      {
+        "id": "learn41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/learn.py",
+        "label": "CUDA 训练示例",
+        "note": "在设备上估计优势和更新策略，逐次独立核算。"
+      },
+      {
+        "id": "parallel41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/batch_speed.py",
+        "label": "64 世界整程对照",
+        "note": "逐世界记录终止、判定和错误，保留未通过的世界。"
+      },
+      {
+        "id": "schedule41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/schedule.py",
+        "label": "分块消元队列",
+        "note": "每次前向计算依当前约束图产生队列与上三角读集。"
+      },
+      {
+        "id": "cohort41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/cohorts.py",
+        "label": "按几何对调度",
+        "note": "粗筛中让同一几何对的不同世界相邻。"
+      },
+      {
+        "id": "qualify41",
+        "kind": "code",
+        "href": "runners/stone/stone/gpu/qualify.py",
+        "label": "并行提速判据",
+        "note": "相同负载、独占、正反顺序完整、全部任务通过且零法向异常数为零。"
+      }
+    ]
+  }
+]

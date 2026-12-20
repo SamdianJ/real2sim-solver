@@ -1,0 +1,22 @@
+{
+  "steps": 3977,
+  "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+  "info": {
+    "is_success": true,
+    "packed": 6,
+    "stable_s": 0.8,
+    "setup_witnessed": true,
+    "tray_drawn": true,
+    "integrity": true,
+    "open": true,
+    "on_table": true,
+    "hands_off": true,
+    "outcome": "success",
+    "spilled": false,
+    "max_depth_mm": 0.8569144829963543,
+    "opposed_load_s": 2.511500000000006,
+    "free_open_s": 10.55999999999995
+  },
+  "source": "ccfbaefcd68a8da367f5f25afde7f5858131d96ec84e962eb1ca32cb7232619c",
+  "sensors_and_rewards_exact": true
+}

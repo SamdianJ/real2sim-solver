@@ -1,0 +1,35 @@
+{
+  "env": "StonePackingGusset-v0",
+  "seed": 0,
+  "mode": "tip",
+  "steps": 1311,
+  "gymnasium": "1.4.0",
+  "mujoco": "3.17.0",
+  "files": {
+    "transitions.npz": "0d85ff3b6e38277e4d16b1791a6eed0bce1162d6ef07a8579614d227a646f9a5",
+    "actions.npz": "579a6c93420e47b8e77fb76dbd0444ba270bdca4a33db663d7603f82ca473d6e"
+  },
+  "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858",
+  "elapsed_s": 204.43733236007392,
+  "exact_sensor_and_reward_float32": true,
+  "return_sum": 3.46753259274884,
+  "terminated": false,
+  "truncated": false,
+  "demonstration_cut": true,
+  "info": {
+    "is_success": false,
+    "packed": 0,
+    "stable_s": 0.0,
+    "setup_witnessed": true,
+    "tray_drawn": true,
+    "integrity": true,
+    "open": true,
+    "on_table": true,
+    "hands_off": false,
+    "outcome": "running",
+    "spilled": false,
+    "max_depth_mm": 0.9692806614216856,
+    "opposed_load_s": 2.511500000000006,
+    "free_open_s": 11.159999999999938
+  }
+}

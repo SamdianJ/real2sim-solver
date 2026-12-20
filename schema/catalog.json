@@ -1,0 +1,147 @@
+{
+  "version": "1.0.0",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "schemas": {
+    "zh": "schema/case.zh.schema.json",
+    "en": "schema/case.en.schema.json"
+  },
+  "cases": [
+    {
+      "id": "C10",
+      "source_id": "STONE-01",
+      "batch": "stone",
+      "scenario": "stone-tray-packing",
+      "version": "1.1.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "tested",
+        "real_samples": 0,
+        "simulation_trials": 15
+      },
+      "engines": [
+        {
+          "id": "mujoco",
+          "engine": "MuJoCo",
+          "version": "3.17.0",
+          "revision": null,
+          "components": [
+            "Newton",
+            "elliptic",
+            "implicitfast",
+            "Gymnasium 1.4.0"
+          ],
+          "status": "tested_task"
+        },
+        {
+          "id": "hold-two",
+          "engine": "MuJoCo",
+          "version": "3.17.0",
+          "revision": null,
+          "components": [
+            "hold2",
+            "global substepping"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "mujoco-41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "elliptic",
+            "Gymnasium 1.4.0"
+          ],
+          "status": "tested_task"
+        },
+        {
+          "id": "newton-baseline",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "baseline"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "newton-symbolic",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "symbolic",
+            "Schur"
+          ],
+          "status": "diagnostic"
+        },
+        {
+          "id": "newton-sat-bidir",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "sat_bidir",
+            "CUDA Graphs"
+          ],
+          "status": "tested_task"
+        },
+        {
+          "id": "newton-sat-bidir-grouped",
+          "engine": "Newton",
+          "version": "1.9.0",
+          "revision": null,
+          "components": [
+            "MuJoCo Warp 4.1.0",
+            "Warp 1.20.1",
+            "sat_bidir_grouped",
+            "CUDA Graphs"
+          ],
+          "status": "diagnostic"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "Stone 双腕撑开折叠纸托并装入六盒",
+          "record": "cases/C10/case.zh.json",
+          "schema": "cases/C10/case.zh.schema.json",
+          "report": "cases/C10/REPORT.zh.md",
+          "signals": "cases/C10/signals.zh.csv",
+          "viewer": "cases/C10/REVIEW.zh.html",
+          "sha256": {
+            "cases/C10/case.zh.json": "e72ffbe2fbb6221e77240f98d2a6f8d0d5b20efac42e44d2c0ac0cd0077171c1",
+            "cases/C10/case.zh.schema.json": "189f7813b1ad6db86ca08fe3aee2f62d5e56201b71c75224462b7e004360a32f",
+            "cases/C10/REPORT.zh.md": "7c33493d5404d3d47e0616f9d16fa4accf7eab41408d3db7e6e086abfde504b9",
+            "cases/C10/signals.zh.csv": "900c7a8811f2913aa9c1fcd6f2aa710aeb264c4026a8c2f8f95df36c488cf9ec"
+          }
+        },
+        "en": {
+          "title": "Stone · Opening a folded tray and packing six cartons with two grippers",
+          "record": "cases/C10/case.en.json",
+          "schema": "cases/C10/case.en.schema.json",
+          "report": "cases/C10/REPORT.en.md",
+          "signals": "cases/C10/signals.en.csv",
+          "viewer": "cases/C10/REVIEW.en.html",
+          "sha256": {
+            "cases/C10/case.en.json": "94a17417b7a54a1f149c699bd9dd73f132618cfbfce9ee5491e9b048fc0181aa",
+            "cases/C10/case.en.schema.json": "6faaee62453678854beaef089abd4d0999c91316202a6fbb85c8ee7c8739cc32",
+            "cases/C10/REPORT.en.md": "4ef491032afdf969f384314b2f5a13ecdba2237566069b979f636fe5f28dcdfd",
+            "cases/C10/signals.en.csv": "5498e7246debdda97543ef5b25401e3415ffcc4e4cc8e04b7d9f0f224234ed65"
+          }
+        }
+      },
+      "observations": "cases/C10/observations.csv"
+    }
+  ]
+}

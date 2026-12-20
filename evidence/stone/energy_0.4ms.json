@@ -1,0 +1,195 @@
+{
+  "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+  "dt": 0.0004,
+  "steps": 990,
+  "maximum_coordinate_change_relative_to_reference": 0.005605115433068519,
+  "max_generalized_power_projection_error_W": 1.1102230246251565e-15,
+  "warnings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "total_residual_J": -2.0900845221216713e-09,
+  "stages": {
+    "draw": {
+      "start_s": 0.0,
+      "end_s": 6.8,
+      "change_J": {
+        "K": -1.704396145180431e-09,
+        "gravity": -0.0003740017123806394,
+        "fold": 3.7294764986053885e-06,
+        "facets": 4.898287807804055e-08,
+        "tendons": -3.0506897042746676e-08
+      },
+      "work_J": {
+        "hands": 0.06013396350700123,
+        "table": 0.0,
+        "self_contact": 0.0,
+        "other_contact": -0.060452851476786834,
+        "internal_constraints": -1.9026472476327672e-05,
+        "damping": -3.2380100461881996e-05
+      },
+      "delta_energy_J": -0.0003702554642971439,
+      "residual_J": 3.907842667023225e-08,
+      "peak_absolute_residual_J": 6.549409107985723e-07,
+      "max_total_rise_J": 0.0008948235887139833,
+      "initial_energy_J": 0.12845752180787973,
+      "final_energy_J": 0.12808726634358258
+    },
+    "transfer": {
+      "start_s": 6.8,
+      "end_s": 18.4,
+      "change_J": {
+        "K": -3.860164855521113e-09,
+        "gravity": -0.11978776981288204,
+        "fold": -7.015567153254021e-09,
+        "facets": -1.8213549747986432e-09,
+        "tendons": -1.2314026743596383e-09
+      },
+      "work_J": {
+        "hands": -0.10440513781416323,
+        "table": -0.008749059812941228,
+        "self_contact": 0.0,
+        "other_contact": 0.004122125073892556,
+        "internal_constraints": -0.0037562004214344116,
+        "damping": -0.007000439475344855
+      },
+      "delta_energy_J": -0.1197877837413717,
+      "residual_J": 9.287086194569786e-07,
+      "peak_absolute_residual_J": 6.0169465413968594e-05,
+      "max_total_rise_J": 0.1195408018647452,
+      "initial_energy_J": 0.12808726634358258,
+      "final_energy_J": 0.008299482602210872
+    },
+    "erect": {
+      "start_s": 18.4,
+      "end_s": 23.4,
+      "change_J": {
+        "K": 5.0823797100791386e-09,
+        "gravity": 0.007513494221347826,
+        "fold": -6.49939723229246e-05,
+        "facets": -1.748752518498845e-06,
+        "tendons": -1.338282941803197e-06
+      },
+      "work_J": {
+        "hands": 0.13768607522031423,
+        "table": -0.0027366587535282306,
+        "self_contact": 0.0,
+        "other_contact": 0.0,
+        "internal_constraints": -0.04599707615053248,
+        "damping": -0.08150591744986098
+      },
+      "delta_energy_J": 0.0074454182959443095,
+      "residual_J": -1.0045704482430917e-06,
+      "peak_absolute_residual_J": 3.0465001747220777e-05,
+      "max_total_rise_J": 0.05121993321710641,
+      "initial_energy_J": 0.008299482602210872,
+      "final_energy_J": 0.015744900898155185
+    },
+    "advance": {
+      "start_s": 23.4,
+      "end_s": 29.4,
+      "change_J": {
+        "K": -5.0823797100791386e-09,
+        "gravity": 1.7028826919153472e-06,
+        "fold": -1.0903550237442022e-05,
+        "facets": -1.5685717345154104e-09,
+        "tendons": -3.5994798612767147e-09
+      },
+      "work_J": {
+        "hands": 0.0,
+        "table": 6.393204663585061e-10,
+        "self_contact": 0.0,
+        "other_contact": 0.0,
+        "internal_constraints": -4.875593011162416e-06,
+        "damping": -4.366501783981125e-06
+      },
+      "delta_energy_J": -9.210917976832547e-06,
+      "residual_J": 3.05374978359918e-08,
+      "peak_absolute_residual_J": 3.053749962622643e-08,
+      "max_total_rise_J": 0.0,
+      "initial_energy_J": 0.015744900898155185,
+      "final_energy_J": 0.01573568998017835
+    },
+    "bend": {
+      "start_s": 29.4,
+      "end_s": 31.4,
+      "change_J": {
+        "K": 5.330676662558123e-12,
+        "gravity": -0.0001205730790326525,
+        "fold": 0.0009516150838347927,
+        "facets": 0.024358936335297683,
+        "tendons": 0.04660420878243603
+      },
+      "work_J": {
+        "hands": 0.07684662694793909,
+        "table": -0.00014766999446153874,
+        "self_contact": 0.0,
+        "other_contact": 0.0,
+        "internal_constraints": -0.002276632767645864,
+        "damping": -0.002628119561642911
+      },
+      "delta_energy_J": 0.07179418712786653,
+      "residual_J": -1.7496322245180718e-08,
+      "peak_absolute_residual_J": 5.748505926030101e-05,
+      "max_total_rise_J": 0.07404884392260747,
+      "initial_energy_J": 0.01573568998017835,
+      "final_energy_J": 0.08752987710804488
+    },
+    "unload": {
+      "start_s": 31.4,
+      "end_s": 34.0,
+      "change_J": {
+        "K": -5.330676662477163e-12,
+        "gravity": 0.00012057307924006645,
+        "fold": -0.0009516150840421581,
+        "facets": -0.024358936335297707,
+        "tendons": -0.046604208782436006
+      },
+      "work_J": {
+        "hands": -0.07216948442270724,
+        "table": -2.0950324784631963e-06,
+        "self_contact": 0.0,
+        "other_contact": 0.0,
+        "internal_constraints": 0.001966033291954085,
+        "damping": -0.001588662616777023
+      },
+      "delta_energy_J": -0.07179418712786648,
+      "residual_J": 2.1652142155603737e-08,
+      "peak_absolute_residual_J": 3.700896528729264e-05,
+      "max_total_rise_J": 0.0,
+      "initial_energy_J": 0.08752987710804488,
+      "final_energy_J": 0.015735689980178394
+    },
+    "free": {
+      "start_s": 34.0,
+      "end_s": 39.6,
+      "change_J": {
+        "K": -8.09600722554961e-23,
+        "gravity": -2.074451721512105e-13,
+        "fold": 2.0737578321217143e-13,
+        "facets": 2.6347207151348165e-17,
+        "tendons": -2.1577290828576445e-17
+      },
+      "work_J": {
+        "hands": 0.0,
+        "table": 7.806255641895632e-17,
+        "self_contact": 0.0,
+        "other_contact": 0.0,
+        "internal_constraints": 0.0,
+        "damping": 0.0
+      },
+      "delta_energy_J": -6.461910367637583e-17,
+      "residual_J": -1.5265566588595902e-16,
+      "peak_absolute_residual_J": 1.8041124150158794e-16,
+      "max_total_rise_J": 1.8735013540549517e-16,
+      "initial_energy_J": 0.015735689980178394,
+      "final_energy_J": 0.015735689980178328
+    }
+  },
+  "method": "Free tray subtree. Kinetic and gravitational energy and explicit passive potentials. Constraint work including loss and soft limits tracked separately. Damping quadrature uses left force and midpoint velocity. The residual contains implicit integration and discretization error. Not a calibrated dissipation model. Targets alone drive both wrists."
+}

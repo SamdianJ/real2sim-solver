@@ -1,0 +1,1104 @@
+{
+  "single": {
+    "group": "train17",
+    "baseline": {
+      "preset": "baseline",
+      "steps": 3977,
+      "keys": [
+        "train17_1_training",
+        "train17_4_training",
+        "train17_5_training",
+        "train17_8_training"
+      ],
+      "wall_s": 372.1549406670383,
+      "all_wall_s": [
+        371.88151937304065,
+        372.428361961036,
+        373.3440506249899,
+        369.4037470109761
+      ],
+      "individual": [
+        {
+          "sim_s": 159.08,
+          "wall_s": 371.88151937304065,
+          "rtf": 0.42777065197591646,
+          "slowest_second_rtf": 0.1233974882469886,
+          "p95_period_ms": 185.5412119068205,
+          "p50_period_ms": 74.82397207058966,
+          "worst_period_ms": 395.3154899645597,
+          "slow_window_start_s": 141.4
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 372.428361961036,
+          "rtf": 0.42714254940831603,
+          "slowest_second_rtf": 0.12306116720263947,
+          "p95_period_ms": 189.60231458768249,
+          "p50_period_ms": 74.73482203204185,
+          "worst_period_ms": 417.8363640094176,
+          "slow_window_start_s": 141.4
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 373.3440506249899,
+          "rtf": 0.4260949109372307,
+          "slowest_second_rtf": 0.12398101723696914,
+          "p95_period_ms": 186.29913560580457,
+          "p50_period_ms": 75.30136697459966,
+          "worst_period_ms": 396.0531079210341,
+          "slow_window_start_s": 141.4
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 369.4037470109761,
+          "rtf": 0.4306399198362037,
+          "slowest_second_rtf": 0.12488475321147788,
+          "p95_period_ms": 182.46310618706045,
+          "p50_period_ms": 74.52649704646319,
+          "worst_period_ms": 406.48566896561533,
+          "slow_window_start_s": 141.4
+        }
+      ],
+      "per_s": 10.686415017302906,
+      "rtf": 0.4274566006921162,
+      "p95_ms": 185.92017375631252,
+      "stages": {
+        "draw": {
+          "steps": 220,
+          "budget_s": 8.8,
+          "wall_s": 25.146231708524283,
+          "overrun_s": 16.346231708524282,
+          "p95_ms": 250.94773703604
+        },
+        "transfer": {
+          "steps": 230,
+          "budget_s": 9.2,
+          "wall_s": 20.087215860490687,
+          "overrun_s": 10.887215860490688,
+          "p95_ms": 147.19258815457573
+        },
+        "open": {
+          "steps": 540,
+          "budget_s": 21.6,
+          "wall_s": 38.10439306095941,
+          "overrun_s": 16.50439306095941,
+          "p95_ms": 83.3404841745505
+        },
+        "pack": {
+          "steps": 2203,
+          "budget_s": 88.12,
+          "wall_s": 176.21535354451044,
+          "overrun_s": 88.09535354451043,
+          "p95_ms": 127.9433028306813
+        },
+        "insert": {
+          "steps": 686,
+          "budget_s": 27.44,
+          "wall_s": 104.63703957549296,
+          "overrun_s": 77.19703957549297,
+          "p95_ms": 294.4238318596035
+        },
+        "withdraw": {
+          "steps": 98,
+          "budget_s": 3.92,
+          "wall_s": 7.96064381650649,
+          "overrun_s": 4.04064381650649,
+          "p95_ms": 84.8172782221809
+        }
+      }
+    },
+    "candidate": {
+      "preset": "sat_edges_ridge",
+      "steps": 3977,
+      "keys": [
+        "train17_2_training",
+        "train17_3_training",
+        "train17_6_training",
+        "train17_7_training"
+      ],
+      "wall_s": 210.05724138906226,
+      "all_wall_s": [
+        209.52749163703993,
+        210.58699114108458,
+        210.9204025210347,
+        208.99557943001855
+      ],
+      "individual": [
+        {
+          "sim_s": 159.08,
+          "wall_s": 209.52749163703993,
+          "rtf": 0.7592321120112054,
+          "slowest_second_rtf": 0.26343732492548333,
+          "p95_period_ms": 98.89073001686482,
+          "p50_period_ms": 41.16691998206079,
+          "worst_period_ms": 175.36502704024315,
+          "slow_window_start_s": 141.4
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 210.58699114108458,
+          "rtf": 0.7554122841967146,
+          "slowest_second_rtf": 0.24444169971287596,
+          "p95_period_ms": 98.65966313518581,
+          "p50_period_ms": 41.224004002287984,
+          "worst_period_ms": 212.74480607826263,
+          "slow_window_start_s": 142.52
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 210.9204025210347,
+          "rtf": 0.7542181699759237,
+          "slowest_second_rtf": 0.24669431085347518,
+          "p95_period_ms": 100.58714305050664,
+          "p50_period_ms": 41.17080592550337,
+          "worst_period_ms": 214.03594000730664,
+          "slow_window_start_s": 142.52
+        },
+        {
+          "sim_s": 159.08,
+          "wall_s": 208.99557943001855,
+          "rtf": 0.7611644247875942,
+          "slowest_second_rtf": 0.2611872023780865,
+          "p95_period_ms": 98.59792541246861,
+          "p50_period_ms": 40.94863904174417,
+          "worst_period_ms": 179.53321698587388,
+          "slow_window_start_s": 141.4
+        }
+      ],
+      "per_s": 18.933054952599,
+      "rtf": 0.75732219810396,
+      "p95_ms": 98.77519657602532,
+      "stages": {
+        "draw": {
+          "steps": 220,
+          "budget_s": 8.8,
+          "wall_s": 13.378700422530528,
+          "overrun_s": 4.5787004225305274,
+          "p95_ms": 123.38090610865036
+        },
+        "transfer": {
+          "steps": 230,
+          "budget_s": 9.2,
+          "wall_s": 11.55642001394881,
+          "overrun_s": 2.35642001394881,
+          "p95_ms": 78.93817398871761
+        },
+        "open": {
+          "steps": 540,
+          "budget_s": 21.6,
+          "wall_s": 22.63386050052941,
+          "overrun_s": 1.033860500529407,
+          "p95_ms": 49.846481392160044
+        },
+        "pack": {
+          "steps": 2203,
+          "budget_s": 88.12,
+          "wall_s": 98.29712462896714,
+          "overrun_s": 10.177124628967135,
+          "p95_ms": 72.55995079758578
+        },
+        "insert": {
+          "steps": 686,
+          "budget_s": 27.44,
+          "wall_s": 58.75227554299636,
+          "overrun_s": 31.312275542996357,
+          "p95_ms": 148.97884536185302
+        },
+        "withdraw": {
+          "steps": 98,
+          "budget_s": 3.92,
+          "wall_s": 5.366580812551547,
+          "overrun_s": 1.446580812551547,
+          "p95_ms": 56.67482311546337
+        }
+      }
+    },
+    "carton_history": true,
+    "completion": [
+      {
+        "passed": 3,
+        "attempted": 4
+      },
+      {
+        "passed": 4,
+        "attempted": 4
+      }
+    ],
+    "rejected_by": [
+      "task",
+      "pair"
+    ],
+    "speedup": null,
+    "elapsed_reduction_pct": null
+  },
+  "parallel": {
+    "group": "batch10",
+    "baseline": "sat_edges_ridge",
+    "candidate": "sat_edges_ridge_grouped",
+    "changed_settings": [
+      "ccd_threads",
+      "grouped_pairs",
+      "scheduled"
+    ],
+    "keys": [
+      "batch10_1_batch",
+      "batch10_2_batch",
+      "batch10_3_batch",
+      "batch10_4_batch"
+    ],
+    "baseline_per_s": 199.96353136147417,
+    "candidate_per_s": 411.89194087851706,
+    "rejected_by": [],
+    "speedup": 2.0598353013377215,
+    "counts": [
+      {
+        "preset": "sat_edges_ridge",
+        "worlds": 64,
+        "completed": 128,
+        "attempts": 128,
+        "shared": [],
+        "per_s": [
+          201.2452548641981,
+          198.6818078587502
+        ]
+      },
+      {
+        "preset": "sat_edges_ridge_grouped",
+        "worlds": 64,
+        "completed": 128,
+        "attempts": 128,
+        "shared": [],
+        "per_s": [
+          411.40789018516097,
+          412.37599157187316
+        ]
+      }
+    ]
+  },
+  "solver": {
+    "group": "isolate8",
+    "baseline": "sat_edges_ridge_stock",
+    "candidate": "sat_edges_ridge",
+    "changed_settings": [
+      "assembly",
+      "baked",
+      "components",
+      "core",
+      "final_direction",
+      "inplace",
+      "panels",
+      "schur",
+      "symbolic",
+      "tiled"
+    ],
+    "keys": [
+      "isolate8_1_batch",
+      "isolate8_2_batch",
+      "isolate8_3_batch",
+      "isolate8_4_batch"
+    ],
+    "baseline_per_s": 12.775388866041835,
+    "candidate_per_s": 18.850244163571713,
+    "rejected_by": [],
+    "speedup": 1.475512359054479,
+    "counts": [
+      {
+        "preset": "sat_edges_ridge_stock",
+        "worlds": 1,
+        "completed": 2,
+        "attempts": 2,
+        "shared": [],
+        "per_s": [
+          12.765362906384745,
+          12.785414825698926
+        ]
+      },
+      {
+        "preset": "sat_edges_ridge",
+        "worlds": 1,
+        "completed": 2,
+        "attempts": 2,
+        "shared": [],
+        "per_s": [
+          18.74702156874409,
+          18.953466758399337
+        ]
+      }
+    ]
+  },
+  "capacity": {
+    "group": "scale13",
+    "presets": [
+      "sat_edges_ridge",
+      "sat_edges_ridge64",
+      "sat_edges_ridge_scheduled",
+      "sat_edges_ridge_grouped"
+    ],
+    "stages": [
+      "pick2",
+      "insert"
+    ],
+    "counts": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "steps": 60,
+    "runs": 64,
+    "cells": [
+      {
+        "worlds": 16,
+        "stage": "pick2",
+        "keys": [
+          "scale13_0-16-tensor-pick2-sat_edges_ridge",
+          "scale13_0-16-tensor-pick2-sat_edges_ridge64",
+          "scale13_0-16-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_0-16-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-16-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-16-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_1-16-tensor-pick2-sat_edges_ridge64",
+          "scale13_1-16-tensor-pick2-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          160.5764604077529,
+          173.72494045956142,
+          199.67580350252052,
+          212.9472385882599
+        ],
+        "ratios": [
+          1.081882985952116,
+          1.1493790297139275,
+          1.0664649138901392
+        ],
+        "peak_gpu_MiB": 2742.6875
+      },
+      {
+        "worlds": 16,
+        "stage": "insert",
+        "keys": [
+          "scale13_0-16-tensor-insert-sat_edges_ridge",
+          "scale13_0-16-tensor-insert-sat_edges_ridge64",
+          "scale13_0-16-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_0-16-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-16-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-16-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_1-16-tensor-insert-sat_edges_ridge64",
+          "scale13_1-16-tensor-insert-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          56.11958977921575,
+          57.569605302180044,
+          69.25071122684531,
+          72.14332939717657
+        ],
+        "ratios": [
+          1.025837956561495,
+          1.2029040474283559,
+          1.0417702305014007
+        ],
+        "peak_gpu_MiB": 2777.9375
+      },
+      {
+        "worlds": 32,
+        "stage": "pick2",
+        "keys": [
+          "scale13_0-32-tensor-pick2-sat_edges_ridge",
+          "scale13_0-32-tensor-pick2-sat_edges_ridge64",
+          "scale13_0-32-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_0-32-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-32-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-32-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_1-32-tensor-pick2-sat_edges_ridge64",
+          "scale13_1-32-tensor-pick2-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          202.54773106654267,
+          235.7277253987943,
+          307.8174007357402,
+          344.857018269778
+        ],
+        "ratios": [
+          1.1638132116194926,
+          1.3058175495266313,
+          1.1203298366028247
+        ],
+        "peak_gpu_MiB": 3205.3125
+      },
+      {
+        "worlds": 32,
+        "stage": "insert",
+        "keys": [
+          "scale13_0-32-tensor-insert-sat_edges_ridge",
+          "scale13_0-32-tensor-insert-sat_edges_ridge64",
+          "scale13_0-32-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_0-32-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-32-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-32-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_1-32-tensor-insert-sat_edges_ridge64",
+          "scale13_1-32-tensor-insert-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          73.31373990507063,
+          77.68075376896897,
+          110.45435031534738,
+          118.2304689286046
+        ],
+        "ratios": [
+          1.059566104110265,
+          1.421901113934227,
+          1.0704011982421369
+        ],
+        "peak_gpu_MiB": 3190.6875
+      },
+      {
+        "worlds": 64,
+        "stage": "pick2",
+        "keys": [
+          "scale13_0-64-tensor-pick2-sat_edges_ridge",
+          "scale13_0-64-tensor-pick2-sat_edges_ridge64",
+          "scale13_0-64-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_0-64-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-64-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-64-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_1-64-tensor-pick2-sat_edges_ridge64",
+          "scale13_1-64-tensor-pick2-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          233.75903613834492,
+          280.2339424698698,
+          395.0265240196039,
+          488.4823257278863
+        ],
+        "ratios": [
+          1.1988154430274933,
+          1.4096312550078631,
+          1.2365810800685486
+        ],
+        "peak_gpu_MiB": 4092.8125
+      },
+      {
+        "worlds": 64,
+        "stage": "insert",
+        "keys": [
+          "scale13_0-64-tensor-insert-sat_edges_ridge",
+          "scale13_0-64-tensor-insert-sat_edges_ridge64",
+          "scale13_0-64-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_0-64-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-64-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-64-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_1-64-tensor-insert-sat_edges_ridge64",
+          "scale13_1-64-tensor-insert-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          86.02732550242537,
+          92.7098127321826,
+          155.68552600896595,
+          173.00153074914058
+        ],
+        "ratios": [
+          1.0776786583882447,
+          1.679277753032527,
+          1.1112242427672911
+        ],
+        "peak_gpu_MiB": 4126.625
+      },
+      {
+        "worlds": 128,
+        "stage": "pick2",
+        "keys": [
+          "scale13_0-128-tensor-pick2-sat_edges_ridge",
+          "scale13_0-128-tensor-pick2-sat_edges_ridge64",
+          "scale13_0-128-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_0-128-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-128-tensor-pick2-sat_edges_ridge_grouped",
+          "scale13_1-128-tensor-pick2-sat_edges_ridge_scheduled",
+          "scale13_1-128-tensor-pick2-sat_edges_ridge64",
+          "scale13_1-128-tensor-pick2-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          242.87912133395736,
+          301.99618462859183,
+          477.49281357226823,
+          611.3535305852271
+        ],
+        "ratios": [
+          1.243401174090007,
+          1.581122007085983,
+          1.2803407992918392
+        ],
+        "peak_gpu_MiB": 5910.8125
+      },
+      {
+        "worlds": 128,
+        "stage": "insert",
+        "keys": [
+          "scale13_0-128-tensor-insert-sat_edges_ridge",
+          "scale13_0-128-tensor-insert-sat_edges_ridge64",
+          "scale13_0-128-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_0-128-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-128-tensor-insert-sat_edges_ridge_grouped",
+          "scale13_1-128-tensor-insert-sat_edges_ridge_scheduled",
+          "scale13_1-128-tensor-insert-sat_edges_ridge64",
+          "scale13_1-128-tensor-insert-sat_edges_ridge"
+        ],
+        "excluded": [],
+        "per_s": [
+          88.63955005701396,
+          97.87790547750203,
+          189.76594958140703,
+          215.81156384292268
+        ],
+        "ratios": [
+          1.1042238528348334,
+          1.9388027221835695,
+          1.1372512524979748
+        ],
+        "peak_gpu_MiB": 5950.75
+      }
+    ]
+  },
+  "facets": [
+    {
+      "preset": "sat_edges_ridge",
+      "passed": 11,
+      "cases": 11
+    },
+    {
+      "preset": "sat_edges_ridge_grouped",
+      "passed": 11,
+      "cases": 11
+    }
+  ],
+  "compact": {
+    "preset": "sat_edges_ridge",
+    "steps": 3977,
+    "keys": [
+      "train18_1_training",
+      "train18_2_training"
+    ],
+    "wall_s": 209.3221961375093,
+    "all_wall_s": [
+      210.4948132330319,
+      208.14957904198673
+    ],
+    "individual": [
+      {
+        "sim_s": 159.08,
+        "wall_s": 210.4948132330319,
+        "rtf": 0.7557430872364905,
+        "slowest_second_rtf": 0.2622676589210492,
+        "p95_period_ms": 100.78336859587573,
+        "p50_period_ms": 41.313778958283365,
+        "worst_period_ms": 187.7673469716683,
+        "slow_window_start_s": 141.4
+      },
+      {
+        "sim_s": 159.08,
+        "wall_s": 208.14957904198673,
+        "rtf": 0.764258091379139,
+        "slowest_second_rtf": 0.26549860737854486,
+        "p95_period_ms": 98.47168521955606,
+        "p50_period_ms": 40.84053903352469,
+        "worst_period_ms": 187.0545109268278,
+        "slow_window_start_s": 141.4
+      }
+    ],
+    "per_s": 19.00001473269537,
+    "rtf": 0.7600005893078148,
+    "p95_ms": 99.62752690771589,
+    "stages": {
+      "draw": {
+        "steps": 220,
+        "budget_s": 8.8,
+        "wall_s": 13.344326043501496,
+        "overrun_s": 4.544326043501496,
+        "p95_ms": 124.38356815546285
+      },
+      "transfer": {
+        "steps": 230,
+        "budget_s": 9.2,
+        "wall_s": 11.579685758508276,
+        "overrun_s": 2.379685758508277,
+        "p95_ms": 78.61921278818043
+      },
+      "open": {
+        "steps": 540,
+        "budget_s": 21.6,
+        "wall_s": 22.555640511447564,
+        "overrun_s": 0.9556405114475623,
+        "p95_ms": 48.69633407506624
+      },
+      "pack": {
+        "steps": 2203,
+        "budget_s": 88.12,
+        "wall_s": 98.11941720201867,
+        "overrun_s": 9.999417202018662,
+        "p95_ms": 72.83149457070978
+      },
+      "insert": {
+        "steps": 686,
+        "budget_s": 27.44,
+        "wall_s": 58.35621177754365,
+        "overrun_s": 30.916211777543648,
+        "p95_ms": 147.5802695931634
+      },
+      "withdraw": {
+        "steps": 98,
+        "budget_s": 3.92,
+        "wall_s": 5.366914844489656,
+        "overrun_s": 1.4469148444896565,
+        "p95_ms": 56.994067746563815
+      }
+    }
+  },
+  "compact_qualified": true,
+  "gym": [
+    {
+      "preset": "sat_edges_ridge",
+      "period_key": "speed17_paced",
+      "passed": true,
+      "valid": true,
+      "rtf": 0.7116712360512705,
+      "wall_s": 223.5301807090873,
+      "shared_gpu": false
+    },
+    {
+      "preset": "sat_edges_ridge",
+      "period_key": "speed18_paced",
+      "passed": true,
+      "valid": true,
+      "rtf": 0.713574133838323,
+      "wall_s": 222.93408975505736,
+      "shared_gpu": false
+    }
+  ],
+  "clock": [
+    {
+      "period_key": "clock7_1_training",
+      "preset": "sat_edges_ridge",
+      "passed": true,
+      "valid": true,
+      "shared_gpu": false,
+      "deadlines": {
+        "steps": 3977,
+        "on_time": 0,
+        "on_time_pct": 0.0,
+        "max_late_ms": 52227.067964,
+        "longest_late_streak": 3977,
+        "active_p95_ms": 100.45246139999999,
+        "period_ns": 40000000,
+        "max_late_step": 3977,
+        "final_late_ms": 52227.067964,
+        "active_within_40ms": 1072,
+        "idle_s": 0.021098496,
+        "phases": {
+          "draw": {
+            "steps": 220,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 4648.081077,
+            "longest_late_streak": 220,
+            "active_p95_ms": 124.17285699999998
+          },
+          "transfer": {
+            "steps": 230,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 7084.116263,
+            "longest_late_streak": 230,
+            "active_p95_ms": 78.30544929999999
+          },
+          "open": {
+            "steps": 540,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 8148.223865,
+            "longest_late_streak": 540,
+            "active_p95_ms": 49.322014
+          },
+          "pack": {
+            "steps": 2203,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 18519.093125,
+            "longest_late_streak": 2203,
+            "active_p95_ms": 72.73479560000001
+          },
+          "insert": {
+            "steps": 686,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 50751.372997,
+            "longest_late_streak": 686,
+            "active_p95_ms": 151.62763375
+          },
+          "withdraw": {
+            "steps": 98,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 52227.067964,
+            "longest_late_streak": 98,
+            "active_p95_ms": 57.1789284
+          }
+        }
+      },
+      "rtf": 0.7528380452806348,
+      "wall_s": 211.307067964
+    },
+    {
+      "period_key": "clock7_2_training",
+      "preset": "sat_edges_ridge",
+      "passed": true,
+      "valid": true,
+      "shared_gpu": false,
+      "deadlines": {
+        "steps": 3977,
+        "on_time": 0,
+        "on_time_pct": 0.0,
+        "max_late_ms": 49516.91077,
+        "longest_late_streak": 3977,
+        "active_p95_ms": 99.26120319999994,
+        "period_ns": 40000000,
+        "max_late_step": 3977,
+        "final_late_ms": 49516.91077,
+        "active_within_40ms": 1129,
+        "idle_s": 0.020578954,
+        "phases": {
+          "draw": {
+            "steps": 220,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 4543.892501,
+            "longest_late_streak": 220,
+            "active_p95_ms": 121.87163844999999
+          },
+          "transfer": {
+            "steps": 230,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 6914.483384,
+            "longest_late_streak": 230,
+            "active_p95_ms": 77.90609559999999
+          },
+          "open": {
+            "steps": 540,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 7768.562906,
+            "longest_late_streak": 540,
+            "active_p95_ms": 48.76412744999998
+          },
+          "pack": {
+            "steps": 2203,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 17441.227424,
+            "longest_late_streak": 2203,
+            "active_p95_ms": 72.23800720000001
+          },
+          "insert": {
+            "steps": 686,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 48112.685427,
+            "longest_late_streak": 686,
+            "active_p95_ms": 146.10535625
+          },
+          "withdraw": {
+            "steps": 98,
+            "on_time": 0,
+            "on_time_pct": 0.0,
+            "max_late_ms": 49516.91077,
+            "longest_late_streak": 98,
+            "active_p95_ms": 56.43598775
+          }
+        }
+      },
+      "rtf": 0.7626191558292175,
+      "wall_s": 208.59691077000002
+    }
+  ],
+  "diagnostic_windows": [
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 7.789937379621699,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 5.01605497031763,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 7.369448266449007,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 19.699633871176594,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 19.621080256029394,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 17.61829173378497,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 86.69450932519497,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 69.88366844556835,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 0,
+      "transitions_per_second": 173.74157186206773,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 236.68443604695062,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 237.14956456367975,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 0,
+      "transitions_per_second": 490.5626926954235,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 7.797681819541934,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 4.920877289097618,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 1,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 7.355333202017031,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 19.840993209032483,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 19.69665585410931,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 1,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 17.559927640013292,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 86.43443341259412,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 69.24455495064072,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 64,
+      "stage": "insert",
+      "repeat": 1,
+      "transitions_per_second": 174.38777164759762,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 232.72753658403408,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_full",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 232.72411900451274,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    },
+    {
+      "settings": "sat_edges_ridge_grouped",
+      "worlds": 64,
+      "stage": "pick2",
+      "repeat": 1,
+      "transitions_per_second": 492.6061529644077,
+      "shared_gpu": false,
+      "valid_segment": true,
+      "flags": 0,
+      "motor_mismatches": []
+    }
+  ],
+  "hashes": {
+    "samples.npz": "e3f4e058ef7598aea42acd1e8bb05e71b4a155239c2fdfd0a18dabcf3b1e1491",
+    "projected.npz": "02a7414a69d8f5b9e0b3d7b9ca573ac4e981a1b3da17225e55eb29b1652b7501",
+    "support1.npz": "13e16c04f56ed03c2fda5a54394d4ee0b92125488bc280b76fa8c4cb0312edfa",
+    "support2.npz": "6533bcac04c09b8165b234ef34238e5d5a75fd8073167d92057140e656a2e026",
+    "support3.npz": "e8f21b261b824b4d0d817cb9c0033ad774c1a54b1b74f6ee30224b5e3d0ede99",
+    "support4.npz": "aaff23c7ad98fed8483ec17a6d0da4687c9602fe90ddda09cc9fd2df3cd34e75",
+    "measurements.json": "971083a64b005dc9ece0270b951970c9e2868917e68f88098450c31082684410"
+  }
+}

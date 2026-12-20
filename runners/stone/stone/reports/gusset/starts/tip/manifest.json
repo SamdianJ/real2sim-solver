@@ -1,0 +1,76 @@
+{
+  "source": "tip",
+  "trajectory_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+  "model": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+  "starts": {
+    "skew": {
+      "steps": 1188,
+      "seconds": 47.52,
+      "filename": "skew.npz",
+      "sha256": "e2305f3abcdd2271b24c60e20c63de482d71e7fa810ed2af8668fa1ab307595b",
+      "next_phase": "skew",
+      "info": {
+        "is_success": false,
+        "packed": 0,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.3234130742278964,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 11.159999999999938
+      }
+    },
+    "before_tip": {
+      "steps": 1244,
+      "seconds": 49.76,
+      "filename": "before_tip.npz",
+      "sha256": "162feadd50b314ba2cb453a1c23dc4c62ce76677fd1152cf040f1798e2074682",
+      "next_phase": "push",
+      "info": {
+        "is_success": false,
+        "packed": 0,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9692806614216856,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 11.159999999999938
+      }
+    },
+    "recover_tip": {
+      "steps": 1311,
+      "seconds": 52.44,
+      "filename": "recover_tip.npz",
+      "sha256": "dacc31f9fbbc587336335ff01fec57bdb38f5e5cf7fa821ce1907f09cdfd3cca",
+      "next_phase": null,
+      "info": {
+        "is_success": false,
+        "packed": 0,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9692806614216856,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 11.159999999999938
+      }
+    }
+  }
+}

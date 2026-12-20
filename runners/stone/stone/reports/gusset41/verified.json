@@ -1,0 +1,166 @@
+{
+  "mujoco": "4.1.0",
+  "starts": [
+    {
+      "mode": "success",
+      "stage": "draw",
+      "step": 110,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "transfer",
+      "step": 206,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "unfold",
+      "step": 457,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "square",
+      "step": 706,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "stock",
+      "step": 990,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick1",
+      "step": 1083,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "slide",
+      "step": 1264,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick2",
+      "step": 1525,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick3",
+      "step": 2075,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick4",
+      "step": 2413,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick5",
+      "step": 2908,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "spread",
+      "step": 3193,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "pick6",
+      "step": 3360,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "insert",
+      "step": 3575,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "straighten",
+      "step": 3706,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "success",
+      "stage": "withdraw",
+      "step": 3879,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "tip",
+      "stage": "skew",
+      "step": 1188,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "tip",
+      "stage": "before_tip",
+      "step": 1244,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "tip",
+      "stage": "recover_tip",
+      "step": 1311,
+      "exact_steps": 0,
+      "recovery_step": true
+    },
+    {
+      "mode": "bridge",
+      "stage": "before_bridge",
+      "step": 2430,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "bridge",
+      "stage": "recover_bridge",
+      "step": 2532,
+      "exact_steps": 0,
+      "recovery_step": true
+    },
+    {
+      "mode": "drop",
+      "stage": "weak_grip",
+      "step": 3360,
+      "exact_steps": 3,
+      "recovery_step": false
+    },
+    {
+      "mode": "drop",
+      "stage": "before_drop",
+      "step": 3476,
+      "exact_steps": 3,
+      "recovery_step": false
+    }
+  ]
+}

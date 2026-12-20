@@ -1,0 +1,2793 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:real2sim:case:C10:1.1.0:en",
+  "title": "C10 · Stone · Opening a folded tray and packing six cartons with two grippers · Schema",
+  "description": "English edition of a structured real2sim case record.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]*[0-9]$",
+      "const": "C10"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "const": "STONE-01"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$",
+      "const": "1.1.0"
+    },
+    "language": {
+      "const": "en"
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "stone"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "const": "stone-tray-packing"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "wrists"
+            },
+            "class": {
+              "const": "articulated"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "pads"
+            },
+            "class": {
+              "const": "tet_3d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "tray"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "corners"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "walls"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "stack"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "cartons"
+            },
+            "class": {
+              "const": "shell_2d"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/entity",
+          "properties": {
+            "id": {
+              "const": "table"
+            },
+            "class": {
+              "const": "rigid"
+            }
+          }
+        }
+      ]
+    },
+    "physics": {
+      "$ref": "#/$defs/physics"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "draw"
+            },
+            "window_s": {
+              "const": [
+                0,
+                6.68
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "transfer"
+            },
+            "window_s": {
+              "const": [
+                6.68,
+                18.28
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "erect"
+            },
+            "window_s": {
+              "const": [
+                18.28,
+                23.24
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "square"
+            },
+            "window_s": {
+              "const": [
+                23.24,
+                39.6
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "first"
+            },
+            "window_s": {
+              "const": [
+                39.6,
+                55
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "middle"
+            },
+            "window_s": {
+              "const": [
+                55,
+                124.88
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "gap"
+            },
+            "window_s": {
+              "const": [
+                124.88,
+                130.4
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "insert"
+            },
+            "window_s": {
+              "const": [
+                130.4,
+                148.24
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/stage",
+          "properties": {
+            "id": {
+              "const": "settle"
+            },
+            "window_s": {
+              "const": [
+                148.24,
+                159.08
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "calibration": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "stack"
+            },
+            "unit": {
+              "const": "1, N"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "grip"
+            },
+            "unit": {
+              "const": "1, N"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "crease"
+            },
+            "unit": {
+              "const": "N·m/rad, N·m"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "seam"
+            },
+            "unit": {
+              "const": "mm, N/m"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "bow"
+            },
+            "unit": {
+              "const": "N, mm"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "slide"
+            },
+            "unit": {
+              "const": "1, kg"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "fit"
+            },
+            "unit": {
+              "const": "mm, kg, N/m"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "dwell"
+            },
+            "unit": {
+              "const": "mm, s"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/calibration",
+          "properties": {
+            "id": {
+              "const": "loss"
+            },
+            "unit": {
+              "const": "s, N"
+            }
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "$ref": "#/$defs/acceptance"
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "draw_y"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "proposed_min_hz": {
+              "const": 120
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "gap_r"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "proposed_min_hz": {
+              "const": 250
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "pad_n"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "wrist_fz"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "fold_q"
+            },
+            "unit": {
+              "const": "deg"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "fold_m"
+            },
+            "unit": {
+              "const": "N·m"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "lag"
+            },
+            "unit": {
+              "const": "s"
+            },
+            "proposed_min_hz": {
+              "const": 60
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "bow"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "compression"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "proposed_min_hz": {
+              "const": 500
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "deck_fz"
+            },
+            "unit": {
+              "const": "N"
+            },
+            "proposed_min_hz": {
+              "const": 1000
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "tilt"
+            },
+            "unit": {
+              "const": "deg"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/channel",
+          "properties": {
+            "key": {
+              "const": "edge_y"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "proposed_min_hz": {
+              "const": 240
+            }
+          }
+        }
+      ]
+    },
+    "protocols": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "stone-v1"
+            },
+            "solver": {
+              "const": "MuJoCo 3.17.0"
+            },
+            "href": {
+              "const": "evidence/stone/protocol.json"
+            },
+            "sha256": {
+              "const": "09be29b9a9192f77ee1177c06621c81392ef967e5941ca0cd8e026af42cca94c"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/protocol",
+          "properties": {
+            "id": {
+              "const": "stone-41"
+            },
+            "solver": {
+              "const": "MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0"
+            },
+            "href": {
+              "const": "evidence/stone/protocol-4.1.json"
+            },
+            "sha256": {
+              "const": "d33e054e7f052714ddedd907dbaae78f1907480c6e5bff8def2addbc03d14ed6"
+            }
+          }
+        }
+      ]
+    },
+    "solver_plan": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/solver_change"
+      }
+    },
+    "engines": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mujoco"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "3.17.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "Newton",
+                "elliptic",
+                "implicitfast",
+                "Gymnasium 1.4.0"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "mechanisms",
+                "paced",
+                "steps",
+                "checks",
+                "rl"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "hold-two"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "3.17.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "hold2",
+                "global substepping"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "adaptive"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "mujoco-41"
+            },
+            "engine": {
+              "const": "MuJoCo"
+            },
+            "version": {
+              "const": "4.1.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "CPU",
+                "implicitfast",
+                "elliptic",
+                "Gymnasium 1.4.0"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "runner41",
+                "model",
+                "cpu41",
+                "rl41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-baseline"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "baseline"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "bridge41",
+                "cuda41",
+                "samples41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-symbolic"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "symbolic",
+                "Schur"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "cuda41",
+                "samples41",
+                "kernel41",
+                "audit41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-sat-bidir"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "tested_task"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "sat_bidir",
+                "CUDA Graphs"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "cuda41",
+                "samples41",
+                "bridge41",
+                "kernel41",
+                "collision41",
+                "mesh41",
+                "depth41",
+                "depthtest41",
+                "depthdata41",
+                "manifold41",
+                "grip41",
+                "tensor41",
+                "audit41",
+                "cadence41",
+                "sweep41",
+                "fault41",
+                "movie41",
+                "frames41"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/engine",
+          "properties": {
+            "id": {
+              "const": "newton-sat-bidir-grouped"
+            },
+            "engine": {
+              "const": "Newton"
+            },
+            "version": {
+              "const": "1.9.0"
+            },
+            "revision": {
+              "const": null
+            },
+            "status": {
+              "const": "diagnostic"
+            },
+            "components": {
+              "const": [
+                "MuJoCo Warp 4.1.0",
+                "Warp 1.20.1",
+                "sat_bidir_grouped",
+                "CUDA Graphs"
+              ]
+            },
+            "evidence_ids": {
+              "const": [
+                "parallel41",
+                "cohort41",
+                "schedule41",
+                "qualify41",
+                "samples41",
+                "cuda41",
+                "explore41",
+                "learn41",
+                "rejected41",
+                "fault41",
+                "batches41",
+                "history41",
+                "learner41",
+                "prereset41",
+                "witness41",
+                "diagnostic41",
+                "support41",
+                "probes41",
+                "incident41",
+                "mesh41",
+                "depthtest41",
+                "systems41",
+                "rebuild41"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 75,
+      "maxItems": 75,
+      "items": false,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "reruns"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/reproduction.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "runner"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/reproduce.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "model"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/scenes/gusset/full.xml"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "assets"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "runners/stone/stone/assets/robotiq_2f85/provenance.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "dataset"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset/dataset/manifest.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "fit-input"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset/paced/manifest.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "starts"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset/starts/verified.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mechanisms"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/mechanisms.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "handoffs"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/handoffs.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "paced"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/paced-summary.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "steps"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/steps.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "checks"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/tests.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "controls"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/interventions.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "sweep"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/perturbations.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "summary"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/validation.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "adaptive"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/adaptive.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "energy"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/energy_0.5ms.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "statics"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/statics.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "tempo"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/tempo.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "images"
+            },
+            "kind": {
+              "const": "method_reference"
+            },
+            "href": {
+              "const": "evidence/stone/image-priors.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "media"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "evidence/stone/media.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "learning"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/train_opening.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "rl"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset/opening/metrics.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "policy-tests"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "evidence/stone/transfer.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cpu41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/verified.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "movie41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/cpu-cuda.mp4"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "frames41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "evidence/stone/cpu-cuda.csv"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "rl41"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/opening/metrics.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cuda41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/summary.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "samples41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/samples.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "batches41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/batches.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "history41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/history.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "witness41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/witnessed.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "prereset41"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/pre_reset.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "diagnostic41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/diagnostics.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "support41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/support_checks.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "learner41"
+            },
+            "kind": {
+              "const": "rl_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/learners.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-17"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support17.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-18"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support18.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-19"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support19.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-20"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support20.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-21"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support21.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-22"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support22.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-23"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support23.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-24"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support24.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-25"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support25.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-26"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support26.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-27"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support27.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "load41-28"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/support28.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "mesh41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/mesh_depth.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "depth41"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/ccd/depth/cases.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "depthdata41"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/ccd/depth/cases.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "depthtest41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/verify_depth.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "probes41"
+            },
+            "kind": {
+              "const": "simulation_result"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/gpu/probes.npz"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "systems41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/systems.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "rebuild41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/rebuild.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "incident41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/incidents.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "collision41"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/ccd/cases.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "runner41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/v41.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "bridge41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/bridge.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "kernel41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/symbolic.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "tensor41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/tensor.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "audit41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/evidence.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "manifold41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/manifold.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cadence41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/cadence.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "sweep41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/verify_sweep.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "fault41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/verify_faults.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "rejected41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/verify_rejected.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "grip41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/grip_checks.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "explore41"
+            },
+            "kind": {
+              "const": "simulation_source"
+            },
+            "href": {
+              "const": "runners/stone/stone/reports/gusset41/ccd/exploration/cases.json"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "learn41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/learn.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "parallel41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/batch_speed.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "schedule41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/schedule.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "cohort41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/cohorts.py"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/evidence",
+          "properties": {
+            "id": {
+              "const": "qualify41"
+            },
+            "kind": {
+              "const": "code"
+            },
+            "href": {
+              "const": "runners/stone/stone/gpu/qualify.py"
+            }
+          }
+        }
+      ]
+    },
+    "video": {
+      "$ref": "#/$defs/video",
+      "properties": {
+        "kind": {
+          "const": "archived_simulation"
+        },
+        "source": {
+          "const": "evidence/video/C10.mp4"
+        },
+        "sha256": {
+          "const": "009a219a45aca384262023fad0b72bcd0c7546d32329415b5dca81f07fc84dc7"
+        },
+        "duration_s": {
+          "const": 159.2
+        },
+        "fps": {
+          "const": 12.5
+        },
+        "release_item": {
+          "const": null
+        },
+        "clock": {
+          "const": "evidence/stone/success-clock.csv"
+        },
+        "thumbnail": {
+          "const": "evidence/video/C10.jpg"
+        }
+      }
+    },
+    "status": {
+      "$ref": "#/$defs/status",
+      "const": {
+        "physical_validation": "inconclusive",
+        "rl": "tested",
+        "real_samples": 0,
+        "simulation_trials": 15
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision",
+      "properties": {
+        "priority": {
+          "const": "targeted_validation"
+        }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "source_id",
+    "version",
+    "language",
+    "batch",
+    "scenario",
+    "title",
+    "task",
+    "entities",
+    "physics",
+    "stages",
+    "calibration",
+    "acceptance",
+    "channels",
+    "protocols",
+    "solver_plan",
+    "engines",
+    "evidence",
+    "video",
+    "status",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "channel": {
+      "description": "Signal key, units, sensor, proposed sampling rate and signed definition.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_min_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "unit",
+        "instrument",
+        "definition",
+        "proposed_min_hz"
+      ],
+      "additionalProperties": false
+    },
+    "protocol": {
+      "description": "Protocol, solver and original configuration hash.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "solver": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "solver",
+        "href",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "description": "Task goal, initial state, actuation, and constraints.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "initial": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "description",
+        "initial",
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "description": "Entity and state, model class, and modeling and physical information.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "class": {
+          "enum": [
+            "rigid",
+            "articulated",
+            "deformable_1d",
+            "shell_2d",
+            "tet_3d",
+            "fluid"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "standardization": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geometry_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "material_hypothesis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unresolved": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "class",
+        "name",
+        "state",
+        "standardization",
+        "geometry_evidence",
+        "material_hypothesis",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "description": "Actions, forces, response, modeling method, and omissions.",
+      "type": "object",
+      "properties": {
+        "behavior": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proposed_model": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "omissions": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "behavior",
+        "proposed_model",
+        "omissions"
+      ],
+      "additionalProperties": false
+    },
+    "stage": {
+      "description": "Stage, source clock window, action, interaction force, and readout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "window_s": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "interaction_force": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "expected_response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "readout": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "window_s",
+        "phase",
+        "command",
+        "interaction_force",
+        "expected_response",
+        "readout"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "description": "Parameter, unit, prior, response, video constraints, additional excitation, and rejection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "prior_source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "video_constraint": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "additional_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reject_if": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "parameter",
+        "unit",
+        "prior_source",
+        "response",
+        "video_constraint",
+        "additional_test",
+        "reject_if"
+      ],
+      "additionalProperties": false
+    },
+    "physical_assessment": {
+      "description": "Verification, validation, uncertainty quantification, and separate dynamics checks.",
+      "type": "object",
+      "properties": {
+        "verification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uncertainty_quantification": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "dynamics": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "verification",
+        "validation",
+        "uncertainty_quantification",
+        "dynamics"
+      ],
+      "additionalProperties": false
+    },
+    "anti_cheat": {
+      "description": "Potential shortcut and its independent check.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "path",
+        "check"
+      ],
+      "additionalProperties": false
+    },
+    "mechanisms": {
+      "description": "Success, failure, and counterfactual controls.",
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "failure": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "counterfactual": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "success",
+        "failure",
+        "counterfactual"
+      ],
+      "additionalProperties": false
+    },
+    "rl": {
+      "description": "Reinforcement learning design and evidence status.",
+      "type": "object",
+      "properties": {
+        "observation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reward_constraints": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "observation",
+        "action",
+        "reward_constraints",
+        "evaluation",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "description": "Task, physics, anti-cheating, calibration basis, mechanisms, and RL.",
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "physics": {
+          "$ref": "#/$defs/physical_assessment"
+        },
+        "anti_cheat": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/anti_cheat"
+          }
+        },
+        "calibration": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mechanisms": {
+          "$ref": "#/$defs/mechanisms"
+        },
+        "rl": {
+          "$ref": "#/$defs/rl"
+        }
+      },
+      "required": [
+        "task",
+        "physics",
+        "anti_cheat",
+        "calibration",
+        "mechanisms",
+        "rl"
+      ],
+      "additionalProperties": false
+    },
+    "solver_change": {
+      "description": "Configuration, adapter, or kernel change and its regression check.",
+      "type": "object",
+      "properties": {
+        "layer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "regression": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "layer",
+        "target",
+        "change",
+        "regression"
+      ],
+      "additionalProperties": false
+    },
+    "engine": {
+      "description": "Engine version, components, evidence level, coverage, and local changes.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "status": {
+          "enum": [
+            "source_task",
+            "tested_task",
+            "tested_subtask",
+            "diagnostic",
+            "planned"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "local_changes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "engine",
+        "version",
+        "revision",
+        "status",
+        "components",
+        "evidence_ids",
+        "scope",
+        "result",
+        "local_changes"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "description": "Evidence link and classification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "simulation_source",
+            "simulation_result",
+            "method_reference",
+            "code",
+            "physical_measurement",
+            "expert_review",
+            "rl_result"
+          ]
+        },
+        "href": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "href",
+        "label",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "video": {
+      "description": "Source video, clock, and keyframes.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "archived_simulation",
+            "physical_recording"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "release_item": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^(?:https://|[A-Za-z0-9][A-Za-z0-9._-]*/)[^\\s]+$"
+        },
+        "clock_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "projection_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "sha256",
+        "duration_s",
+        "fps",
+        "release_item",
+        "clock",
+        "thumbnail",
+        "clock_scope",
+        "projection_scope"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "Physical validation, policy evaluation, and simulation counts.",
+      "type": "object",
+      "properties": {
+        "physical_validation": {
+          "enum": [
+            "inconclusive",
+            "confirmed",
+            "rejected"
+          ]
+        },
+        "rl": {
+          "enum": [
+            "not_tested",
+            "tested"
+          ]
+        },
+        "real_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "simulation_trials": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "physical_validation",
+        "rl",
+        "real_samples",
+        "simulation_trials"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "description": "Migration recommendation, simulation witness, and first additional measurement.",
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "early_migration",
+            "targeted_validation",
+            "split_and_integrate"
+          ]
+        },
+        "native": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "blocker": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "witness": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "first_test": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "priority",
+        "native",
+        "blocker",
+        "witness",
+        "first_test"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

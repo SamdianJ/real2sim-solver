@@ -1,0 +1,13 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+draw_y,Draw displacement,mm,Overhead markers and scale,120,Top tray displacement toward the near edge relative to the next layer is positive
+gap_r,Right jaw gap,mm,Jaw encoder and gauge blocks,250,"Measured pad separation, positive on opening. Log the target separately"
+pad_n,Pad normal force,N,Thin force transducer,1000,"Positive into the object, separate for each finger and wrist"
+wrist_fz,Wrist vertical force,N,Two six-axis wrist transducers,1000,"Rotate into world axes, tare tool weight and count upward load on the object positive"
+fold_q,Wall fold angle,deg,Stereo fiducials,240,"Zero when folded inward, increasing to 90° upright on each wall"
+fold_m,Crease torque,N·m,Torquemeter and angular encoder,1000,Subtract fixture gravity torque and count opening torque positive
+lag,Short-strip delay,s,Synchronized wrist RGB,60,First sustained crossing at or below 20% for at least 0.12 s. Subtract long from short and flag censored events
+bow,Midpoint bow,mm,Three-point stereo tracking,240,Project into the tray frame. Outward distance from the endpoint chord is positive
+compression,Carton compression,mm,Platen displacement gauge,500,Unloaded minus current width for each upper and lower section
+deck_fz,Deck support,N,Segmented force plate,1000,Upward reaction is positive. Tare the empty tray and synchronize with pad loads
+tilt,Carton tilt,deg,Synchronized multi-view markers,240,"Unsigned angle between carton axis and world up, zero when upright"
+edge_y,Edge clearance,mm,High-speed side view,240,"Near-edge y minus carton-center y, positive beyond the edge"

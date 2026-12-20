@@ -1,0 +1,268 @@
+{
+  "model": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+  "xml_sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+  "initial_qpos_sha256": "4197628d7afc9222e77e6c3268967bb4ae8247e0cb29ac38d1b6b5d02cffbb96",
+  "cases": {
+    "success": {
+      "sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+      "steps": 3977,
+      "physics_steps": 318160,
+      "duration_s": 159.08,
+      "exact_replay": true,
+      "independent_replay": true,
+      "max_axis_residual_N": 0.00011702224350776754,
+      "max_cone_excess_N": 3.552713678800501e-15,
+      "minimum_proxy_clearance_mm": 5.651066641157075,
+      "press_peak_N": 39.057514556233485,
+      "max_overlap_mm": 0.9419601755657323,
+      "max_seam_mm": 1.089349689903517,
+      "max_join_mm": 0.6729216584311677,
+      "max_facet_angle_rad": 0.23840241582703064,
+      "matching_valid_ms": [
+        0.25,
+        0.3125,
+        0.4,
+        0.5,
+        0.625
+      ],
+      "mechanism": {
+        "tray_then_carton_indices": [
+          -1,
+          0,
+          5,
+          1,
+          6,
+          2,
+          7
+        ],
+        "mean_pad_load_fraction": [
+          0.9985527722865941,
+          0.9993043953117531,
+          0.999589926170056,
+          0.999407773249805,
+          0.9993769445213442,
+          0.9993434993855014,
+          0.998351148467315
+        ],
+        "opener_positive_work_J": [
+          0.0533658587379226,
+          0.053366788394524585
+        ],
+        "independent_opposed_pad_s": 2.4935,
+        "handoff_count": 6,
+        "stable_s": 0.8,
+        "maximum_final_tilt_deg": 1.8598026967742072,
+        "deck_mean_N": [
+          7.825569946628621,
+          8.405765591978769,
+          8.261962165105917,
+          8.46522242042435,
+          7.591467719532531,
+          8.797270824078637
+        ],
+        "deck_min_fraction": 0.919240892394428,
+        "peak_last_hand_normal_N": 0.0,
+        "loaded_tray_table_N": 50.69475285461412,
+        "gravity_of_tray_and_six_N": 50.69475244800059,
+        "extra_s": 30.0,
+        "extra_max_center_drift_mm": 0.5196437501471879
+      }
+    },
+    "tip": {
+      "sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+      "steps": 1311,
+      "physics_steps": 104880,
+      "duration_s": 52.44,
+      "exact_replay": true,
+      "independent_replay": true,
+      "max_axis_residual_N": 0.0001683427784526792,
+      "max_cone_excess_N": 3.552713678800501e-15,
+      "minimum_proxy_clearance_mm": 5.651066641157075,
+      "press_peak_N": 67.35750580958735,
+      "max_overlap_mm": 0.9692806614216856,
+      "max_seam_mm": 1.089349689903517,
+      "max_join_mm": 1.9006613713220186,
+      "max_facet_angle_rad": 0.23840241582703064,
+      "matching_valid_ms": [
+        0.25,
+        0.3125,
+        0.4,
+        0.5
+      ],
+      "mechanism": {
+        "box": 0,
+        "video_anchor_frame": 514,
+        "loss_control_s": 50.120000000000005,
+        "last_right_load_s": 50.118500000000004,
+        "last_right_load_bin": 1253,
+        "target_gap_mm": 56.0,
+        "actual_gap_mm": 57.638165031781355,
+        "weight_N": 8.240400000000001,
+        "peak_tilt_deg": 78.9269213236815,
+        "no_later_right_load_s": 2.320999999999993,
+        "gravity_at_loss": {
+          "tilt_deg": 24.103379685738798,
+          "local_gravity_ray_mm": [
+            -76.50398632410047,
+            8.58220485373174
+          ],
+          "full_base_half_size_mm": [
+            39.370000000000005,
+            119.38
+          ],
+          "max_excess_mm": 37.13398632410046,
+          "nominal_unbraced_pitch_deg": 12.886482529203947,
+          "note": "Gravity line beyond an uncompressed, unbraced base. Other supports and inertia remain active."
+        },
+        "last_800ms_support_N": {
+          "left_pad": 0.0,
+          "left_link": 2.6899999568537067,
+          "right_pad": 0.0,
+          "right_link": 0.0,
+          "deck": 3.110093559537243,
+          "rim": 2.4403962078112498,
+          "table": 0.0,
+          "carton": 0.0,
+          "other": 0.0
+        },
+        "deliberate_opening_s": 50.76,
+        "first_left_support_s": 50.215500000000006,
+        "tilt_over_62_s": 50.36,
+        "left_normal_impulse_Ns": 6.464181026698849,
+        "left_pad_vertical_impulse_Ns": 0.0,
+        "left_nonpad_vertical_impulse_Ns": 6.44798430852988,
+        "continuous_left_load_bins_s": 2.24
+      }
+    },
+    "bridge": {
+      "sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9",
+      "steps": 2532,
+      "physics_steps": 202560,
+      "duration_s": 101.28,
+      "exact_replay": true,
+      "independent_replay": true,
+      "max_axis_residual_N": 0.000996224912861443,
+      "max_cone_excess_N": 7.105427357601002e-15,
+      "minimum_proxy_clearance_mm": 5.651066641157075,
+      "press_peak_N": 46.20283162723971,
+      "max_overlap_mm": 1.081015272818564,
+      "max_seam_mm": 2.3710976296078083,
+      "max_join_mm": 2.379598760922595,
+      "max_facet_angle_rad": 0.23840241582703064,
+      "matching_valid_ms": [
+        0.25,
+        0.3125,
+        0.4,
+        0.5
+      ],
+      "mechanism": {
+        "box": 6,
+        "video_anchor_frame": 2437,
+        "loss_control_s": 98.64,
+        "last_right_load_s": 98.6585,
+        "last_right_load_bin": 2467,
+        "target_gap_mm": 68.80485131156443,
+        "actual_gap_mm": 67.89120246712088,
+        "weight_N": 8.240400000000001,
+        "peak_tilt_deg": 90.55614065520548,
+        "no_later_right_load_s": 2.6209999999999973,
+        "gravity_at_loss": {
+          "tilt_deg": 37.63618975647714,
+          "local_gravity_ray_mm": [
+            -132.65450895050898,
+            0.011022612873683228
+          ],
+          "full_base_half_size_mm": [
+            39.370000000000005,
+            119.38
+          ],
+          "max_excess_mm": 93.28450895050898,
+          "nominal_unbraced_pitch_deg": 12.886482529203947,
+          "note": "Gravity line beyond an uncompressed, unbraced base. Other supports and inertia remain active."
+        },
+        "last_800ms_support_N": {
+          "left_pad": 0.0,
+          "left_link": 0.0,
+          "right_pad": 0.0,
+          "right_link": 0.0,
+          "deck": 0.0,
+          "rim": 4.0163005817685065,
+          "table": 4.2241005299500545,
+          "carton": 0.0,
+          "other": 0.0
+        },
+        "first_rim_s": 98.886,
+        "hand_free_dual_support_bins_s": 2.2,
+        "final_tilt_deg": 89.90390718501409,
+        "lower_limit_excess_mm": 0.2868929689376305,
+        "minimum_remaining_stroke_mm": -0.28689296893763194
+      }
+    },
+    "drop": {
+      "sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698",
+      "steps": 3504,
+      "physics_steps": 280320,
+      "duration_s": 140.16,
+      "exact_replay": true,
+      "independent_replay": true,
+      "max_axis_residual_N": 0.00011702224350776754,
+      "max_cone_excess_N": 3.552713678800501e-15,
+      "minimum_proxy_clearance_mm": 4.4256617530448255,
+      "press_peak_N": 39.057514556233485,
+      "max_overlap_mm": 0.9419601755657323,
+      "max_seam_mm": 1.089349689903517,
+      "max_join_mm": 0.6729216584311677,
+      "max_facet_angle_rad": 0.23840241582703064,
+      "matching_valid_ms": [
+        0.25,
+        0.3125,
+        0.4,
+        0.5,
+        0.625,
+        0.8
+      ],
+      "mechanism": {
+        "box": 7,
+        "video_anchor_frame": 1533,
+        "loss_control_s": 139.8,
+        "last_right_load_s": 139.764,
+        "last_right_load_bin": 3495,
+        "target_gap_mm": 71.0,
+        "actual_gap_mm": 70.46849513560203,
+        "weight_N": 8.240400000000001,
+        "peak_tilt_deg": 42.474353265419055,
+        "no_later_right_load_s": 0.3954999999999866,
+        "first_free_sample_s": 139.8,
+        "initial_com_m": [
+          0.17895701784639445,
+          -0.31329854870605467,
+          0.6375084072650312
+        ],
+        "initial_velocity_m_s": [
+          0.016600788668861215,
+          -0.881113556974799,
+          -0.4067898454193964
+        ],
+        "edge_y_m": -0.35,
+        "first_sample_beyond_edge_s": 139.88,
+        "uninterrupted_free_bins": 9,
+        "free_s": 0.36,
+        "median_acceleration_m_s2": [
+          1.7984398692494352e-09,
+          -2.7217811338076103e-10,
+          -9.80999999850938
+        ],
+        "peak_acceleration_error_m_s2": 2.335995979985128e-09,
+        "peak_continuum_ballistic_error_mm": 0.8828992419992132,
+        "last_com_m": [
+          0.18493330152034,
+          -0.630499428862789,
+          -0.14550683632789244
+        ],
+        "table_or_ground_impulse_after_loss_Ns": 0.0,
+        "note": "Stop at the first sampled off-table condition. No ground impact is evaluated."
+      }
+    }
+  },
+  "method": "Four identically initialized simulations. Independent XML dynamics and contact work checks use the same MuJoCo engine. Load channels are signed impulses divided by 40 ms. First/last substeps threshold normal force above 0.01 N. Event classification uses actual box motion and contacts. Numerical consistency is not physical identification."
+}

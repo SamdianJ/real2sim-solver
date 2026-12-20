@@ -1,0 +1,199 @@
+{
+  "scope": "Descriptive optical constraints only. Expert denotes the demonstration, not an independent technical review. No source recordings or identifiable frames are published. Raw measurements cannot be independently re-extracted from this package.",
+  "template_method": "Unwarped clocks. Native wrist RGB, horizontal mirror for left width only. Compare the blue band to the first five samples, <=20% for >=0.12s. The 27 settings are a sensitivity sweep of masks, not independent trials. The older four-wall reference uses its own action window.",
+  "template_events": {
+    "expert": {
+      "left": {
+        "lag_s": 0.9,
+        "initial_long_px": 36.0,
+        "initial_short_px": 32.0,
+        "short_at_long_px": 24.0,
+        "remaining_short_fraction": 0.75,
+        "n_found": 21,
+        "n_options": 27,
+        "lag_range_s": [
+          0.8,
+          2.0
+        ],
+        "remaining_range": [
+          0.6875,
+          0.75
+        ]
+      },
+      "right": {
+        "lag_s": 1.7,
+        "initial_long_px": 36.0,
+        "initial_short_px": 28.0,
+        "short_at_long_px": 20.0,
+        "remaining_short_fraction": 0.7142857142857143,
+        "n_found": 27,
+        "n_options": 27,
+        "lag_range_s": [
+          1.6,
+          1.7
+        ],
+        "remaining_range": [
+          0.6428571428571429,
+          0.75
+        ]
+      }
+    },
+    "gusset": {
+      "left": {
+        "lag_s": 1.76,
+        "initial_long_px": 36.0,
+        "initial_short_px": 23.0,
+        "short_at_long_px": 18.0,
+        "remaining_short_fraction": 0.782608695652174,
+        "n_found": 27,
+        "n_options": 27,
+        "lag_range_s": [
+          1.72,
+          1.92
+        ],
+        "remaining_range": [
+          0.782608695652174,
+          0.8260869565217391
+        ]
+      },
+      "right": {
+        "lag_s": 1.76,
+        "initial_long_px": 34.0,
+        "initial_short_px": 22.0,
+        "short_at_long_px": 17.0,
+        "remaining_short_fraction": 0.7727272727272727,
+        "n_found": 27,
+        "n_options": 27,
+        "lag_range_s": [
+          1.72,
+          1.88
+        ],
+        "remaining_range": [
+          0.7727272727272727,
+          0.8372093023255814
+        ]
+      }
+    },
+    "previous_four_panels": {
+      "left": {
+        "lag_s": 0.0,
+        "initial_long_px": 44.0,
+        "initial_short_px": 27.0,
+        "short_at_long_px": 0.0,
+        "remaining_short_fraction": 0.0,
+        "n_detected": 27,
+        "n_tried": 27,
+        "lag_range_s": [
+          0.0,
+          0.0
+        ],
+        "remaining_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "right": {
+        "lag_s": 0.0,
+        "initial_long_px": 42.0,
+        "initial_short_px": 26.0,
+        "short_at_long_px": 0.0,
+        "remaining_short_fraction": 0.0,
+        "n_detected": 27,
+        "n_tried": 27,
+        "lag_range_s": [
+          0.0,
+          0.0
+        ],
+        "remaining_range": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "other_recordings": {
+    "n_episodes": 97,
+    "both_visible": 38,
+    "both_positive": 38,
+    "at_least_one_positive": 69,
+    "sides": {
+      "left": {
+        "n": 97,
+        "measured": 67,
+        "lag_positive": 67,
+        "lag_zero": 0,
+        "lag_negative": 0,
+        "lag_quantiles_s": [
+          0.2,
+          0.4,
+          0.6,
+          0.7,
+          1.0399999999999998
+        ],
+        "remaining_quantiles": [
+          0.4866666666666667,
+          0.5322916666666666,
+          0.6,
+          0.6568627450980392,
+          0.7245833333333332
+        ],
+        "censored": 6,
+        "poor_or_short": 24
+      },
+      "right": {
+        "n": 97,
+        "measured": 40,
+        "lag_positive": 40,
+        "lag_zero": 0,
+        "lag_negative": 0,
+        "lag_quantiles_s": [
+          0.2,
+          0.4,
+          0.6499999999999999,
+          0.9,
+          1.0300000000000005
+        ],
+        "remaining_quantiles": [
+          0.5,
+          0.5984375,
+          0.6666666666666666,
+          0.719047619047619,
+          0.8038709677419356
+        ],
+        "censored": 2,
+        "poor_or_short": 55
+      }
+    },
+    "method": "A five-frame reference window is the template, excluded from the population statistics. In the first 42 s of every episode find the 5-frame window maximizing the weaker wrist's mean folded-blue-mask IoU in rows [0,162) with its own fixed majority template. Shared anchor. Then test each wrist. Mean IoU >= 0.45, two median widths >= 12 px, full 7 s available. First two consecutive samples <=20% of baseline median per strip. Censored if either never clears. Lag = short minus long. Remaining = short fraction at long event. Quantiles 10/25/50/75/90%.",
+    "limits": "Retrospective image evidence. Shared source, no assumption of independent operators. Mask loss can include occlusion, regrasp and wrist motion. No angle, force or material measurement."
+  },
+  "held_out_terminal_span": {
+    "samples": 12,
+    "sim_ratio": 1.0246671370061433,
+    "range": [
+      1.1193047536855147,
+      1.2763146198448292
+    ],
+    "description": "Other expert clips, estimated top-to-rim spans on fixed height planes. Camera drift and tilt can bias this diagnostic. Calibrated to one view."
+  },
+  "first_handoff_shift": {
+    "units": [
+      "x_mm",
+      "y_mm",
+      "yaw_deg"
+    ],
+    "source": "Prior five-marker tracking at assumed height 32 mm, fixed camera and printed spacing.",
+    "delta": {
+      "expert": [
+        12.90336870850566,
+        39.83885627911754,
+        2.4941118436654834
+      ],
+      "sim": [
+        13.508171282723591,
+        42.38955790361426,
+        2.270214524938785
+      ]
+    }
+  }
+}

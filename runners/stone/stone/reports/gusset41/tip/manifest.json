@@ -1,0 +1,335 @@
+{
+  "env": "StonePackingGusset-v0",
+  "mujoco": "4.1.0",
+  "name": "tip",
+  "steps": 1311,
+  "seed": 0,
+  "scenario": "tip",
+  "original_steps": 1311,
+  "added_holds": 0,
+  "model": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+  "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858",
+  "trajectory_sha256": "83d694ba810a0e745e68959ecdce33c4a8c3d9665a9c4084276fe8ba4b18ddda",
+  "source_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+  "starts": {
+    "skew": {
+      "steps": 1188,
+      "sha256": "dc68c85c3d24ed63d8692613c12ec9bc924ee489514c13d87a998f780921cc9d"
+    },
+    "before_tip": {
+      "steps": 1244,
+      "sha256": "9cc3cc46dba2fb9d0ce10fb096698f7e6385041ae184b0ccf10ea4ef5c0e71cf"
+    },
+    "recover_tip": {
+      "steps": 1311,
+      "sha256": "7dcd47b829596dafd57b370c91bd1e530c5b72efb198097e27108bade9a30a48"
+    }
+  },
+  "files": {
+    "sensors.npz": "1560724e9adca837c2421c9962126077ad3dcfec1e8b18b45b9863bea6f527f8"
+  },
+  "info": {
+    "is_success": false,
+    "packed": 0,
+    "stable_s": 0.0,
+    "setup_witnessed": true,
+    "tray_drawn": true,
+    "integrity": true,
+    "open": true,
+    "on_table": true,
+    "hands_off": false,
+    "outcome": "running",
+    "spilled": false,
+    "max_depth_mm": 0.9991006835749976,
+    "opposed_load_s": 2.5100000000000056,
+    "free_open_s": 11.159999999999938
+  },
+  "outcome": "tip_over_rim",
+  "mechanism_events": [
+    {
+      "event": "tip_over_rim",
+      "time_s": 50.32,
+      "left_support_s": 2.0,
+      "first_support_s": 50.2,
+      "box": 0,
+      "peak_tilt_deg": 81.08524222818943,
+      "last_relative_xy_m": [
+        -0.08192798325363017,
+        -0.04626636434364739
+      ]
+    }
+  ],
+  "initial_qpos_sha256": "4197628d7afc9222e77e6c3268967bb4ae8247e0cb29ac38d1b6b5d02cffbb96",
+  "sim_s": 52.44,
+  "audit": {
+    "samples": 104880,
+    "opposed_short_end_load_s": 2.5100000000000056,
+    "short_end_normal_impulse_Ns": [
+      55.33987395431923,
+      55.27801102466084
+    ],
+    "peak_long_edge_lead_deg_under_load": 26.371844106177132,
+    "free_open_empty_s": 11.159999999999938,
+    "max_seam_mm": 1.0971386213380339,
+    "min_diagonal_rad": 0.0004827292619559669,
+    "max_diagonal_rad": 2.8466909343068916,
+    "max_panel_join_mm": 2.1803982720338895,
+    "max_panel_bend_rad": 0.23841874549330316,
+    "integrity": true,
+    "reach_limit_m": 0.928,
+    "reach_exceeded": false,
+    "peak_shoulder_wrist_m": [
+      0.9133277762176186,
+      0.8740133550181558
+    ],
+    "pre_roll_s": 0.48000000000000037,
+    "peak_connect_component_mm": 0.006008889808672979,
+    "peak_driver_diff_rad": 9.091426125262814e-06,
+    "external_force_detected": false,
+    "peak_hand_table_N": 0.0,
+    "longest_pad_and_floor_support_s": [
+      0.5439999999999955,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "interruptions_before_delivery": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "first_loss_before_delivery_s": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "longest_supported_tray_lift_s": 2.4824999999999964,
+    "mean_tray_air_Fz_over_weight": 0.9828494085212742,
+    "first_violation_at_s": null,
+    "reserve_max_xy_mm": 0.3393290063207653,
+    "initial_deck_z_mm": 97.95361915100699,
+    "reserve_peak_by_layer_mm": [
+      0.3393290063207653,
+      0.17623395830298055,
+      0.06476762084321291,
+      0.04601857106273639,
+      0.03243000478921742,
+      0.021473740740266103,
+      0.016725934741717404,
+      0.012377045935780337,
+      0.00803384854063414,
+      0.003695799259017542
+    ],
+    "reserve_max_tilt_deg": 0.006824032825997956,
+    "reserve_peak_hand_N": 0.0,
+    "reserve_hand_s": 0.0,
+    "max_lower_indentation_mm": 8.35580921630126,
+    "max_indentation_mm": 8.032238594633155,
+    "controlled_delivery": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "delivery_time_s": [
+      49.9340000000564,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "simultaneous_brace_s": 0.0,
+    "peak_nonpad_hand_carton_N": [
+      [
+        20.557306845416242,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "max_uninterrupted_tray_pinch_s": 4.136500000000427,
+    "tray_haul_m": 0.6128524568516552,
+    "max_indentation_at_control_samples_mm": 7.9934873556588135,
+    "mean_grasped_air_Fz_over_weight": [
+      0.9927344552044214,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_lift_s": [
+      44.93950000003255,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "max_depth_mm": 0.9991006835749976,
+    "worst_contact": [
+      "south_web2",
+      "box0_base_minus",
+      49.252500000053146
+    ],
+    "peak_point_N": 78.95869411563898,
+    "peak_pad_carton_N": 21.35842069411696,
+    "peak_pad_tray_N": 29.77137831263433,
+    "peak_hands_N": 0.0,
+    "peak_palm_stem_N": 20.557306845416242,
+    "peak_rim_carton_N": 10.455873084952357,
+    "peak_ground_N": 0.0,
+    "fold_limits_rad": [
+      3.131730917712376e-05,
+      1.64602606729095
+    ],
+    "tray_pinched": true,
+    "tray_carried": true,
+    "tray_drawn": true,
+    "loaded_draw_m": 0.09691149355008644,
+    "loaded_draw_s": 1.4179999999998993,
+    "draw_y_work_J": 0.060042276563798055,
+    "draw_y_peak_N": 6.588974967008529,
+    "bimanual_opening": true,
+    "wall_contact_by_hand": [
+      [
+        true,
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        false
+      ]
+    ],
+    "grasped": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "max_bottom_m": [
+      0.14139518468775128,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_gripped_air_s": [
+      4.129500000000431,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_haul_m": [
+      0.49149369680410454,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "carried": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "warnings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "full": {
+    "nq": 289,
+    "nv": 268,
+    "nu": 14,
+    "ngeom": 1251,
+    "neq": 18,
+    "nmocap": 0,
+    "check": {
+      "free_cartons": 10,
+      "free_trays": 11,
+      "internal_equalities": 18,
+      "internal_exclusions": 12,
+      "contact_surfaces_checked": 150,
+      "actuator_targets": "hands_only",
+      "payload_gravity_compensation": false
+    },
+    "fingerprint": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+    "sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd"
+  },
+  "folded": {
+    "nq": 179,
+    "nv": 168,
+    "nu": 14,
+    "ngeom": 681,
+    "neq": 18,
+    "nmocap": 0,
+    "check": {
+      "free_cartons": 10,
+      "free_trays": 1,
+      "internal_equalities": 18,
+      "internal_exclusions": 12,
+      "contact_surfaces_checked": 100,
+      "actuator_targets": "hands_only",
+      "payload_gravity_compensation": false
+    },
+    "fingerprint": "2045f67318345d923abda59b875c8d8f76fe98d7b29c4aa552e46e666840686a",
+    "sha256": "873c09970416315f05a43a22f0450fb9719409d57a5246014e31e3e637625a84"
+  },
+  "open": {
+    "nq": 179,
+    "nv": 168,
+    "nu": 14,
+    "ngeom": 681,
+    "neq": 18,
+    "nmocap": 0,
+    "check": {
+      "free_cartons": 10,
+      "free_trays": 1,
+      "internal_equalities": 18,
+      "internal_exclusions": 12,
+      "contact_surfaces_checked": 100,
+      "actuator_targets": "hands_only",
+      "payload_gravity_compensation": false
+    },
+    "fingerprint": "edd0e57b962f632bfef8ac67db9b630d0d05e48a813f9feabbaf3e2bf4c74d1d",
+    "sha256": "af9e15bee0c21dafd1be6622c3a5539155b805350d264812bdb76cfe37a37543"
+  }
+}

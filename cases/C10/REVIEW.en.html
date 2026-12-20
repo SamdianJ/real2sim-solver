@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>C10 · Stone · Opening a folded tray and packing six cartons with two grippers · Workflow review</title>
+<style>
+:root{--ink:#182d3f;--muted:#4e6273;--paper:#fff;--bg:#f3f6f7;--line:#d9e3e7;--brand:#00685e;--tint:#e5f4ee;--blue:#235c86;--ok:#096554;--okbg:#e1f4ea;--part:#825006;--partbg:#fff0cc;--miss:#5e4694;--missbg:#f0eafd;--fail:#a22837;--failbg:#ffe6e7}
+@media(prefers-color-scheme:dark){:root{--ink:#e1edf3;--muted:#abbfcd;--paper:#18252e;--bg:#101b23;--line:#334957;--brand:#83d5c1;--tint:#203f3d;--blue:#89c7f0;--ok:#88d8bb;--okbg:#183f37;--part:#fbd084;--partbg:#4a381b;--miss:#cbb7ff;--missbg:#3b2c55;--fail:#ffa7ad;--failbg:#4e2831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main,header>div,footer{width:min(1300px,94vw);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast,.links,.meta,.tabs,.tools,.step-title,.states,.detail-head,.doc-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mast{justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}
+.logo{font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--brand)}
+.mast a,.tabs a,.step-title,.jumplink{text-decoration:none}
+.mast a:hover,.jumplink:hover{text-decoration:underline}
+.title-block{padding:23px 0 20px}
+h1,h2,h3,p{margin:0}
+h1{font-weight:680;font-size:clamp(21px,2.1vw,30px);line-height:1.3;letter-spacing:-.02em}
+.meta{font-size:13px;color:var(--muted);gap:7px 15px;margin:10px 0 0}
+.meta b{color:var(--ink)}
+.scope{max-width:116ch;color:var(--muted);margin:9px 0 0;text-wrap:pretty}
+.tabs{gap:0 28px;font-weight:600}
+.tabs a{display:inline-block;color:var(--muted);padding:12px 0 10px;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--brand);border-color:var(--brand)}
+[hidden]{display:none!important}
+main{padding:21px 0 32px}
+.tools{justify-content:space-between;margin-bottom:14px;font-size:14px}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:.38em .75em;max-width:100%}
+label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.states{gap:6px}
+.pill{background:var(--bg);color:var(--muted);font-size:12px;font-weight:630;white-space:nowrap;display:inline-block;padding:3px 9px;border-radius:5px}
+.met{color:var(--ok);background:var(--okbg)}
+.partial{color:var(--part);background:var(--partbg)}
+.missing{color:var(--miss);background:var(--missbg)}
+.failed{color:var(--fail);background:var(--failbg)}
+.columns{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(380px,43%) minmax(0,1fr)}
+.rail,.detail,.doc{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+.group h3{padding:9px 16px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.05em}
+.group:first-child h3{border-radius:12px 12px 0 0}
+.step-title{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;color:var(--ink);padding:9px 15px 9px 12px;border-left:4px solid transparent;border-top:1px solid var(--line);font-size:14px}
+.step-title .num{font:500 14px ui-monospace,monospace;color:var(--muted)}
+.step-title .name{font-weight:560;line-height:1.4;overflow-wrap:anywhere}
+.step-title small{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:2px}
+.step-title[aria-current=step],.step-title:hover{color:var(--brand);background:var(--tint);border-left-color:var(--brand)}
+.step-title[aria-current=step] .name{font-weight:700}
+.detail{padding:23px 25px;position:sticky;top:12px}
+.detail-head{justify-content:space-between;margin-bottom:12px}
+h2{font-size:20px;line-height:1.38}
+.detail p{margin:11px 0;overflow-wrap:anywhere}
+.detail p:first-of-type{font-size:14px;color:var(--muted)}
+.detail p:nth-of-type(2){padding:13px 16px;border-radius:7px;background:var(--tint);color:var(--ink)}
+.detail strong{color:var(--brand)}
+.detail p:last-of-type{padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.detail a[href^="../../"],.doc td a[href^="../../"]{display:inline-block}
+.jumplink{display:inline-block;font-size:14px;font-weight:600;margin:10px 0 2px}
+.doc{padding:24px 28px;overflow-wrap:anywhere}
+.doc h2{margin:32px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc pre{background:var(--bg);border-radius:6px;padding:14px;white-space:pre-wrap}
+.doc h3{margin:24px 0 10px;color:var(--brand)}
+.doc p{margin:12px 0;max-width:108ch}
+.doc p strong{font-weight:650}
+.doc .scroll{width:100%;overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;color:var(--muted)}
+td:first-child{font-weight:550}
+#decision td:first-child,#decision td:nth-child(2),#decision td:last-child{min-width:8em}
+#physical td{min-width:9em}
+#training table,#sources table{min-width:750px}
+tr:hover td{background:var(--tint)}
+code{font: .94em ui-monospace,monospace;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px;padding:10px 0 28px;border-top:1px solid var(--line)}
+@media(max-width:860px){
+  .columns{display:block}.detail{position:static;padding:18px;margin-top:14px}.rail{width:100%}
+  .tabs{gap:0 16px;font-size:14px}.doc{padding:16px}.step-title{min-height:50px}
+  .group:has(.step-title[aria-current=step]){scroll-margin-top:12px}
+  .detail{scroll-margin:10px}
+  .mobile-back{display:block}
+}
+@media(min-width:861px){.mobile-back{display:none}}
+@media(max-width:550px){
+  .mast{gap:8px}.links{gap:6px 11px}.meta{gap:4px 12px}.title-block{padding:16px 0 12px}.scope{font-size:14px}
+  .step-title{padding:10px 9px 10px 8px;gap:6px;grid-template-columns:20px minmax(0,1fr) auto}.pill{font-size:11px;padding:3px 5px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.tabs a{padding:7px 0 6px}
+  .doc table{min-width:650px}.states{gap:5px}body{font-size:14px}h2{font-size:18px}
+}
+@media print{
+  :root{--ink:#162635;--muted:#3e515d;--paper:white;--bg:white;--line:#b9c7ce;--tint:#f4f8f8;--brand:#153c4b;--blue:#153c4b}
+  body{font-size:10pt}main,header>div,footer{width:100%}
+  .links,.tabs,.tools,.rail,.jumplink,.mobile-back{display:none!important}
+  main [hidden],.columns,.detail,.doc{display:block!important}
+  .doc,.detail{border:none;padding:0;position:static;margin:1.5em 0}
+  .detail,tr{break-inside:avoid}
+  .doc .scroll{overflow:visible}.doc table, #training table,#sources table{min-width:0;font-size:8pt;table-layout:fixed}
+  th,td{padding:4px;min-width:0!important}h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="mast">
+  <div class="links"><span class="logo">Real2Sim</span><span>C10 · v1.1.0 · 2026-12-20</span></div>
+  <nav class="links" aria-label="Files">
+    <a href="REPORT.en.md">Case report</a>
+    <a href="ACCEPTANCE.en.md">Report</a>
+    <a href="workflow.json">Record</a>
+    <a href="../../schema/workflow.schema.json">Schema</a>
+    <a id="language" href="REVIEW.zh.html" lang="zh">中文</a>
+  </nav>
+</div>
+<div class="title-block">
+<h1>Stone · Opening a folded tray and packing six cartons with two grippers</h1>
+<div class="meta">
+  <b>gpu-grouped · L1 Failed</b>
+  <span>Physical validation inconclusive</span>
+  <span>Physical samples 0</span>
+  <span>Steps with review records 0/14</span>
+</div>
+<p class="scope">Use for tray erection and six-carton mechanism studies and monitored training trials. This review evaluates the grouped 4.1 GPU-only path against L1. Full-arm hardware execution and real-time control are separate claims.</p>
+</div>
+<nav class="tabs" aria-label="Review sections">
+<a id="tab-handoffs" href="#handoffs">Handoffs</a>
+<a id="tab-decision" href="#decision">Assessment</a>
+<a id="tab-physical" href="#physical">Physics and drives</a>
+<a id="tab-training" href="#training">RL results</a>
+<a id="tab-sources" href="#sources">Evidence</a>
+<a id="tab-guide" href="#guide">Workflow</a>
+</nav>
+</div>
+</header>
+<main>
+<noscript><a href="ACCEPTANCE.en.md">Read the complete report</a></noscript>
+<section id="handoffs" aria-labelledby="tab-handoffs">
+<div class="tools">
+  <label>Step owner
+    <select id="owner">
+      <option value="all">All · 14</option>
+<option value="ego">Ego · 1</option><option value="solver">Solver · 5</option><option value="calibration">Calibration · 3</option><option value="modeling">Modeling · 1</option><option value="task_rl">Task/RL · 3</option><option value="rollout">Rollout · 1</option>    </select>
+  </label>
+  <div class="states" aria-live="polite">
+<span data-count="met" class="pill met">Met in scope <span>4</span></span><span data-count="partial" class="pill partial">Partial <span>8</span></span><span data-count="missing" class="pill missing">Evidence missing <span>1</span></span><span data-count="failed" class="pill failed">Failed <span>1</span></span>  </div>
+</div>
+<div class="columns">
+<nav class="rail" aria-label="Fourteen handoffs">
+<div class="group">
+<h3>01–03　Ego and scope</h3>
+<a class="step-title" href="#step-01" data-owner="ego" data-status="partial">
+  <span class="num">01</span>
+  <span class="name">Ego and operating practice<small>Ego</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-02" data-owner="solver" data-status="met">
+  <span class="num">02</span>
+  <span class="name">Critical physical responses<small>Solver</small></span>
+  <span class="pill met">Met in scope</span>
+</a>
+<a class="step-title" href="#step-03" data-owner="solver" data-status="partial">
+  <span class="num">03</span>
+  <span class="name">Model, budget and validation design<small>Solver</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+</div>
+<div class="group">
+<h3>04–11　Simulation task</h3>
+<a class="step-title" href="#step-04" data-owner="solver" data-status="partial">
+  <span class="num">04</span>
+  <span class="name">Solver capability and changes<small>Solver</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-05" data-owner="calibration" data-status="partial">
+  <span class="num">05</span>
+  <span class="name">Parameters and identifiability<small>Calibration</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-06" data-owner="calibration" data-status="partial">
+  <span class="num">06</span>
+  <span class="name">Priors and uncertainty<small>Calibration</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-07" data-owner="solver" data-status="met">
+  <span class="num">07</span>
+  <span class="name">Physical prototype<small>Solver</small></span>
+  <span class="pill met">Met in scope</span>
+</a>
+<a class="step-title" href="#step-08" data-owner="calibration" data-status="missing">
+  <span class="num">08</span>
+  <span class="name">Experimental identification and update<small>Calibration</small></span>
+  <span class="pill missing">Evidence missing</span>
+</a>
+<a class="step-title" href="#step-09" data-owner="modeling" data-status="partial">
+  <span class="num">09</span>
+  <span class="name">Production assets and scene<small>Modeling</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-10" data-owner="task_rl" data-status="partial">
+  <span class="num">10</span>
+  <span class="name">Robot and task instance<small>Task/RL</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+<a class="step-title" href="#step-11" data-owner="task_rl" data-status="met">
+  <span class="num">11</span>
+  <span class="name">Reference drives and failure controls<small>Task/RL</small></span>
+  <span class="pill met">Met in scope</span>
+</a>
+</div>
+<div class="group">
+<h3>12–14　Training and regression</h3>
+<a class="step-title" href="#step-12" data-owner="task_rl" data-status="met">
+  <span class="num">12</span>
+  <span class="name">RL environment interface<small>Task/RL</small></span>
+  <span class="pill met">Met in scope</span>
+</a>
+<a class="step-title" href="#step-13" data-owner="rollout" data-status="failed">
+  <span class="num">13</span>
+  <span class="name">Rollout and policy evaluation<small>Rollout</small></span>
+  <span class="pill failed">Failed</span>
+</a>
+<a class="step-title" href="#step-14" data-owner="solver" data-status="partial">
+  <span class="num">14</span>
+  <span class="name">Scene optimization and baking<small>Solver</small></span>
+  <span class="pill partial">Partial</span>
+</a>
+</div>
+</nav>
+<div class="detail" aria-live="polite">
+<article id="step-01" hidden>
+  <div class="detail-head"><h2>01　Ego and operating practice</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Ego · Contributors Task/RL, Calibration · Recipients Solver, Task/RL, Calibration</p>
+<p><strong>Acceptance criterion</strong>　Separate intent, process constraints and personal preferences. Assign unresolved decisions.</p>
+<p><strong>Source, clock and visibility</strong>　The repository movie is simulated. Only anonymous optical aggregates are available. In 38 of 97 additional clips both sides were readable. All 38 showed long sides first.</p>
+<p><strong>Practice, expert input and disagreements</strong>　Erection, handoff and angled insertion are demonstrated. Mandatory process details beyond the six-carton arrangement need site review.</p>
+<p><strong>Goal, alternatives and prohibited actions</strong>　Erect the top tray, transfer six cartons and leave them standing. Wrist paths may vary. Object states may not be assigned.</p>
+<p><strong>Gap</strong>　Source footage is unavailable for independent extraction. Site practice, allowed alternatives and failure prevalence lack review.</p>
+<p><strong>Next action</strong>　Have operators and quality staff review carton-assisted erection, optional straightening and acceptable lean.</p>
+<p>Inputs Ego · Revisit <a href="#step-01">01</a> · Evidence <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../evidence/stone/handoffs.json">E06</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-02" hidden>
+  <div class="detail-head"><h2>02　Critical physical responses</h2><span class="pill met">Met in scope</span></div>
+  <p>Owner Solver · Contributors Ego, Calibration, Modeling · Recipients Calibration, Modeling, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Trace each response to a load path, an independent readout and a falsifiable hypothesis.</p>
+<p><strong>Constitutive behavior and coupling</strong>　The model addresses interlayer friction, crease energy and loss, gusset loading, flexure, grip, compression and secondary support. Moisture, damage and long-term creep are excluded.</p>
+<p>Inputs <a href="#step-01">01</a> · Revisit <a href="#step-01">01</a>, <a href="#step-02">02</a> · Evidence <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-03" hidden>
+  <div class="detail-head"><h2>03　Model, budget and validation design</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Solver · Contributors Calibration, Task/RL, Rollout · Recipients Calibration, Modeling, Rollout</p>
+<p><strong>Acceptance criterion</strong>　Specify model, omissions, time budgets, rejection tests and independent validation.</p>
+<p><strong>Alternatives, trade-offs and limits</strong>　Treat paperboard as a shell in reality and a passive panel assembly in simulation. Rigid floor and intact joins limit claims to motion and load paths.</p>
+<p>NVIDIA GeForce RTX 5070 Ti Laptop GPU · <code>control_hz</code> 25 Hz · <code>dt_ms</code> 0.5 ms · <code>substeps</code> 80 substeps · <code>min_rtf</code> 0.8 RTF · <code>min_train_steps_per_s</code> — · <code>max_memory_mib</code> — · <code>deadline_ms</code> 40 ms · <code>min_on_time_pct</code> —</p>
+<p>The RTF target applies only to the native-contact reference. The 40 ms control period has a separate deadline test.</p>
+<p><strong>Verification, validation, UQ and dynamics</strong>　Check resolution, balance and limits. Compare optical timing and held-out final shape. Vary geometry and friction to locate verdict changes.</p>
+<p><strong>Gap</strong>　End-to-end training throughput, memory and allowable missed deadlines lack targets. Force and shape validation remain open.</p>
+<p><strong>Next action</strong>　Freeze training budgets and physical tolerances. Define a separate deadline target if online control is needed.</p>
+<p>Inputs <a href="#step-01">01</a>, <a href="#step-02">02</a> · Revisit <a href="#step-01">01</a>, <a href="#step-02">02</a>, <a href="#step-03">03</a> · Evidence <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/sat.json">E21</a></p>
+<a class="jumplink" href="#decision">Review assessment →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-04" hidden>
+  <div class="detail-head"><h2>04　Solver capability and changes</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Solver · Contributors Calibration, Rollout · Recipients Modeling, Task/RL, Rollout</p>
+<p><strong>Acceptance criterion</strong>　Separate native capability, model extensions and acceleration. Retest each change under matched conditions.</p>
+<p><strong>Native coverage and missing behavior</strong>　MuJoCo 4.1.0 with Newton 1.9.0 and MJWarp 4.1.0. The model supplies passive gussets. Contact orientation, thin walls and degeneracies need additional checks.</p>
+<p><strong>Implementation and performance control</strong>　Native contacts retained at 0.5 ms gave paired RTF 0.454 → 0.815. The separate fixed-contact assembly and solve comparison gave 1.48×.</p>
+<p><strong>Detection, fallback and regression</strong>　In both schedules the precision extension reduced flags from 10 to 0 across 729 poses and passed 9/9 restarts. CPU re-integration is a separate hybrid path.</p>
+<p><strong>Gap</strong>　GPU training still stops. The precision fix has local checks only.</p>
+<p><strong>Next action</strong>　Freeze one solver path and replay fault poses, failed seeds, local impulses and full drives.</p>
+<p>Inputs <a href="#step-02">02</a>, <a href="#step-03">03</a> · Revisit <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-04">04</a> · Evidence <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/workflow/precision.json">E18</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></p>
+<a class="jumplink" href="#decision">Review assessment →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-05" hidden>
+  <div class="detail-head"><h2>05　Parameters and identifiability</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Calibration · Contributors Solver, Ego · Recipients Solver, Modeling</p>
+<p><strong>Acceptance criterion</strong>　Separate material, geometry, drive and numerical quantities. Identify confounding, bounds and minimum tests.</p>
+<p><strong>Identifiable quantities and confounders</strong>　The case defines 9 calibration groups and 12 proposed channels. Video constrains phase, displacement and tilt. Motion alone confounds friction, grip force and mass.</p>
+<p><strong>Excitation, readouts and rejection</strong>　Plans cover cyclic creases, bilateral corner loading, compression and slip under known loads. Each group has a rejection rule.</p>
+<p><strong>Gap</strong>　Individual bounds, sensitivities and correlations are missing. Similar angle traces can imply different torques.</p>
+<p><strong>Next action</strong>　Separate geometry from seam stiffness, then separate crease energy, dissipation and wrist loading.</p>
+<p>Inputs <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-04">04</a> · Revisit <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-05">05</a> · Evidence <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-06" hidden>
+  <div class="detail-head"><h2>06　Priors and uncertainty</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Calibration · Contributors Ego, Solver, Modeling · Recipients Solver, Modeling, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Trace values and units to sources. Justify bounds or demonstrate that remaining unknowns do not change the conclusion.</p>
+<p><strong>Joint variation and sensitivity</strong>　In 96 trials on 3.17.0 at assumed ±1% and ±8% perturbations, 73 matched, 2 were valid with a different result and 21 exceeded limits. These are stress tests.</p>
+<p><strong>Gap</strong>　Key material ranges, lot variability and correlations lack measurements.</p>
+<p><strong>Next action</strong>　Document bounds, sources and correlations for dominant parameters. Resolve combinations that change failure classification first.</p>
+<p>Inputs <a href="#step-05">05</a> · Revisit <a href="#step-02">02</a>, <a href="#step-05">05</a>, <a href="#step-06">06</a> · Evidence <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/validation.json">E04</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../runners/stone/stone/paper.py">E29</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-07" hidden>
+  <div class="detail-head"><h2>07　Physical prototype</h2><span class="pill met">Met in scope</span></div>
+  <p>Owner Solver · Contributors Modeling, Calibration, Task/RL · Recipients Calibration, Modeling, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Excite, measure, replay and challenge the critical mechanisms. Expose the parameters needed to run the prototype.</p>
+<p><strong>Minimum geometry, configuration and freedoms</strong>　A free tray, four creases, four gussets, compliant walls, two wrists and compressible cartons interact in a runnable model. Effective parameters are set. Step 8 addresses their physical values.</p>
+<p><strong>Mechanism tests, negative controls and outputs</strong>　At the long band’s 20% crossing, short-band fractions are 75% in footage, 0% for four panels and 78.3% with gussets. Lags are 0.90, 0 and 1.76 s. Different action windows limit attribution in the earlier optical comparison. The 4.1 CPU matched interventions passed 12/12.</p>
+<p>Inputs <a href="#step-03">03</a>, <a href="#step-04">04</a>, <a href="#step-05">05</a>, <a href="#step-06">06</a> · Revisit <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-04">04</a>, <a href="#step-05">05</a>, <a href="#step-06">06</a> · Evidence <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../runners/stone/stone/paper.py">E29</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-08" hidden>
+  <div class="detail-head"><h2>08　Experimental identification and update</h2><span class="pill missing">Evidence missing</span></div>
+  <p>Owner Calibration · Contributors Ego, Solver · Recipients Solver, Modeling, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Evaluate the fitted model on independent conditions. A waiver needs evidence that prior uncertainty is immaterial for the intended use.</p>
+<p><strong>Specimens, instruments, excitation and split</strong>　Plan empty-tray loading at multiple speeds, splitting by specimen and speed. Separately weigh and gauge cartons and measure pad slip.</p>
+<p><strong>Fit, intervals and holdout residuals</strong>　Video constrains timing. No mechanical posterior is available.</p>
+<p><strong>Reason to measure or waive</strong>　Lag and final shape still disagree, so no waiver is supported. The observation sheet is a blank acquisition form.</p>
+<p><strong>Gap</strong>　Zero auditable bench samples. No synchronized force data, fit versus holdout residuals or posterior ranges.</p>
+<p><strong>Next action</strong>　Inspect die cut and glue lines, then record crease moment, both angles and residual opening. Hold out another tray and speed.</p>
+<p>Inputs <a href="#step-05">05</a>, <a href="#step-06">06</a>, <a href="#step-07">07</a> · Revisit <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-05">05</a>, <a href="#step-06">06</a>, <a href="#step-07">07</a> · Evidence <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-09" hidden>
+  <div class="detail-head"><h2>09　Production assets and scene</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Modeling · Contributors Ego, Solver, Calibration · Recipients Solver, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Trace render, collision and inertial geometry separately. Retest responses and controls after asset substitution.</p>
+<p><strong>Drawings, frames, dimensions and materials</strong>　Candidate 2F-85 mesh and 11 stacked trays. Nominal stack width is 6 × 78.74 = 472.44 mm. Upright clearance is approximately 450 − 3 = 447 mm. The 25.44 mm difference depends on assumed dimensions. Separately measure carton compression, lean and wall bow.</p>
+<p><strong>Proxies and asset substitution</strong>　Visual surfaces, collision seams and dynamic hinges can be inspected separately. Measured-asset substitution remains untested.</p>
+<p><strong>Gap</strong>　Die cut, bond lines, loading and camera errors remain open. The simulated top-to-rim span ratio of 1.025 falls below 1.119–1.276 across 12 held-out clips.</p>
+<p><strong>Next action</strong>　Measure carton thickness and upright clearance. Check camera and scale. Substitute measured geometry, inertia and walls, then retest span, phase and insertion force.</p>
+<p>Inputs <a href="#step-01">01</a>, <a href="#step-07">07</a>, <a href="#step-08">08</a> · Revisit <a href="#step-02">02</a>, <a href="#step-03">03</a>, <a href="#step-07">07</a>, <a href="#step-08">08</a>, <a href="#step-09">09</a> · Evidence <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-10" hidden>
+  <div class="detail-head"><h2>10　Robot and task instance</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Task/RL · Contributors Ego, Modeling, Solver · Recipients Rollout, Calibration</p>
+<p><strong>Acceptance criterion</strong>　The embodiment can execute allowed actions. Distinguish success, physical failure, timeout and numerical faults.</p>
+<p><strong>Embodiment, reach, actuation and sensing</strong>　Two six-DoF wrists plus one aperture each. The 2F-85 is a candidate. Arms are proxies.</p>
+<p><strong>Independent predicates, conditions and anti-cheat</strong>　At 25 Hz require opposing loads for 40 ms and hands-off persistence for 160 ms. For each carton require bilateral grip, lift, carry and 8 ms overlap with at least 30% of the weight on the deck. Require tilt below 4° and all final checks for 20 consecutive steps after release.</p>
+<p><strong>Gap</strong>　The proxy performs the simulated task. Actual gripper, arm trajectory, drive limits and site tolerances remain unverified.</p>
+<p><strong>Next action</strong>　Have Task/RL and Ego confirm embodiment and process limits. Check full-arm reach and collisions.</p>
+<p>Inputs <a href="#step-01">01</a>, <a href="#step-03">03</a>, <a href="#step-09">09</a> · Revisit <a href="#step-01">01</a>, <a href="#step-03">03</a>, <a href="#step-09">09</a>, <a href="#step-10">10</a> · Evidence <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-11" hidden>
+  <div class="detail-head"><h2>11　Reference drives and failure controls</h2><span class="pill met">Met in scope</span></div>
+  <p>Owner Task/RL · Contributors Ego, Solver · Recipients Rollout, Calibration</p>
+<p><strong>Acceptance criterion</strong>　Replay permitted actions from the specified start, including the target failures. Test causes with matched interventions.</p>
+<p><strong>References, alignment and replay</strong>　Met for the CPU 4.1 reference task. Two related successes and three failures passed 15/15 from reset at 0.5, 0.25 and 0.125 ms. Each success took 3,977 actions.</p>
+<p><strong>Failure triggers, interventions and invalid trials</strong>　GPU at 0.5 ms passed 4/5 regular and 5/5 grouped, then 5/5 each at 0.25 ms. A post-bridge internal join reached 2.553 mm against 2.5 mm. Of 80 interventions 74 passed. Of 20 bridge pairs, 2 regular and 4 grouped were invalid. Exclude them from physical failures.</p>
+<p>Inputs <a href="#step-07">07</a>, <a href="#step-09">09</a>, <a href="#step-10">10</a> · Revisit <a href="#step-01">01</a>, <a href="#step-02">02</a>, <a href="#step-07">07</a>, <a href="#step-08">08</a>, <a href="#step-09">09</a>, <a href="#step-10">10</a> · Evidence <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">Review criteria, responses and drives →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-12" hidden>
+  <div class="detail-head"><h2>12　RL environment interface</h2><span class="pill met">Met in scope</span></div>
+  <p>Owner Task/RL · Contributors Solver, Rollout · Recipients Rollout</p>
+<p><strong>Acceptance criterion</strong>　Test interfaces, rewards, resets, fault handling and privileged information. Define a test plan for the target tier.</p>
+<p><strong>Observation, action and reward</strong>　Met for interface checks only. Gymnasium and GPU tensor paths use 54 proprioceptive features and 14 actions. Full state is diagnostic. Rewards use progress and separate final predicates.</p>
+<p><strong>Resets, isolation and training path</strong>　CPU checked 23 starts. Each GPU schedule tested 2,520 transitions in 24 mixed worlds. Same-step reset preserves the terminal observation. Strict runs reject faults. Hybrid recovery is separate.</p>
+<p>Inputs <a href="#step-03">03</a>, <a href="#step-10">10</a>, <a href="#step-11">11</a> · Revisit <a href="#step-03">03</a>, <a href="#step-10">10</a>, <a href="#step-11">11</a>, <a href="#step-12">12</a> · Evidence <a href="../../runners/stone/stone/gpu/tensor.py">E10</a> <a href="../../runners/stone/stone/paper_gym.py">E07</a> <a href="../../runners/stone/stone/reports/gusset41/verified.json">E08</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a></p>
+<a class="jumplink" href="#training">Review training data →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-13" hidden>
+  <div class="detail-head"><h2>13　Rollout and policy evaluation</h2><span class="pill failed">Failed</span></div>
+  <p>Owner Rollout · Contributors Task/RL, Solver, Calibration · Recipients Task/RL, Solver, Modeling</p>
+<p><strong>Acceptance criterion</strong>　Qualify one delivery configuration. Report all four RL dimensions with explicit task scopes.</p>
+<p><strong>Trainability</strong>　Of 32 GPU-only trials, 23 completed with 575 updates and 294,400 environment steps. Counts cover completed trials only.</p>
+<p><strong>Stability</strong>　Nine stopped with contact-frame error 0x400000. All eight hybrid trials completed with three CPU replays. Each schedule supplied 51,200 steps.</p>
+<p><strong>Scalability</strong>　Tests cover replay in 64 worlds and training in 32. Single-world SAT and 64-world grouping have different baselines. L2 and L3 training scales remain untested.</p>
+<p><strong>Learnability</strong>　On matched 4.1 opening holdouts the frozen policy achieved 59/64, fixed actions 40/64 and random 6/64. Whole-task success uses reference commands only.</p>
+<p><strong>Gap</strong>　The grouped GPU candidate stopped in 5 of 16 launches. No steady-state memory trend, full data-integrity audit or whole-task learning result.</p>
+<p><strong>Next action</strong>　Freeze one build, retain failed seeds, add new seeds and account for all trials. Test a policy from reset on unseen layouts and materials.</p>
+<p>Inputs <a href="#step-10">10</a>, <a href="#step-11">11</a>, <a href="#step-12">12</a> · Revisit <a href="#step-03">03</a>, <a href="#step-04">04</a>, <a href="#step-08">08</a>, <a href="#step-09">09</a>, <a href="#step-10">10</a>, <a href="#step-11">11</a>, <a href="#step-12">12</a> · Evidence <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a> <a href="../../evidence/stone/workflow/launches.json">E24</a> <a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a> <a href="../../evidence/stone/workflow/throughput.json">E20</a></p>
+<a class="jumplink" href="#training">Review training data →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+<article id="step-14" hidden>
+  <div class="detail-head"><h2>14　Scene optimization and baking</h2><span class="pill partial">Partial</span></div>
+  <p>Owner Solver · Contributors Modeling, Task/RL, Rollout · Recipients Rollout, Task/RL</p>
+<p><strong>Acceptance criterion</strong>　Freeze both builds and retest physics, failures, policy and speed together. Document a waiver if already within budget.</p>
+<p><strong>Bottlenecks, changes and timing</strong>　64-world scheduling gave 199.96 → 411.89 transitions/s. Single-world SAT gave 18.83 → 25.90 steps/s. Last insertion took 46.90 s against 27.44 s.</p>
+<p><strong>Baking scope and invalidation</strong>　The assembly study includes precomputation. Revisit caches and constraints after geometry, topology, material, contact or engine changes. Do not bake object motions or successful contacts.</p>
+<p><strong>Matched regression and release scope</strong>　Replay, learning and frozen-pose precision tests are independent comparisons. Their ratios cannot be multiplied. Local fixes have no unified release verdict.</p>
+<p><strong>Gap</strong>　No one baked build has passed physics, intervention, training and speed checks together. Single-world deadline hit rates are 50.04% and 51.14% at 25 Hz.</p>
+<p><strong>Next action</strong>　Resolve bridge and contact faults first. Regress the frozen assets in matched pairs. Retest last-carton deadlines if online control is required.</p>
+<p>Inputs <a href="#step-03">03</a>, <a href="#step-09">09</a>, <a href="#step-13">13</a> · Revisit <a href="#step-03">03</a>, <a href="#step-04">04</a>, <a href="#step-07">07</a>, <a href="#step-09">09</a>, <a href="#step-10">10</a>, <a href="#step-11">11</a>, <a href="#step-12">12</a>, <a href="#step-13">13</a> · Evidence <a href="../../evidence/stone/workflow/throughput.json">E20</a> <a href="../../evidence/stone/workflow/sat.json">E21</a> <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></p>
+<a class="jumplink" href="#training">Review training data →</a>
+  <a class="mobile-back" href="#handoffs">↑ Back to handoffs</a>
+</article>
+</div>
+</div>
+</section>
+<section id="decision" class="doc" aria-labelledby="tab-decision" hidden>
+<h2>Six acceptance dimensions</h2><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Verdict</th>
+<th>Scope</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task feasibility</td>
+<td>Met in scope</td>
+<td>The wrist proxy transfers all six cartons from folded reset and releases them. Actual full-arm feasibility is open.</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/handoffs.json">E06</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td>Physics and dynamics</td>
+<td>Partial</td>
+<td>Resolution, contact and solver checks exist. Physical loads, final span and bridge join error limit use.</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+<tr>
+<td>Anti-cheat</td>
+<td>Met in scope</td>
+<td>For existing reference drives, only wrists and grippers are actuated. Require empty-tray hold and per-carton handoff. Retain interventions and violations. Repeat under exploration.</td>
+<td><a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../runners/stone/stone/paper_gym.py">E07</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a></td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Evidence missing</td>
+<td>Optical constraints and planned tests exist. Zero bench samples and no traceable mechanical posterior.</td>
+<td><a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a></td>
+</tr>
+<tr>
+<td>Success and failure mechanisms</td>
+<td>Partial</td>
+<td>Three failures and matched controls reproduce on CPU. GPU bridging is step-sensitive. Independent hardware failure examples and frequencies are missing.</td>
+<td><a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a></td>
+</tr>
+<tr>
+<td>RL effectiveness</td>
+<td>Failed</td>
+<td>The learner updates and opening has a holdout. L1 remains unmet. No autonomous full-packing success rate has been measured.</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Prioritized decisions</h2>
+<table>
+<thead>
+<tr>
+<th>Owner and step</th>
+<th>Next action</th>
+<th>Closure test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#step-01">01 Ego and operating practice</a> · Ego</td>
+<td>Confirm operating scope with operators, quality and robot owners.</td>
+<td>Record allowed strategies, acceptable lean, embodiment, disputes and signoff.</td>
+</tr>
+<tr>
+<td><a href="#step-08">08 Experimental identification and update</a> · Calibration</td>
+<td>Measure gussets, bonds, tray clearance and carton thickness. Start with synchronized opening and unloading.</td>
+<td>One parameter set predicts held-out angles, moments and final span. Publish residuals and intervals.</td>
+</tr>
+<tr>
+<td><a href="#step-04">04 Solver capability and changes</a> · Solver</td>
+<td>Restart bridge violations and training faults from matched initial states.</td>
+<td>Retain failures, check contact orientation, impulses and limits, then rerun references and interventions on one candidate.</td>
+</tr>
+<tr>
+<td><a href="#step-13">13 Rollout and policy evaluation</a> · Rollout</td>
+<td>Run L1 on one configuration. Train and evaluate a whole-task policy separately.</td>
+<td>All L1 conditions pass on one configuration. Report full-task holdouts against random and fixed controls.</td>
+</tr>
+</tbody>
+</table></section>
+<section id="physical" class="doc" aria-labelledby="tab-physical" hidden>
+<h2>From operating requirements to criteria</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kind and owner</th>
+<th>Claim or question</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top</code></td>
+<td>Project rule · Ego</td>
+<td>Extract the top tray only.</td>
+<td>Observe lower-layer motion and unwanted pickup. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>Observed · Ego</td>
+<td>Long sides rise first in readable views.</td>
+<td>Measure both wrist bands on the original clock and count unreadable trials. <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>self_hold</code></td>
+<td>Project rule · Task/RL</td>
+<td>Require at least 160 ms of hands-off opening before loading.</td>
+<td>Check hand separation and persistence. Do not prescribe fold angles. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/audit.py">E26</a></td>
+</tr>
+<tr>
+<td><code>assist</code></td>
+<td>Open · Ego</td>
+<td>May the first carton help erect the tray on site?</td>
+<td>Review with operations and quality staff. Score a separate task variant if allowed. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>transfer</code></td>
+<td>Project rule · Task/RL</td>
+<td>Require six traceable load transfers.</td>
+<td>Check grip, lift, carry and support per carton. Record loss and secondary support separately. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>Open · Ego</td>
+<td>Acceptable lean and package damage after release are unresolved.</td>
+<td>Quality staff to review lean and dwell tolerances. Damage is outside the model. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+</tbody>
+</table>
+<h2>From mechanism to parameters and measurements</h2>
+<table>
+<thead>
+<tr>
+<th>Response and phase</th>
+<th>Load and model</th>
+<th>Parameters and signals</th>
+<th>Discriminating test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draw and transfer</strong> <code>draw</code><br>Draw the top tray, Transfer and set down<br>Criteria <code>top</code></td>
+<td>Pad traction overcomes interlayer friction. Lower trays and table supply reactions. Free stacked bodies and pad contacts. Track motion of the next layer.</td>
+<td>Stack friction and preload, Pad friction and grip force<br><code>draw_y</code> <code>gap_r</code> <code>pad_n</code> <code>wrist_fz</code></td>
+<td>Vary preload and compare slip and lower-tray pickup. <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><strong>Fold transmission and recoil</strong> <code>erect</code><br>Spread the ends, Bow the sides and release<br>Criteria <code>order</code> <code>self_hold</code> <code>assist</code></td>
+<td>The wrists load the short sides. Diagonal gussets lift the long sides first. The empty tray remains open after release. Passive creases, diagonal gussets, elastic joins and compliant sidewalls.</td>
+<td>Crease stiffness and loss, Gusset layout and seam stiffness, Wall bending and residual bow<br><code>fold_q</code> <code>fold_m</code> <code>lag</code> <code>bow</code> <code>pad_n</code></td>
+<td>Compare wall motion at matched short-side angle and persistence after release. Synchronous four-panel motion is the counterexample. <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+<tr>
+<td><strong>Grip and handoff</strong> <code>carry</code><br>First handoff, Place four more<br>Criteria <code>transfer</code></td>
+<td>Pad friction supports the load until the tray floor takes over. Closed-chain grippers, pad friction and tray-floor contacts.</td>
+<td>Pad friction and grip force, Table friction and tray mass<br><code>gap_r</code> <code>pad_n</code> <code>wrist_fz</code> <code>deck_fz</code></td>
+<td>Require concurrent pad contact and floor load transfer. Seating alone is insufficient. <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><strong>Gap, insertion and stability</strong> <code>insert</code><br>Widen the gap, Insert the last carton, Straighten and withdraw<br>Criteria <code>transfer</code> <code>finish</code></td>
+<td>Neighboring cartons transmit loads. Walls bend, cartons compress and gaps close after release. Two compression zones and compliant sidewalls.</td>
+<td>Carton thickness, weight and compression, Wall bending and residual bow, Drift after withdrawal, Table friction and tray mass<br><code>compression</code> <code>bow</code> <code>tilt</code> <code>deck_fz</code></td>
+<td>Change insertion angle and remove straightening. Check compression, tilt, final span and drift. <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><strong>Three outcomes after grip loss</strong> <code>loss</code><br>First handoff, Place four more, Insert the last carton<br>Criteria <code>transfer</code> <code>finish</code></td>
+<td>After grip loss, secondary support by the wrist, rim and table distinguishes tipping, bridging and falling. Free motion, support history and a finite table edge.</td>
+<td>Pad friction and grip force, Grip loss and secondary supports<br><code>pad_n</code> <code>tilt</code> <code>deck_fz</code> <code>edge_y</code></td>
+<td>Change only horizontal push, lift direction or pitch. Separate invalid intervals from loss of the event. <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="signals.en.csv">Channels, units and proposed rates</a> · <a href="observations.csv">Observation sheet</a></p>
+<h2>Priors and unresolved parameters</h2>
+<p>A missing range means no credible bounds were supplied. Distinguish scoring rules, image proxies and material parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Group / parameter</th>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Nominal and unit</th>
+<th>Bounds and grounds</th>
+<th>Confounders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stack</code> / <code>tray_mu</code></td>
+<td>Assumed</td>
+<td>Tray surface input shared by stacked trays</td>
+<td>0.48</td>
+<td>—</td>
+<td>Preload and normal load <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>grip</code> / <code>pad_mu</code></td>
+<td>Assumed</td>
+<td>Finger-pad friction input</td>
+<td>0.9</td>
+<td>—</td>
+<td>Grip force, weight and pad wear <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_k</code></td>
+<td>Assumed</td>
+<td>Positive scale k of the crease curve. The short-side linear term is −k with a separate cubic term.</td>
+<td>0.15 N·m/rad</td>
+<td>—</td>
+<td>Corner geometry and reference angle <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>rail_ratio</code></td>
+<td>Assumed</td>
+<td>Long-side factor for crease scale, damping and friction loss</td>
+<td>0.52</td>
+<td>—</td>
+<td>Grain and gusset transmission <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_drag</code></td>
+<td>Assumed</td>
+<td>Short-end rotational damping</td>
+<td>0.018 N·m·s/rad</td>
+<td>—</td>
+<td>Loading speed and seam damping <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_loss</code></td>
+<td>Assumed</td>
+<td>Short-end friction loss torque</td>
+<td>0.012 N·m</td>
+<td>—</td>
+<td>Rate-dependent loss and hysteresis <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>seam_k</code></td>
+<td>Assumed</td>
+<td>Join stiffness with a separate high-extension constraint</td>
+<td>1800 N/m</td>
+<td>—</td>
+<td>Bond, gusset geometry and crease moment <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>seam_c</code></td>
+<td>Assumed</td>
+<td>Seam damping</td>
+<td>0.55 N·s/m</td>
+<td>—</td>
+<td>Crease loss <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>board</code></td>
+<td>Assumed</td>
+<td>Wall thickness. Flaps use half the value.</td>
+<td>0.003 m</td>
+<td>—</td>
+<td>Bond thickness and preload <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>bow</code> / <code>rail_root</code></td>
+<td>Assumed</td>
+<td>Effective root stiffness distributed over the upper wall</td>
+<td>1.65 N·m/rad</td>
+<td>—</td>
+<td>Boundary, dents and fold angle <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/paper.py">E29</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>bow</code> / <code>rail_bend</code></td>
+<td>Assumed</td>
+<td>Bending coefficient for second differences of wall rotations</td>
+<td>0.012 N·m²/rad</td>
+<td>—</td>
+<td>Discretization, perspective and bending <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/paper.py">E29</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>slide</code> / <code>table_mu</code></td>
+<td>Assumed</td>
+<td>Friction input of the table geometry. Check the effective pair separately.</td>
+<td>0.44</td>
+<td>—</td>
+<td>Pair law, floor mass and handoff impulse <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>slide</code> / <code>base_mass</code></td>
+<td>Assumed</td>
+<td>Base mass only. Walls and flaps add inertia.</td>
+<td>0.085 kg</td>
+<td>—</td>
+<td>Areal density and preload <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>tray_x</code></td>
+<td>Assumed</td>
+<td>Longitudinal crease spacing</td>
+<td>0.45 m</td>
+<td>—</td>
+<td>Fold angle and bowing <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>width</code></td>
+<td>Assumed</td>
+<td>Assumed carton width</td>
+<td>0.07874 m</td>
+<td>—</td>
+<td>Tilt and compression <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>mass</code></td>
+<td>Assumed</td>
+<td>Assumed carton mass</td>
+<td>0.84 kg</td>
+<td>—</td>
+<td>Grip force and center of mass <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>face_k</code></td>
+<td>Assumed</td>
+<td>Upper compression stiffness</td>
+<td>2200 N/m</td>
+<td>—</td>
+<td>Packaging and contents <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>lower_k</code></td>
+<td>Assumed</td>
+<td>Lower compression stiffness</td>
+<td>1700 N/m</td>
+<td>—</td>
+<td>Contents and stroke limits <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>dwell</code> / <code>dwell</code></td>
+<td>Protocol</td>
+<td>Scoring dwell. Earlier tests separately checked 30 seconds.</td>
+<td>0.8 s</td>
+<td>—</td>
+<td>Observation time and creep <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../evidence/stone/validation.json">E04</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><code>loss</code> / <code>loss_event</code></td>
+<td>Inferred</td>
+<td>Grip loss, tipping and crossing detected by events</td>
+<td>— s, N</td>
+<td>—</td>
+<td>Occlusion and secondary support <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Reference commands and initial failures</h2>
+<table>
+<thead>
+<tr>
+<th>Drive</th>
+<th>Target</th>
+<th>Responses</th>
+<th>Trigger and result</th>
+<th>Control or intervention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td>Success</td>
+<td><code>draw</code> <code>erect</code> <code>carry</code> <code>insert</code></td>
+<td>Load one by one from folded reset and release after straightening.</td>
+<td>Remove straightening and check for fewer accepted cartons. <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+<tr>
+<td><code>paced</code></td>
+<td>Success</td>
+<td><code>draw</code> <code>erect</code> <code>carry</code> <code>insert</code></td>
+<td>Related timing reference with six required handoffs.</td>
+<td>Recheck original timestamps and identical physical criteria. This is a related simulation reference. <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>Failure</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>Lateral push, grip loss, secondary left support and tipping.</td>
+<td>Remove lateral motion and test whether tipping disappears. <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>Failure</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>Shallow pickup leaves the table and rim sharing support.</td>
+<td>Lift vertically from the same start. Mark join violations invalid. <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a></td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>Failure</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>Grip loss while rotating out, then passage over the edge. No landing verdict.</td>
+<td>Keep aperture and remove pitch. Check if release persists. <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+</tbody>
+</table></section>
+<section id="training" class="doc" aria-labelledby="tab-training" hidden>
+<h2>Training tiers and test scope</h2>
+<p>Each row is a frozen configuration. Steps and updates cover complete launches. Stopped trials remain in the denominator. A dash indicates unknown. Keep replay, training and physical validation separate.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Worlds</th>
+<th>Done/all</th>
+<th>Stops</th>
+<th>Seeds</th>
+<th>Steps</th>
+<th>Longest full run</th>
+<th>Updates</th>
+<th>Recovered share</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu-regular</code></td>
+<td>32</td>
+<td>12/16</td>
+<td>4</td>
+<td>12</td>
+<td>153,600</td>
+<td>12,800</td>
+<td>300</td>
+<td>—</td>
+<td>Unrated</td>
+</tr>
+<tr>
+<td><code>gpu-grouped</code></td>
+<td>32</td>
+<td>11/16</td>
+<td>5</td>
+<td>11</td>
+<td>140,800</td>
+<td>12,800</td>
+<td>275</td>
+<td>—</td>
+<td>Unrated</td>
+</tr>
+<tr>
+<td><code>hybrid-regular</code></td>
+<td>32</td>
+<td>4/4</td>
+<td>0</td>
+<td>4</td>
+<td>51,200</td>
+<td>12,800</td>
+<td>100</td>
+<td>2 / 51,200 (3.91e-05)</td>
+<td>Unrated</td>
+</tr>
+<tr>
+<td><code>hybrid-grouped</code></td>
+<td>32</td>
+<td>4/4</td>
+<td>0</td>
+<td>4</td>
+<td>51,200</td>
+<td>12,800</td>
+<td>100</td>
+<td>1 / 51,200 (1.95e-05)</td>
+<td>Unrated</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Preset</th>
+<th>L1 unmet</th>
+<th>Not established</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu-regular</code></td>
+<td><code>sat_edges_ridge</code></td>
+<td>stops</td>
+<td>recovery rate, invalid data used, memory trend</td>
+<td><a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/launches.json">E24</a></td>
+</tr>
+<tr>
+<td><code>gpu-grouped</code></td>
+<td><code>sat_edges_ridge_grouped</code></td>
+<td>stops</td>
+<td>recovery rate, invalid data used, memory trend</td>
+<td><a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/launches.json">E24</a></td>
+</tr>
+<tr>
+<td><code>hybrid-regular</code></td>
+<td><code>sat_edges_ridge</code></td>
+<td>steps</td>
+<td>invalid data used, memory trend</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+<tr>
+<td><code>hybrid-grouped</code></td>
+<td><code>sat_edges_ridge_grouped</code></td>
+<td>steps</td>
+<td>invalid data used, memory trend</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>gpu-regular / gpu-grouped</strong> · C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop　32 worlds, four starts, 25 updates per run, horizon 16. Completed runs record actor and critic updates. Invalid batches were rejected before use. Aborts retain seed and preset, with no full hyperparameters or solver flags. Full integrity and memory trends are missing.</p>
+<p><strong>hybrid-regular / hybrid-grouped</strong> · C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop　32 worlds, four starts, 25 updates per run, horizon 16. CPU replays are recorded per environment and action. A full data-integrity audit and memory trend are missing. The experiment includes a shared-GPU trial.</p>
+<table>
+<thead>
+<tr>
+<th>Engineering tier</th>
+<th>Worlds ≥</th>
+<th>Steps ≥</th>
+<th>Seeds ≥</th>
+<th>Recovery &lt;</th>
+<th>Randomization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>32</td>
+<td>100,000</td>
+<td>3</td>
+<td>1e-03</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>128</td>
+<td>10,000,000</td>
+<td>5</td>
+<td>1e-05</td>
+<td>basic</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>1024</td>
+<td>100,000,000</td>
+<td>10</td>
+<td>1e-06</td>
+<td>full</td>
+</tr>
+</tbody>
+</table>
+<p>All tiers require zero unexpected interruptions, zero invalid training transitions, stable memory and verified updates. Policy performance and physical validity are separate decisions.</p>
+<h2>Independent policy tests</h2>
+<p><strong>Subtask</strong> · 4.1 CPU opening after scripted approach　Frozen policy. Training seeds 1200–1263, held out 7200–7263. Matched starts in all arms. <a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a></p>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Method ID</th>
+<th>Success/all</th>
+<th>Valid miss</th>
+<th>Invalid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy</td>
+<td><code>policy</code></td>
+<td>59/64</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td><code>blind</code></td>
+<td>40/64</td>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td><code>random</code></td>
+<td>6/64</td>
+<td>33</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></section>
+<section id="sources" class="doc" aria-labelledby="tab-sources" hidden>
+<h2>Evidence index</h2>
+<p>The review data pins full hashes and both case editions. Extracts support only the stated findings. Availability of raw captures and weights depends on each protocol.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Type</th>
+<th>SHA-256 prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td><a href="../../evidence/stone/image-priors.json">Anonymized video statistics and occlusion</a></td>
+<td><code>optical_summary</code></td>
+<td><code>f66345ef1512</code></td>
+</tr>
+<tr>
+<td>E02</td>
+<td><a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">Candidate gripper mesh provenance</a></td>
+<td><code>asset</code></td>
+<td><code>f17f26ddf9b1</code></td>
+</tr>
+<tr>
+<td>E03</td>
+<td><a href="../../runners/stone/stone/scenes/gusset/full.xml">Archived geometry and creases</a></td>
+<td><code>asset</code></td>
+<td><code>c848a94d41e3</code></td>
+</tr>
+<tr>
+<td>E04</td>
+<td><a href="../../evidence/stone/validation.json">Earlier step-size, dwell and perturbation study</a></td>
+<td><code>simulation_result</code></td>
+<td><code>331a1ef56b0d</code></td>
+</tr>
+<tr>
+<td>E05</td>
+<td><a href="../../evidence/stone/protocol-4.1.json">Repository 4.1 actions and scoring</a></td>
+<td><code>protocol</code></td>
+<td><code>d33e054e7f05</code></td>
+</tr>
+<tr>
+<td>E06</td>
+<td><a href="../../evidence/stone/handoffs.json">Per-carton handoffs</a></td>
+<td><code>simulation_result</code></td>
+<td><code>42ea0e1bf962</code></td>
+</tr>
+<tr>
+<td>E07</td>
+<td><a href="../../runners/stone/stone/paper_gym.py">Action replay and episode semantics</a></td>
+<td><code>code</code></td>
+<td><code>baae84d467d0</code></td>
+</tr>
+<tr>
+<td>E08</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/verified.json">4.1 start checks</a></td>
+<td><code>simulation_result</code></td>
+<td><code>0de8c12999d7</code></td>
+</tr>
+<tr>
+<td>E09</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">4.1 frozen opening-policy holdout</a></td>
+<td><code>rl_result</code></td>
+<td><code>3fb2f522ff82</code></td>
+</tr>
+<tr>
+<td>E10</td>
+<td><a href="../../runners/stone/stone/gpu/tensor.py">Repository tensor interface</a></td>
+<td><code>code</code></td>
+<td><code>d68444ef0d94</code></td>
+</tr>
+<tr>
+<td>E11</td>
+<td><a href="../../cases/C10/observations.csv">Blank observation template, zero samples</a></td>
+<td><code>protocol</code></td>
+<td><code>af9f216344ef</code></td>
+</tr>
+<tr>
+<td>E12</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">CPU drives at three step sizes</a></td>
+<td><code>simulation_result</code></td>
+<td><code>395eec1a7e00</code></td>
+</tr>
+<tr>
+<td>E13</td>
+<td><a href="../../evidence/stone/workflow/controls.json">CPU paired interventions</a></td>
+<td><code>simulation_result</code></td>
+<td><code>4b1639b1e699</code></td>
+</tr>
+<tr>
+<td>E14</td>
+<td><a href="../../evidence/stone/workflow/drives500.json">Crossed edges at 0.5 ms</a></td>
+<td><code>simulation_result</code></td>
+<td><code>90347554a897</code></td>
+</tr>
+<tr>
+<td>E15</td>
+<td><a href="../../evidence/stone/workflow/drives250.json">Crossed edges at 0.25 ms</a></td>
+<td><code>simulation_result</code></td>
+<td><code>b271517a47d5</code></td>
+</tr>
+<tr>
+<td>E16</td>
+<td><a href="../../evidence/stone/workflow/pairs.json">80 GPU action interventions</a></td>
+<td><code>simulation_result</code></td>
+<td><code>36e8193c6a1c</code></td>
+</tr>
+<tr>
+<td>E17</td>
+<td><a href="../../evidence/stone/workflow/diagnostics.json">Solves, heterogeneous resets and repeats</a></td>
+<td><code>simulation_result</code></td>
+<td><code>f05145243b8f</code></td>
+</tr>
+<tr>
+<td>E18</td>
+<td><a href="../../evidence/stone/workflow/precision.json">Local precision checks</a></td>
+<td><code>simulation_result</code></td>
+<td><code>da02e2abe21e</code></td>
+</tr>
+<tr>
+<td>E19</td>
+<td><a href="../../evidence/stone/workflow/native.json">Native-contact crossover</a></td>
+<td><code>benchmark</code></td>
+<td><code>17044a3e79fa</code></td>
+</tr>
+<tr>
+<td>E20</td>
+<td><a href="../../evidence/stone/workflow/throughput.json">Fixed-contact solver and scheduling comparisons</a></td>
+<td><code>benchmark</code></td>
+<td><code>aa73c1cc6513</code></td>
+</tr>
+<tr>
+<td>E21</td>
+<td><a href="../../evidence/stone/workflow/sat.json">Single-world SAT and 25 Hz deadlines</a></td>
+<td><code>benchmark</code></td>
+<td><code>19b1d546517f</code></td>
+</tr>
+<tr>
+<td>E22</td>
+<td><a href="../../evidence/stone/workflow/strict.json">32 GPU-only training launches including stops</a></td>
+<td><code>rl_result</code></td>
+<td><code>4ec4d12c891b</code></td>
+</tr>
+<tr>
+<td>E23</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">8 hybrid training launches</a></td>
+<td><code>rl_result</code></td>
+<td><code>ed8fd6da2381</code></td>
+</tr>
+<tr>
+<td>E24</td>
+<td><a href="../../evidence/stone/workflow/launches.json">Launch dimensions and original summary hashes</a></td>
+<td><code>rl_result</code></td>
+<td><code>a4248bd6050b</code></td>
+</tr>
+<tr>
+<td>E25</td>
+<td><a href="../../runners/stone/stone/scenes/gusset/models.json">Model fingerprint and actuation checks</a></td>
+<td><code>asset</code></td>
+<td><code>e5d6d257fac7</code></td>
+</tr>
+<tr>
+<td>E26</td>
+<td><a href="../../runners/stone/stone/audit.py">Contact and support scoring</a></td>
+<td><code>code</code></td>
+<td><code>0621c1b6fc78</code></td>
+</tr>
+<tr>
+<td>E27</td>
+<td><a href="../../runners/stone/stone/config.py">Task configuration and presets</a></td>
+<td><code>code</code></td>
+<td><code>604d920404bb</code></td>
+</tr>
+<tr>
+<td>E28</td>
+<td><a href="../../runners/stone/stone/gusset.py">Passive creases and corner joints</a></td>
+<td><code>code</code></td>
+<td><code>c968a104a100</code></td>
+</tr>
+<tr>
+<td>E29</td>
+<td><a href="../../runners/stone/stone/paper.py">Wall discretization and bending energy</a></td>
+<td><code>code</code></td>
+<td><code>830560b89d6b</code></td>
+</tr>
+</tbody>
+</table></section>
+<section id="guide" class="doc" aria-labelledby="tab-guide" hidden>
+<h2>From an egocentric demonstration to an RL environment</h2><p><strong>Keep the 14 deliverables and use them to make three decisions.</strong> Agree on the task in the workplace, determine what the simulation can explain, then qualify a specific training build. A working prototype, physical validity, training reliability and policy success each warrant their own conclusion. Downstream developers can use an unconfirmed prototype if its limitations travel with it.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>When</th>
+<th>Evidence for the decision</th>
+<th>If unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ego → testable definition</td>
+<td>01–03, with Task/RL from the outset</td>
+<td>Goal, process constraints, alternative routes, prohibited behavior, real failures, candidate robot, budget and independent test data</td>
+<td>Keep competing hypotheses and assign an owner and a discriminating test</td>
+</tr>
+<tr>
+<td>Definition → executable simulation task</td>
+<td>02–11, iterating through identification</td>
+<td>Critical loads and responses are representable, parameters trace back to sources or explicit unknowns, interventions separate causes</td>
+<td>Distinguish missing mechanisms, geometry errors, confounded parameters and numerical errors before rework</td>
+</tr>
+<tr>
+<td>Simulation task → releasable RL environment</td>
+<td>12–14, repeating 13 on the release build</td>
+<td>Match the interfaces, sustained training, policy tests and physical regression on one build. Specify which uses the evidence supports</td>
+<td>Isolate the fault, retain the original failure, change one factor and retest. Count new configurations separately</td>
+</tr>
+</tbody>
+</table>
+<h2>One scene and one chain of evidence</h2>
+<p>Keep the six-section <a href="../../schema/case.en.schema.json">case Schema</a> as the source of task physics. Add one <code>workflow.json</code> per case, bound to the ID, version and SHA-256 of both language editions. Each <code>x-handoff</code> in the shared Schema gives the inputs, proposed owner, contributors, recipients, output fields, acceptance criterion, case links and rework routes. The instance records actual assignments, findings, evidence, reviews, gaps and next actions. The bilingual <code>ACCEPTANCE.*.md</code> reports and <code>REVIEW.*.html</code> offline pages derive from this record. Enter numbers, samples, evidence paths and statuses once.</p>
+<p>Trace one question through a review. For Stone, <strong>how does the empty tray stand open?</strong></p>
+<ol>
+<li><strong>Requirement.</strong> The project requires the empty tray to stand after release. Long walls rise first in readable videos. Operations and quality reviewers still need to decide whether the first carton can assist.</li>
+<li><strong>Causal hypothesis.</strong> Wrist loads on the short ends reach the long walls through diagonal gussets. Creases and bonds influence the residual opening. A model with four synchronously driven walls would lose the observed phase difference.</li>
+<li><strong>Measurements.</strong> Compare long-wall angles at fixed short-wall angles, moments during loading and unloading, and residual opening. Mark occlusions. Two wrist views of one trial are dependent.</li>
+<li><strong>Prototype and task.</strong> Command only wrists and grippers. Leave the tray base free. Use original clocks for descriptive comparisons, then match initial state, loading and observation model for interventions. Repeat with any new die cut or seam.</li>
+<li><strong>Verdict.</strong> At the left wrist's 20% long-band crossing, the short band retains 75% in footage, 0% with the old panels and 78.3% with gussets. Corresponding lags are 0.90, 0 and 1.76 seconds. Action windows and occlusion differ. This supports the opening order. Mechanical calibration remains open. See <a href="../../evidence/stone/image-priors.json">optical aggregates</a> and <a href="../../cases/C10/ACCEPTANCE.en.md#step-07">prototype checks</a>.</li>
+</ol>
+<h2>Fourteen deliverables across six teams</h2>
+<p>The following assignments are proposed. Owners maintain records and recipients check suitability for the next step. Consult the Schema and scene report for all contributors and rework routes.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Owner → main recipients</th>
+<th>Deliverable and review question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 Task, semantics and practice</td>
+<td>Ego → Solver, Task/RL, Calibration</td>
+<td>Record footage, clocks, occlusions, phases, operator intent, process sources and disagreements. Would another method pass?</td>
+</tr>
+<tr>
+<td>02 Critical physics</td>
+<td>Solver → Calibration, Modeling, Task/RL</td>
+<td>Map entities, states, material laws, coupled fields, contacts and constraints to forces and observable responses</td>
+</tr>
+<tr>
+<td>03 Model and budget</td>
+<td>Solver → Calibration, Modeling, Rollout</td>
+<td>Compare alternatives and omissions. Freeze scales, tolerances, time and memory budgets, splits and rejection rules</td>
+</tr>
+<tr>
+<td>04 Solver selection and extension</td>
+<td>Solver → Modeling, Task/RL, Rollout</td>
+<td>Construct a minimal counterexample and native baseline. Separate model extensions, numerical fixes and acceleration. Define fallback</td>
+</tr>
+<tr>
+<td>05 Identifiability</td>
+<td>Calibration → Solver, Modeling</td>
+<td>Specify quantities, units, plausible ranges, identifiable combinations, confounders, excitation and resolution</td>
+</tr>
+<tr>
+<td>06 Priors and UQ</td>
+<td>Calibration → Solver, Modeling, Task/RL</td>
+<td>Source nominal values, bounds and correlations. Propagate uncertainty to find changes in success, failure or safety decisions</td>
+</tr>
+<tr>
+<td>07 Physical prototype</td>
+<td>Solver → Calibration, Modeling, Task/RL</td>
+<td>Deliver a runnable fixture with essential geometry, model, exposed parameters, readouts and controls. Physical values may remain uncertain</td>
+</tr>
+<tr>
+<td>08 Experimental update</td>
+<td>Calibration → Solver, Modeling, Task/RL</td>
+<td>Document samples, instruments, fit and test partitions, intervals, independent residuals and decision sensitivity</td>
+</tr>
+<tr>
+<td>09 Assets and scene</td>
+<td>Modeling → Solver, Task/RL</td>
+<td>Trace frames, dimensions and sources for visual, collision and inertial assets. Compare responses and controls before and after substitution</td>
+</tr>
+<tr>
+<td>10 Robot and task instance</td>
+<td>Task/RL → Rollout, Calibration</td>
+<td>Implement robot, drive limits, reach, latency, reset distribution, independent scoring and termination rules</td>
+</tr>
+<tr>
+<td>11 Reference commands</td>
+<td>Task/RL → Rollout, Calibration</td>
+<td>Replay from reset with clock alignment. Identify initiating failures and secondary support. Change one factor and retain invalid trials</td>
+</tr>
+<tr>
+<td>12 RL interface</td>
+<td>Task/RL → Rollout</td>
+<td>Test observations, actions, rewards, resets, privileged data boundaries, fault isolation and asynchronous endings. Define the tier campaign</td>
+</tr>
+<tr>
+<td>13 Rollout</td>
+<td>Rollout → Task/RL, Solver, Modeling</td>
+<td>Retain all launches. Report trainability, stability, scalability and learnability by configuration, seed and task scope</td>
+</tr>
+<tr>
+<td>14 Optimization and baking</td>
+<td>Solver with Modeling and Task/RL → Rollout</td>
+<td>Profile, trace cache dependencies and invalidation, then compare paired timings. Repeat 11–13 and revisit 07–09 after physical changes</td>
+</tr>
+</tbody>
+</table>
+<h2>Decisions to settle in review</h2>
+<h3>01–03　Agree on scope before model selection</h3>
+<p>Ego brings together operators, process and quality reviewers, device documents and Lightwheel experience. For each claim record source, equipment scope, visible facts, interpretations, allowed alternatives, prohibitions, dissent and decision owner. Task/RL proposes embodiment constraints and success conditions early, then implements the concrete robot and predicates at 10. Allow “unobservable” as a finding. Assign whole sites, specimens, operators, operating conditions or trials to development, calibration and holdout. Track duplicate clips to avoid leakage between adjacent frames.</p>
+<p><strong>Ethernet cable example.</strong> Confirm the work order, port, permitted actions, cable routing and whether link recovery is in scope. Record alignment, full seating, latch engagement, release, correct port and link recovery separately. Mechanical simulation can report engagement and release. Link state needs device evidence.</p>
+<ul>
+<li><a href="https://docs.oracle.com/en/industries/communications/acme-packet/acme-packet-4900/install/cabling-acme-packet-system.html">Oracle 4900 cabling instructions</a> discuss engagement and cable tension on that device. <a href="https://docs.oracle.com/cd/E51475_01/pdf/E52874.pdf#page=34">Separate removal instructions</a> illustrate latch release. Check the actual connector, boot, clearance and site procedure.</li>
+<li><a href="https://webstore.iec.ch/en/publication/2327">IEC 60512-13-2 test 13b</a> excludes latch and locking action from its insertion and withdrawal measurement. Design separate tests for baseline drag and retention. This reference supplies no site-specific latch threshold.</li>
+<li>Consider the competing hypothesis that friction alone keeps a plug in place briefly. Within specified loading limits compare displacement, recoil and retention on matched samples with an engaged and a released latch. Hold out another cable. A final pose or a sound leaves the locking force unknown.</li>
+</ul>
+<h3>03–08　Separate model choice, numerical error and parameter uncertainty</h3>
+<p>For each response specify action, load path, readout, competing explanation, discriminating test and tolerance. A prototype may omit textures while retaining load-bearing geometry, inertia, contact, boundaries and freedoms.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Evidence</th>
+<th>Stone example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification, numerical implementation</td>
+<td>Unit reference or independent calculation, time/mesh/tolerance refinement, backend comparison, restarts at faults</td>
+<td>The regular GPU bridge exceeded a limit at 0.5 ms and passed at 0.25 ms. Retain both</td>
+</tr>
+<tr>
+<td>Validation, agreement with real objects</td>
+<td>Predefined holdouts, instrument and observation uncertainty, event and amplitude error</td>
+<td>The final span ratio of 1.025 falls below 1.119–1.276 in 12 held-out clips. Revisit perspective, dimensions and compliance</td>
+</tr>
+<tr>
+<td>UQ, applicable range</td>
+<td>Parameter bounds and sources, structural, observation and numerical error, dependence and decision changes</td>
+<td>Earlier ±1% and ±8% perturbations are hypothetical stress tests. Production frequencies remain unknown</td>
+</tr>
+<tr>
+<td>Dynamics, load transfer</td>
+<td>Contact direction, impulse, momentum balance, handoff, spurious energy</td>
+<td>Cross-check pad forces, tray loading, table reaction and post-release drift</td>
+</tr>
+</tbody>
+</table>
+<p>Use the project's VVUG terminology. Uncertainty Qualification states the limits of use. The six-section field <code>uncertainty_quantification</code> carries quantitative evidence. <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-7009">NASA-STD-7009</a> offers methodological context on intended use and evidence. No compliance is asserted.</p>
+<p><strong>Model versus solver.</strong> Restore missing geometry and load-carrying degrees of freedom first. Test the simplest adequate native representation. For missing constitutive history, thin-wall contact or coupling, compare an external model and a kernel change on a minimal counterexample. Sensitivity to integration step or contact ordering warrants numerical checks. A stable solution with speed-dependent residuals warrants a review of constitutive laws and identification. Hold input, geometry, contact and precision fixed in the appropriate comparisons.</p>
+<p><strong>Separate clocks.</strong> At 25 Hz and 0.5 ms each command covers 80 integration steps. Also report full replay RTF, end-to-end training transitions per second and peak memory on named hardware. For online control give 40 ms deadline compliance, tail latency and the slowest phase. Derive throughput from training volume and wall time. Specify whether rendering, resets, learning and compilation are timed. Leave unagreed targets empty.</p>
+<p><strong>When to measure.</strong> Distinguish independently identifiable quantities, joint combinations, unidentifiable quantities and numerical settings. Prioritize measurements that can change decisions. Add an independent excitation or sensor for confounded values. If no plausible parameters explain held-out behavior, revisit 02–04 or 09. Waive 08 only for the stated use with evidence that remaining uncertainty is immaterial and documented receiver acceptance. Reassess on changes in use.</p>
+<h3>09–14　Freeze and assess one configuration</h3>
+<ul>
+<li>Modeling records visual meshes, collision proxies, masses, inertias, frames and units separately. Retest contacts, loads and failure boundaries after substitution. Retest visual policies even after appearance-only changes.</li>
+<li>Task/RL scores the authorized goals and process constraints independently of reward. Prevent direct object edits, hidden forces, future commands and privileged scoring data in policy inputs. Allow alternative methods. Separate success, physical failure, timeout, numerical invalidity and training interruption. A causal intervention tests disappearance of one event. Report whole-task success separately.</li>
+<li>Rollout tests real observations, actions, updates, resets, final observations and isolation. Distinguish externally imposed truncation from task termination and bootstrap from the correct observation. See <a href="https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/">Gymnasium on time limits</a>. Exclude invalid transitions and retain the world and time of recovery or isolation.</li>
+<li>Solver and Modeling may cache static topology, geometry-derived constants and sparsity structures. Never cache desired contacts, future actions or successful poses, or drop difficult cases. Check invalidation after changes to engine, assets, numerics, contact or randomization. For a learned simulator document training domain, out-of-domain detection, long-horizon error, failure boundaries and fallback cost. <a href="https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html">Research on learned simulation</a> gives methodological context. Stone has no evidence qualifying this route.</li>
+<li>Before and after optimization use matched actions, starts, seeds, timing scope and frozen policy. Compare physical responses, success and failure distributions, invalid rates, throughput and latency. Retrain if needed to assess sample efficiency. A measured budget pass and receiver acceptance can justify skipping 14. Repeat 13 for the release build.</li>
+</ul>
+<h3>Engineering tiers L1–L3</h3>
+<table>
+<thead>
+<tr>
+<th>Internal target</th>
+<th style="text-align: right;">Concurrent worlds ≥</th>
+<th style="text-align: right;">Complete steps ≥</th>
+<th style="text-align: right;">Distinct completed seeds ≥</th>
+<th style="text-align: right;">Recovered share strictly below</th>
+<th>Domain randomization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>L2</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">10,000,000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻⁵</td>
+<td>Basic</td>
+</tr>
+<tr>
+<td>L3</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">100,000,000</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻⁶</td>
+<td>Full</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Shared conditions.</strong> No unexpected interruptions, no invalid transitions used for learning, stable memory after warmup and verified updates. These are project targets. Predeclare launch lists and observation windows, keeping environment, assets, solver, hardware, backend, reset distribution and training protocol fixed within each group. Record every seed and outcome. Credit complete runs only and retain all stops. Inspect the longest uninterrupted run and distribution separately. Specify any minimum duration per run explicitly.</p>
+<p>One world taking one control action counts as one transition. For 32 worlds, 16 rollout steps and 25 updates, a full run contributes 12,800 steps. Recovery share counts affected world-transitions divided by complete steps. Count repeated attempts on one transition once. A stop or missing recovery history leaves the overall rate unknown. Separate CPU recovery, GPU-only, schedule variants and baked builds. Document dominant axes and ranges for basic randomization. For full randomization cover the approved joint distribution, boundaries and held-out combinations. Justify ranges.</p>
+<p><strong>Report four dimensions.</strong> Trainability covers real updates and data integrity. Stability covers interruptions, recovery, anomalies and memory trends. Scalability compares parallelism, throughput, memory and bottlenecks on matched configurations. Learnability covers policy scope, available observations, training budget, baselines, independent test starts, failure distribution and sample count. Separate references, phase resets, scripted approaches and full tasks from reset. Engineering qualification alone establishes neither physical validity nor policy success.</p>
+<h2>Author, review and update</h2>
+<ol>
+<li>Create bilingual six-section case records using the <a href="../../CONTRIBUTING.md">contribution guide</a>. Initialize directly for an existing case. The C11 example below assumes no prior workflow record. Initialization refuses to overwrite a file.</li>
+<li>In <code>workflow.json</code> specify intended use, tier, actual owners and candidate. Inspect <code>properties.steps.properties.&lt;step&gt;</code> for handoff rules and output fields. Pair prose in <code>zh</code> and <code>en</code>. Supply relative paths, kinds and full hashes for evidence. Keep references, observations, simulation and expert records distinct.</li>
+<li>After freezing cases and evidence, render and check. When updating a case revisit affected conclusions and reviews before changing both case hashes. Limit older results to their original builds. Refreshing a hash cannot substitute for regression.</li>
+</ol>
+<pre><code class="language-sh">python tools/workflow.py init C11 --as-of 2026-12-20
+python tools/workflow.py render C11
+python tools/workflow.py check
+python tools/check.py
+python -m unittest discover -s tests
+</code></pre>
+<p>Maintain shared rules in <a href="../../tools/workflow_model.py">workflow_model.py</a>. After <code>python tools/workflow.py schema</code>, revalidate all records. The <a href="../../tools/workflow.py">checker</a> checks structure, links, evidence integrity, waivers and tier arithmetic. A clean check establishes consistency. Technical judgment remains with reviewers.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pending</code></td>
+<td>Unassessed. Outputs can be null at initialization</td>
+</tr>
+<tr>
+<td><code>met</code></td>
+<td>Evidence covers the stated step and scope. Scene release and formal acceptance are separate decisions</td>
+</tr>
+<tr>
+<td><code>partial</code></td>
+<td>Partial evidence with a gap and a next action</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>Essential evidence absent. Identify the information required and why</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>A measured result triggered rejection. Preserve original failure and retest action</td>
+</tr>
+<tr>
+<td><code>waived</code></td>
+<td>Steps 08 and 14 only. Give intended use, grounds, evidence and documented receiver acceptance</td>
+</tr>
+</tbody>
+</table>
+<h3>How the six teams link their records</h3>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Rule</th>
+<th>Stone example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01.outputs.criteria</code> → <code>02.outputs.responses</code></td>
+<td>Link observations, project rules, open decisions and documented expert conclusions by ID</td>
+<td><code>order</code>, <code>self_hold</code> and <code>assist</code> all inform <code>erect</code></td>
+</tr>
+<tr>
+<td><code>02.responses</code> → case fields → <code>06.outputs.priors</code></td>
+<td>Reuse case IDs for entities, stages, calibration groups and signals. Groups can contain multiple parameters</td>
+<td><code>insert</code> uses <code>fit</code> and <code>bow</code>, among others. <code>fit</code> includes <code>width</code>, <code>mass</code>, <code>face_k</code> and <code>lower_k</code></td>
+</tr>
+<tr>
+<td><code>06.priors</code> → <code>08.outputs.estimates</code></td>
+<td>Use <code>prior_id</code> to inherit units. Record fit and holdout group IDs, estimates, interval basis, error, error unit and predefined limit</td>
+<td><code>crease_k</code> has a nominal value only. The posterior array stays empty</td>
+</tr>
+<tr>
+<td><code>11.outputs.drives</code> → <code>02.responses</code></td>
+<td>Link each reference to tested responses, triggers, interventions and results. Record causes and numerical validity</td>
+<td><code>bridge</code> links to <code>carry</code> and <code>loss</code>, with vertical pickup as control</td>
+</tr>
+<tr>
+<td><code>13.outputs.campaigns</code> and <code>evaluations</code></td>
+<td>Record training launches separately from independent policy and baseline results, including invalid trials. Select the assessed configuration with <code>candidate</code></td>
+<td><code>gpu-grouped</code> is a GPU training path. <code>opening</code> is a CPU subtask with a separate scope</td>
+</tr>
+<tr>
+<td><code>dimensions</code>, <code>priorities</code> and <code>reviews</code></td>
+<td>Record the six conclusions, responsible steps and closure tests, and documented reviewer decisions separately</td>
+<td>Missing calibration and failed training have distinct owners and closure tests</td>
+</tr>
+</tbody>
+</table>
+<p>Numbers denote keys under <code>steps</code>. Omitted intermediate levels are <code>outputs</code>. Stone uses scene configuration keys as IDs for 18 model assumptions and a dwell-time rule. Store nominal values and units in <code>value</code> and <code>unit</code>. Leave both <code>lower</code> and <code>upper</code> null without support for an interval. One additional event is inferred from contact history. Read the <a href="../../evidence/stone/workflow/README.md">scope of the evidence</a> before carrying results between builds.</p>
+<p><strong>Expert review record.</strong> Include scene and version, step and disputed claim, source time or protocol, hypothesis, alternative explanation, evidence for and against, scope, verdict, next owner and reopening conditions. In <code>reviews</code> record team, reviewer, date, <code>accept / revise / reject</code> and the ID of the archived <code>expert_review</code>. Ego identifies operating experts and their roles. A method reference or approval of a template cannot sign a scene review.</p>
+<p><strong>Per-scene report.</strong> Start with intended use, scope, six dimensions, priorities and closure tests. Follow with the 14 handoffs, per-configuration grades and unknowns, response and parameter mappings, individual assessments and evidence index. Identify uses supported for research, pending evidence or rejected. See the <a href="../../cases/C10/ACCEPTANCE.en.md">Stone example</a>.</p></section>
+</main>
+<footer>
+Engineering findings are separate from formal signoff. Check the stated scope for each configuration.
+</footer>
+<script>
+const find=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const owner=find('owner'), rows=all('.step-title'), tabs=all('.tabs a');
+const start=rows.find(el=>el.dataset.status==='missing') || rows.find(el=>el.dataset.status==='failed') || rows[0];
+let active=start.hash.slice(1);
+const langLink=find('language'), other=langLink.getAttribute('href');
+function filterRows(){
+  for(const row of rows) row.hidden=owner.value!=='all' && row.dataset.owner!==owner.value;
+  for(const group of all('.group')) group.hidden=!group.querySelector('.step-title:not([hidden])');
+  for(const badge of all('[data-count]')){
+    const n=rows.filter(r=>!r.hidden && r.dataset.status===badge.dataset.count).length;
+    badge.hidden=!n;
+    badge.querySelector('span').textContent=n;
+  }
+}
+function show(scroll){
+  let id=location.hash.slice(1);
+  const selected=rows.find(el=>el.hash.slice(1)===id);
+  if(selected){
+    active=id;
+    if(selected.hidden) owner.value='all';
+    id='handoffs';
+  }
+  if(!tabs.some(t=>t.hash.slice(1)===id)) id='handoffs';
+  filterRows();
+  for(const t of tabs){
+    const key=t.hash.slice(1);
+    find(key).hidden=key!==id;
+    if(key===id) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+  }
+  for(const el of rows){
+    const key=el.hash.slice(1);
+    find(key).hidden=key!==active;
+    if(key===active) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+  }
+  langLink.href=other+'#'+(id==='handoffs'?active:id);
+  if(scroll){
+    if(selected && window.matchMedia('(max-width:860px)').matches) document.querySelector('.detail').scrollIntoView({block:'start'});
+    else if(!selected) window.scrollTo(0,0);
+    else if(selected.getBoundingClientRect().top<0 || selected.getBoundingClientRect().bottom>window.innerHeight) selected.scrollIntoView({block:'nearest'});
+  }
+}
+owner.addEventListener('change',()=>{
+  filterRows();
+  const row=rows.find(el=>!el.hidden && el.hash.slice(1)===active)||rows.find(el=>!el.hidden);
+  if(row){history.replaceState(null,'',row.hash);show(false);}
+});
+for(const tbl of all('.doc table')){
+  const wrap=document.createElement('div');
+  wrap.className='scroll';tbl.before(wrap);wrap.append(tbl);
+}
+for(const anchor of all('a[href^="#"]')){
+  anchor.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    if(anchor.hash!==location.hash) history.pushState(null,'',anchor.hash);
+    show(true);
+  });
+}
+window.addEventListener('hashchange',()=>show(true));
+show(false);
+</script>
+</body>
+</html>

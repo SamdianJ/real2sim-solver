@@ -1,0 +1,5 @@
+# Only needed to build the case catalog and validate reports. Python 3.11+
+beautifulsoup4==4.15.0
+Jinja2==3.1.6
+jsonschema==4.26.0
+Markdown==3.11.4

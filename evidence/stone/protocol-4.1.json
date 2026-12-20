@@ -1,0 +1,3539 @@
+{
+  "id": "stone-41",
+  "case": "C10",
+  "source_id": "STONE-01",
+  "version": "1.1.0",
+  "scope": "Five reference drives, integrated independently on CPU and CUDA. Ten qualified mechanism replays. Other diagnostic, intervention, timing and policy runs are separate. Neither independent physical samples nor trained full-task policies.",
+  "source_protocol": "evidence/stone/protocol.json",
+  "source_sha256": "09be29b9a9192f77ee1177c06621c81392ef967e5941ca0cd8e026af42cca94c",
+  "working_directory": "runners/stone",
+  "environment": {
+    "gym_id": "StonePackingGusset-v0",
+    "mujoco": "4.1.0",
+    "gymnasium": "1.4.0",
+    "platform": "Linux x86_64 / CPython 3.12.3",
+    "dependencies": "runners/stone/requirements.txt",
+    "solver": "Newton",
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": 20,
+    "solver_iterations": 40,
+    "gpu_dependencies": "runners/stone/requirements-gpu.txt",
+    "cuda_gym_id": "StonePackingGussetGPU-v0",
+    "cuda_training": "stone.gpu.tensor.TensorEnv",
+    "versions": {
+      "mujoco": "4.1.0",
+      "runtime": "4.1.0",
+      "mjwarp": "4.1.0",
+      "newton": "1.9.0",
+      "warp": "1.20.1"
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "595.99.02"
+  },
+  "clock": {
+    "settling_s": 0.48,
+    "zero": "after settling",
+    "control_hz": 25,
+    "step_s": 0.0005,
+    "substeps": 80,
+    "horizon_s": 200,
+    "timebase": "Integrated integer steps. GPU time is retained separately. The legacy movies use 3.17.0 clocks.",
+    "comparison": {
+      "source": "evidence/stone/cpu-cuda.mp4",
+      "sha256": "c903ea7737dea251ae76aa18f309597094dfd6c0b8795d5e916e9e743119deb3",
+      "fps": 25,
+      "duration_s": 36.28,
+      "frames": 907,
+      "width": 1920,
+      "height": 1080,
+      "frame_map": "evidence/stone/cpu-cuda.csv",
+      "frame_map_sha256": "13c612f726bc10df3feb95861f2bb77a3531078a0f38ab0c25bcb0d74c246138",
+      "tracks": [
+        "mujoco-41",
+        "newton-sat-bidir"
+      ],
+      "validation_group": "validated6",
+      "generator": "runners/stone/stone/gpu/movie.py",
+      "keyframes": [
+        {
+          "label_zh": "抽出顶托",
+          "label_en": "Draw",
+          "mode": "paced",
+          "start_frame": 0,
+          "end_frame_inclusive": 70,
+          "playback": 2,
+          "first_step": 80,
+          "last_step": 220
+        },
+        {
+          "label_zh": "夹边搬运",
+          "label_en": "Transfer",
+          "mode": "paced",
+          "start_frame": 71,
+          "end_frame_inclusive": 148,
+          "playback": 2,
+          "first_step": 221,
+          "last_step": 375
+        },
+        {
+          "label_zh": "双腕撑开折托",
+          "label_en": "Gusset opening",
+          "mode": "paced",
+          "start_frame": 149,
+          "end_frame_inclusive": 271,
+          "playback": 1,
+          "first_step": 461,
+          "last_step": 583
+        },
+        {
+          "label_zh": "首盒落底交接",
+          "label_en": "First handoff",
+          "mode": "paced",
+          "start_frame": 272,
+          "end_frame_inclusive": 360,
+          "playback": 2,
+          "first_step": 1136,
+          "last_step": 1312
+        },
+        {
+          "label_zh": "第六盒斜插",
+          "label_en": "Last insertion",
+          "mode": "paced",
+          "start_frame": 361,
+          "end_frame_inclusive": 470,
+          "playback": 1,
+          "first_step": 3490,
+          "last_step": 3599
+        },
+        {
+          "label_zh": "整理与撤手",
+          "label_en": "Withdrawal",
+          "mode": "paced",
+          "start_frame": 471,
+          "end_frame_inclusive": 562,
+          "playback": 3,
+          "first_step": 3706,
+          "last_step": 3977
+        },
+        {
+          "label_zh": "失败一　越沿倾覆",
+          "label_en": "Tip",
+          "mode": "tip",
+          "start_frame": 563,
+          "end_frame_inclusive": 685,
+          "playback": 1,
+          "first_step": 1189,
+          "last_step": 1311
+        },
+        {
+          "label_zh": "失败二　横搭盘沿",
+          "label_en": "Bridge",
+          "mode": "bridge",
+          "start_frame": 686,
+          "end_frame_inclusive": 810,
+          "playback": 1,
+          "first_step": 2408,
+          "last_step": 2532
+        },
+        {
+          "label_zh": "失败三　高位滑脱",
+          "label_en": "Drop",
+          "mode": "drop",
+          "start_frame": 811,
+          "end_frame_inclusive": 906,
+          "playback": 0.5,
+          "first_step": 3458,
+          "last_step": 3505
+        }
+      ],
+      "timing": "Both panes use the exact recorded state at the control step in the CSV. The video starts at frame 0. Use frame / 25 for movie time, control_step / 25 for simulation time. Cuts and rate changes are explicit. No real video or interpolation.",
+      "error": "Maximum center difference between CPU and CUDA over the bottom panel and ten cartons at that step in mm."
+    }
+  },
+  "units": "SI, radians. Named fields with explicit degree, mm, ms or mN suffixes override SI.",
+  "axes": "World z up from the table, x right, y away from operator. Folds measure 0 degrees inward and 90 degrees upright.",
+  "inputs": {
+    "config": "runners/stone/stone/scenes/gusset/config.json",
+    "scene": "runners/stone/stone/scenes/gusset/full.xml",
+    "xml_sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+    "fingerprint": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+    "initial_qpos_sha256": "4197628d7afc9222e77e6c3268967bb4ae8247e0cb29ac38d1b6b5d02cffbb96",
+    "controls": "float32 in [-1,1], left then right, each [dx,dy,dz,dyaw,dpitch,dgap,droll]. Hash of contiguous action bytes. Only the wrists and grippers are actuated.",
+    "trajectory": "Replay stone.v41.read_episode actions. The drop command sequence adds one zero increment at unchanged targets. No recorded object state is read during integration.",
+    "initial_state_sha256": "6b074e2fc7530ea53bcbab44f53ee45babc6fa223f7033d1fe8c304eb9e20490"
+  },
+  "references": [
+    {
+      "id": "mujoco-41-paced",
+      "engine": "mujoco-41",
+      "mode": "paced",
+      "steps": 3977,
+      "held_steps": 0,
+      "duration_s": 159.08,
+      "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+      "packed": 6,
+      "outcome": "success",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [],
+      "manifest": "runners/stone/stone/reports/gusset41/paced/manifest.json",
+      "gym": "runners/stone/stone/reports/gusset41/paced/gym.json",
+      "balance": "runners/stone/stone/reports/gusset41/paced/balance.json",
+      "trajectory_sha256": "d05c582283b7bf24be0e19ae37026fc806963cfca1a6481a9e671a654be3e532"
+    },
+    {
+      "id": "mujoco-41-success",
+      "engine": "mujoco-41",
+      "mode": "success",
+      "steps": 3977,
+      "held_steps": 0,
+      "duration_s": 159.08,
+      "commands_sha256": "73dcea4749bc260893c8adee8ae713917a585f24cd39ae0350ab0467d717a064",
+      "packed": 6,
+      "outcome": "success",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [],
+      "manifest": "runners/stone/stone/reports/gusset41/success/manifest.json",
+      "gym": "runners/stone/stone/reports/gusset41/success/gym.json",
+      "balance": "runners/stone/stone/reports/gusset41/success/balance.json",
+      "trajectory_sha256": "374060317dd60888adf8fe5c838a43185aa27e7560edc6f2ebbfdbccbdfa962e"
+    },
+    {
+      "id": "mujoco-41-tip",
+      "engine": "mujoco-41",
+      "mode": "tip",
+      "steps": 1311,
+      "held_steps": 0,
+      "duration_s": 52.44,
+      "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858",
+      "packed": 0,
+      "outcome": "running",
+      "demonstration_cut": true,
+      "terminated": false,
+      "truncated": false,
+      "events": [
+        {
+          "event": "tip_over_rim",
+          "box": 0,
+          "time_s": 50.32
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/tip/manifest.json",
+      "gym": "runners/stone/stone/reports/gusset41/tip/gym.json",
+      "balance": "runners/stone/stone/reports/gusset41/tip/balance.json",
+      "trajectory_sha256": "83d694ba810a0e745e68959ecdce33c4a8c3d9665a9c4084276fe8ba4b18ddda"
+    },
+    {
+      "id": "mujoco-41-bridge",
+      "engine": "mujoco-41",
+      "mode": "bridge",
+      "steps": 2532,
+      "held_steps": 0,
+      "duration_s": 101.28,
+      "commands_sha256": "cd5bac889e2c6c1daf2b89998f559e5fbb70d8fb5ebf3eb2a1b7a85c65df6944",
+      "packed": 3,
+      "outcome": "running",
+      "demonstration_cut": true,
+      "terminated": false,
+      "truncated": false,
+      "events": [
+        {
+          "event": "bridge_from_stock",
+          "box": 6,
+          "time_s": 98.92
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/bridge/manifest.json",
+      "gym": "runners/stone/stone/reports/gusset41/bridge/gym.json",
+      "balance": "runners/stone/stone/reports/gusset41/bridge/balance.json",
+      "trajectory_sha256": "861550c473bb22c58fb7200b400cef131779e948ee088c0b24bf4f567d6e5e76"
+    },
+    {
+      "id": "mujoco-41-drop",
+      "engine": "mujoco-41",
+      "mode": "drop",
+      "steps": 3505,
+      "held_steps": 1,
+      "duration_s": 140.20000000000002,
+      "commands_sha256": "1fbcbcc01ac1b9e1c8ffdb34f25d3d884cbe44f3cfa1b7b3b1f77014cf906f5c",
+      "packed": 3,
+      "outcome": "off_table",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [
+        {
+          "event": "lost_over_edge",
+          "box": 7,
+          "time_s": 139.84
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/drop/manifest.json",
+      "gym": "runners/stone/stone/reports/gusset41/drop/gym.json",
+      "balance": "runners/stone/stone/reports/gusset41/drop/balance.json",
+      "trajectory_sha256": "a9fc1206bd83eb42bddc8fc282422815f8359dea360d1c2d4227713020fbd566"
+    },
+    {
+      "id": "newton-sat-bidir-paced",
+      "engine": "newton-sat-bidir",
+      "mode": "paced",
+      "steps": 3977,
+      "held_steps": 0,
+      "duration_s": 159.08,
+      "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+      "packed": 6,
+      "outcome": "success",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [],
+      "manifest": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "key": [
+        "validation",
+        "validated6",
+        "paced"
+      ],
+      "trace_sha256": "2473aee064a0c0e8ba1a96a99202ff87531306f8640b969b6f5fd0e20749c5b6",
+      "momentum_sha256": "c09f06c1c228959faa696dbdd19932b377a0752c8717b3a08b24aeb1f319052c"
+    },
+    {
+      "id": "newton-sat-bidir-success",
+      "engine": "newton-sat-bidir",
+      "mode": "success",
+      "steps": 3977,
+      "held_steps": 0,
+      "duration_s": 159.08,
+      "commands_sha256": "73dcea4749bc260893c8adee8ae713917a585f24cd39ae0350ab0467d717a064",
+      "packed": 6,
+      "outcome": "success",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [],
+      "manifest": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "key": [
+        "validation",
+        "validated6",
+        "success"
+      ],
+      "trace_sha256": "ba75a896857e002052ac7af4c608df9235b4cb13a36687b60d2e439dd86617bd",
+      "momentum_sha256": "da75177c737b05a0cb12ae6116cb0033f442e55396ea70c830ae6bddef564d1e"
+    },
+    {
+      "id": "newton-sat-bidir-tip",
+      "engine": "newton-sat-bidir",
+      "mode": "tip",
+      "steps": 1311,
+      "held_steps": 0,
+      "duration_s": 52.44,
+      "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858",
+      "packed": 0,
+      "outcome": "running",
+      "demonstration_cut": true,
+      "terminated": false,
+      "truncated": false,
+      "events": [
+        {
+          "event": "tip_over_rim",
+          "box": 0,
+          "time_s": 50.32
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "key": [
+        "validation",
+        "validated6",
+        "tip"
+      ],
+      "trace_sha256": "872ceccc6fe57a16ec3c2a9c4fbdb84d27ddd48a3dcb8caa9bbe579e31aa5dae",
+      "momentum_sha256": "bab39b47f70e56c93800a5cf1ffda63e6901d2d7ec8348e0e8a3c35bf62fe438"
+    },
+    {
+      "id": "newton-sat-bidir-bridge",
+      "engine": "newton-sat-bidir",
+      "mode": "bridge",
+      "steps": 2532,
+      "held_steps": 0,
+      "duration_s": 101.28,
+      "commands_sha256": "cd5bac889e2c6c1daf2b89998f559e5fbb70d8fb5ebf3eb2a1b7a85c65df6944",
+      "packed": 3,
+      "outcome": "running",
+      "demonstration_cut": true,
+      "terminated": false,
+      "truncated": false,
+      "events": [
+        {
+          "event": "bridge_from_stock",
+          "box": 6,
+          "time_s": 98.92
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "key": [
+        "validation",
+        "validated6",
+        "bridge"
+      ],
+      "trace_sha256": "409467b7030b1cda09ef1869bd15d606e60feac99ef3d6e9fc42571f382b5e90",
+      "momentum_sha256": "4a933e940e994f4fcfb5c6baf3e04268836d3b9af8294f3f971e0f7476a84ac8"
+    },
+    {
+      "id": "newton-sat-bidir-drop",
+      "engine": "newton-sat-bidir",
+      "mode": "drop",
+      "steps": 3505,
+      "held_steps": 1,
+      "duration_s": 140.20000000000002,
+      "commands_sha256": "1fbcbcc01ac1b9e1c8ffdb34f25d3d884cbe44f3cfa1b7b3b1f77014cf906f5c",
+      "packed": 3,
+      "outcome": "off_table",
+      "demonstration_cut": false,
+      "terminated": true,
+      "truncated": false,
+      "events": [
+        {
+          "event": "lost_over_edge",
+          "box": 7,
+          "time_s": 139.84
+        }
+      ],
+      "manifest": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+      "key": [
+        "validation",
+        "validated6",
+        "drop"
+      ],
+      "trace_sha256": "e84648a941bb8676278481cb35204318673f78a83c27f51a08f45eeafcf00e4f",
+      "momentum_sha256": "2965928b780ee3f407643270623d8775ffceedc9ea8fb4834af8959060292d1e"
+    }
+  ],
+  "gates": {
+    "source": [
+      "runners/stone/stone/invariants.py",
+      "runners/stone/stone/audit.py",
+      "runners/stone/stone/env.py",
+      "runners/stone/stone/rollout.py",
+      "runners/stone/stone/gpu/window.py",
+      "runners/stone/stone/gpu/score.py",
+      "runners/stone/stone/gpu/verify_tensor.py",
+      "runners/stone/stone/gpu/momentum.py",
+      "runners/stone/stone/gpu/mesh_depth.py",
+      "runners/stone/stone/gpu/verify_depth.py",
+      "runners/stone/stone/gpu/verify_sweep.py",
+      "runners/stone/stone/gpu/verify_faults.py",
+      "runners/stone/stone/gpu/mesh_probe.py",
+      "runners/stone/stone/gpu/cadence.py",
+      "runners/stone/stone/gpu/train_speed.py",
+      "runners/stone/stone/gpu/verify_rejected.py",
+      "runners/stone/stone/gpu/rejected.py",
+      "runners/stone/stone/gpu/qualify.py",
+      "runners/stone/stone/gpu/group_checks.py",
+      "runners/stone/stone/gpu/grip_checks.py",
+      "runners/stone/stone/gpu/verify_exploration.py",
+      "runners/stone/stone/gpu/verify_learning.py",
+      "runners/stone/stone/gpu/record.py",
+      "runners/stone/stone/gpu/incidents.py",
+      "runners/stone/stone/gpu/systems.py",
+      "runners/stone/stone/gpu/verify_systems.py",
+      "runners/stone/stone/gpu/rebuild.py",
+      "runners/stone/stone/gpu/support_probe.py",
+      "runners/stone/stone/gpu/support_checks.py",
+      "runners/stone/stone/gpu/batch_data.py",
+      "runners/stone/stone/gpu/batch_speed.py",
+      "runners/stone/stone/gpu/verify_deck.py"
+    ],
+    "priority": "Reject nonfinite states, solver warnings, external forces or integrity failures before scoring mechanisms. Use the complete implementation for additional contact and reach gates.",
+    "integrity_max_mm": {
+      "contact_depth": 1.6,
+      "corner_seam": 3,
+      "facet_join": 2.5,
+      "upper_compression": 17,
+      "lower_compression": 11.5
+    },
+    "setup": "Draw the free upper tray under load, carry, open with opposing forces for at least 40 ms, stand open unloaded for at least 160 ms.",
+    "handoff": "Each carton needs bilateral pad carry, lift and at least 8 ms of overlap with deck support of at least 30% of weight.",
+    "success": "At least six handed-off cartons within the compliant footprint. Support above 45% of weight, tilt below 4 deg, base gap below 1.5 mm. Require alignment, compactness, low velocities, upright stock, flat supported tray with walls within 8 deg of upright and both hands clear for 20 consecutive samples.",
+    "contact_flags": "Left hand, right hand, tray rim, table and deck contacts sampled at the end of each 40 ms interval. Classify without the scenario name. Inspect force and moment records separately.",
+    "tip_over_rim": "Lift witnessed, rim contact above 45 deg and peak tilt above 62 deg. The example ends with secondary support by the left hand.",
+    "bridge_from_stock": "No lift, peak tilt above 62 deg and simultaneous rim/table contact above 60 deg. Confirm sustained dual support after hands leave.",
+    "lost_over_edge": "Lift and rise above 60 mm, then carton center z below -50 mm. Report first loss of right contact after rise and stop at off_table. No landing inference.",
+    "cuts": [
+      "tip",
+      "bridge"
+    ]
+  },
+  "controls": {
+    "tip": "without_xy",
+    "bridge": "vertical_pick",
+    "drop": "pitch_0pct",
+    "success": "no_straightening"
+  },
+  "policy": {
+    "environment": "StonePaperOpening-v0",
+    "scope": "Two decisions after scripted approach to a folded tray",
+    "algorithm": "finite-horizon fitted Q iteration",
+    "train_seed_range_inclusive": [
+      1200,
+      1263
+    ],
+    "evaluation_seed_range_inclusive": [
+      7200,
+      7263
+    ],
+    "training_pairs_per_seed": 16,
+    "baselines": [
+      "blind",
+      "random"
+    ],
+    "include_invalid_in_denominator": true,
+    "metrics": "runners/stone/stone/reports/gusset41/opening/metrics.json",
+    "evaluation": "Frozen policy from 3.17.0 on the original 64 held-out seeds, CPU 4.1.0.",
+    "cuda_diagnostics": {
+      "scope": "On-policy linear actor-critic smoke tests with 54-dimensional observations. No full-task policy evaluation.",
+      "rejected": [
+        {
+          "group": "learn1",
+          "schema": "C10/RejectedLog-1",
+          "preset": "convex64",
+          "seed": 204,
+          "failure": {
+            "update": 2,
+            "step": null,
+            "world": null,
+            "flags": null,
+            "count": null
+          },
+          "records": []
+        },
+        {
+          "group": "learn5",
+          "schema": "C10/RejectedLog-1",
+          "preset": "grouped",
+          "seed": 204,
+          "failure": {
+            "update": 19,
+            "step": 292,
+            "world": 6,
+            "flags": 8396800,
+            "count": 2
+          },
+          "records": []
+        },
+        {
+          "group": "learn7",
+          "schema": "C10/RejectedRollout-1",
+          "preset": "grouped",
+          "seed": 204,
+          "failure": {
+            "update": 7,
+            "step": 103,
+            "world": 6,
+            "flags": 8396800,
+            "count": 1
+          },
+          "records": [
+            {
+              "step": 103,
+              "world": 6,
+              "flags": 8396800,
+              "file": "fault-103-6.npz",
+              "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee"
+            }
+          ]
+        },
+        {
+          "group": "learn10",
+          "schema": "C10/RejectedRollout-1",
+          "preset": "sat_grouped",
+          "seed": 204,
+          "failure": {
+            "update": 25,
+            "step": 388,
+            "world": 14,
+            "flags": 4194304,
+            "count": 1
+          },
+          "records": [
+            {
+              "step": 388,
+              "world": 14,
+              "flags": 4194304,
+              "file": "fault-388-14.npz",
+              "sha256": "8f46eb8c7974e3a654ad9676175bf6a8ae26802ec62d2a403daf2f4f9ea82b97"
+            }
+          ]
+        },
+        {
+          "group": "learn14",
+          "schema": "C10/RejectedRollout-1",
+          "preset": "sat_axis_grouped",
+          "seed": 206,
+          "failure": {
+            "update": 22,
+            "step": 349,
+            "world": 11,
+            "flags": 8396800,
+            "count": 2
+          },
+          "records": [
+            {
+              "step": 349,
+              "world": 11,
+              "flags": 8396800,
+              "file": "fault-349-11.npz",
+              "sha256": "e38bd436612710d9d1fe17b782350ec863a463ce35049ec651c0bc63b1f32272"
+            },
+            {
+              "step": 351,
+              "world": 31,
+              "flags": 8396800,
+              "file": "fault-351-31.npz",
+              "sha256": "2b547d9af216f39e4525f8a966211f18f6832d7189a3813473268e7c57924ca8"
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "group": "learn3",
+          "preset": "cohort64",
+          "seed": 204,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 5,
+          "truncations": 0,
+          "actor_sha256": "9c0112f3ff5eb8a2a61fb77e63e1431b863af84988dbd233bccc2c05b2242597"
+        },
+        {
+          "group": "learn4",
+          "preset": "cohort64",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 8,
+          "truncations": 0,
+          "actor_sha256": "75cd0083d390bf00566e19aae829d32a41c0f5f579d875808b9275b7e73330f7"
+        },
+        {
+          "group": "learn6",
+          "preset": "grouped",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 7,
+          "truncations": 0,
+          "actor_sha256": "7daa0b278c43aab9fb70dd1cd22aebc1999bb11f4163625badc3bbf0f19bfcf5"
+        },
+        {
+          "group": "learn8",
+          "preset": "precise_grouped",
+          "seed": 204,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 6,
+          "truncations": 0,
+          "actor_sha256": "e86a35a351b986a85865e6abd498107b10bcc045c85ed80b8bd4e8eef1145faa"
+        },
+        {
+          "group": "learn9",
+          "preset": "precise_grouped",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 7,
+          "truncations": 0,
+          "actor_sha256": "85aed5b3ba6ef26ce402d83d3dcce26306725639787488fe8cabf8d23b80f70d"
+        },
+        {
+          "group": "learn11",
+          "preset": "sat_grouped",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 7,
+          "truncations": 0,
+          "actor_sha256": "40ee607c90f406362359205c9e59644bad3ed0cc47aeb23f5afa32ae44d3a1d3"
+        },
+        {
+          "group": "learn12",
+          "preset": "sat_axis_grouped",
+          "seed": 204,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 6,
+          "truncations": 0,
+          "actor_sha256": "81bfc2938b1f1e223194b51ad306c3e5d81eec61830af46e3e5ada1a494e5f00"
+        },
+        {
+          "group": "learn13",
+          "preset": "sat_axis_grouped",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 7,
+          "truncations": 0,
+          "actor_sha256": "36c6f0c45c8ff03384998e3945f28577780bc4a485e4be0fcb72b1bc04dd8c18"
+        },
+        {
+          "group": "learn15",
+          "preset": "sat_bidir_grouped",
+          "seed": 204,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 5,
+          "truncations": 0,
+          "actor_sha256": "4dd3eee25fcc8c0aa4de8cd28d8361191832b47653a6fd808f02520b8b2ad0ea"
+        },
+        {
+          "group": "learn16",
+          "preset": "sat_bidir_grouped",
+          "seed": 205,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 6,
+          "truncations": 0,
+          "actor_sha256": "b979e6a6ae4bc986ca2a3867aed6b88b0a90e006eee1a1ad74e107625a6659f3"
+        },
+        {
+          "group": "learn17",
+          "preset": "sat_bidir_grouped",
+          "seed": 206,
+          "worlds": 32,
+          "horizon": 16,
+          "updates": 25,
+          "transitions": 12800,
+          "terminations": 15,
+          "truncations": 0,
+          "actor_sha256": "b152635b4c3a0dbbc1c327c2e3bf35b54689b8f2870bc8c28820bef07848e5bf"
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "optimizer_revision": "125d9f6ea7836dba9513bca2142c70842bf14488",
+    "optimizer": "https://github.com/SamdianJ/hybrid-solver/tree/125d9f6ea7836dba9513bca2142c70842bf14488/skills/rigid-scene-optimize",
+    "native_preset": "symbolic",
+    "native_group": "search8",
+    "baseline": "baseline",
+    "objective": {
+      "target_rtf": 0.8,
+      "metric": "mean",
+      "preserve_timestep": true,
+      "allow_contact_reduction": false,
+      "max_position_rms_mm": null,
+      "max_carry_rms_mm": null,
+      "min_on_time_pct": null,
+      "control_hz": 25
+    },
+    "training_preset": "sat_bidir",
+    "all_trials": "runners/stone/stone/reports/gusset41/gpu/summary.json",
+    "samples": "runners/stone/stone/reports/gusset41/gpu/samples.npz",
+    "samples_sha256": "bff5725dfa4ecb38e6aa43ac47144b86786a4126fa05e0ca717fe98064f3233f",
+    "summary_sha256": "d7b59c8296e2b312a1c6a48f74cfb1cb4f0f3d34c9f44199ad777e015c93b669",
+    "contact_scope": "Native paired search keeps the original GJK/EPA. All training presets refresh every collision. The sat_bidir path also handles degenerate frames, retries independently rejected box–mesh witnesses along both signs of the separating axis, and checks deep mesh witnesses with all eligible face and edge axes. Unresolved discrepancies invalidate the transition.",
+    "timing_scope": "Only the native single-world runs in pairs are eligible for the optimizer. Include host reward and trajectory logging. Exclude compilation, warm-up, diagnostic probes, short windows and policy inference.",
+    "cuda_pair_group": "train7",
+    "single_tensor_group": "train8",
+    "validation_group": "validated6",
+    "batched_preset": "sat_bidir_grouped",
+    "batched_runs": 28,
+    "batched_group": "batch5",
+    "batched_scope": "Interleave paced and success from the folded reset. Count every transition and outcome. Only compare matched schedules in the same group, both orders, exclusive, all worlds successful with complete telemetry and zero singular normals.",
+    "batched_pairs": [
+      {
+        "group": "batch1",
+        "baseline": "resolved",
+        "candidate": "batch64",
+        "changed_settings": [],
+        "keys": [
+          "batch1_1_batch",
+          "batch1_2_batch",
+          "batch1_3_batch",
+          "batch1_4_batch"
+        ],
+        "baseline_per_s": 266.5680752052618,
+        "candidate_per_s": 337.77430058608485,
+        "rejected_by": [
+          "input",
+          "invalid",
+          "task",
+          "missing_contacts",
+          "settings"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch2",
+        "baseline": "baseline",
+        "candidate": "hulls",
+        "changed_settings": [
+          "assembly",
+          "baked",
+          "ccd_threads",
+          "complete_frames",
+          "components",
+          "condition_frames",
+          "core",
+          "direct",
+          "discard_visuals",
+          "final_direction",
+          "hull_frames",
+          "inplace",
+          "line_threads",
+          "nconmax",
+          "njmax",
+          "overlap_constraints",
+          "panels",
+          "parallel",
+          "prepare_mass",
+          "resident",
+          "retry_epa",
+          "schur",
+          "sensor_boundary",
+          "separate_mesh",
+          "split_ccd",
+          "symbolic",
+          "tiled",
+          "warm_only"
+        ],
+        "keys": [
+          "batch2_1_batch",
+          "batch2_2_batch",
+          "batch2_5_batch",
+          "batch2_6_batch"
+        ],
+        "baseline_per_s": 264.4928626008049,
+        "candidate_per_s": 232.4959607128093,
+        "rejected_by": [
+          "task",
+          "zero_normal",
+          "settings"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch2",
+        "baseline": "baseline",
+        "candidate": "hulls64",
+        "changed_settings": [
+          "assembly",
+          "baked",
+          "complete_frames",
+          "components",
+          "condition_frames",
+          "core",
+          "direct",
+          "discard_visuals",
+          "final_direction",
+          "hull_frames",
+          "inplace",
+          "line_threads",
+          "nconmax",
+          "njmax",
+          "overlap_constraints",
+          "panels",
+          "parallel",
+          "prepare_mass",
+          "resident",
+          "retry_epa",
+          "schur",
+          "sensor_boundary",
+          "separate_mesh",
+          "split_ccd",
+          "symbolic",
+          "tiled",
+          "warm_only"
+        ],
+        "keys": [
+          "batch2_1_batch",
+          "batch2_3_batch",
+          "batch2_4_batch",
+          "batch2_6_batch"
+        ],
+        "baseline_per_s": 264.4928626008049,
+        "candidate_per_s": 266.4062170782105,
+        "rejected_by": [
+          "task",
+          "zero_normal",
+          "settings"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch2",
+        "baseline": "hulls",
+        "candidate": "hulls64",
+        "changed_settings": [
+          "ccd_threads"
+        ],
+        "keys": [
+          "batch2_2_batch",
+          "batch2_3_batch",
+          "batch2_4_batch",
+          "batch2_5_batch"
+        ],
+        "baseline_per_s": 232.4959607128093,
+        "candidate_per_s": 266.4062170782105,
+        "rejected_by": [
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch3",
+        "baseline": "convex",
+        "candidate": "convex64",
+        "changed_settings": [
+          "ccd_threads"
+        ],
+        "keys": [
+          "batch3_1_batch",
+          "batch3_2_batch",
+          "batch3_5_batch",
+          "batch3_6_batch"
+        ],
+        "baseline_per_s": 236.39707342376494,
+        "candidate_per_s": 265.6312923538288,
+        "rejected_by": [
+          "shared"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch3",
+        "baseline": "convex",
+        "candidate": "cohort64",
+        "changed_settings": [
+          "ccd_threads",
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch3_1_batch",
+          "batch3_3_batch",
+          "batch3_4_batch",
+          "batch3_6_batch"
+        ],
+        "baseline_per_s": 236.39707342376494,
+        "candidate_per_s": 491.02044287531953,
+        "rejected_by": [
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch3",
+        "baseline": "convex64",
+        "candidate": "cohort64",
+        "changed_settings": [
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch3_2_batch",
+          "batch3_3_batch",
+          "batch3_4_batch",
+          "batch3_5_batch"
+        ],
+        "baseline_per_s": 265.6312923538288,
+        "candidate_per_s": 491.02044287531953,
+        "rejected_by": [
+          "shared",
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch4",
+        "baseline": "checked",
+        "candidate": "checked64",
+        "changed_settings": [
+          "ccd_threads"
+        ],
+        "keys": [
+          "batch4_1_batch",
+          "batch4_2_batch",
+          "batch4_5_batch",
+          "batch4_6_batch"
+        ],
+        "baseline_per_s": 223.79363867273491,
+        "candidate_per_s": 292.9618468035811,
+        "rejected_by": [],
+        "speedup": 1.3090713772789337
+      },
+      {
+        "group": "batch4",
+        "baseline": "checked",
+        "candidate": "grouped",
+        "changed_settings": [
+          "ccd_threads",
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch4_1_batch",
+          "batch4_3_batch",
+          "batch4_4_batch",
+          "batch4_6_batch"
+        ],
+        "baseline_per_s": 223.79363867273491,
+        "candidate_per_s": 534.263076218373,
+        "rejected_by": [
+          "shared",
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch4",
+        "baseline": "checked64",
+        "candidate": "grouped",
+        "changed_settings": [
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch4_2_batch",
+          "batch4_3_batch",
+          "batch4_4_batch",
+          "batch4_5_batch"
+        ],
+        "baseline_per_s": 292.9618468035811,
+        "candidate_per_s": 534.263076218373,
+        "rejected_by": [
+          "shared",
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch5",
+        "baseline": "sat_bidir",
+        "candidate": "sat_bidir64",
+        "changed_settings": [
+          "ccd_threads"
+        ],
+        "keys": [
+          "batch5_1_batch",
+          "batch5_2_batch",
+          "batch5_5_batch",
+          "batch5_6_batch"
+        ],
+        "baseline_per_s": 232.14401436385614,
+        "candidate_per_s": 302.0132753514105,
+        "rejected_by": [
+          "task"
+        ],
+        "speedup": null
+      },
+      {
+        "group": "batch5",
+        "baseline": "sat_bidir",
+        "candidate": "sat_bidir_grouped",
+        "changed_settings": [
+          "ccd_threads",
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch5_1_batch",
+          "batch5_3_batch",
+          "batch5_4_batch",
+          "batch5_6_batch"
+        ],
+        "baseline_per_s": 232.14401436385614,
+        "candidate_per_s": 523.7336374323913,
+        "rejected_by": [],
+        "speedup": 2.2560721148360328
+      },
+      {
+        "group": "batch5",
+        "baseline": "sat_bidir64",
+        "candidate": "sat_bidir_grouped",
+        "changed_settings": [
+          "grouped_pairs",
+          "scheduled"
+        ],
+        "keys": [
+          "batch5_2_batch",
+          "batch5_3_batch",
+          "batch5_4_batch",
+          "batch5_5_batch"
+        ],
+        "baseline_per_s": 302.0132753514105,
+        "candidate_per_s": 523.7336374323913,
+        "rejected_by": [
+          "task"
+        ],
+        "speedup": null
+      }
+    ],
+    "solver_checks": [
+      "gpu/group_checks.py",
+      "gpu/verify_solver.py",
+      "gpu/verify_kernels.py",
+      "gpu/systems.py",
+      "gpu/verify_systems.py",
+      "gpu/rebuild.py"
+    ],
+    "solver_pairs": [
+      {
+        "group": "isolate1",
+        "baseline": "convex_stock",
+        "candidate": "convex",
+        "changed_settings": [
+          "assembly",
+          "baked",
+          "components",
+          "core",
+          "final_direction",
+          "inplace",
+          "panels",
+          "schur",
+          "symbolic",
+          "tiled"
+        ],
+        "keys": [
+          "isolate1_1_batch",
+          "isolate1_2_batch",
+          "isolate1_3_batch",
+          "isolate1_4_batch"
+        ],
+        "baseline_per_s": 16.53845830771263,
+        "candidate_per_s": 28.24142822934253,
+        "rejected_by": [],
+        "speedup": 1.7076215753539903
+      },
+      {
+        "group": "isolate2",
+        "baseline": "checked_stock",
+        "candidate": "checked",
+        "changed_settings": [
+          "assembly",
+          "baked",
+          "components",
+          "core",
+          "final_direction",
+          "inplace",
+          "panels",
+          "schur",
+          "symbolic",
+          "tiled"
+        ],
+        "keys": [
+          "isolate2_1_batch",
+          "isolate2_2_batch",
+          "isolate2_3_batch",
+          "isolate2_4_batch"
+        ],
+        "baseline_per_s": 16.499621968339444,
+        "candidate_per_s": 28.18401741493748,
+        "rejected_by": [],
+        "speedup": 1.7081614032745005
+      },
+      {
+        "group": "isolate3",
+        "baseline": "sat_bidir_stock",
+        "candidate": "sat_bidir",
+        "changed_settings": [
+          "assembly",
+          "baked",
+          "components",
+          "core",
+          "final_direction",
+          "inplace",
+          "panels",
+          "schur",
+          "symbolic",
+          "tiled"
+        ],
+        "keys": [
+          "isolate3_1_batch",
+          "isolate3_2_batch",
+          "isolate3_3_batch",
+          "isolate3_4_batch"
+        ],
+        "baseline_per_s": 15.27386426057608,
+        "candidate_per_s": 24.581344871469078,
+        "rejected_by": [],
+        "speedup": 1.609373008172979
+      }
+    ],
+    "live_systems": [
+      {
+        "preset": "convex",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "ab71e83babb6132584f736310c64bfe422df040b3f1e9dee2cf5a237b3bffaad",
+        "metrics": {
+          "iterations": 2160,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 285,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 285,
+          "decrement_stops": 363,
+          "max_iterations": 18,
+          "checked": 30,
+          "max_relative_residual": 6.747845336167337e-06,
+          "max_backward_error": 1.348943772666269e-09,
+          "max_relative_direction_error": 0.00022236990932674643,
+          "constraint_rows": 15177,
+          "sliding_blocks": 211,
+          "max_hessian_scaled_error": 9.91637833268362e-08,
+          "max_projection_scaled_error": 5.854091361913555e-08,
+          "max_row_force_scaled_error": 1.2787183483481932e-07,
+          "max_inertia_scaled_error": 1.7777542106351003e-07,
+          "max_row_accel_scaled_error": 9.327633983145027e-08
+        }
+      },
+      {
+        "preset": "symbolic",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "68eede18ad4f6d0ddc0b463afa95d67b773d3dc9cfe4dcb0f9bac8a39a99bab0",
+        "metrics": {
+          "iterations": 2143,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 289,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 289,
+          "decrement_stops": 359,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 3.732293697912669e-06,
+          "max_backward_error": 5.5043730709932045e-11,
+          "max_relative_direction_error": 0.00029604462721545256,
+          "constraint_rows": 14173,
+          "sliding_blocks": 207,
+          "max_hessian_scaled_error": 9.72870186578504e-08,
+          "max_projection_scaled_error": 5.9410329746497227e-08,
+          "max_row_force_scaled_error": 1.0602059167032354e-07,
+          "max_inertia_scaled_error": 3.2069874423865524e-07,
+          "max_row_accel_scaled_error": 8.605892712917316e-08
+        }
+      },
+      {
+        "preset": "cohort64",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": [
+            16,
+            14,
+            18,
+            21,
+            31,
+            19,
+            18,
+            21
+          ]
+        },
+        "samples_sha256": "a1ab7993a208c3cd8bfd725bb0c25fadf04975256a881dfd069a66336f63922a",
+        "metrics": {
+          "iterations": 2155,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 289,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 289,
+          "decrement_stops": 359,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 6.4334941452271e-06,
+          "max_backward_error": 2.215725261997771e-11,
+          "max_relative_direction_error": 0.0002319676445078333,
+          "constraint_rows": 14173,
+          "sliding_blocks": 206,
+          "max_hessian_scaled_error": 7.47190334288507e-08,
+          "max_projection_scaled_error": 8.955633299136843e-08,
+          "max_row_force_scaled_error": 1.3941426245582578e-07,
+          "max_inertia_scaled_error": 1.6657386292211654e-07,
+          "max_row_accel_scaled_error": 9.311814276832678e-08
+        }
+      },
+      {
+        "preset": "checked",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "6918f5052ff7a8bdd98e1e408ff481cfb139d2d1eec4485cdfda8015d7a1c85c",
+        "metrics": {
+          "iterations": 2151,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 288,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 288,
+          "decrement_stops": 360,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 4.09206578684009e-06,
+          "max_backward_error": 3.1468906522941565e-11,
+          "max_relative_direction_error": 0.00023578199083042022,
+          "constraint_rows": 14170,
+          "sliding_blocks": 206,
+          "max_hessian_scaled_error": 6.830796689616237e-08,
+          "max_projection_scaled_error": 1.1672296927522698e-07,
+          "max_row_force_scaled_error": 9.7167523733258e-08,
+          "max_inertia_scaled_error": 1.9850252063368652e-07,
+          "max_row_accel_scaled_error": 5.5850601690523464e-08
+        }
+      },
+      {
+        "preset": "grouped",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": [
+            16,
+            14,
+            18,
+            21,
+            31,
+            19,
+            18,
+            21
+          ]
+        },
+        "samples_sha256": "ba4b3be4dd5ec615f3dc2a33eb7864d1bc918ec6f43ac85f1c29c8bac2fa9d65",
+        "metrics": {
+          "iterations": 2160,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 290,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 290,
+          "decrement_stops": 358,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 9.829049967321e-06,
+          "max_backward_error": 1.506883761113239e-10,
+          "max_relative_direction_error": 0.00023010292577516024,
+          "constraint_rows": 14182,
+          "sliding_blocks": 202,
+          "max_hessian_scaled_error": 8.053710283547405e-08,
+          "max_projection_scaled_error": 8.266962670692895e-08,
+          "max_row_force_scaled_error": 6.308306774208083e-08,
+          "max_inertia_scaled_error": 1.672598992092574e-07,
+          "max_row_accel_scaled_error": 4.205619641488589e-08
+        }
+      },
+      {
+        "preset": "sat",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "d9856db7cba8644b3f2a3f11d5a8ab1dbb44620f2bc814fea6e68704f829d45b",
+        "metrics": {
+          "iterations": 2161,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 286,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 286,
+          "decrement_stops": 362,
+          "max_iterations": 20,
+          "checked": 30,
+          "max_relative_residual": 4.407233348715632e-06,
+          "max_backward_error": 1.8834597495852454e-09,
+          "max_relative_direction_error": 0.00017747128328687135,
+          "constraint_rows": 15171,
+          "sliding_blocks": 213,
+          "max_hessian_scaled_error": 8.202966330300696e-08,
+          "max_projection_scaled_error": 1.0819966244707977e-07,
+          "max_row_force_scaled_error": 1.270572456859737e-07,
+          "max_inertia_scaled_error": 1.7080809165576578e-07,
+          "max_row_accel_scaled_error": 8.199065993600941e-08
+        }
+      },
+      {
+        "preset": "sat_grouped",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": [
+            16,
+            14,
+            18,
+            21,
+            31,
+            19,
+            18,
+            21
+          ]
+        },
+        "samples_sha256": "14ebbf3671441c83ae00a23688dbab4efc0c27c3e92af7d458cb392b1657f553",
+        "metrics": {
+          "iterations": 2149,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 287,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 287,
+          "decrement_stops": 361,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 5.836312725639462e-06,
+          "max_backward_error": 7.080329070373103e-11,
+          "max_relative_direction_error": 0.00019356249632948973,
+          "constraint_rows": 14179,
+          "sliding_blocks": 207,
+          "max_hessian_scaled_error": 9.577280503515617e-08,
+          "max_projection_scaled_error": 1.0448022370598249e-07,
+          "max_row_force_scaled_error": 6.801129022566127e-08,
+          "max_inertia_scaled_error": 1.9062497573193294e-07,
+          "max_row_accel_scaled_error": 9.292762248487905e-08
+        }
+      },
+      {
+        "preset": "sat_axis",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "902965943120554d5b2d0d38e5c5ab104b50e305185210364f8a9a3cd620703c",
+        "metrics": {
+          "iterations": 2143,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 287,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 287,
+          "decrement_stops": 361,
+          "max_iterations": 18,
+          "checked": 28,
+          "max_relative_residual": 1.4758472528325133e-05,
+          "max_backward_error": 5.0661417357432394e-11,
+          "max_relative_direction_error": 0.00035346838325090113,
+          "constraint_rows": 14176,
+          "sliding_blocks": 205,
+          "max_hessian_scaled_error": 6.717923224264874e-08,
+          "max_projection_scaled_error": 8.619441976938552e-08,
+          "max_row_force_scaled_error": 1.0926927577648968e-07,
+          "max_inertia_scaled_error": 1.5367894126542742e-07,
+          "max_row_accel_scaled_error": 6.245721875693958e-08
+        }
+      },
+      {
+        "preset": "sat_axis_grouped",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": [
+            16,
+            14,
+            18,
+            21,
+            31,
+            19,
+            18,
+            21
+          ]
+        },
+        "samples_sha256": "6261aee96ab7da852cd270f457dd25c49c7ebd2cf273bffc33b9abd6804637a6",
+        "metrics": {
+          "iterations": 2150,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 286,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 286,
+          "decrement_stops": 362,
+          "max_iterations": 18,
+          "checked": 30,
+          "max_relative_residual": 9.988902727142324e-06,
+          "max_backward_error": 9.642523815330741e-10,
+          "max_relative_direction_error": 0.00042887939103505954,
+          "constraint_rows": 15171,
+          "sliding_blocks": 212,
+          "max_hessian_scaled_error": 1.1224671399462053e-07,
+          "max_projection_scaled_error": 8.390802849180149e-08,
+          "max_row_force_scaled_error": 1.0337706065596504e-07,
+          "max_inertia_scaled_error": 2.0069526963841965e-07,
+          "max_row_accel_scaled_error": 6.238451456644104e-08
+        }
+      },
+      {
+        "preset": "sat_bidir",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": []
+        },
+        "samples_sha256": "4ec816b9363d1106557aeaf8173c97aaa67bbc0fa3c8643ad391454f83699240",
+        "metrics": {
+          "iterations": 2316,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 301,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 301,
+          "decrement_stops": 347,
+          "max_iterations": 18,
+          "checked": 32,
+          "max_relative_residual": 1.5699173011937232e-05,
+          "max_backward_error": 2.541578772707602e-10,
+          "max_relative_direction_error": 0.00019915726282627349,
+          "constraint_rows": 16148,
+          "sliding_blocks": 263,
+          "max_hessian_scaled_error": 9.312086701599472e-08,
+          "max_projection_scaled_error": 6.753545342307566e-08,
+          "max_row_force_scaled_error": 1.1785417933187272e-07,
+          "max_inertia_scaled_error": 1.871937210247774e-07,
+          "max_row_accel_scaled_error": 1.2477247897443662e-07
+        }
+      },
+      {
+        "preset": "sat_bidir_grouped",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "stages": [
+          "draw",
+          "unfold",
+          "pick2",
+          "insert",
+          "straighten",
+          "before_tip",
+          "before_bridge",
+          "before_drop"
+        ],
+        "starts": [
+          "ae030ab7be2247a4716420746bd03edea9f1906fb6bc3bb813ffe7e539955ab4",
+          "6158d9fdfa433d682a407c309b0c680434517060b61be248886a81eef3558b27",
+          "345231e7a07fe539304c330bcaee3478942123d77aa6cd8a667895806581058e",
+          "3433f372416d7cefe42ebe3c2b5331c11887231c90beeb2175574f6b285328f8",
+          "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+          "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+          "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+          "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb"
+        ],
+        "commands": "11e03490b11b45147ba50b0229c0ad9a93d2e3079cb7a0adb28bf3b3b34428e0",
+        "fields": [
+          "scale",
+          "tolerance",
+          "alpha",
+          "improvement",
+          "grad_dot",
+          "decrement",
+          "skip",
+          "factored",
+          "done",
+          "independent_norm_sq",
+          "independent_decrement"
+        ],
+        "row_fields": [
+          "type",
+          "state",
+          "D",
+          "Jaref",
+          "force",
+          "aref",
+          "frictionloss",
+          "coefficient1",
+          "coefficient2",
+          "inverse_sqrt_impratio",
+          "normal_row"
+        ],
+        "ticks": [
+          79,
+          80
+        ],
+        "boundary_structure": {
+          "structural_edges": [
+            10,
+            9,
+            13,
+            16,
+            21,
+            12,
+            13,
+            16
+          ],
+          "plan_verified": true,
+          "upper_blocks": [
+            16,
+            14,
+            18,
+            21,
+            31,
+            19,
+            18,
+            21
+          ]
+        },
+        "samples_sha256": "c410418c21e093801a1784a935381237112ff9f344efa0f72cf575fe278d9f93",
+        "metrics": {
+          "iterations": 2163,
+          "integrations": 640,
+          "observation_forwards": 8,
+          "skipped": 284,
+          "alpha_stops": 0,
+          "improvement_stops": 0,
+          "gradient_stops": 284,
+          "decrement_stops": 364,
+          "max_iterations": 18,
+          "checked": 30,
+          "max_relative_residual": 3.813734835720887e-06,
+          "max_backward_error": 9.321981826075482e-10,
+          "max_relative_direction_error": 0.00018709864588390074,
+          "constraint_rows": 15180,
+          "sliding_blocks": 214,
+          "max_hessian_scaled_error": 8.626023698446007e-08,
+          "max_projection_scaled_error": 9.092441453419772e-08,
+          "max_row_force_scaled_error": 1.085871255783375e-07,
+          "max_inertia_scaled_error": 1.5234006989701648e-07,
+          "max_row_accel_scaled_error": 7.475798034231348e-08
+        }
+      }
+    ],
+    "probe_groups": [
+      {
+        "group": "insert1",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "convex64"
+      },
+      {
+        "group": "insert2",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "cohort64"
+      },
+      {
+        "group": "insert3",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "convex"
+      },
+      {
+        "group": "insert4",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "checked64"
+      },
+      {
+        "group": "insert5",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "grouped"
+      },
+      {
+        "group": "insert6",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "checked"
+      },
+      {
+        "group": "insert7",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "sat_bidir64"
+      },
+      {
+        "group": "insert8",
+        "stage": "insert",
+        "worlds": 128,
+        "steps": 60,
+        "repeats": 4,
+        "preset": "sat_bidir_grouped"
+      },
+      {
+        "group": "withdraw1",
+        "stage": "withdraw",
+        "worlds": 64,
+        "steps": 98,
+        "repeats": 2,
+        "preset": "cohort64"
+      },
+      {
+        "group": "withdraw2",
+        "stage": "withdraw",
+        "worlds": 64,
+        "steps": 98,
+        "repeats": 2,
+        "preset": "grouped"
+      },
+      {
+        "group": "withdraw3",
+        "stage": "withdraw",
+        "worlds": 64,
+        "steps": 98,
+        "repeats": 2,
+        "preset": "sat_bidir_grouped"
+      }
+    ],
+    "sample_parts": {
+      "batches": "runners/stone/stone/reports/gusset41/gpu/batches.npz",
+      "history": "runners/stone/stone/reports/gusset41/gpu/history.npz",
+      "learners": "runners/stone/stone/reports/gusset41/gpu/learners.npz",
+      "probes": "runners/stone/stone/reports/gusset41/gpu/probes.npz",
+      "pre_reset": "runners/stone/stone/reports/gusset41/gpu/pre_reset.npz",
+      "diagnostics": "runners/stone/stone/reports/gusset41/gpu/diagnostics.npz",
+      "witnessed": "runners/stone/stone/reports/gusset41/gpu/witnessed.npz",
+      "support17": "runners/stone/stone/reports/gusset41/gpu/support17.npz",
+      "support18": "runners/stone/stone/reports/gusset41/gpu/support18.npz",
+      "support19": "runners/stone/stone/reports/gusset41/gpu/support19.npz",
+      "support20": "runners/stone/stone/reports/gusset41/gpu/support20.npz",
+      "support21": "runners/stone/stone/reports/gusset41/gpu/support21.npz",
+      "support22": "runners/stone/stone/reports/gusset41/gpu/support22.npz",
+      "support23": "runners/stone/stone/reports/gusset41/gpu/support23.npz",
+      "support24": "runners/stone/stone/reports/gusset41/gpu/support24.npz",
+      "support25": "runners/stone/stone/reports/gusset41/gpu/support25.npz",
+      "support26": "runners/stone/stone/reports/gusset41/gpu/support26.npz",
+      "support27": "runners/stone/stone/reports/gusset41/gpu/support27.npz",
+      "support28": "runners/stone/stone/reports/gusset41/gpu/support28.npz"
+    },
+    "sample_hashes": {
+      "samples.npz": "bff5725dfa4ecb38e6aa43ac47144b86786a4126fa05e0ca717fe98064f3233f",
+      "batches.npz": "605b9aa2eb897dcdf69861035017fbc7799b8ee881f653500a5c43cb6de9cbc7",
+      "history.npz": "775a298149657e9c59b3a9782b948be5f4c3c7bfb59beb70c945da23b51bdeac",
+      "learners.npz": "c7f84e2ca24ae9b2250d2c2e75e372ab236d9ae6a99892affeaa40e99256445d",
+      "probes.npz": "5cbd85b91cb5eb8c04739583becdd85dad797f95bfb5cf8c0f2e3784fe820c3c",
+      "pre_reset.npz": "abed87576e77a7c3838d69b5eb3bfbe3fb86e3834bcbde04cade7fcdf2b9d50b",
+      "diagnostics.npz": "d7acbfa8ef73d4e65401e6ef2dbf7824fee5e9b0deee281286b88847a5c3ff46",
+      "witnessed.npz": "b8d8d5bef18dbd4ec4c965da63aa43658ca8a093c10661772f21d50541fb748b",
+      "support17.npz": "70be1cba4861b5fb1fba20392e65828ac194ee0d9814174a3d5adb2899e1b3e2",
+      "support18.npz": "227a9018574a23bf2876a5c3352821f9c54d06f01fcfcfcc38a9e8f324a52734",
+      "support19.npz": "fee422719c28354fa92fd647285cd4b2a0779c0970ff6441322e3ed2d07467ed",
+      "support20.npz": "b518d77ea6ffa8b1bf7bcb8922b59862390c1fb32b4384a8c7a3ecdbcc1aefaf",
+      "support21.npz": "9e3560fa89c74a6948c3340756329e9f32d55562ea057d44ad65d3231accfb3d",
+      "support22.npz": "54ff329d74d1d40ef00873038b64c7df4ea1f3cf7ace0498ad8712de3514ed37",
+      "support23.npz": "2e745fad5445cf9ac0708ad2df65ef2c8bb8f498e1dbbacbde17ecc6919c5329",
+      "support24.npz": "012cf32609775519dd87f473730fcefc02ea2a492ff4f287d3ce6924da3833a7",
+      "support25.npz": "13a6bc1b32db0ec917ea1dacc879e3317a59118969f185dad2793e7f6f0ef1cf",
+      "support26.npz": "37c25d7e154554e106cd46a4a7b7b8c863d533c7ed2eb7dcc3706d3687475f5c",
+      "support27.npz": "d3963f92e016e556f31383fed805f334c8b95da1dfca6c0090f5af0413f80cde",
+      "support28.npz": "d45cfd9c3d02a7fcf73b6df46155470ebeaa20b39295a9965e94d1462cdb541c"
+    },
+    "mesh_depth_checks": {
+      "poses": "runners/stone/stone/reports/gusset41/ccd/depth/cases.json",
+      "data": "runners/stone/stone/reports/gusset41/ccd/depth/cases.npz",
+      "method": "runners/stone/stone/gpu/mesh_depth.py",
+      "replay": "runners/stone/stone/gpu/verify_depth.py",
+      "fault_bit": 13,
+      "presets": [
+        "checked",
+        "checked64",
+        "grouped",
+        "precise",
+        "precise64",
+        "precise_grouped",
+        "sat",
+        "sat64",
+        "sat_grouped",
+        "sat_axis",
+        "sat_axis64",
+        "sat_axis_grouped",
+        "sat_bidir",
+        "sat_bidir64",
+        "sat_bidir_grouped"
+      ],
+      "original_poses": 3,
+      "offsets_per_pose": {
+        "checked": 14,
+        "checked64": 14,
+        "grouped": 14,
+        "precise": 38,
+        "precise64": 38,
+        "precise_grouped": 38,
+        "sat": 38,
+        "sat64": 38,
+        "sat_grouped": 38,
+        "sat_axis": 38,
+        "sat_axis64": 38,
+        "sat_axis_grouped": 38,
+        "sat_bidir": 38,
+        "sat_bidir64": 38,
+        "sat_bidir_grouped": 38
+      },
+      "unchanged_above_m": 0.000256,
+      "task_limit_m": 0.0016
+    },
+    "mesh_sweeps": [
+      {
+        "schema": "C10/MeshSweep-2",
+        "device": "cpu",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "repeats": 32,
+        "seed": 686,
+        "input_sha256": "0fd13051988e2bc46323491746235b3b8109c3644bf6805948cf988b436bd693",
+        "trace_sha256": "ed78e02713399b00763389447cfb530cfdd275a9ec4170628006fc2f9b9eda27",
+        "baseline_sha256": "f51d08124acfd18ab877986e8ed745d9ec1ba3532857865a67a2c90e2a593c00",
+        "result": {
+          "queries": 196608,
+          "deep": 10222,
+          "contradictions": 10205,
+          "untouched_deep": 17,
+          "max_untouched_error_m": 1.0469844206884016e-08,
+          "submicron": 42,
+          "max_sat_delta_m": 4.1511152154560804e-13,
+          "resolved_rejections": 42,
+          "new_rejections": 0,
+          "screen": {
+            "selected": 10205,
+            "missed": 0,
+            "missed_indices": [],
+            "native_gap_m": [],
+            "corrected_gap_m": [],
+            "input_gap_m": [],
+            "rejected": 0
+          },
+          "checked": {
+            "rejected": 42,
+            "replaced": 10163,
+            "replaced_submicron": 0,
+            "rejected_separated": 0,
+            "max_depth_error_m": 7.429787274304545e-08,
+            "max_witness_error_m": 7.703745733577502e-08,
+            "min_dot": 0.9998265201719503
+          },
+          "precise": {
+            "rejected": 0,
+            "replaced": 10205,
+            "replaced_submicron": 42,
+            "rejected_separated": 0,
+            "max_depth_error_m": 7.429787274304545e-08,
+            "max_witness_error_m": 7.703745733577502e-08,
+            "min_dot": 0.9997474157989831
+          }
+        },
+        "key": "mesh_sweep_stress6b"
+      },
+      {
+        "schema": "C10/MeshSweep-2",
+        "device": "cuda:0",
+        "versions": {
+          "mujoco": "4.1.0",
+          "runtime": "4.1.0",
+          "mjwarp": "4.1.0",
+          "newton": "1.9.0",
+          "warp": "1.20.1"
+        },
+        "repeats": 32,
+        "seed": 686,
+        "input_sha256": "0fd13051988e2bc46323491746235b3b8109c3644bf6805948cf988b436bd693",
+        "trace_sha256": "4a62e6416ddd76ef7047273153eb4f9cd15c857eddfd12e8271406617944d543",
+        "baseline_sha256": "763d1d103f1e71a216ca93f82c929b721632c0554fbf197b4d574d4f4f75643c",
+        "result": {
+          "queries": 196608,
+          "deep": 12875,
+          "contradictions": 12858,
+          "untouched_deep": 17,
+          "max_untouched_error_m": 8.021647623923656e-09,
+          "submicron": 50,
+          "max_sat_delta_m": 4.307006140624736e-13,
+          "resolved_rejections": 50,
+          "new_rejections": 0,
+          "screen": {
+            "selected": 12845,
+            "missed": 13,
+            "missed_indices": [
+              56787,
+              66763,
+              68643,
+              86839,
+              86877,
+              87866,
+              96485,
+              97803,
+              108389,
+              118655,
+              127883,
+              128088,
+              128468
+            ],
+            "native_gap_m": [
+              -0.006886073388159275,
+              -0.0068833231925964355,
+              -0.0068833595141768456,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355,
+              -0.0068833231925964355
+            ],
+            "corrected_gap_m": [
+              -1.4679978903586743e-06,
+              -1.0061938837679918e-06,
+              -1.0498898745936458e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06,
+              -1.0061938837679918e-06
+            ],
+            "input_gap_m": [
+              -1.4678833836698213e-06,
+              -1.0088589717238694e-06,
+              -1.0444412890248111e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06,
+              -1.0088589717238694e-06
+            ],
+            "rejected": 0
+          },
+          "checked": {
+            "rejected": 50,
+            "replaced": 12808,
+            "replaced_submicron": 0,
+            "rejected_separated": 0,
+            "max_depth_error_m": 2.1321966414689086e-08,
+            "max_witness_error_m": 2.280026359445932e-08,
+            "min_dot": 0.9999127714877853
+          },
+          "precise": {
+            "rejected": 0,
+            "replaced": 12858,
+            "replaced_submicron": 50,
+            "rejected_separated": 0,
+            "max_depth_error_m": 2.1321966414689086e-08,
+            "max_witness_error_m": 2.280026359445932e-08,
+            "min_dot": 0.9997065080098981
+          }
+        },
+        "key": "mesh_sweep_stress6"
+      }
+    ],
+    "deck_sweeps": [
+      {
+        "device": "cpu",
+        "result": {
+          "source": "batch4_3_batch_end_26_",
+          "seed": 107,
+          "anchor_poses": 80,
+          "perturbed": 131072,
+          "overlapping": 63944,
+          "separated": 24722,
+          "uncertain": 42486,
+          "band_m": 1e-06,
+          "orders": [
+            {
+              "first": "deck",
+              "hits": 94398,
+              "inactive": 454,
+              "missed": 158,
+              "extra": 2766,
+              "max_miss_m": 1.7128670679045221e-07,
+              "max_extra_m": 2.6709930184276587e-08,
+              "max_depth_error_m": 1.5465849770301965e-07
+            },
+            {
+              "first": "box1",
+              "hits": 94092,
+              "inactive": 1379,
+              "missed": 193,
+              "extra": 2495,
+              "max_miss_m": 1.9409281346027818e-07,
+              "max_extra_m": 3.3054157660972194e-08,
+              "max_depth_error_m": 1.1574088612520406e-07
+            }
+          ]
+        },
+        "key": "deck_sweep_0"
+      },
+      {
+        "device": "cuda:0",
+        "result": {
+          "source": "batch4_3_batch_end_26_",
+          "seed": 107,
+          "anchor_poses": 80,
+          "perturbed": 131072,
+          "overlapping": 63944,
+          "separated": 24722,
+          "uncertain": 42486,
+          "band_m": 1e-06,
+          "orders": [
+            {
+              "first": "deck",
+              "hits": 93586,
+              "inactive": 486,
+              "missed": 175,
+              "extra": 1971,
+              "max_miss_m": 2.393041096115933e-07,
+              "max_extra_m": 2.0962448554762148e-08,
+              "max_depth_error_m": 2.0665191644009262e-07
+            },
+            {
+              "first": "box1",
+              "hits": 92362,
+              "inactive": 4144,
+              "missed": 915,
+              "extra": 1487,
+              "max_miss_m": 2.236920956799615e-07,
+              "max_extra_m": 2.5293827837780114e-08,
+              "max_depth_error_m": 2.7275749753252754e-07
+            }
+          ]
+        },
+        "key": "deck_sweep_1"
+      }
+    ],
+    "fault_replays": [
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat_grouped",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat_axis",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat_axis_grouped",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn10",
+          "preset": "sat_grouped",
+          "sha256": "8f46eb8c7974e3a654ad9676175bf6a8ae26802ec62d2a403daf2f4f9ea82b97",
+          "step": 388,
+          "world": 14,
+          "tick": 70,
+          "pair": [
+            211,
+            466
+          ],
+          "depth_m": -1.936783519340679e-06,
+          "normal_N": 0.5599614381790161,
+          "kind": "orientation",
+          "flag": 8,
+          "rollout_flags": 4194304,
+          "rejected_dot": -0.9999868314641067,
+          "pairs_checked": 487,
+          "rejected_frame": [
+            0.03651363402605057,
+            -0.9993205070495605,
+            -0.0050446465611457825,
+            0.00018420071864966303,
+            -0.005041283089667559,
+            0.9999873042106628,
+            -0.9993332624435425,
+            -0.036514099687337875,
+            -8.131054857196673e-12
+          ]
+        },
+        "names": [
+          "box0",
+          "box5_base_minus"
+        ],
+        "preset": "sat_axis",
+        "reproduced_flag": 8
+      },
+      {
+        "source": {
+          "group": "learn10",
+          "preset": "sat_grouped",
+          "sha256": "8f46eb8c7974e3a654ad9676175bf6a8ae26802ec62d2a403daf2f4f9ea82b97",
+          "step": 388,
+          "world": 14,
+          "tick": 70,
+          "pair": [
+            211,
+            466
+          ],
+          "depth_m": -1.936783519340679e-06,
+          "normal_N": 0.5599614381790161,
+          "kind": "orientation",
+          "flag": 8,
+          "rollout_flags": 4194304,
+          "rejected_dot": -0.9999868314641067,
+          "pairs_checked": 487,
+          "rejected_frame": [
+            0.03651363402605057,
+            -0.9993205070495605,
+            -0.0050446465611457825,
+            0.00018420071864966303,
+            -0.005041283089667559,
+            0.9999873042106628,
+            -0.9993332624435425,
+            -0.036514099687337875,
+            -8.131054857196673e-12
+          ]
+        },
+        "names": [
+          "box0",
+          "box5_base_minus"
+        ],
+        "preset": "sat_axis_grouped",
+        "reproduced_flag": 8
+      },
+      {
+        "source": {
+          "group": "learn14",
+          "preset": "sat_axis_grouped",
+          "sha256": "e38bd436612710d9d1fe17b782350ec863a463ce35049ec651c0bc63b1f32272",
+          "step": 349,
+          "world": 11,
+          "tick": 41,
+          "pair": [
+            338,
+            560
+          ],
+          "depth_m": -0.0006940814782865345,
+          "normal_N": 0.0,
+          "kind": "shallow",
+          "flag": 8192,
+          "rollout_flags": 8396800,
+          "index": 0
+        },
+        "names": [
+          "box2_plus",
+          "box7_base_minus"
+        ],
+        "preset": "sat_bidir_grouped",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn14",
+          "preset": "sat_axis_grouped",
+          "sha256": "2b547d9af216f39e4525f8a966211f18f6832d7189a3813473268e7c57924ca8",
+          "step": 351,
+          "world": 31,
+          "tick": 43,
+          "pair": [
+            338,
+            574
+          ],
+          "depth_m": -0.0008591826190240681,
+          "normal_N": 97.51568603515625,
+          "kind": "shallow",
+          "flag": 8192,
+          "rollout_flags": 8396800,
+          "index": 1
+        },
+        "names": [
+          "box2_plus",
+          "box7_base_plus"
+        ],
+        "preset": "sat_bidir_grouped",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn14",
+          "preset": "sat_axis_grouped",
+          "sha256": "e38bd436612710d9d1fe17b782350ec863a463ce35049ec651c0bc63b1f32272",
+          "step": 349,
+          "world": 11,
+          "tick": 41,
+          "pair": [
+            338,
+            560
+          ],
+          "depth_m": -0.0006940814782865345,
+          "normal_N": 0.0,
+          "kind": "shallow",
+          "flag": 8192,
+          "rollout_flags": 8396800,
+          "index": 0
+        },
+        "names": [
+          "box2_plus",
+          "box7_base_minus"
+        ],
+        "preset": "sat_bidir",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn14",
+          "preset": "sat_axis_grouped",
+          "sha256": "2b547d9af216f39e4525f8a966211f18f6832d7189a3813473268e7c57924ca8",
+          "step": 351,
+          "world": 31,
+          "tick": 43,
+          "pair": [
+            338,
+            574
+          ],
+          "depth_m": -0.0008591826190240681,
+          "normal_N": 97.51568603515625,
+          "kind": "shallow",
+          "flag": 8192,
+          "rollout_flags": 8396800,
+          "index": 1
+        },
+        "names": [
+          "box2_plus",
+          "box7_base_plus"
+        ],
+        "preset": "sat_bidir",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat_bidir",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn7",
+          "preset": "grouped",
+          "sha256": "b4cd29cdc6a99abf0f6dd0bf7783a57a9263643f08b647944e17b766dc068aee",
+          "step": 103,
+          "world": 6,
+          "tick": 46,
+          "pair": [
+            480,
+            513
+          ],
+          "depth_m": -0.00017441729141864926,
+          "normal_N": 0.5238810777664185,
+          "kind": "depth",
+          "flag": 8192,
+          "rollout_flags": 8396800
+        },
+        "names": [
+          "box5_base_plus",
+          "box6_base_minus"
+        ],
+        "preset": "sat_bidir_grouped",
+        "reproduced_flag": 8192
+      },
+      {
+        "source": {
+          "group": "learn10",
+          "preset": "sat_grouped",
+          "sha256": "8f46eb8c7974e3a654ad9676175bf6a8ae26802ec62d2a403daf2f4f9ea82b97",
+          "step": 388,
+          "world": 14,
+          "tick": 70,
+          "pair": [
+            211,
+            466
+          ],
+          "depth_m": -1.936783519340679e-06,
+          "normal_N": 0.5599614381790161,
+          "kind": "orientation",
+          "flag": 8,
+          "rollout_flags": 4194304,
+          "rejected_dot": -0.9999868314641067,
+          "pairs_checked": 487,
+          "rejected_frame": [
+            0.03651363402605057,
+            -0.9993205070495605,
+            -0.0050446465611457825,
+            0.00018420071864966303,
+            -0.005041283089667559,
+            0.9999873042106628,
+            -0.9993332624435425,
+            -0.036514099687337875,
+            -8.131054857196673e-12
+          ]
+        },
+        "names": [
+          "box0",
+          "box5_base_minus"
+        ],
+        "preset": "sat_bidir",
+        "reproduced_flag": 8
+      },
+      {
+        "source": {
+          "group": "learn10",
+          "preset": "sat_grouped",
+          "sha256": "8f46eb8c7974e3a654ad9676175bf6a8ae26802ec62d2a403daf2f4f9ea82b97",
+          "step": 388,
+          "world": 14,
+          "tick": 70,
+          "pair": [
+            211,
+            466
+          ],
+          "depth_m": -1.936783519340679e-06,
+          "normal_N": 0.5599614381790161,
+          "kind": "orientation",
+          "flag": 8,
+          "rollout_flags": 4194304,
+          "rejected_dot": -0.9999868314641067,
+          "pairs_checked": 487,
+          "rejected_frame": [
+            0.03651363402605057,
+            -0.9993205070495605,
+            -0.0050446465611457825,
+            0.00018420071864966303,
+            -0.005041283089667559,
+            0.9999873042106628,
+            -0.9993332624435425,
+            -0.036514099687337875,
+            -8.131054857196673e-12
+          ]
+        },
+        "names": [
+          "box0",
+          "box5_base_minus"
+        ],
+        "preset": "sat_bidir_grouped",
+        "reproduced_flag": 8
+      }
+    ],
+    "deadlines": {
+      "group": "clock2",
+      "period_ns": 40000000,
+      "implementation": "runners/stone/stone/gpu/cadence.py",
+      "policy": "Fixed absolute releases. Synchronize CUDA at every step. Include backlog without skipping steps. Report separately from unpaced throughput.",
+      "runs": [
+        {
+          "group": "clock1",
+          "repeat": 1,
+          "preset": "checked",
+          "trace_sha256": "0ff6b2cd687a8516c3f0ea89293fcf762479fc06270acdf44ed1a40d4b1d7e1f",
+          "action_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+          "passed": true,
+          "shared_gpu": true,
+          "deadlines": {
+            "steps": 3977,
+            "on_time": 2278,
+            "on_time_pct": 57.27935629871762,
+            "max_late_ms": 12096.172494,
+            "longest_late_streak": 780,
+            "active_p95_ms": 70.3079648,
+            "period_ns": 40000000,
+            "max_late_step": 3848,
+            "final_late_ms": 10813.619912,
+            "active_within_40ms": 3145,
+            "idle_s": 26.263236697,
+            "phases": {
+              "draw": {
+                "steps": 220,
+                "on_time": 113,
+                "on_time_pct": 51.36363636363637,
+                "max_late_ms": 2604.440398,
+                "longest_late_streak": 107,
+                "active_p95_ms": 102.83973934999999
+              },
+              "transfer": {
+                "steps": 230,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 3057.464425,
+                "longest_late_streak": 230,
+                "active_p95_ms": 61.44889635
+              },
+              "open": {
+                "steps": 540,
+                "on_time": 405,
+                "on_time_pct": 75.0,
+                "max_late_ms": 1407.528651,
+                "longest_late_streak": 129,
+                "active_p95_ms": 36.07105989999998
+              },
+              "pack": {
+                "steps": 2203,
+                "on_time": 1756,
+                "on_time_pct": 79.70948706309578,
+                "max_late_ms": 604.12429,
+                "longest_late_streak": 85,
+                "active_p95_ms": 48.73467990000001
+              },
+              "insert": {
+                "steps": 686,
+                "on_time": 4,
+                "on_time_pct": 0.5830903790087464,
+                "max_late_ms": 12096.172494,
+                "longest_late_streak": 682,
+                "active_p95_ms": 110.50951025
+              },
+              "withdraw": {
+                "steps": 98,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 11790.623934,
+                "longest_late_streak": 98,
+                "active_p95_ms": 33.920846899999994
+              }
+            }
+          }
+        },
+        {
+          "group": "clock1",
+          "repeat": 2,
+          "preset": "checked",
+          "trace_sha256": "64938ba47b6ea3f93e5cabf83668207132a356562d90bade8d96aee605771fbe",
+          "action_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+          "passed": true,
+          "shared_gpu": true,
+          "deadlines": {
+            "steps": 3977,
+            "on_time": 2295,
+            "on_time_pct": 57.706814181543876,
+            "max_late_ms": 11666.368372,
+            "longest_late_streak": 780,
+            "active_p95_ms": 69.88839639999999,
+            "period_ns": 40000000,
+            "max_late_step": 3848,
+            "final_late_ms": 10228.733891,
+            "active_within_40ms": 3165,
+            "idle_s": 26.712521034,
+            "phases": {
+              "draw": {
+                "steps": 220,
+                "on_time": 113,
+                "on_time_pct": 51.36363636363637,
+                "max_late_ms": 2529.526567,
+                "longest_late_streak": 107,
+                "active_p95_ms": 101.5783502
+              },
+              "transfer": {
+                "steps": 230,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 2962.933856,
+                "longest_late_streak": 230,
+                "active_p95_ms": 61.8911055
+              },
+              "open": {
+                "steps": 540,
+                "on_time": 420,
+                "on_time_pct": 77.77777777777777,
+                "max_late_ms": 1288.359491,
+                "longest_late_streak": 113,
+                "active_p95_ms": 34.60345544999999
+              },
+              "pack": {
+                "steps": 2203,
+                "on_time": 1758,
+                "on_time_pct": 79.80027235587835,
+                "max_late_ms": 596.332284,
+                "longest_late_streak": 81,
+                "active_p95_ms": 48.528521500000025
+              },
+              "insert": {
+                "steps": 686,
+                "on_time": 4,
+                "on_time_pct": 0.5830903790087464,
+                "max_late_ms": 11666.368372,
+                "longest_late_streak": 682,
+                "active_p95_ms": 110.306728
+              },
+              "withdraw": {
+                "steps": 98,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 11331.765374,
+                "longest_late_streak": 98,
+                "active_p95_ms": 32.082883849999995
+              }
+            }
+          }
+        },
+        {
+          "group": "clock2",
+          "repeat": 1,
+          "preset": "sat_bidir",
+          "trace_sha256": "a1eb46dfed180a57a177ec64d4391916a139addb13badd83bf2d730b2ad97187",
+          "action_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+          "passed": true,
+          "shared_gpu": false,
+          "deadlines": {
+            "steps": 3977,
+            "on_time": 2240,
+            "on_time_pct": 56.32386220769424,
+            "max_late_ms": 37370.195528,
+            "longest_late_streak": 780,
+            "active_p95_ms": 129.4196302,
+            "period_ns": 40000000,
+            "max_late_step": 3848,
+            "final_late_ms": 36107.151898,
+            "active_within_40ms": 3172,
+            "idle_s": 31.614259276000002,
+            "phases": {
+              "draw": {
+                "steps": 220,
+                "on_time": 113,
+                "on_time_pct": 51.36363636363637,
+                "max_late_ms": 2670.368979,
+                "longest_late_streak": 107,
+                "active_p95_ms": 104.91058824999999
+              },
+              "transfer": {
+                "steps": 230,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 3144.913357,
+                "longest_late_streak": 230,
+                "active_p95_ms": 62.45593975
+              },
+              "open": {
+                "steps": 540,
+                "on_time": 398,
+                "on_time_pct": 73.70370370370371,
+                "max_late_ms": 1535.488064,
+                "longest_late_streak": 139,
+                "active_p95_ms": 33.88321944999996
+              },
+              "pack": {
+                "steps": 2203,
+                "on_time": 1725,
+                "on_time_pct": 78.30231502496595,
+                "max_late_ms": 1035.473248,
+                "longest_late_streak": 113,
+                "active_p95_ms": 48.72377910000001
+              },
+              "insert": {
+                "steps": 686,
+                "on_time": 4,
+                "on_time_pct": 0.5830903790087464,
+                "max_late_ms": 37370.195528,
+                "longest_late_streak": 682,
+                "active_p95_ms": 187.368595
+              },
+              "withdraw": {
+                "steps": 98,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 37035.92825,
+                "longest_late_streak": 98,
+                "active_p95_ms": 32.07630375
+              }
+            }
+          }
+        },
+        {
+          "group": "clock2",
+          "repeat": 2,
+          "preset": "sat_bidir",
+          "trace_sha256": "2047d7b046a0470ff398e4afe4c82c8addaafa1acca1046ad383260b00895b2f",
+          "action_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+          "passed": true,
+          "shared_gpu": false,
+          "deadlines": {
+            "steps": 3977,
+            "on_time": 2283,
+            "on_time_pct": 57.40507920543123,
+            "max_late_ms": 36963.019335,
+            "longest_late_streak": 780,
+            "active_p95_ms": 129.6695532,
+            "period_ns": 40000000,
+            "max_late_step": 3848,
+            "final_late_ms": 35585.502636,
+            "active_within_40ms": 3176,
+            "idle_s": 33.082455118,
+            "phases": {
+              "draw": {
+                "steps": 220,
+                "on_time": 113,
+                "on_time_pct": 51.36363636363637,
+                "max_late_ms": 2603.76092,
+                "longest_late_streak": 107,
+                "active_p95_ms": 104.74374415000001
+              },
+              "transfer": {
+                "steps": 230,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 3033.739717,
+                "longest_late_streak": 230,
+                "active_p95_ms": 61.40416499999999
+              },
+              "open": {
+                "steps": 540,
+                "on_time": 415,
+                "on_time_pct": 76.85185185185185,
+                "max_late_ms": 1350.10501,
+                "longest_late_streak": 121,
+                "active_p95_ms": 33.72171304999997
+              },
+              "pack": {
+                "steps": 2203,
+                "on_time": 1751,
+                "on_time_pct": 79.48252383113936,
+                "max_late_ms": 1009.203393,
+                "longest_late_streak": 108,
+                "active_p95_ms": 48.00226490000001
+              },
+              "insert": {
+                "steps": 686,
+                "on_time": 4,
+                "on_time_pct": 0.5830903790087464,
+                "max_late_ms": 36963.019335,
+                "longest_late_streak": 682,
+                "active_p95_ms": 185.99792575
+              },
+              "withdraw": {
+                "steps": 98,
+                "on_time": 0,
+                "on_time_pct": 0.0,
+                "max_late_ms": 36639.891878,
+                "longest_late_streak": 98,
+                "active_p95_ms": 30.808844399999998
+              }
+            }
+          }
+        }
+      ]
+    },
+    "previous_groups": [
+      "validated5",
+      "tensor3",
+      "train5",
+      "train6",
+      "batch4",
+      "isolate2",
+      "scale6",
+      "clock1",
+      "validated4",
+      "tensor2",
+      "train3",
+      "train4",
+      "batch3",
+      "isolate1",
+      "scale5"
+    ],
+    "solver_group": "isolate3",
+    "scale_group": "scale7"
+  },
+  "reproduction": [
+    "python -m stone.paper_quickstart",
+    "python -m stone.gpu.evidence check",
+    "python -m stone.v41 --verify --out ./cpu41",
+    "python -m stone.gpu.bench run --preset sat_bidir --balance --evaluator verify --modes paced success tip bridge drop --out ./gpu41",
+    "python -m stone.gpu.compare --cpu ./cpu41/_traces --out ./errors.json ./gpu41/paced ./gpu41/success ./gpu41/tip ./gpu41/bridge ./gpu41/drop",
+    "python -m stone.gpu.train_speed --pair --preset sat_bidir --repeats 2 --out ./paired41",
+    "python -m stone.gpu.verify_depth --preset checked --out ./checked-depth.json",
+    "python -m stone.gpu.verify_depth --preset checked64 --out ./checked64-depth.json",
+    "python -m stone.gpu.verify_depth --preset grouped --out ./grouped-depth.json",
+    "python -m stone.gpu.verify_depth --preset precise --out ./precise-depth.json",
+    "python -m stone.gpu.verify_depth --preset precise64 --out ./precise64-depth.json",
+    "python -m stone.gpu.verify_depth --preset precise_grouped --out ./precise_grouped-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat --out ./sat-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat64 --out ./sat64-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_grouped --out ./sat_grouped-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_axis --out ./sat_axis-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_axis64 --out ./sat_axis64-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_axis_grouped --out ./sat_axis_grouped-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_bidir --out ./sat_bidir-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_bidir64 --out ./sat_bidir64-depth.json",
+    "python -m stone.gpu.verify_depth --preset sat_bidir_grouped --out ./sat_bidir_grouped-depth.json",
+    "python -m stone.gpu.verify_deck --device cpu --out ./deck-cpu",
+    "python -m stone.gpu.verify_deck --device cuda:0 --out ./deck-cuda",
+    "python -m stone.gpu.verify_sweep --device cpu --repeats 32 --full-sat --compare-screen --out ./sweep-cpu",
+    "python -m stone.gpu.verify_sweep --device cuda:0 --repeats 32 --full-sat --compare-screen --out ./sweep-cuda",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat --out ./fault-learn7-0-sat.json",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat_grouped --out ./fault-learn7-0-sat_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat_axis --out ./fault-learn7-0-sat_axis.json",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat_axis_grouped --out ./fault-learn7-0-sat_axis_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn10 --index 0 --preset sat_axis --out ./fault-learn10-0-sat_axis.json",
+    "python -m stone.gpu.verify_faults --group learn10 --index 0 --preset sat_axis_grouped --out ./fault-learn10-0-sat_axis_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn14 --index 0 --preset sat_bidir_grouped --out ./fault-learn14-0-sat_bidir_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn14 --index 1 --preset sat_bidir_grouped --out ./fault-learn14-1-sat_bidir_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn14 --index 0 --preset sat_bidir --out ./fault-learn14-0-sat_bidir.json",
+    "python -m stone.gpu.verify_faults --group learn14 --index 1 --preset sat_bidir --out ./fault-learn14-1-sat_bidir.json",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat_bidir --out ./fault-learn7-0-sat_bidir.json",
+    "python -m stone.gpu.verify_faults --group learn7 --index 0 --preset sat_bidir_grouped --out ./fault-learn7-0-sat_bidir_grouped.json",
+    "python -m stone.gpu.verify_faults --group learn10 --index 0 --preset sat_bidir --out ./fault-learn10-0-sat_bidir.json",
+    "python -m stone.gpu.verify_faults --group learn10 --index 0 --preset sat_bidir_grouped --out ./fault-learn10-0-sat_bidir_grouped.json",
+    "python -m stone.gpu.train_speed --realtime --preset sat_bidir --repeats 2 --out ./clock41",
+    "python -m stone.gpu.train_speed --preset sat_bidir --repeats 2 --out ./throughput41",
+    "python -m stone.gpu.scale --levels tensor --counts 16 64 128 --stages pick2 insert --presets sat_bidir sat_bidir64 sat_bidir_grouped --steps 60 --repeats 2 --out ./scale41",
+    "python -m stone.gpu.verify_kernels --preset sat_bidir_grouped --replay-check --out ./kernels41.json",
+    "python -m stone.gpu.verify_systems --preset sat_bidir --out ./systems41.json",
+    "python -m stone.gpu.batch_speed --history --support --worlds 1 --presets sat_bidir_stock sat_bidir --repeats 2 --out ./solver41",
+    "python -m stone.gpu.probe_window --preset sat_bidir64 --out ./insert41 --repeats 4",
+    "python -m stone.gpu.incidents --root ./insert41 --out ./insert-check.json",
+    "python -m stone.gpu.probe_window --preset sat_bidir_grouped --stage withdraw --steps 98 --worlds 64 --repeats 2 --out ./withdraw41",
+    "python -m stone.gpu.incidents --root ./withdraw41 --out ./withdraw-check.json",
+    "python -m stone.gpu.verify_exploration --preset sat_bidir_grouped --out ./exploration41.json",
+    "python -m stone.gpu.replay_grips --groups batch5 --preset sat_bidir64 --controls --out ./miss41.json",
+    "python -m stone.gpu.replay_grips --groups batch2 --preset sat_bidir_grouped --controls --out ./grips41.json",
+    "python -m stone.gpu.intervene --preset sat_bidir --out ./control41.json",
+    "python -m stone.gpu.verify_tensor --preset sat_bidir --out ./tensor41",
+    "python -m stone.gpu.verify_batch --preset sat_bidir_grouped --out ./mixed41.json",
+    "python -m stone.gpu.batch_speed --history --support --worlds 64 --presets sat_bidir sat_bidir64 sat_bidir_grouped --repeats 2 --out ./batch41",
+    "python -m stone.gpu.learn --preset sat_bidir_grouped --seed 205 --updates 25 --out ./learn41",
+    "python -m stone.gpu.learn --preset cohort64 --seed 204 --updates 25 --capture-faults --out ./cohort64-204",
+    "python -m stone.gpu.learn --preset cohort64 --seed 205 --updates 25 --capture-faults --out ./cohort64-205",
+    "python -m stone.gpu.learn --preset precise_grouped --seed 204 --updates 25 --capture-faults --out ./precise_grouped-204",
+    "python -m stone.gpu.learn --preset precise_grouped --seed 205 --updates 25 --capture-faults --out ./precise_grouped-205",
+    "python -m stone.gpu.learn --preset sat_grouped --seed 205 --updates 25 --capture-faults --out ./sat_grouped-205",
+    "python -m stone.gpu.learn --preset sat_axis_grouped --seed 204 --updates 25 --capture-faults --out ./sat_axis_grouped-204",
+    "python -m stone.gpu.learn --preset sat_axis_grouped --seed 205 --updates 25 --capture-faults --out ./sat_axis_grouped-205",
+    "python -m stone.gpu.learn --preset sat_bidir_grouped --seed 204 --updates 25 --capture-faults --out ./sat_bidir_grouped-204",
+    "python -m stone.gpu.learn --preset sat_bidir_grouped --seed 205 --updates 25 --capture-faults --out ./sat_bidir_grouped-205",
+    "python -m stone.gpu.learn --preset sat_bidir_grouped --seed 206 --updates 25 --capture-faults --out ./sat_bidir_grouped-206",
+    "python -m stone.gpu.learn --preset grouped --seed 204 --updates 25 --capture-faults --out ./grouped-204",
+    "python -m stone.gpu.learn --preset sat_grouped --seed 204 --updates 25 --capture-faults --out ./sat_grouped-204",
+    "python -m stone.gpu.learn --preset sat_axis_grouped --seed 206 --updates 25 --capture-faults --out ./sat_axis_grouped-206"
+  ],
+  "scope_limits": [
+    "Check the per-run record. Speed and full-task verification use separate executions.",
+    "Single precision can change near-touching contacts and alter a grip history.",
+    "The incident timings are specific to 4.1 and the archived drives. The real material and gripper loads are unmeasured.",
+    "Average throughput above 25 actions/s cannot guarantee 40 ms deadlines. Use the separately paced trials to quantify accumulated delay.",
+    "CPU and CUDA geometry perturbations share the same input stream. The precise variants are experimental.",
+    "A rerun with the same seed cannot replace an interrupted learning attempt. A log line alone cannot establish the pose or cause.",
+    "A timing run with a failed world stays in the record and cannot yield a qualified parallel speedup.",
+    "Grip, transfer and stochastic exploration fixtures target known numerical defects. They do not estimate prevalence.",
+    "The cohort schedule changes work assignment and accumulation order. Equal sorted contacts at frozen poses do not guarantee identical trajectories.",
+    "Follow-up probes save raw pre-reset contact histories. These independent runs cannot establish the cause of an earlier uninstrumented rejection.",
+    "Wrist force errors can remain large at touchdown even with small trajectory RMS. No hardware force calibration or controller transfer is claimed."
+  ]
+}

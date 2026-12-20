@@ -1,0 +1,232 @@
+{
+  "type": "simulation only",
+  "frame_index": "zero-based",
+  "clips": {
+    "success": {
+      "source": "evidence/video/C10.mp4",
+      "sha256": "009a219a45aca384262023fad0b72bcd0c7546d32329415b5dca81f07fc84dc7",
+      "size_px": [
+        960,
+        540
+      ],
+      "fps": 12.5,
+      "frames": 1990,
+      "duration_s": 159.2,
+      "thumbnail": "evidence/video/C10.jpg",
+      "thumbnail_frame": 1788,
+      "clock": "evidence/stone/success-clock.csv",
+      "note": "Full success rollout, sampling every second control step plus the final odd step. White arm graphics are illustrative. Zero follows settling.",
+      "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779"
+    },
+    "corner": {
+      "source": "evidence/stone/corner.mp4",
+      "sha256": "bcf6e43cafec99ca10958470872e3d9ac9e7137bcd73d1ba16e516729f9f7497",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "fps": 25,
+      "frames": 251,
+      "duration_s": 10.04,
+      "thumbnail": "evidence/stone/corner.jpg",
+      "thumbnail_frame": 125,
+      "clock": "evidence/stone/corner-clock.csv",
+      "note": "Two simulations matched on short-wall angle. Times in seconds are independent. Crossing tuples contain substep index, time, short angle, long angle. Angles in degrees. Old inputs are not redistributed. Wrist commands also differ.",
+      "simulations": {
+        "old": {
+          "profile": "registered",
+          "take": "tracked",
+          "xml_sha256": "b553ad4d76c4cebc9f07dbaf534b78cdbb757f1f34dc978ecd700e558f486b51",
+          "trajectory_sha256": "6f848276ef99a144fe1b4ae5bbea36b38da7eb6fb8b9cf98f1637d5265eb9f03",
+          "version": "3.17.0",
+          "dt": 0.0005,
+          "control_dt": 0.04,
+          "crossings": {
+            "15": [
+              2942,
+              21.871000000000002,
+              15.003397275445598,
+              13.902514113499715
+            ],
+            "20": [
+              3242,
+              22.021,
+              20.003666736446355,
+              17.19718978616041
+            ],
+            "30": [
+              3794,
+              22.297,
+              29.99349208698208,
+              25.014023212061353
+            ],
+            "40": [
+              4129,
+              22.4645,
+              40.01363513476227,
+              34.9428836361748
+            ],
+            "50": [
+              4478,
+              22.639,
+              50.01465944885884,
+              48.17966163620436
+            ],
+            "60": [
+              4655,
+              22.7275,
+              59.978143938064434,
+              59.807240188834825
+            ],
+            "70": [
+              4692,
+              22.746000000000002,
+              70.13569889564877,
+              69.93479101840333
+            ],
+            "80": [
+              4717,
+              22.7585,
+              80.00784310922998,
+              79.95923764004924
+            ],
+            "85": [
+              4731,
+              22.7655,
+              84.91313202561031,
+              85.01994423598835
+            ],
+            "88": [
+              4744,
+              22.772000000000002,
+              88.0051582975745,
+              88.20456439546173
+            ]
+          }
+        },
+        "new": {
+          "profile": "gusset",
+          "take": "success",
+          "xml_sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+          "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+          "version": "3.17.0",
+          "dt": 0.0005,
+          "control_dt": 0.04,
+          "crossings": {
+            "15": [
+              4065,
+              19.5125,
+              14.996651818378325,
+              23.99821743543481
+            ],
+            "20": [
+              4340,
+              19.650000000000002,
+              19.993924351969582,
+              32.14219839048991
+            ],
+            "30": [
+              4942,
+              19.951,
+              29.998059186974267,
+              52.14724457959306
+            ],
+            "40": [
+              5701,
+              20.3305,
+              40.00657273486496,
+              65.70917211632946
+            ],
+            "50": [
+              6797,
+              20.8785,
+              49.997057130540966,
+              75.68832516668195
+            ],
+            "60": [
+              7708,
+              21.334,
+              59.994428444040295,
+              82.38269951898806
+            ],
+            "70": [
+              8728,
+              21.844,
+              70.00311933426497,
+              86.72391642904881
+            ],
+            "80": [
+              9468,
+              22.214000000000002,
+              80.00302714296109,
+              89.21722568721418
+            ],
+            "85": [
+              9825,
+              22.392500000000002,
+              85.00696218090948,
+              89.79695370115621
+            ],
+            "88": [
+              11174,
+              23.067,
+              88.00001543555939,
+              89.98125972863676
+            ]
+          }
+        }
+      }
+    },
+    "tip": {
+      "source": "evidence/stone/tip.mp4",
+      "sha256": "4e1cb68386491300f5ea704bd8767d28ef7be3bee3a5889b032b7a6795d71041",
+      "size_px": [
+        1440,
+        800
+      ],
+      "fps": 10,
+      "frames": 68,
+      "duration_s": 6.8,
+      "thumbnail": "evidence/stone/tip.jpg",
+      "thumbnail_frame": 67,
+      "clock": "evidence/stone/tip-clock.csv",
+      "note": "Baseline left, edited commands right. Each 10 Hz movie frame advances one 25 Hz control step until held=1. The drop control continues for 50 zero increments. Gap is a command. Forces are audited simulation readings.",
+      "treatment": "without_xy",
+      "trajectory_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3"
+    },
+    "bridge": {
+      "source": "evidence/stone/bridge.mp4",
+      "sha256": "0da584cce5ae92b87eaa0d6e8e382a552f57acd0b5633aed7eb3dafed48f2004",
+      "size_px": [
+        1440,
+        800
+      ],
+      "fps": 10,
+      "frames": 103,
+      "duration_s": 10.3,
+      "thumbnail": "evidence/stone/bridge.jpg",
+      "thumbnail_frame": 102,
+      "clock": "evidence/stone/bridge-clock.csv",
+      "note": "Baseline left, edited commands right. Each 10 Hz movie frame advances one 25 Hz control step until held=1. The drop control continues for 50 zero increments. Gap is a command. Forces are audited simulation readings.",
+      "treatment": "vertical_pick",
+      "trajectory_sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9"
+    },
+    "drop": {
+      "source": "evidence/stone/drop.mp4",
+      "sha256": "043bc936167cf79db5a36614dc1e3b9f297c2fcf9b27653c88fb0e9375bc3682",
+      "size_px": [
+        1440,
+        800
+      ],
+      "fps": 10,
+      "frames": 79,
+      "duration_s": 7.9,
+      "thumbnail": "evidence/stone/drop.jpg",
+      "thumbnail_frame": 28,
+      "clock": "evidence/stone/drop-clock.csv",
+      "note": "Baseline left, edited commands right. Each 10 Hz movie frame advances one 25 Hz control step until held=1. The drop control continues for 50 zero increments. Gap is a command. Forces are audited simulation readings.",
+      "treatment": "pitch_0pct",
+      "trajectory_sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698"
+    }
+  }
+}

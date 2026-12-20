@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.npz binary
+*.stl binary
+runners/stone/stone/assets/** -text whitespace=cr-at-eol
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.zip binary
+# Keep byte hashes stable across checkouts, including captured CRLF files.
+evidence/** -text whitespace=cr-at-eol
+evidence/video/*.mp4 binary
+evidence/video/*.jpg binary

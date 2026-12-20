@@ -1,0 +1,2376 @@
+{
+  "workflow_version": "1.0.0",
+  "case": {
+    "id": "C10",
+    "version": "1.1.0",
+    "zh": "e72ffbe2fbb6221e77240f98d2a6f8d0d5b20efac42e44d2c0ac0cd0077171c1",
+    "en": "94a17417b7a54a1f149c699bd9dd73f132618cfbfce9ee5491e9b048fc0181aa"
+  },
+  "as_of": "2026-12-20",
+  "target": "L1",
+  "candidate": "gpu-grouped",
+  "intended_use": {
+    "zh": "可用于双腕撑托和六盒装盘机理研究、带异常检查的训练试验。此次选取 4.1 分组纯 GPU 路径评估 L1。整臂真机执行与实时控制另评。",
+    "en": "Use for tray erection and six-carton mechanism studies and monitored training trials. This review evaluates the grouped 4.1 GPU-only path against L1. Full-arm hardware execution and real-time control are separate claims."
+  },
+  "evidence": [
+    {
+      "id": "optical",
+      "kind": "optical_summary",
+      "path": "evidence/stone/image-priors.json",
+      "sha256": "f66345ef1512a6f33982c63d370ff7c924f744eb5b4883edcadaac7ea13aec3e",
+      "label": {
+        "zh": "匿名视频统计与遮挡",
+        "en": "Anonymized video statistics and occlusion"
+      }
+    },
+    {
+      "id": "body",
+      "kind": "asset",
+      "path": "runners/stone/stone/assets/robotiq_2f85/provenance.json",
+      "sha256": "f17f26ddf9b16f84930d711b489b4f7a2d55383f3484ac9182c1307dfa25f241",
+      "label": {
+        "zh": "候选夹爪网格来源",
+        "en": "Candidate gripper mesh provenance"
+      }
+    },
+    {
+      "id": "model",
+      "kind": "asset",
+      "path": "runners/stone/stone/scenes/gusset/full.xml",
+      "sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+      "label": {
+        "zh": "归档场景与折痕几何",
+        "en": "Archived geometry and creases"
+      }
+    },
+    {
+      "id": "legacy",
+      "kind": "simulation_result",
+      "path": "evidence/stone/validation.json",
+      "sha256": "331a1ef56b0d5ce5d6b14a40e3872348f47f11626762e8aedae0f48eb0a8fb46",
+      "label": {
+        "zh": "早期步长、保持和参数扰动",
+        "en": "Earlier step-size, dwell and perturbation study"
+      }
+    },
+    {
+      "id": "protocol",
+      "kind": "protocol",
+      "path": "evidence/stone/protocol-4.1.json",
+      "sha256": "d33e054e7f052714ddedd907dbaae78f1907480c6e5bff8def2addbc03d14ed6",
+      "label": {
+        "zh": "仓库 4.1 驱动与计分协议",
+        "en": "Repository 4.1 actions and scoring"
+      }
+    },
+    {
+      "id": "handoff",
+      "kind": "simulation_result",
+      "path": "evidence/stone/handoffs.json",
+      "sha256": "42ea0e1bf9625fa80893c4fd08561b6c702cd1175ba0b1532c1dc473d1c14810",
+      "label": {
+        "zh": "逐盒交接证据",
+        "en": "Per-carton handoffs"
+      }
+    },
+    {
+      "id": "motion",
+      "kind": "code",
+      "path": "runners/stone/stone/paper_gym.py",
+      "sha256": "baae84d467d0de497095185afd2bd14e04ba997d8e1595a3e41e928b233aa6e7",
+      "label": {
+        "zh": "动作回放与终止语义",
+        "en": "Action replay and episode semantics"
+      }
+    },
+    {
+      "id": "starts",
+      "kind": "simulation_result",
+      "path": "runners/stone/stone/reports/gusset41/verified.json",
+      "sha256": "0de8c12999d78ce0d3fe0175f86ad15111a788e7d76c07859935f35a02424b98",
+      "label": {
+        "zh": "4.1 阶段起点复核",
+        "en": "4.1 start checks"
+      }
+    },
+    {
+      "id": "subtask",
+      "kind": "rl_result",
+      "path": "runners/stone/stone/reports/gusset41/opening/metrics.json",
+      "sha256": "3fb2f522ff8285cc6695bf7655dc5717ea00a0314bad9787264bd5dfb9d06744",
+      "label": {
+        "zh": "4.1 冻结开盘策略留出集",
+        "en": "4.1 frozen opening-policy holdout"
+      }
+    },
+    {
+      "id": "tensor",
+      "kind": "code",
+      "path": "runners/stone/stone/gpu/tensor.py",
+      "sha256": "d68444ef0d942dbee046d72228f166d3c7a0244dd6eb1940c84791df82fcf066",
+      "label": {
+        "zh": "仓库 GPU 张量接口",
+        "en": "Repository tensor interface"
+      }
+    },
+    {
+      "id": "form",
+      "kind": "protocol",
+      "path": "cases/C10/observations.csv",
+      "sha256": "af9f216344ef4ee77d11e2f549c5c734afe75813e96222eeb0e232706d77e97e",
+      "label": {
+        "zh": "空白观测模板，非样本",
+        "en": "Blank observation template, zero samples"
+      }
+    },
+    {
+      "id": "cpu",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/cpu.json",
+      "sha256": "395eec1a7e0092c2110df9c2805c37acdfd7d4b613833c2c65e0a0e8ef6fe692",
+      "label": {
+        "zh": "CPU 三步长五轨",
+        "en": "CPU drives at three step sizes"
+      }
+    },
+    {
+      "id": "controls",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/controls.json",
+      "sha256": "4b1639b1e6991c8236401dd8229572635d9487c32dccca3e5f64342c6ef31567",
+      "label": {
+        "zh": "CPU 配对干预",
+        "en": "CPU paired interventions"
+      }
+    },
+    {
+      "id": "drives500",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/drives500.json",
+      "sha256": "90347554a8976017da8f29e7f5de855a37dfb32a496e7d07841d5d0ddfa6a0eb",
+      "label": {
+        "zh": "交叉棱边版 0.5 ms",
+        "en": "Crossed edges at 0.5 ms"
+      }
+    },
+    {
+      "id": "drives250",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/drives250.json",
+      "sha256": "b271517a47d5989ac4bf94b46ec450465469d6c267dbca9f8750ff2840d88b9c",
+      "label": {
+        "zh": "交叉棱边版 0.25 ms",
+        "en": "Crossed edges at 0.25 ms"
+      }
+    },
+    {
+      "id": "pairs",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/pairs.json",
+      "sha256": "36e8193c6a1c480fecd2291b25c2efe3fa7e708148103d9b316d748db7e95e81",
+      "label": {
+        "zh": "GPU 80 对动作干预",
+        "en": "80 GPU action interventions"
+      }
+    },
+    {
+      "id": "diagnostics",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/diagnostics.json",
+      "sha256": "f05145243b8f81715f60830357183dfd00a06a942176a86110e3792034e3e2ce",
+      "label": {
+        "zh": "求解、混合重置与重复性",
+        "en": "Solves, heterogeneous resets and repeats"
+      }
+    },
+    {
+      "id": "precision",
+      "kind": "simulation_result",
+      "path": "evidence/stone/workflow/precision.json",
+      "sha256": "da02e2abe21e64753983ba8ce866e09496ec11e7cc0248360a31aff445086b79",
+      "label": {
+        "zh": "临界接触局部复核",
+        "en": "Local precision checks"
+      }
+    },
+    {
+      "id": "native",
+      "kind": "benchmark",
+      "path": "evidence/stone/workflow/native.json",
+      "sha256": "17044a3e79fa422a4f5df7f49b08de6ce62a1522d64449beaa768fc97c66656f",
+      "label": {
+        "zh": "原生碰撞配对测速",
+        "en": "Native-contact crossover"
+      }
+    },
+    {
+      "id": "throughput",
+      "kind": "benchmark",
+      "path": "evidence/stone/workflow/throughput.json",
+      "sha256": "aa73c1cc65136cf6c600fab2ba72c1f5bda292c21b557615d95758f8c33e6a4c",
+      "label": {
+        "zh": "固定碰撞的求解与调度对照",
+        "en": "Fixed-contact solver and scheduling comparisons"
+      }
+    },
+    {
+      "id": "sat",
+      "kind": "benchmark",
+      "path": "evidence/stone/workflow/sat.json",
+      "sha256": "19b1d546517fe99410dad27f5adf8bc8230a9eae04abd4e7a88c5617687f03d9",
+      "label": {
+        "zh": "单环境分离轴与 25 Hz 截止时刻",
+        "en": "Single-world SAT and 25 Hz deadlines"
+      }
+    },
+    {
+      "id": "strict",
+      "kind": "rl_result",
+      "path": "evidence/stone/workflow/strict.json",
+      "sha256": "4ec4d12c891b379ea0f58e8c085cfd08ebd80a30e6ae384c9dafa8b9fb8aba58",
+      "label": {
+        "zh": "32 次纯 GPU 训练含中止",
+        "en": "32 GPU-only training launches including stops"
+      }
+    },
+    {
+      "id": "hybrid",
+      "kind": "rl_result",
+      "path": "evidence/stone/workflow/hybrid.json",
+      "sha256": "ed8fd6da2381fa4c4940af43defa3b84a04e6a4200848e653fa22f7921606a89",
+      "label": {
+        "zh": "8 次混合恢复训练",
+        "en": "8 hybrid training launches"
+      }
+    },
+    {
+      "id": "launches",
+      "kind": "rl_result",
+      "path": "evidence/stone/workflow/launches.json",
+      "sha256": "a4248bd6050beccd77f229bac4d91b99fb7cc69ef0bfd41c5fe38c1476db3c10",
+      "label": {
+        "zh": "逐场训练参数与原始摘要哈希",
+        "en": "Launch dimensions and original summary hashes"
+      }
+    },
+    {
+      "id": "geometry",
+      "kind": "asset",
+      "path": "runners/stone/stone/scenes/gusset/models.json",
+      "sha256": "e5d6d257fac7a28d703ab21036885683516af6dc79e92b32902c10d52d1f8d87",
+      "label": {
+        "zh": "模型指纹与驱动边界",
+        "en": "Model fingerprint and actuation checks"
+      }
+    },
+    {
+      "id": "scoring",
+      "kind": "code",
+      "path": "runners/stone/stone/audit.py",
+      "sha256": "0621c1b6fc7812791c9a3f2d19b8e32f017b3bd4404c9697d97ca119349e1289",
+      "label": {
+        "zh": "接触和承重计分逻辑",
+        "en": "Contact and support scoring"
+      }
+    },
+    {
+      "id": "config",
+      "kind": "code",
+      "path": "runners/stone/stone/config.py",
+      "sha256": "604d920404bb42b35f1d35f0dce47fe91de5ba34fa9afd4aa8c5b1362ef897ae",
+      "label": {
+        "zh": "任务参数与场景预设",
+        "en": "Task configuration and presets"
+      }
+    },
+    {
+      "id": "gussets",
+      "kind": "code",
+      "path": "runners/stone/stone/gusset.py",
+      "sha256": "c968a104a10061e2326859a309a1809825e277e3b4289f5757b4115478f42df8",
+      "label": {
+        "zh": "被动折轴和角片连接的生成规则",
+        "en": "Passive creases and corner joints"
+      }
+    },
+    {
+      "id": "rail",
+      "kind": "code",
+      "path": "runners/stone/stone/paper.py",
+      "sha256": "830560b89d6b3422c24153f576aa8530f95ac1551a031b56682602d4189c862c",
+      "label": {
+        "zh": "侧壁离散与弯曲能量",
+        "en": "Wall discretization and bending energy"
+      }
+    }
+  ],
+  "steps": {
+    "01": {
+      "owner": "ego",
+      "consult": [
+        "task_rl",
+        "calibration"
+      ],
+      "handoff_to": [
+        "solver",
+        "task_rl",
+        "calibration"
+      ],
+      "status": "partial",
+      "outputs": {
+        "criteria": [
+          {
+            "id": "top",
+            "kind": "project_rule",
+            "owner": "ego",
+            "claim": {
+              "zh": "只抽出顶托。",
+              "en": "Extract the top tray only."
+            },
+            "check": {
+              "zh": "记录下层随动与误带。",
+              "en": "Observe lower-layer motion and unwanted pickup."
+            },
+            "evidence_ids": [
+              "protocol",
+              "model"
+            ]
+          },
+          {
+            "id": "order",
+            "kind": "observed",
+            "owner": "ego",
+            "claim": {
+              "zh": "可读样本中长边先起。",
+              "en": "Long sides rise first in readable views."
+            },
+            "check": {
+              "zh": "按原时钟比较左右腕色带阈值与遮挡，记录不可读分母。",
+              "en": "Measure both wrist bands on the original clock and count unreadable trials."
+            },
+            "evidence_ids": [
+              "optical"
+            ]
+          },
+          {
+            "id": "self_hold",
+            "kind": "project_rule",
+            "owner": "task_rl",
+            "claim": {
+              "zh": "放首盒前空托脱手自持至少 160 ms。",
+              "en": "Require at least 160 ms of hands-off opening before loading."
+            },
+            "check": {
+              "zh": "查两腕分离和空托保持，禁止直接写角度。",
+              "en": "Check hand separation and persistence. Do not prescribe fold angles."
+            },
+            "evidence_ids": [
+              "protocol",
+              "scoring"
+            ]
+          },
+          {
+            "id": "assist",
+            "kind": "open",
+            "owner": "ego",
+            "claim": {
+              "zh": "现场能否让首盒辅助开托？",
+              "en": "May the first carton help erect the tray on site?"
+            },
+            "check": {
+              "zh": "请工艺与质检核对允许手法。若允许，分开验收两种任务定义。",
+              "en": "Review with operations and quality staff. Score a separate task variant if allowed."
+            },
+            "evidence_ids": [
+              "protocol",
+              "optical"
+            ]
+          },
+          {
+            "id": "transfer",
+            "kind": "project_rule",
+            "owner": "task_rl",
+            "claim": {
+              "zh": "六次可追溯的载荷交接。",
+              "en": "Require six traceable load transfers."
+            },
+            "check": {
+              "zh": "逐盒检查夹持、提离、转运与承重，分开记录失触和二次支撑。",
+              "en": "Check grip, lift, carry and support per carton. Record loss and secondary support separately."
+            },
+            "evidence_ids": [
+              "protocol",
+              "handoff"
+            ]
+          },
+          {
+            "id": "finish",
+            "kind": "open",
+            "owner": "ego",
+            "claim": {
+              "zh": "撤手后的允许外倾和包装受损标准待定。",
+              "en": "Acceptable lean and package damage after release are unresolved."
+            },
+            "check": {
+              "zh": "请质检复核项目倾角和保持时间。损伤当前不在模型范围。",
+              "en": "Quality staff to review lean and dwell tolerances. Damage is outside the model."
+            },
+            "evidence_ids": [
+              "protocol",
+              "optical"
+            ]
+          }
+        ],
+        "source": {
+          "zh": "仓库主片是仿真。实拍仅有匿名统计。另 97 段有 38 段双侧可读，38 段均长边先起。",
+          "en": "The repository movie is simulated. Only anonymous optical aggregates are available. In 38 of 97 additional clips both sides were readable. All 38 showed long sides first."
+        },
+        "practice": {
+          "zh": "先撑托、再交接和末盒斜插是示范路径。六盒排列以外的硬性工艺要求尚待现场复核。",
+          "en": "Erection, handoff and angled insertion are demonstrated. Mandatory process details beyond the six-carton arrangement need site review."
+        },
+        "intent": {
+          "zh": "先独立撑开顶托，再完成六盒交接和撤手自立。允许不同腕路径，禁止直接写入纸托或纸盒状态。",
+          "en": "Erect the top tray, transfer six cartons and leave them standing. Wrist paths may vary. Object states may not be assigned."
+        }
+      },
+      "evidence_ids": [
+        "optical",
+        "protocol",
+        "scoring",
+        "handoff",
+        "model"
+      ],
+      "gap": {
+        "zh": "原片不可公开复提。缺现场工艺、允许的替代手法和失败频度的独立签核。",
+        "en": "Source footage is unavailable for independent extraction. Site practice, allowed alternatives and failure prevalence lack review."
+      },
+      "next_action": {
+        "zh": "请操作与质检人员复核空托能否靠第一盒撑开、哪些整理动作可省、如何判断外倾。",
+        "en": "Have operators and quality staff review carton-assisted erection, optional straightening and acceptable lean."
+      },
+      "reviews": []
+    },
+    "02": {
+      "owner": "solver",
+      "consult": [
+        "ego",
+        "calibration",
+        "modeling"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "met",
+      "outputs": {
+        "materials": {
+          "zh": "已识别叠层摩擦、折痕储能与耗散、角片传力、长边柔顺、指垫夹持、盒侧压缩与二次支撑。未主张能预测湿度、破坏或长期蠕变。",
+          "en": "The model addresses interlayer friction, crease energy and loss, gusset loading, flexure, grip, compression and secondary support. Moisture, damage and long-term creep are excluded."
+        },
+        "responses": [
+          {
+            "id": "draw",
+            "name": {
+              "zh": "抽托与搬运",
+              "en": "Draw and transfer"
+            },
+            "criterion_ids": [
+              "top"
+            ],
+            "entities": [
+              "stack",
+              "tray",
+              "wrists",
+              "pads",
+              "table"
+            ],
+            "stages": [
+              "draw",
+              "transfer"
+            ],
+            "calibration": [
+              "stack",
+              "grip"
+            ],
+            "channels": [
+              "draw_y",
+              "gap_r",
+              "pad_n",
+              "wrist_fz"
+            ],
+            "force_path": {
+              "zh": "指垫夹住顶层，牵引克服层间摩擦，下层与桌面提供反力。",
+              "en": "Pad traction overcomes interlayer friction. Lower trays and table supply reactions."
+            },
+            "model": {
+              "zh": "自由叠层与指垫接触，观察下层跟随。",
+              "en": "Free stacked bodies and pad contacts. Track motion of the next layer."
+            },
+            "discriminator": {
+              "zh": "改变预压，检验起滑位移和带起下层的趋势。",
+              "en": "Vary preload and compare slip and lower-tray pickup."
+            },
+            "evidence_ids": [
+              "model",
+              "protocol"
+            ]
+          },
+          {
+            "id": "erect",
+            "name": {
+              "zh": "折翼带动与回弹",
+              "en": "Fold transmission and recoil"
+            },
+            "criterion_ids": [
+              "order",
+              "self_hold",
+              "assist"
+            ],
+            "entities": [
+              "tray",
+              "corners",
+              "walls",
+              "wrists",
+              "pads"
+            ],
+            "stages": [
+              "erect",
+              "square"
+            ],
+            "calibration": [
+              "crease",
+              "seam",
+              "bow"
+            ],
+            "channels": [
+              "fold_q",
+              "fold_m",
+              "lag",
+              "bow",
+              "pad_n"
+            ],
+            "force_path": {
+              "zh": "两腕对推短端，斜折翼受拉，长边先起，卸载后空托自持。",
+              "en": "The wrists load the short sides. Diagonal gussets lift the long sides first. The empty tray remains open after release."
+            },
+            "model": {
+              "zh": "被动折轴、斜折翼、弹性接缝与可弯长边。",
+              "en": "Passive creases, diagonal gussets, elastic joins and compliant sidewalls."
+            },
+            "discriminator": {
+              "zh": "比较同一短端角度下的长边响应及撤手后保持。旧四板同步展开是反例。",
+              "en": "Compare wall motion at matched short-side angle and persistence after release. Synchronous four-panel motion is the counterexample."
+            },
+            "evidence_ids": [
+              "optical",
+              "model",
+              "drives500"
+            ]
+          },
+          {
+            "id": "carry",
+            "name": {
+              "zh": "夹持和逐盒交接",
+              "en": "Grip and handoff"
+            },
+            "criterion_ids": [
+              "transfer"
+            ],
+            "entities": [
+              "pads",
+              "wrists",
+              "cartons",
+              "table",
+              "tray"
+            ],
+            "stages": [
+              "first",
+              "middle"
+            ],
+            "calibration": [
+              "grip",
+              "slide"
+            ],
+            "channels": [
+              "gap_r",
+              "pad_n",
+              "wrist_fz",
+              "deck_fz"
+            ],
+            "force_path": {
+              "zh": "双垫摩擦承重，托底接管，桌面反力改变。",
+              "en": "Pad friction supports the load until the tray floor takes over."
+            },
+            "model": {
+              "zh": "闭链夹爪、垫面摩擦、托底接触。",
+              "en": "Closed-chain grippers, pad friction and tray-floor contacts."
+            },
+            "discriminator": {
+              "zh": "同步检查双垫接触和托底承重。仅有落座记录不计成功。",
+              "en": "Require concurrent pad contact and floor load transfer. Seating alone is insufficient."
+            },
+            "evidence_ids": [
+              "protocol",
+              "handoff"
+            ]
+          },
+          {
+            "id": "insert",
+            "name": {
+              "zh": "末盒拨缝、斜插与稳定",
+              "en": "Gap, insertion and stability"
+            },
+            "criterion_ids": [
+              "transfer",
+              "finish"
+            ],
+            "entities": [
+              "cartons",
+              "walls",
+              "tray",
+              "pads",
+              "table"
+            ],
+            "stages": [
+              "gap",
+              "insert",
+              "settle"
+            ],
+            "calibration": [
+              "fit",
+              "bow",
+              "dwell",
+              "slide"
+            ],
+            "channels": [
+              "compression",
+              "bow",
+              "tilt",
+              "deck_fz"
+            ],
+            "force_path": {
+              "zh": "夹爪与相邻纸盒传力，长边挠曲，盒侧受压，撤手后回闭。",
+              "en": "Neighboring cartons transmit loads. Walls bend, cartons compress and gaps close after release."
+            },
+            "model": {
+              "zh": "上下两段侧压行程与柔顺侧壁。",
+              "en": "Two compression zones and compliant sidewalls."
+            },
+            "discriminator": {
+              "zh": "变换入射角并取消整理，核对侧压、倾角、末态跨度和撤手漂移。",
+              "en": "Change insertion angle and remove straightening. Check compression, tilt, final span and drift."
+            },
+            "evidence_ids": [
+              "controls",
+              "optical",
+              "protocol"
+            ]
+          },
+          {
+            "id": "loss",
+            "name": {
+              "zh": "丢失夹持后的三种结果",
+              "en": "Three outcomes after grip loss"
+            },
+            "criterion_ids": [
+              "transfer",
+              "finish"
+            ],
+            "entities": [
+              "cartons",
+              "wrists",
+              "table",
+              "tray",
+              "pads"
+            ],
+            "stages": [
+              "first",
+              "middle",
+              "insert"
+            ],
+            "calibration": [
+              "grip",
+              "loss"
+            ],
+            "channels": [
+              "pad_n",
+              "tilt",
+              "deck_fz",
+              "edge_y"
+            ],
+            "force_path": {
+              "zh": "失触后，腕部、盘沿和桌面的二次支撑决定倾覆、横搭或越沿。",
+              "en": "After grip loss, secondary support by the wrist, rim and table distinguishes tipping, bridging and falling."
+            },
+            "model": {
+              "zh": "自由刚体、接触史与桌沿边界。",
+              "en": "Free motion, support history and a finite table edge."
+            },
+            "discriminator": {
+              "zh": "只改水平分量、提起方向或俯仰，检查原失效是否消失。数值超限单列。",
+              "en": "Change only horizontal push, lift direction or pitch. Separate invalid intervals from loss of the event."
+            },
+            "evidence_ids": [
+              "controls",
+              "pairs",
+              "drives500"
+            ]
+          }
+        ]
+      },
+      "evidence_ids": [
+        "optical",
+        "model",
+        "controls",
+        "protocol"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "03": {
+      "owner": "solver",
+      "consult": [
+        "calibration",
+        "task_rl",
+        "rollout"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "rollout"
+      ],
+      "status": "partial",
+      "outputs": {
+        "fidelity": {
+          "zh": "纸托在实物上按薄壳理解，仿真选被动折面。底板刚性，胶接不破坏。适合比较展开顺序和传力，不评价损伤。",
+          "en": "Treat paperboard as a shell in reality and a passive panel assembly in simulation. Rigid floor and intact joins limit claims to motion and load paths."
+        },
+        "budget": {
+          "control_hz": 25,
+          "dt_ms": 0.5,
+          "substeps": 80,
+          "hardware": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "min_rtf": 0.8,
+          "min_train_steps_per_s": null,
+          "max_memory_mib": null,
+          "deadline_ms": 40,
+          "min_on_time_pct": null,
+          "scope": {
+            "zh": "RTF 目标仅适用于原生碰撞六盒回放。40 ms 是控制周期，实时准时率另报。",
+            "en": "The RTF target applies only to the native-contact reference. The 40 ms control period has a separate deadline test."
+          }
+        },
+        "tests": {
+          "zh": "分别检查步长、守恒与边界，比较实拍角部时序和留出终态，扰动几何与摩擦观察判定翻转。",
+          "en": "Check resolution, balance and limits. Compare optical timing and held-out final shape. Vary geometry and friction to locate verdict changes."
+        }
+      },
+      "evidence_ids": [
+        "protocol",
+        "native",
+        "optical",
+        "cpu",
+        "sat"
+      ],
+      "gap": {
+        "zh": "缺端到端训练吞吐、显存上限和允许漏期比例。实物力与定量外形验收尚未闭合。",
+        "en": "End-to-end training throughput, memory and allowable missed deadlines lack targets. Force and shape validation remain open."
+      },
+      "next_action": {
+        "zh": "在定版前约定训练预算和物理误差容限，为在线控制另定截止时刻通过率。",
+        "en": "Freeze training budgets and physical tolerances. Define a separate deadline target if online control is needed."
+      },
+      "reviews": []
+    },
+    "04": {
+      "owner": "solver",
+      "consult": [
+        "calibration",
+        "rollout"
+      ],
+      "handoff_to": [
+        "modeling",
+        "task_rl",
+        "rollout"
+      ],
+      "status": "partial",
+      "outputs": {
+        "mechanism": {
+          "zh": "MuJoCo 4.1.0 经 Newton 1.9.0 和 MJWarp 4.1.0 执行。被动折翼由模型提供，接触方向、薄壁碰撞和退化接触另做检查。",
+          "en": "MuJoCo 4.1.0 with Newton 1.9.0 and MJWarp 4.1.0. The model supplies passive gussets. Contact orientation, thin walls and degeneracies need additional checks."
+        },
+        "acceleration": {
+          "zh": "原生碰撞路径固定 0.5 ms、关闭接触缩减，配对 RTF 0.454 → 0.815。固定接触的装配与求解对照另计 1.48×。",
+          "en": "Native contacts retained at 0.5 ms gave paired RTF 0.454 → 0.815. The separate fixed-contact assembly and solve comparison gave 1.48×."
+        },
+        "fallback": {
+          "zh": "临界精度扩展在两种调度中各将 729 个固定姿态的报警从 10 降为 0，9/9 次重启通过。CPU 重算单列为混合路径。",
+          "en": "In both schedules the precision extension reduced flags from 10 to 0 across 729 poses and passed 9/9 restarts. CPU re-integration is a separate hybrid path."
+        }
+      },
+      "evidence_ids": [
+        "native",
+        "diagnostics",
+        "precision",
+        "strict",
+        "drives500"
+      ],
+      "gap": {
+        "zh": "纯 GPU 训练中止仍存在。临界接触修正只通过局部复核，未形成整场训练结论。",
+        "en": "GPU training still stops. The precision fix has local checks only."
+      },
+      "next_action": {
+        "zh": "锁定同一求解路径复查异常接触、原失败种子、局部冲量及全轨。",
+        "en": "Freeze one solver path and replay fault poses, failed seeds, local impulses and full drives."
+      },
+      "reviews": []
+    },
+    "05": {
+      "owner": "calibration",
+      "consult": [
+        "solver",
+        "ego"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling"
+      ],
+      "status": "partial",
+      "outputs": {
+        "identifiability": {
+          "zh": "六章记录列出 9 组标定问题和 12 个建议通道。视频约束相位、位移和倾角。仅看运动难以分开摩擦、夹力和质量。",
+          "en": "The case defines 9 calibration groups and 12 proposed channels. Video constrains phase, displacement and tilt. Motion alone confounds friction, grip force and mass."
+        },
+        "design": {
+          "zh": "按单折痕往复、角部双侧加载、盒侧压缩和分载荷滑移设计试验。每组有拒绝条件。",
+          "en": "Plans cover cyclic creases, bilateral corner loading, compression and slip under known loads. Each group has a rejection rule."
+        }
+      },
+      "evidence_ids": [
+        "optical",
+        "form",
+        "protocol"
+      ],
+      "gap": {
+        "zh": "尚缺逐参数可行范围、灵敏度与相关性。相似角度曲线可以对应不同折矩。",
+        "en": "Individual bounds, sensitivities and correlations are missing. Similar angle traces can imply different torques."
+      },
+      "next_action": {
+        "zh": "先分离角片几何与接缝刚度，再区分折痕储能、耗散和腕部加载。",
+        "en": "Separate geometry from seam stiffness, then separate crease energy, dissipation and wrist loading."
+      },
+      "reviews": []
+    },
+    "06": {
+      "owner": "calibration",
+      "consult": [
+        "ego",
+        "solver",
+        "modeling"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "priors": [
+          {
+            "calibration_id": "stack",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "托盘表面摩擦输入，叠层共用",
+              "en": "Tray surface input shared by stacked trays"
+            },
+            "unit": "1",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "预压、层间法向力",
+              "en": "Preload and normal load"
+            },
+            "evidence_ids": [
+              "config",
+              "model"
+            ],
+            "id": "tray_mu",
+            "value": 0.48
+          },
+          {
+            "calibration_id": "grip",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "指垫表面摩擦输入",
+              "en": "Finger-pad friction input"
+            },
+            "unit": "1",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "夹力、重量和垫面磨损",
+              "en": "Grip force, weight and pad wear"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "body"
+            ],
+            "id": "pad_mu",
+            "value": 0.9
+          },
+          {
+            "calibration_id": "crease",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "折矩曲线的正尺度 k，短端关节的一次项为 −k，另有三次项",
+              "en": "Positive scale k of the crease curve. The short-side linear term is −k with a separate cubic term."
+            },
+            "unit": "N·m/rad",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "角部结构与参考角",
+              "en": "Corner geometry and reference angle"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "crease_k",
+            "value": 0.15
+          },
+          {
+            "calibration_id": "crease",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "长边折矩、阻尼和干摩擦项相对短端的倍率",
+              "en": "Long-side factor for crease scale, damping and friction loss"
+            },
+            "unit": "1",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "纸纹与角片传力",
+              "en": "Grain and gusset transmission"
+            },
+            "evidence_ids": [
+              "config",
+              "gussets",
+              "optical"
+            ],
+            "id": "rail_ratio",
+            "value": 0.52
+          },
+          {
+            "calibration_id": "crease",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "短端等效转动阻尼",
+              "en": "Short-end rotational damping"
+            },
+            "unit": "N·m·s/rad",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "加载速度、接缝阻尼",
+              "en": "Loading speed and seam damping"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "crease_drag",
+            "value": 0.018
+          },
+          {
+            "calibration_id": "crease",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "短端折轴摩擦损失力矩",
+              "en": "Short-end friction loss torque"
+            },
+            "unit": "N·m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "速率相关耗散与迟滞",
+              "en": "Rate-dependent loss and hysteresis"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "crease_loss",
+            "value": 0.012
+          },
+          {
+            "calibration_id": "seam",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "弹性连接刚度，另有高拉伸约束",
+              "en": "Join stiffness with a separate high-extension constraint"
+            },
+            "unit": "N/m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "胶线、折翼尺寸与主折矩",
+              "en": "Bond, gusset geometry and crease moment"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "seam_k",
+            "value": 1800.0
+          },
+          {
+            "calibration_id": "seam",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "接缝阻尼",
+              "en": "Seam damping"
+            },
+            "unit": "N·s/m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "折轴耗散",
+              "en": "Crease loss"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "seam_c",
+            "value": 0.55
+          },
+          {
+            "calibration_id": "seam",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "侧壁厚度，角片按其一半构造",
+              "en": "Wall thickness. Flaps use half the value."
+            },
+            "unit": "m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "胶层厚度、堆叠预压",
+              "en": "Bond thickness and preload"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "board",
+            "value": 0.003
+          },
+          {
+            "calibration_id": "bow",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "长边上部各格分摊的等效根部转动刚度",
+              "en": "Effective root stiffness distributed over the upper wall"
+            },
+            "unit": "N·m/rad",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "侧壁边界、压痕、折角",
+              "en": "Boundary, dents and fold angle"
+            },
+            "evidence_ids": [
+              "config",
+              "rail",
+              "model"
+            ],
+            "id": "rail_root",
+            "value": 1.65
+          },
+          {
+            "calibration_id": "bow",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "侧壁转角二阶差分的弯曲系数",
+              "en": "Bending coefficient for second differences of wall rotations"
+            },
+            "unit": "N·m²/rad",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "离散尺度、透视与真实弯曲",
+              "en": "Discretization, perspective and bending"
+            },
+            "evidence_ids": [
+              "config",
+              "rail",
+              "model"
+            ],
+            "id": "rail_bend",
+            "value": 0.012
+          },
+          {
+            "calibration_id": "slide",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "桌面几何的摩擦输入，接触对有效值另查",
+              "en": "Friction input of the table geometry. Check the effective pair separately."
+            },
+            "unit": "1",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "摩擦合成、托底质量与交接冲量",
+              "en": "Pair law, floor mass and handoff impulse"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "handoff"
+            ],
+            "id": "table_mu",
+            "value": 0.44
+          },
+          {
+            "calibration_id": "slide",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "仅托底质量，另有侧壁与角片",
+              "en": "Base mass only. Walls and flaps add inertia."
+            },
+            "unit": "kg",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "面密度与预压",
+              "en": "Areal density and preload"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "gussets"
+            ],
+            "id": "base_mass",
+            "value": 0.085
+          },
+          {
+            "calibration_id": "fit",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "长向折轴间距",
+              "en": "Longitudinal crease spacing"
+            },
+            "unit": "m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "折角和侧壁弯曲",
+              "en": "Fold angle and bowing"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "optical"
+            ],
+            "id": "tray_x",
+            "value": 0.45
+          },
+          {
+            "calibration_id": "fit",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "候选单盒宽度",
+              "en": "Assumed carton width"
+            },
+            "unit": "m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "倾角与侧压",
+              "en": "Tilt and compression"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "optical"
+            ],
+            "id": "width",
+            "value": 0.07874
+          },
+          {
+            "calibration_id": "fit",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "候选盒质量",
+              "en": "Assumed carton mass"
+            },
+            "unit": "kg",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "夹力与重心",
+              "en": "Grip force and center of mass"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "handoff"
+            ],
+            "id": "mass",
+            "value": 0.84
+          },
+          {
+            "calibration_id": "fit",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "盒上段侧压刚度",
+              "en": "Upper compression stiffness"
+            },
+            "unit": "N/m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "包装与内容物",
+              "en": "Packaging and contents"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "optical"
+            ],
+            "id": "face_k",
+            "value": 2200.0
+          },
+          {
+            "calibration_id": "fit",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "盒下段侧压刚度",
+              "en": "Lower compression stiffness"
+            },
+            "unit": "N/m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "内容物与行程限制",
+              "en": "Contents and stroke limits"
+            },
+            "evidence_ids": [
+              "config",
+              "model",
+              "optical"
+            ],
+            "id": "lower_k",
+            "value": 1700.0
+          },
+          {
+            "calibration_id": "dwell",
+            "kind": "protocol",
+            "nominal": {
+              "zh": "计分保持时长，早期另查 30 秒",
+              "en": "Scoring dwell. Earlier tests separately checked 30 seconds."
+            },
+            "unit": "s",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "观察时长与蠕变",
+              "en": "Observation time and creep"
+            },
+            "evidence_ids": [
+              "config",
+              "legacy",
+              "protocol"
+            ],
+            "id": "dwell",
+            "value": 0.8
+          },
+          {
+            "calibration_id": "loss",
+            "kind": "inferred",
+            "nominal": {
+              "zh": "失触、倾覆与越沿按事件判别",
+              "en": "Grip loss, tipping and crossing detected by events"
+            },
+            "unit": "s, N",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "遮挡与二次支撑",
+              "en": "Occlusion and secondary support"
+            },
+            "evidence_ids": [
+              "controls",
+              "pairs"
+            ],
+            "id": "loss_event",
+            "value": null
+          }
+        ],
+        "propagation": {
+          "zh": "3.17.0 的 ±1% 与 ±8% 扰动合计 96 次，73 次机理相符、2 次有效但结果不同、21 次越界。扰动幅度仅用于压力测试。",
+          "en": "In 96 trials on 3.17.0 at assumed ±1% and ±8% perturbations, 73 matched, 2 were valid with a different result and 21 exceeded limits. These are stress tests."
+        }
+      },
+      "evidence_ids": [
+        "optical",
+        "model",
+        "legacy",
+        "config",
+        "gussets",
+        "rail"
+      ],
+      "gap": {
+        "zh": "关键物性的可信区间、批次变化和联合分布缺实测依据。",
+        "en": "Key material ranges, lot variability and correlations lack measurements."
+      },
+      "next_action": {
+        "zh": "给每个主导参数标注来源、上下界和相关性。优先缩小会翻转失效结论的组合。",
+        "en": "Document bounds, sources and correlations for dominant parameters. Resolve combinations that change failure classification first."
+      },
+      "reviews": []
+    },
+    "07": {
+      "owner": "solver",
+      "consult": [
+        "modeling",
+        "calibration",
+        "task_rl"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "met",
+      "outputs": {
+        "fixture": {
+          "zh": "自由顶托、四折轴、四角折翼、柔顺侧壁、双腕与可压盒已在可运行模型中联动。原型具有运行所需的有效参数，真实值仍待第 8 步。",
+          "en": "A free tray, four creases, four gussets, compliant walls, two wrists and compressible cartons interact in a runnable model. Effective parameters are set. Step 8 addresses their physical values."
+        },
+        "controls": {
+          "zh": "左腕长边蓝带降到基线 20% 时，短边余量为实拍 75%、旧模型 0%、斜折版 78.3%。时差为 0.90、0、1.76 s。早期光学对照的动作窗不同，不能单独归因。4.1 CPU 同初态动作对照 12/12。",
+          "en": "At the long band’s 20% crossing, short-band fractions are 75% in footage, 0% for four panels and 78.3% with gussets. Lags are 0.90, 0 and 1.76 s. Different action windows limit attribution in the earlier optical comparison. The 4.1 CPU matched interventions passed 12/12."
+        }
+      },
+      "evidence_ids": [
+        "model",
+        "geometry",
+        "protocol",
+        "controls",
+        "cpu",
+        "optical",
+        "config",
+        "gussets",
+        "rail"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "08": {
+      "owner": "calibration",
+      "consult": [
+        "ego",
+        "solver"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "missing",
+      "outputs": {
+        "estimates": [],
+        "experiment": {
+          "zh": "拟测空托慢速与多速往复，按样件和速度划分拟合与留出。称盒、测盒厚和指垫滑移另做。",
+          "en": "Plan empty-tray loading at multiple speeds, splitting by specimen and speed. Separately weigh and gauge cartons and measure pad slip."
+        },
+        "posterior": {
+          "zh": "视频用于约束时序。未形成力学后验。",
+          "en": "Video constrains timing. No mechanical posterior is available."
+        },
+        "decision": {
+          "zh": "时差和末态仍有偏差，不能豁免。记录为空的观测表只定义采集格式。",
+          "en": "Lag and final shape still disagree, so no waiver is supported. The observation sheet is a blank acquisition form."
+        }
+      },
+      "evidence_ids": [
+        "optical",
+        "form"
+      ],
+      "gap": {
+        "zh": "可核验台架样本 0。无同步测力、独立拟合与留出残差或后验范围。",
+        "en": "Zero auditable bench samples. No synchronized force data, fit versus holdout residuals or posterior ranges."
+      },
+      "next_action": {
+        "zh": "先拆托核刀模与胶线，再同步测开合折矩、双侧角度和卸载残余，留出另一只托和不同速度。",
+        "en": "Inspect die cut and glue lines, then record crease moment, both angles and residual opening. Hold out another tray and speed."
+      },
+      "reviews": []
+    },
+    "09": {
+      "owner": "modeling",
+      "consult": [
+        "ego",
+        "solver",
+        "calibration"
+      ],
+      "handoff_to": [
+        "solver",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "assets": {
+          "zh": "有候选 2F-85 网格和 11 层折托。名义总厚 6 × 78.74 = 472.44 mm，直立内宽按 450 − 3 ≈ 447 mm 估算，相差 25.44 mm。尺寸均为假设。实测需分开记录盒侧压缩、倾斜与盘壁挠曲。",
+          "en": "Candidate 2F-85 mesh and 11 stacked trays. Nominal stack width is 6 × 78.74 = 472.44 mm. Upright clearance is approximately 450 − 3 = 447 mm. The 25.44 mm difference depends on assumed dimensions. Separately measure carton compression, lean and wall bow."
+        },
+        "parity": {
+          "zh": "渲染外观、碰撞接缝与力学折轴可分别检查。缺实测资产替换前后的等效性试验。",
+          "en": "Visual surfaces, collision seams and dynamic hinges can be inspected separately. Measured-asset substitution remains untested."
+        }
+      },
+      "evidence_ids": [
+        "body",
+        "model",
+        "optical",
+        "config",
+        "gussets"
+      ],
+      "gap": {
+        "zh": "刀模、胶线、装载与实机相机误差未核实。末态仿真盒顶与盘沿跨度比 1.025，低于 12 段留出影像的 1.119–1.276。",
+        "en": "Die cut, bond lines, loading and camera errors remain open. The simulated top-to-rim span ratio of 1.025 falls below 1.119–1.276 across 12 held-out clips."
+      },
+      "next_action": {
+        "zh": "先量单盒厚度与直立内宽，复核相机与尺度。再替换实测刀模、惯量和侧壁，复测跨度、相位与插入力。",
+        "en": "Measure carton thickness and upright clearance. Check camera and scale. Substitute measured geometry, inertia and walls, then retest span, phase and insertion force."
+      },
+      "reviews": []
+    },
+    "10": {
+      "owner": "task_rl",
+      "consult": [
+        "ego",
+        "modeling",
+        "solver"
+      ],
+      "handoff_to": [
+        "rollout",
+        "calibration"
+      ],
+      "status": "partial",
+      "outputs": {
+        "embodiment": {
+          "zh": "双腕各 6 自由度和 1 个夹距。候选夹爪 2F-85，臂部用代理几何。",
+          "en": "Two six-DoF wrists plus one aperture each. The 2F-85 is a candidate. Arms are proxies."
+        },
+        "predicates": {
+          "zh": "25 Hz。对向受力至少 40 ms，空托脱手保持至少 160 ms。逐盒双垫承重、提离与转运，交接须托底分担至少 30% 重量并重叠至少 8 ms。末态六盒倾角小于 4°，撤手后连续 20 步满足全部判据。",
+          "en": "At 25 Hz require opposing loads for 40 ms and hands-off persistence for 160 ms. For each carton require bilateral grip, lift, carry and 8 ms overlap with at least 30% of the weight on the deck. Require tilt below 4° and all final checks for 20 consecutive steps after release."
+        }
+      },
+      "evidence_ids": [
+        "body",
+        "model",
+        "geometry",
+        "scoring",
+        "protocol",
+        "handoff"
+      ],
+      "gap": {
+        "zh": "代理本体可执行仿真任务，尚缺实际夹爪型号、整臂运动、驱动限制及现场工艺容差。",
+        "en": "The proxy performs the simulated task. Actual gripper, arm trajectory, drive limits and site tolerances remain unverified."
+      },
+      "next_action": {
+        "zh": "由任务团队会同 Ego 复核本体对应关系和工艺判据，验证整臂可达性与碰撞。",
+        "en": "Have Task/RL and Ego confirm embodiment and process limits. Check full-arm reach and collisions."
+      },
+      "reviews": []
+    },
+    "11": {
+      "owner": "task_rl",
+      "consult": [
+        "ego",
+        "solver"
+      ],
+      "handoff_to": [
+        "rollout",
+        "calibration"
+      ],
+      "status": "met",
+      "outputs": {
+        "drives": [
+          {
+            "id": "success",
+            "target": "success",
+            "response_ids": [
+              "draw",
+              "erect",
+              "carry",
+              "insert"
+            ],
+            "trigger": {
+              "zh": "从折平初态逐盒装入，整理后撤手。",
+              "en": "Load one by one from folded reset and release after straightening."
+            },
+            "intervention": {
+              "zh": "取消整理检验合格盒数是否减少。",
+              "en": "Remove straightening and check for fewer accepted cartons."
+            },
+            "evidence_ids": [
+              "cpu",
+              "controls",
+              "pairs"
+            ]
+          },
+          {
+            "id": "paced",
+            "target": "success",
+            "response_ids": [
+              "draw",
+              "erect",
+              "carry",
+              "insert"
+            ],
+            "trigger": {
+              "zh": "同源时序参考，仍须六次承重交接。",
+              "en": "Related timing reference with six required handoffs."
+            },
+            "intervention": {
+              "zh": "用原时钟和相同物理判据复核，不能当作独立真机成功样本。",
+              "en": "Recheck original timestamps and identical physical criteria. This is a related simulation reference."
+            },
+            "evidence_ids": [
+              "cpu",
+              "drives500",
+              "protocol"
+            ]
+          },
+          {
+            "id": "tip",
+            "target": "failure",
+            "response_ids": [
+              "carry",
+              "loss"
+            ],
+            "trigger": {
+              "zh": "横向推入后失触，左侧二次支撑，盒体倾覆。",
+              "en": "Lateral push, grip loss, secondary left support and tipping."
+            },
+            "intervention": {
+              "zh": "去掉水平分量，检查倾覆是否消失。",
+              "en": "Remove lateral motion and test whether tipping disappears."
+            },
+            "evidence_ids": [
+              "cpu",
+              "controls",
+              "pairs"
+            ]
+          },
+          {
+            "id": "bridge",
+            "target": "failure",
+            "response_ids": [
+              "carry",
+              "loss"
+            ],
+            "trigger": {
+              "zh": "浅夹未提离，桌面与盘沿共同承重。",
+              "en": "Shallow pickup leaves the table and rim sharing support."
+            },
+            "intervention": {
+              "zh": "同一初态改为直提。接缝超限单列无效。",
+              "en": "Lift vertically from the same start. Mark join violations invalid."
+            },
+            "evidence_ids": [
+              "cpu",
+              "controls",
+              "pairs",
+              "drives500",
+              "drives250"
+            ]
+          },
+          {
+            "id": "drop",
+            "target": "failure",
+            "response_ids": [
+              "carry",
+              "loss"
+            ],
+            "trigger": {
+              "zh": "转出时失夹，随后越过桌沿。未模拟触地结果。",
+              "en": "Grip loss while rotating out, then passage over the edge. No landing verdict."
+            },
+            "intervention": {
+              "zh": "保留夹距并取消俯转，检查是否仍脱手。",
+              "en": "Keep aperture and remove pitch. Check if release persists."
+            },
+            "evidence_ids": [
+              "cpu",
+              "controls",
+              "pairs"
+            ]
+          }
+        ],
+        "references": {
+          "zh": "仅对 CPU 4.1 参考任务判达成。两条同源成功参考、三条失败，从初态在 0.5、0.25、0.125 ms 下共通过 15/15。成功参考各 3,977 步。",
+          "en": "Met for the CPU 4.1 reference task. Two related successes and three failures passed 15/15 from reset at 0.5, 0.25 and 0.125 ms. Each success took 3,977 actions."
+        },
+        "failures": {
+          "zh": "GPU 0.5 ms 常规 4/5、分组 5/5，0.25 ms 各 5/5。常规横搭后板内接缝 2.553 mm 超 2.5 mm。80 对干预通过 74 对。横搭的 20 对中常规 2 对、分组 4 对超限，均不计真实失败。",
+          "en": "GPU at 0.5 ms passed 4/5 regular and 5/5 grouped, then 5/5 each at 0.25 ms. A post-bridge internal join reached 2.553 mm against 2.5 mm. Of 80 interventions 74 passed. Of 20 bridge pairs, 2 regular and 4 grouped were invalid. Exclude them from physical failures."
+        }
+      },
+      "evidence_ids": [
+        "cpu",
+        "controls",
+        "drives500",
+        "drives250",
+        "pairs",
+        "protocol"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "12": {
+      "owner": "task_rl",
+      "consult": [
+        "solver",
+        "rollout"
+      ],
+      "handoff_to": [
+        "rollout"
+      ],
+      "status": "met",
+      "outputs": {
+        "interface": {
+          "zh": "仅对封装与接口检查判达成。Gymnasium 和 GPU 张量路径，54 维本体量、14 维动作。全态用于审计，奖励按进度与独立终态判据计算。",
+          "en": "Met for interface checks only. Gymnasium and GPU tensor paths use 54 proprioceptive features and 14 actions. Full state is diagnostic. Rewards use progress and separate final predicates."
+        },
+        "resets": {
+          "zh": "CPU 核验 23 个起点。GPU 两种调度各测 24 个混合环境的 2,520 个转移。同一步重置保留末观测。严格训练遇错拒绝，另测混合重算。",
+          "en": "CPU checked 23 starts. Each GPU schedule tested 2,520 transitions in 24 mixed worlds. Same-step reset preserves the terminal observation. Strict runs reject faults. Hybrid recovery is separate."
+        }
+      },
+      "evidence_ids": [
+        "tensor",
+        "motion",
+        "starts",
+        "diagnostics",
+        "strict",
+        "hybrid"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "13": {
+      "owner": "rollout",
+      "consult": [
+        "task_rl",
+        "solver",
+        "calibration"
+      ],
+      "handoff_to": [
+        "task_rl",
+        "solver",
+        "modeling"
+      ],
+      "status": "failed",
+      "outputs": {
+        "trainability": {
+          "zh": "32 次纯 GPU 更新试验有 23 场完整，共 575 次更新、294,400 个环境步。仅统计完整场次。",
+          "en": "Of 32 GPU-only trials, 23 completed with 575 updates and 294,400 environment steps. Counts cover completed trials only."
+        },
+        "stability": {
+          "zh": "9 场因接触坐标系错误 0x400000 中止。混合训练 8/8，3 个环境控制窗由 CPU 重算。两种调度各 51,200 步。",
+          "en": "Nine stopped with contact-frame error 0x400000. All eight hybrid trials completed with three CPU replays. Each schedule supplied 51,200 steps."
+        },
+        "scalability": {
+          "zh": "已测 64 环境动作回放与 32 环境训练。单环境分离轴版及 64 环境调度版有各自基线。缺 L2/L3 训练规模证据。",
+          "en": "Tests cover replay in 64 worlds and training in 32. Single-world SAT and 64-world grouping have different baselines. L2 and L3 training scales remain untested."
+        },
+        "learnability": {
+          "zh": "4.1 冻结开盘策略在配对留出起点成功 59/64，固定动作 40/64、随机 6/64。整盘仅有参考驱动。",
+          "en": "On matched 4.1 opening holdouts the frozen policy achieved 59/64, fixed actions 40/64 and random 6/64. Whole-task success uses reference commands only."
+        },
+        "evaluations": [
+          {
+            "id": "opening",
+            "scope": "subtask",
+            "task": {
+              "zh": "CPU 4.1 脚本接近后的双腕撑开",
+              "en": "4.1 CPU opening after scripted approach"
+            },
+            "split": {
+              "zh": "沿用冻结策略，训练种子 1200–1263，留出 7200–7263，三组起点配对。",
+              "en": "Frozen policy. Training seeds 1200–1263, held out 7200–7263. Matched starts in all arms."
+            },
+            "results": [
+              {
+                "id": "policy",
+                "role": "policy",
+                "episodes": 64,
+                "success": 59,
+                "invalid": 5
+              },
+              {
+                "id": "blind",
+                "role": "baseline",
+                "episodes": 64,
+                "success": 40,
+                "invalid": 20
+              },
+              {
+                "id": "random",
+                "role": "baseline",
+                "episodes": 64,
+                "success": 6,
+                "invalid": 25
+              }
+            ],
+            "evidence_ids": [
+              "subtask"
+            ]
+          }
+        ],
+        "campaigns": [
+          {
+            "id": "gpu-regular",
+            "preset": "sat_edges_ridge",
+            "backend": "gpu",
+            "build": "C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop",
+            "scope": {
+              "zh": "32 环境，四类重置，每场 25 次更新，采样长度 16。",
+              "en": "32 worlds, four starts, 25 updates per run, horizon 16."
+            },
+            "worlds": 32,
+            "randomization": "unknown",
+            "invalid_used": null,
+            "memory_stable": null,
+            "updates_verified": true,
+            "runs": [
+              {
+                "id": "learn177",
+                "seed": 207,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn180",
+                "seed": 208,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn181",
+                "seed": 209,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn184",
+                "seed": 210,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn185",
+                "seed": 301,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn188",
+                "seed": 302,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn189",
+                "seed": 303,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn192",
+                "seed": 304,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn193",
+                "seed": 501,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn196",
+                "seed": 502,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn197",
+                "seed": 503,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn200",
+                "seed": 504,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn201",
+                "seed": 601,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn204",
+                "seed": 602,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn205",
+                "seed": 603,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn208",
+                "seed": 604,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              }
+            ],
+            "evidence_ids": [
+              "strict",
+              "launches"
+            ],
+            "audit": {
+              "zh": "完整场次记录了策略和价值网络更新。异常批次在更新前被拒绝。中止摘要保存了预设和种子，缺完整超参数和求解开关，整场数据审计和显存趋势待补。",
+              "en": "Completed runs record actor and critic updates. Invalid batches were rejected before use. Aborts retain seed and preset, with no full hyperparameters or solver flags. Full integrity and memory trends are missing."
+            }
+          },
+          {
+            "id": "gpu-grouped",
+            "preset": "sat_edges_ridge_grouped",
+            "backend": "gpu",
+            "build": "C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop",
+            "scope": {
+              "zh": "32 环境，四类重置，每场 25 次更新，采样长度 16。",
+              "en": "32 worlds, four starts, 25 updates per run, horizon 16."
+            },
+            "worlds": 32,
+            "randomization": "unknown",
+            "invalid_used": null,
+            "memory_stable": null,
+            "updates_verified": true,
+            "runs": [
+              {
+                "id": "learn178",
+                "seed": 207,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn179",
+                "seed": 208,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn182",
+                "seed": 209,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn183",
+                "seed": 210,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn186",
+                "seed": 301,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn187",
+                "seed": 302,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn190",
+                "seed": 303,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn191",
+                "seed": 304,
+                "outcome": "numerical_stop",
+                "completed_steps": 0,
+                "completed_updates": 0,
+                "recovered_steps": null
+              },
+              {
+                "id": "learn194",
+                "seed": 501,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn195",
+                "seed": 502,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn198",
+                "seed": 503,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn199",
+                "seed": 504,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn202",
+                "seed": 601,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn203",
+                "seed": 602,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn206",
+                "seed": 603,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "learn207",
+                "seed": 604,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              }
+            ],
+            "evidence_ids": [
+              "strict",
+              "launches"
+            ],
+            "audit": {
+              "zh": "完整场次记录了策略和价值网络更新。异常批次在更新前被拒绝。中止摘要保存了预设和种子，缺完整超参数和求解开关，整场数据审计和显存趋势待补。",
+              "en": "Completed runs record actor and critic updates. Invalid batches were rejected before use. Aborts retain seed and preset, with no full hyperparameters or solver flags. Full integrity and memory trends are missing."
+            }
+          },
+          {
+            "id": "hybrid-regular",
+            "preset": "sat_edges_ridge",
+            "backend": "hybrid",
+            "build": "C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop",
+            "scope": {
+              "zh": "32 环境，四类重置，每场 25 次更新，采样长度 16。",
+              "en": "32 worlds, four starts, 25 updates per run, horizon 16."
+            },
+            "worlds": 32,
+            "randomization": "unknown",
+            "invalid_used": null,
+            "memory_stable": null,
+            "updates_verified": true,
+            "runs": [
+              {
+                "id": "mixed1",
+                "seed": 207,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 1
+              },
+              {
+                "id": "mixed4",
+                "seed": 208,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "mixed5",
+                "seed": 209,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 1
+              },
+              {
+                "id": "mixed8",
+                "seed": 210,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              }
+            ],
+            "evidence_ids": [
+              "hybrid"
+            ],
+            "audit": {
+              "zh": "按环境和动作记录 CPU 重新积分。缺逐步污染审计和显存趋势，计时有共卡样本。",
+              "en": "CPU replays are recorded per environment and action. A full data-integrity audit and memory trend are missing. The experiment includes a shared-GPU trial."
+            }
+          },
+          {
+            "id": "hybrid-grouped",
+            "preset": "sat_edges_ridge_grouped",
+            "backend": "hybrid",
+            "build": "C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop",
+            "scope": {
+              "zh": "32 环境，四类重置，每场 25 次更新，采样长度 16。",
+              "en": "32 worlds, four starts, 25 updates per run, horizon 16."
+            },
+            "worlds": 32,
+            "randomization": "unknown",
+            "invalid_used": null,
+            "memory_stable": null,
+            "updates_verified": true,
+            "runs": [
+              {
+                "id": "mixed2",
+                "seed": 207,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "mixed3",
+                "seed": 208,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              },
+              {
+                "id": "mixed6",
+                "seed": 209,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 1
+              },
+              {
+                "id": "mixed7",
+                "seed": 210,
+                "outcome": "complete",
+                "completed_steps": 12800,
+                "completed_updates": 25,
+                "recovered_steps": 0
+              }
+            ],
+            "evidence_ids": [
+              "hybrid"
+            ],
+            "audit": {
+              "zh": "按环境和动作记录 CPU 重新积分。缺逐步污染审计和显存趋势，计时有共卡样本。",
+              "en": "CPU replays are recorded per environment and action. A full data-integrity audit and memory trend are missing. The experiment includes a shared-GPU trial."
+            }
+          }
+        ]
+      },
+      "evidence_ids": [
+        "strict",
+        "hybrid",
+        "launches",
+        "subtask",
+        "throughput"
+      ],
+      "gap": {
+        "zh": "目标分组纯 GPU 路径 16 场中止 5 场。缺同一配置的显存稳态趋势与训练数据无污染审计，未证明六盒全任务可学习性。",
+        "en": "The grouped GPU candidate stopped in 5 of 16 launches. No steady-state memory trend, full data-integrity audit or whole-task learning result."
+      },
+      "next_action": {
+        "zh": "冻结配置，重测原失败种子并加新种子。保留全分母。另以未见布局和材料从复位评估整盘策略。",
+        "en": "Freeze one build, retain failed seeds, add new seeds and account for all trials. Test a policy from reset on unseen layouts and materials."
+      },
+      "reviews": []
+    },
+    "14": {
+      "owner": "solver",
+      "consult": [
+        "modeling",
+        "task_rl",
+        "rollout"
+      ],
+      "handoff_to": [
+        "rollout",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "profile": {
+          "zh": "64 环境碰撞调度对照 199.96 → 411.89 环境步/秒。单环境分离轴对照 18.83 → 25.90 步/秒。末盒用时 46.90 s，预算 27.44 s。",
+          "en": "64-world scheduling gave 199.96 → 411.89 transitions/s. Single-world SAT gave 18.83 → 25.90 steps/s. Last insertion took 46.90 s against 27.44 s."
+        },
+        "invariants": {
+          "zh": "装配对照含静态预计算。几何、拓扑、材料、接触规则或引擎变化需复查对应缓存和约束。禁止烘焙物体轨迹或目标接触。",
+          "en": "The assembly study includes precomputation. Revisit caches and constraints after geometry, topology, material, contact or engine changes. Do not bake object motions or successful contacts."
+        },
+        "regression": {
+          "zh": "整盘测速、训练和固定姿态精度试验是独立对照，倍率不叠乘。局部修正尚未成为统一交付版本。",
+          "en": "Replay, learning and frozen-pose precision tests are independent comparisons. Their ratios cannot be multiplied. Local fixes have no unified release verdict."
+        }
+      },
+      "evidence_ids": [
+        "throughput",
+        "sat",
+        "native",
+        "strict",
+        "pairs"
+      ],
+      "gap": {
+        "zh": "缺同一烘焙版本的性能、全轨、干预与训练共同验收。单环境定时 25 Hz 准时率仅 50.04% 与 51.14%。",
+        "en": "No one baked build has passed physics, intervention, training and speed checks together. Single-world deadline hit rates are 50.04% and 51.14% at 25 Hz."
+      },
+      "next_action": {
+        "zh": "先定位横搭超限和训练接触异常，再对冻结资产做成对回归。若应用有实时要求，单独复测末盒延迟。",
+        "en": "Resolve bridge and contact faults first. Regress the frozen assets in matched pairs. Retest last-carton deadlines if online control is required."
+      },
+      "reviews": []
+    }
+  },
+  "dimensions": {
+    "task": {
+      "status": "met",
+      "assessment": {
+        "zh": "双腕代理从折平初态完成六盒交接和撤手。真实整臂可行性待确认。",
+        "en": "The wrist proxy transfers all six cartons from folded reset and releases them. Actual full-arm feasibility is open."
+      },
+      "evidence_ids": [
+        "cpu",
+        "handoff",
+        "protocol"
+      ]
+    },
+    "physics": {
+      "status": "partial",
+      "assessment": {
+        "zh": "步长、接触与求解系统已有数值复核。实测载荷、末态跨度、横搭接缝仍限制适用范围。",
+        "en": "Resolution, contact and solver checks exist. Physical loads, final span and bridge join error limit use."
+      },
+      "evidence_ids": [
+        "cpu",
+        "diagnostics",
+        "optical",
+        "drives500"
+      ]
+    },
+    "anti_cheat": {
+      "status": "met",
+      "assessment": {
+        "zh": "限定在现有参考动作。只驱动腕爪，要求空托自持和逐盒承重交接，保留干预及超限。策略探索仍须复查。",
+        "en": "For existing reference drives, only wrists and grippers are actuated. Require empty-tray hold and per-carton handoff. Retain interventions and violations. Repeat under exploration."
+      },
+      "evidence_ids": [
+        "protocol",
+        "controls",
+        "motion",
+        "scoring",
+        "geometry"
+      ]
+    },
+    "calibration": {
+      "status": "missing",
+      "assessment": {
+        "zh": "有光学约束和建议试验。台架样本为零，未得到可追溯的力学后验。",
+        "en": "Optical constraints and planned tests exist. Zero bench samples and no traceable mechanical posterior."
+      },
+      "evidence_ids": [
+        "optical",
+        "form"
+      ]
+    },
+    "mechanisms": {
+      "status": "partial",
+      "assessment": {
+        "zh": "CPU 三种失败与配对干预可复现。GPU 横搭对步长敏感。缺独立真机失败样本及其频度。",
+        "en": "Three failures and matched controls reproduce on CPU. GPU bridging is step-sensitive. Independent hardware failure examples and frequencies are missing."
+      },
+      "evidence_ids": [
+        "controls",
+        "pairs",
+        "drives500",
+        "drives250"
+      ]
+    },
+    "rl": {
+      "status": "failed",
+      "assessment": {
+        "zh": "接口能更新，开盘策略有留出结果。交付候选尚未通过 L1，六盒整盘自主成功率未测。",
+        "en": "The learner updates and opening has a holdout. L1 remains unmet. No autonomous full-packing success rate has been measured."
+      },
+      "evidence_ids": [
+        "subtask",
+        "strict",
+        "hybrid"
+      ]
+    }
+  },
+  "priorities": [
+    {
+      "step": "01",
+      "action": {
+        "zh": "和工艺、质检及机器人负责人确认作业边界与验收条件。",
+        "en": "Confirm operating scope with operators, quality and robot owners."
+      },
+      "exit_test": {
+        "zh": "明确允许手法、可接受外倾和本体配置，保留分歧与签核。",
+        "en": "Record allowed strategies, acceptable lean, embodiment, disputes and signoff."
+      }
+    },
+    {
+      "step": "08",
+      "action": {
+        "zh": "拆托测角片、胶线、内宽和盒厚，先做同步双侧撑开与卸载试验。",
+        "en": "Measure gussets, bonds, tray clearance and carton thickness. Start with synchronized opening and unloading."
+      },
+      "exit_test": {
+        "zh": "同一组参数预测独立样件的角度、力矩和末态跨度，公布残差与区间。",
+        "en": "One parameter set predicts held-out angles, moments and final span. Publish residuals and intervals."
+      }
+    },
+    {
+      "step": "04",
+      "action": {
+        "zh": "用同初态重放横搭越界及训练中止。",
+        "en": "Restart bridge violations and training faults from matched initial states."
+      },
+      "exit_test": {
+        "zh": "保留失败原档，确认接触方向、冲量及边界，对同一候选复测五轨和动作干预。",
+        "en": "Retain failures, check contact orientation, impulses and limits, then rerun references and interventions on one candidate."
+      }
+    },
+    {
+      "step": "13",
+      "action": {
+        "zh": "对同一交付配置做连续 L1 验收，并独立训练和评估整盘策略。",
+        "en": "Run L1 on one configuration. Train and evaluate a whole-task policy separately."
+      },
+      "exit_test": {
+        "zh": "同配置满足全部 L1 条件，另报含随机和固定基线的整盘留出结果。",
+        "en": "All L1 conditions pass on one configuration. Report full-task holdouts against random and fixed controls."
+      }
+    }
+  ]
+}

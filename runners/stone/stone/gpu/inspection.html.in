@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Stone C10 · GPU 复核</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#101416);--card:light-dark(white,#181e21);--fg:light-dark(#162736,#f2f5f8);--muted:light-dark(#586572,#a4b1be);--rule:light-dark(#dbe1e5,#38454e);--a:light-dark(#445fa9,#92abff);--b:light-dark(#007364,#52dbc3);--warn:light-dark(#ac4514,#ffae79)}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:15px/1.6 system-ui,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,100%);margin:auto;padding:32px clamp(12px,3vw,34px)}
+header,.flex,.choices{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header{align-items:end;border-bottom:2px solid var(--fg);padding-bottom:22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.3}
+h2{font-size:19px} h3{font-size:16px}
+small,.muted,.note,footer{font-size:13px;color:var(--muted)}
+.kicker{font:600 12px ui-monospace,monospace;letter-spacing:.13em;color:var(--b);margin-bottom:8px}
+nav{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0}
+button,select{font:inherit;cursor:pointer;color:var(--fg);background:var(--card);border:1px solid var(--rule);padding:7px 11px;border-radius:7px;max-width:100%}
+button:hover,select:hover{border-color:var(--b)}
+nav button{background:none;border:0;padding:5px 0 8px;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-pressed=true]{border-color:var(--b);font-weight:650}
+section,.panel{background:var(--card);padding:clamp(14px,2.3vw,26px);border:1px solid var(--rule);border-radius:13px;margin-bottom:16px}
+.choices{justify-content:flex-start;margin:12px 0}
+label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:5px;font-size:13px;color:var(--muted);max-width:100%}
+select{font-size:15px;min-width:0;width:100%;text-overflow:ellipsis}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-block:1px solid var(--rule);padding:18px 0;margin:18px 0}
+.stats b{display:block;font-size:clamp(21px,3vw,29px);line-height:1.4;overflow-wrap:anywhere;letter-spacing:-.025em}
+.good{color:var(--b)} .warn{color:var(--warn)} .base{color:var(--a)}
+.scroll{overflow:auto;scrollbar-color:var(--rule) var(--card)}
+.scroll.has-overflow::before{display:block;content:"横向滚动查看全部列 →";font-size:12px;color:var(--muted);margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:right;padding:10px 9px;white-space:nowrap;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+th{color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+tbody tr.active{background:color-mix(in srgb,var(--b) 7%,transparent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.legend span:before{content:"";display:inline-block;width:21px;border-top:2px solid;margin:0 7px 4px 0}
+.legend .base:before{border-top-style:dashed}
+svg{width:100%;height:266px;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible}
+svg text{fill:var(--muted);font-size:12px}
+svg line{stroke:var(--rule);stroke-width:1px}
+#scrub{width:100%;accent-color:var(--b);margin:6px 0}
+#detail{font-size:14px;min-height:34px}
+#reason{margin-top:6px}
+#parallel-pairs{margin-top:22px}
+#pair-results td:last-child{white-space:normal;min-width:150px;max-width:330px}
+#evidence{display:flex;gap:8px 22px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.note{margin-top:12px}footer{overflow-wrap:anywhere;margin-top:24px}
+[hidden]{display:none!important}
+@media(max-width:670px){.stats{grid-template-columns:1fr 1fr;gap:10px}nav{gap:12px;font-size:14px}.choices>*{flex-grow:1}svg{height:220px}header{gap:6px}main{padding-top:18px}}
+</style>
+<main>
+<header>
+<div><div class="kicker">REAL2SIM　/　STONE C10</div><h1>装盒任务的 GPU 复核</h1></div>
+<div class="muted" id="platform"></div>
+</header>
+<nav aria-label="复核范围">
+<button id="speed" aria-pressed="true">配对测速</button>
+<button id="physics" aria-pressed="false">物理复验</button>
+<button id="contact" aria-pressed="false">接触诊断</button>
+<button id="scale" aria-pressed="false">批量吞吐</button>
+</nav>
+<section id="frozen" hidden>
+<div class="flex"><h2>同一姿态重算接触</h2><small>首盒、相邻盒与夹爪连杆 · 0.5 ms 子步</small></div>
+<div class="choices"><label>冻结姿态<select id="case"></select></label></div>
+<div class="stats" id="distances" aria-live="polite"></div>
+<p id="contact-detail"></p>
+<p id="controls-info" class="note"></p>
+</section>
+<section id="mesh-section" hidden>
+<div class="flex"><h2>插盒时的异常穿透</h2><small>冻结姿态 · 单位 µm · 负值表示穿入</small></div>
+<div class="choices"><label>重算配置与原始记录<select id="mesh-select"></select></label></div>
+<output id="mesh-detail" aria-live="polite"></output>
+<div class="stats" id="mesh-values" aria-live="polite"></div>
+<p class="note">同一姿态重算。下表再平移其中一盒，检查真实穿入和分离时的接触。保留原有 1,600 µm 穿透上限。正间隙下两盒分离，GPU 没有接触行。</p>
+<div class="scroll"><table><thead><tr><th>目标间隙</th><th>原生 GPU</th><th>重算 GPU</th><th>CPU</th><th>分离轴</th><th>表面残差</th><th>接触点数变化</th><th>几何判定</th></tr></thead><tbody id="mesh-rows"></tbody></table></div>
+</section>
+<section id="sweep-section" hidden>
+<div class="flex"><h2>微小重叠能否通过复核</h2><small>同一批姿态 · 接触裁剪前</small></div>
+<p class="note">围绕三次插盒事件平移并旋转纸盒。对原生算法报告的所有深于 128 µm 的接触，用双精度分离轴复核。深度矛盾时重新求解，仍有疑问就拒绝。相同输入在不同设备的结果分开列出。</p>
+<div class="scroll"><table><thead><tr><th>设备 / 种子</th><th>查询</th><th>原生深接触</th><th>无需修正</th><th>深度矛盾</th><th>其中压入 ≤ 1 µm</th><th>未修正峰值误差 / µm</th></tr></thead><tbody id="sweep-counts"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>设备 / 复核方法</th><th>确认修正</th><th>其中压入 ≤ 1 µm</th><th>拒绝</th><th>深度误差 / µm</th><th>见证向量误差 / µm</th><th>最小法向点积</th></tr></thead><tbody id="sweep-results"></tbody></table></div>
+<p class="note">严格组要求压入超过 1 µm。另一组要求两种方法都得到严格负间隙，且误差不超过压入量的 10% 和 1 µm 两者中的较小值。误差列取最大值。这里检验几何求解，完整任务的成功率另见并行训练。</p>
+<div id="screen-audit" hidden>
+<h3>两轴初筛漏掉了哪些姿态</h3>
+<p id="screen-summary"></p>
+<div class="scroll"><table><thead><tr><th>设备</th><th>查询索引</th><th>原生 EPA / µm</th><th>输入姿态分离轴 / µm</th><th>复核后 EPA / µm</th></tr></thead><tbody id="screen-rows"></tbody></table></div>
+<p class="note">保留旧版压缩记录和校验和。每项对照都要求全体输入的原生深度相同、旧版命中的记录逐项相同。独立投影使用归一化后的输入四元数。负值表示压入，索引从 0 开始。</p>
+</div>
+</section>
+<section id="grip-section" hidden>
+<div class="flex"><h2>失夹瞬间的接触点</h2><small id="grip-total"></small></div>
+<div class="choices"><label>原始批次与事件<select id="grip-select"></select></label></div>
+<output id="grip-detail" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>复算配置</th><th>同姿态原生结果</th><th>点数变化</th><th>间隙 / µm</th><th>法向点积</th><th>中面偏差 / µm</th><th>表面残差 / µm</th><th>几何复核</th><th>微移通过</th></tr></thead><tbody id="grip-rows"></tbody></table></div>
+<p class="note" id="grip-check"></p>
+<p class="note">只在独立场景使用失夹前的姿态重新搜索。将最深点与两物体支撑面的中面比较，再将每个接触点还原为两侧表面上的点。法向点积接近 1 表示与独立分离轴同向。未观测到的短时中断不在统计内，复算结果不改变原始判定。</p>
+</section>
+<section id="exploration" hidden>
+<div class="flex"><h2>探索动作中被拒绝的接触</h2><small>冻结故障姿态 · 间隙与残差单位为 µm</small></div>
+<div class="scroll"><table><thead><tr><th>配置 · 种子 / 世界</th><th>控制步 / 子步</th><th>几何对</th><th>原间隙</th><th>原法向点积</th><th>CPU</th><th>分离轴</th><th>重搜间隙</th><th>表面残差</th><th>微移通过</th></tr></thead><tbody id="ambiguities"></tbody></table></div>
+<p class="note">旧版在更新策略前拒绝了包含反向法向的转移。对冻结姿态重新求解，检查最深接触点、两端表面和微移后的接触与分离。一次重搜通过只说明该姿态的问题得到修正。相同种子重新训练时，浮点运算顺序可能改变接触序列。</p>
+</section>
+<section id="review">
+<div class="flex"><h2 id="headline"></h2><small>25 Hz 控制　·　每步 80 × 0.5 ms</small></div>
+<div class="choices">
+<label>实验记录<select id="trial"></select></label>
+<label>指标<select id="field"></select></label>
+<label id="phaseLabel">动作窗口<select id="phase"></select></label>
+</div>
+<div class="stats" id="stats"></div>
+<div class="flex"><div class="legend" id="legend"></div><small id="unit"></small></div>
+<svg id="plot" role="img"></svg>
+<input type="range" id="scrub" aria-label="查看控制周期">
+<div class="flex"><output id="detail" aria-live="polite"></output><button id="peak">定位峰值</button></div>
+<div id="evidence"></div><p id="reason" class="note"></p>
+</section>
+<section id="train" hidden>
+<div class="flex"><h2>全程 GPU 计分</h2><small>单世界 · 视频时序 · 159.08 s</small></div>
+<div class="scroll"><table><thead><tr><th>轮次 / 配置</th><th>六盒成功</th><th>MHz</th><th>耗时 / s</th><th>整段 RTF</th><th>转移 / s</th><th>P95 / ms</th><th>≤ 40 ms</th><th>最慢一秒 RTF</th><th>配对提速</th><th>RMS / mm</th><th>设备</th></tr></thead><tbody id="timing"></tbody></table></div>
+<p class="note">每个控制周期同步一次，包含同一步自动重置，剔除构建和预热。频率取 NVML 样本中位数。配对试验两侧都保留重置前的位姿和观测，RMS 反映相对同组原生基线的位置差。与主机计分试验的记录量、频率和同步方式不同。</p>
+<div class="flex choices"><h3>电机目标一致时，合格盒数是否相同</h3><small>对照同动作 CPU 4.1 · 截止首次结束</small></div>
+<div class="scroll"><table><thead><tr><th>轮次 / 配置</th><th>计入盒数</th><th>计数差异 / 周期</th><th>最长差异 / s</th><th>位置 RMS / mm</th><th>最大 / mm</th><th>腕力 RMS / N</th><th>电机目标峰差</th></tr></thead><tbody id="train-cpu"></tbody></table></div>
+<p class="note">合格盒数同时要求搬运、承重交接和落座。即使末态位置很接近，合格盒数也可能不同。这组计时试验没有保存逐盒接触历史，无法单凭位置差确定失败原因。横线表示该轮没有记录位姿与观测。</p>
+</section>
+<section id="clock-section" hidden>
+<div class="flex"><h2>实测 25 Hz 控制期限</h2><small>绝对时钟 · 每帧强制同步</small></div>
+<p class="note">每 40 ms 放行一条指令，计入 GPU 积分、计分和终止检查。提前完成就等到下一帧。上一帧超时则立即执行下一帧，期限仍按原计划计算。每步都要执行，插盒时的积压可能延续到撤手。</p>
+<div class="choices"><label>轮次与配置<select id="clock-select"></select></label></div>
+<div class="stats" id="clock-values" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>按期 / 总周期</th><th>按期率</th><th>执行时间 P95 / ms</th><th>最长连续超时</th><th>最大迟到 / ms</th></tr></thead><tbody id="clock-results"></tbody></table></div>
+<p id="clock-note" class="note"></p>
+</section>
+<section id="fixed-contact" hidden>
+<div class="flex"><h2>固定接触算法，单独比较约束求解</h2><small>单世界 · 记录全部交接 · 两种顺序</small></div>
+<div class="scroll"><table><thead><tr><th>轮次 / 配置</th><th>合格盒数</th><th>零法向行</th><th>耗时 / s</th><th>RTF</th><th>转移 / s</th><th>P95 / ms</th><th>最慢一秒 RTF</th><th>位置 RMS / mm</th><th>最大 / mm</th><th>腕力 RMS / N</th><th>设备</th></tr></thead><tbody id="linear-runs"></tbody></table></div>
+<p id="linear-result" class="note"></p>
+<p class="note">两侧执行同一组视频时序动作，保留接触修正、子步刷新、CUDA 计分、并行流及逐盒历史。convex_stock 使用原生 MJWarp 的雅可比、约束组装和方向求解。convex 加入预计算索引、稀疏组装、分块消元与收敛检查。物理误差相对 CPU 4.1 计算。</p>
+</section>
+<section id="full-batch" hidden>
+<div class="flex"><h2>两套动作并行装盘</h2><small>从折平到撤手 · 每个世界 3,977 步</small></div>
+<div class="scroll"><table><thead><tr><th>轮次 / 配置</th><th>六盒成功</th><th>有效</th><th>提前结束</th><th>设备错误</th><th>承载零法向行</th><th>耗时 / s</th><th>转移 / s</th><th>P95 / ms</th><th>RMS / mm</th><th>最大 / mm</th><th>设备</th></tr></thead><tbody id="parallel"></tbody></table></div>
+<div class="flex choices"><label>复核轮次<select id="batch-select"></select></label><label>世界编号<select id="world-select"></select></label></div>
+<output id="world-detail" aria-live="polite"></output>
+<p class="note">偶数世界用视频时序，奇数世界用原参考。两套动作共用前 990 步。每个世界分别对照同动作 CPU 4.1 的托盘与十盒刚体原点、双腕分量和每步合格盒数。统计到首次结束或轨迹末尾。短时计数差可由落底、扶正和接触顺序引起。提前重置后即使再次成功也不计通过。相同初态的重复用于检查并行求解，不能估计真机成功率。</p>
+<p class="note">表内吞吐包含所有尝试。有效表示完整性、有限值和设备错误检查通过，仍需单独检查零法向。横线表示该轮没有逐子步统计。法向与错误总数包含重置后的计算。盒与世界编号从 0 起，控制步从 1 起。</p>
+<div id="parallel-pairs">
+<div class="flex"><h3>哪些轮次可以比较速度</h3><small>同组正反两轮 · 取吞吐中位数</small></div>
+<div class="scroll"><table><thead><tr><th>实验组</th><th>基准</th><th>对照</th><th>基准转移 / s</th><th>对照转移 / s</th><th>吞吐倍率</th><th>比较条件</th></tr></thead><tbody id="pair-results"></tbody></table></div>
+<p class="note">仅比较输入一致、只改变调度的独占运行。两侧每一轮的所有世界均须通过任务与有效性检查，且记录完整、没有零法向行。未满足条件的轮次保留原始吞吐，省略倍率。倍率小于 1 表示对照较慢。</p>
+</div>
+</section>
+<section id="deck-section" hidden>
+<div class="flex"><h2>撤手时托盘能否持续承重</h2><small>整程回放 · 最后 98 个控制周期</small></div>
+<div class="scroll"><table><thead><tr><th>轮次 / 配置</th><th>待检查盒次</th><th>失去支撑</th><th>涉及世界</th><th>最低力 / N</th><th>对应世界 / 盒 / 步 / 子步</th><th>该步最长连续未过 / ms</th></tr></thead><tbody id="deck-runs"></tbody></table></div>
+<p class="note">只检查上一步已合格的盒子，统计到各世界第一次结束。80 个子步的托底力均须大于盒重的 45%（3.70818 N）。横线表示该轮未发生支撑丢失。世界、盒与子步编号从 0 起，控制步从 1 起。</p>
+<div id="deck-losses">
+<div class="flex choices"><label>失去支撑的周期<select id="deck-event"></select></label></div>
+<output id="deck-detail" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>子步</th><th>实测托底力 / N</th><th>有效约束 / 接触点</th><th>误差带 / μm</th><th>接触证据</th></tr></thead><tbody id="deck-frames"></tbody></table></div>
+<p class="note">仅在保存了失力时的姿态与接触行时才判读几何。按控制步内的最低载荷定位，端点采样向周期内移动。高亮行为最低载荷。</p>
+</div>
+<div id="deck-geometry">
+<div class="flex"><h2>盒底碰撞的局部检查</h2><small>第 3977 步附近 · 独立扰动</small></div>
+<div class="scroll"><table><thead><tr><th>设备</th><th>第一几何体</th><th>带内样本</th><th>漏判</th><th>多判</th><th>漏判最深 / μm</th><th>多判最远 / μm</th></tr></thead><tbody id="deck-comparison"></tbody></table></div>
+<p class="note">基于 batch4 第 3 轮世界 26 的终点周期。每个顺序用 80 个姿态和 131,072 个扰动，对照双精度分离轴与盒体碰撞函数。保留 1 μm 误差带内的分歧。测试只覆盖盒身与底板，不能还原第 3960 步的失力原因。</p>
+</div>
+</section>
+<section id="probe-section" hidden>
+<div class="flex"><h2>重置前发生了什么</h2><small>独立复测 · 不参与测速</small></div>
+<div class="scroll"><table><thead><tr><th>实验组</th><th>配置</th><th>起点</th><th>窗口 × 步</th><th>结束</th><th>完整性失败</th><th>设备错误</th><th>非有限</th><th>异常周期</th><th>复算周期</th></tr></thead><tbody id="probe-runs"></tbody></table></div>
+<p class="note">每组从课程快照重新开始，保留预选对照和所有异常周期。撤手成功也会触发结束。异常包含非预期结束、完整性或设备错误、非有限值、末步未成功及撤手中断支撑。这些复测不能还原早期实验缺失的接触记录。</p>
+<div class="flex choices"><label>检查周期<select id="probe-event"></select></label></div>
+<output id="probe-detail" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>纸盒</th><th>上一步合格</th><th>托底力最小值 / N</th><th>最小值子步</th><th>未过阈值的子步数</th></tr></thead><tbody id="probe-cartons"></tbody></table></div>
+<p class="note">逐子步从原始接触行复算载荷。最深接触的 CPU 间距使用同一积分前姿态。地面或夹爪也可以支撑纸盒，单盒托底力为零本身不构成失败。子步编号从 0 起。</p>
+</section>
+<section id="group-section" hidden>
+<div class="flex"><h2>按几何对调度的完整性</h2><small>相同姿态 · 原生凸体碰撞</small></div>
+<div class="scroll"><table><thead><tr><th>配置</th><th>阶段</th><th>世界数</th><th>分组大小</th><th>候选对数</th><th>候选对比较</th><th>接触点数</th><th>接触比较</th></tr></thead><tbody id="group-order"></tbody></table></div>
+<p class="note">每 32 个世界一组。33 个世界可以检验最后一组只有一个世界时的处理。逐项比较排序后的候选对、世界编号、接触位置、间隙、坐标系和材料参数，保留重复项。混合起点包含折平状态与全部 23 个课程状态。此处只替换调度顺序，关闭接触修正。</p>
+</section>
+<section id="rejected-section" hidden>
+<div class="flex"><h2>哪些策略更新被拦截</h2><small>保留失败试验</small></div>
+<div class="scroll"><table><thead><tr><th>组别</th><th>配置 / 种子</th><th>被阻止的更新 / 计划</th><th>首个步索引 / 世界</th><th>错误位</th><th>拒绝转移</th><th>保存现场</th></tr></thead><tbody id="rejected-rows"></tbody></table></div>
+<p class="note">步和世界从 0 开始编号，更新从 1 开始。出现设备错误时，整批数据都不用于本次参数更新。0x2000 代表网格穿透深度仍有矛盾，0x400000 代表接触坐标系异常，0x800000 代表计分异常。只留有错误行时，表中缺项留空，不能据此推断接触位置。</p>
+<div id="fault-audit" hidden>
+<h3>重置前的同姿态复算</h3>
+<div class="scroll"><table><thead><tr><th>来源 / 子步</th><th>物体对</th><th>拒绝时 / µm</th><th>原生裁剪后 / µm</th><th>CPU / µm</th><th>分离轴 / µm</th><th>复算配置</th><th>复算裁剪后 / µm</th><th>法向点积 · 拒绝时 → 复算</th><th>微移数</th></tr></thead><tbody id="fault-rows"></tbody></table></div>
+<p class="note">从重置前记录恢复积分前姿态，先复现拒绝，再重新搜索并沿法线向两侧平移一只纸盒。负值表示压入。拒绝会中止多点裁剪，因此单点记录和原生裁剪后的最深接触可能不同。法向点积以独立分离轴为基准，接近 −1 表示反向。缺少原始法向对照时以横线标记。这里没有重演出错之后的整条轨迹。</p>
+<details id="fault-offsets">
+<summary>逐项检查原姿态和两侧的微移</summary>
+<div class="choices"><label>训练记录与重算配置<select id="fault-select"></select></label></div>
+<output id="fault-context" aria-live="polite"></output>
+<div class="scroll"><table><thead><tr><th>目标间隙 / µm</th><th>CPU</th><th>分离轴</th><th>原始 EPA</th><th>重搜 EPA</th><th>原生裁剪后</th><th>重算裁剪后</th><th>重算接触点</th><th>最小法向点积</th></tr></thead><tbody id="offset-rows"></tbody></table></div>
+<p class="note">间隙单位均为微米。仅在穿透深度引起重搜时额外保存裁剪前的 EPA 数据。间隙为正时应无接触。横线表示没有相应的见证点或记录。</p>
+</details>
+</div>
+</section>
+<section id="learning-section" hidden>
+<div class="flex"><h2>策略更新检查</h2><small>独立复算动作、优势与参数</small></div>
+<div class="scroll"><table><thead><tr><th>配置 / 种子</th><th>并行世界</th><th>步 / 更新</th><th>更新次数</th><th>转移</th><th>终止</th><th>超时</th><th>策略更新 L2 范围</th></tr></thead><tbody id="learning"></tbody></table></div>
+<p class="note">线性策略只读 54 维本体观测。每步保留重置前的观测，真终止时停止自举，超时时用该观测估值。这里检查环境能否驱动训练，不评估整项任务的策略成功率。</p>
+</section>
+<section id="mixed" hidden>
+<div class="flex"><h2>不同起点下的局部重置</h2><small>折平初态与 23 个课程起点同时运行</small></div>
+<div class="scroll"><table><thead><tr><th>配置</th><th>总转移</th><th>成功</th><th>越桌</th><th>接触违规</th><th>最大奖励差</th><th>重置与终止</th></tr></thead><tbody id="mixture"></tbody></table></div>
+<p class="note">相同接触记录分别在主机与设备计分。成功、越桌和接触违规三列统计自动重置事件。其他世界继续仿真。此项含扰动指令，用于检查接口。</p>
+</section>
+<section id="runs">
+<div class="flex"><h2 id="runs-title"></h2><small id="n"></small></div>
+<div class="scroll"><table><thead id="cols"></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="caption"></p>
+</section>
+<section id="checks" hidden>
+<div class="flex"><h2>同一份接触记录的两次计分</h2><small>GPU 与主机逐步核对</small></div>
+<div class="scroll"><table><thead><tr><th>轨迹</th><th>配置</th><th>步数</th><th>最大奖励差</th><th>最大几何差 / m</th><th>结束标记</th><th>预期事件</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note">每次自动重置前对照同一批 80 个子步。几何差包括盒心坐标、底面边距和侧壁余隙。结束标记含终止与超时。带检查的回放不计入测速。</p>
+</section>
+<section id="equations" hidden>
+<div class="flex"><h2>牛顿迭代为何停止</h2><small>8 个阶段 · 每阶段 80 次积分和 1 次观测前向</small></div>
+<div class="scroll"><table><thead><tr><th>配置</th><th>迭代总数</th><th>跳过分解</th><th>零步长</th><th>小改善</th><th>小梯度</th><th>求解后按减量停止</th><th>单次最多迭代</th></tr></thead><tbody id="stops"></tbody></table></div>
+<p class="note">按步长、目标改善和梯度三个条件依次统计。未满足这三项时必须执行分解，随后才能按牛顿减量停止。按实际执行记录逐次复算，跳过分解时的零初值不能用来证明收敛。</p>
+<div class="flex choices"><h3>从约束行重建方程</h3><small>CPU 双精度 · 268 自由度 · 各误差取峰值</small></div>
+<div class="scroll"><table><thead><tr><th>配置</th><th>方程数</th><th>约束行</th><th>滑动块</th><th>行力误差</th><th>Jᵀf 误差</th><th>H 误差</th><th>相对残差</th><th>向后误差</th><th>方向相对差</th></tr></thead><tbody id="matrices"></tbody></table></div>
+<p class="note">在每个阶段的最后一个物理子步和观测边界，复算初始方向及前两轮实际求出的方向。独立从雅可比、质量、摩擦和约束状态重建 H，再与设备组装结果比较。行力按绝对峰值归一化，Jᵀf 和 H 按最大绝对项和归一化。方向对照设备方程的双精度稠密解。这些局部诊断不参与计时。</p>
+</section>
+<section id="window-errors" hidden>
+<div class="flex"><h2>未通过的短窗</h2><small>保留全部尝试 · 该组不取合格倍率</small></div>
+<div class="scroll"><table><thead><tr><th>组别 / 轮次</th><th>配置</th><th>阶段</th><th>世界数</th><th>原始转移 / s</th><th>记录标记</th><th>目标不符的世界</th><th>可能的末次重置步</th></tr></thead><tbody id="window-issues"></tbody></table></div>
+<p class="note">从原始阶段快照起，枚举最后一次重置后仍会执行的动作，核对 14 个末步电机目标。只说明哪些重置时刻与末态匹配。短窗记录的第 24 位合并了终止、超时、完整性和非有限输出，不能从该位区分具体原因。世界编号从 0 起，步数从 1 起。</p>
+</section>
+<section id="replays" hidden>
+<h2>同一首盒动作的重复交接</h2>
+<div class="scroll"><table><thead><tr><th>配置</th><th>有效窗口</th><th>已交接</th><th>曾失夹</th><th>承载时法向为零的接触行</th><th>最大异常载荷 / N</th></tr></thead><tbody id="stress"></tbody></table></div>
+<p class="note">从同一个 4.1 首盒起点执行相同的腕部动作，检查并行规约与接触搜索的敏感性。各世界共享标称参数，不能据此估计真机成功率。</p>
+</section>
+<section id="transfer-section" hidden>
+<h2>托底与夹爪连杆擦过的复验</h2>
+<div class="scroll"><table><thead><tr><th>配置</th><th>起点</th><th>时段 / s</th><th>窗口数</th><th>提前结束</th><th>坐标系故障</th><th>大凸包法向补全</th></tr></thead><tbody id="transfers"></tbody></table></div>
+<p class="note">从折平起跑能复现旧版故障。从搬运快照开始的短窗可能错过前面累积的差异。补全仅作用于已检出、法向为零且分离轴距离一致的接触。</p>
+</section>
+<section id="pick-section" hidden>
+<h2>首盒在并行训练接口的交接</h2>
+<div class="scroll"><table><thead><tr><th>配置</th><th>时段 / s</th><th>窗口数</th><th>已搬起</th><th>已交接</th><th>已装入</th><th>中断记录</th><th>法向补全</th></tr></thead><tbody id="picks"></tbody></table></div>
+<p class="note">记录相邻控制周期边界间的搬运标记变化。仅在一个周期内发生又恢复的短暂中断可能不会显示。上述窗口用于定位故障，整程结果见批量吞吐。</p>
+</section>
+<section id="branches" hidden>
+<h2>同一起点改变腕部动作</h2>
+<div class="scroll"><table><thead><tr><th>控制变化</th><th>配置</th><th>比较步数</th><th>原动作</th><th>改后</th><th>判定</th></tr></thead><tbody id="edits"></tbody></table></div>
+<p class="note">两世界均从 4.1 已验证的同一个阶段快照重置。局部干预可检查机理，任务验收仍需从折叠托堆开始。</p>
+</section>
+<footer id="hash"></footer>
+</main>
+<script type="application/json" id="dataset">__STONE_EVIDENCE__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("dataset").textContent);
+const num=(x,n=2)=>x==null?"—":Number(x).toFixed(n);
+const mode={paced:"视频时序",success:"原参考",tip:"越沿倾覆",bridge:"横搭盘沿",drop:"越桌跌落"};
+const phases={all:"整段",draw:"抽托",transfer:"搬运",open:"撑开",pack:"前五盒",insert:"第六盒与整理",withdraw:"撤手"};
+const metrics={period:["控制周期耗时","ms",1],force:["单接触法向力峰值","N",2],count:["合格盒数","盒",0],position:["最大位置误差","mm",4],angle:["最大侧壁角误差","°",4],residual:["动量残差最大分量","N",6]};
+const flat=data.pairs.flatMap(g=>g.runs.slice(1).map(r=>({g,r,b:g.runs[0]})));
+const last=(arr,key)=>Math.max(0,arr.findLastIndex(key));
+const choices=(el,items,index=0)=>{el.replaceChildren(...items.map(([key,text])=>new Option(text,key)));el.selectedIndex=index};
+const change=(k,f)=>$(k).addEventListener("change",f);
+const verdict=r=>r.ok?"通过":r.valid?"任务未过":"越界";
+const status=r=>r.shared===false?"独占计算":r.shared?"共卡":"未知";
+const head=names=>$("cols").innerHTML="<tr>"+names.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+const row=(fields,active=false)=>"<tr"+(active?' class="active"':"")+">"+fields.map(f=>"<td>"+f+"</td>").join("")+"</tr>";
+const mark=(ok,yes,no)=>'<span class="'+(ok?"good":"warn")+'">'+(ok?yes:no)+'</span>';
+const stat=(k,v)=>"<div><small>"+k+"</small><b>"+v+"</b></div>";
+let tab,plot,peak;
+$("contact").hidden=!data.cases.length;
+$("platform").textContent=data.device+" · MuJoCo "+data.versions.runtime+" · Newton "+data.versions.newton;
+$("hash").replaceChildren(...Object.entries(data.hashes).map(([file,hash])=>{
+ const line=document.createElement("div");line.textContent=file+"　SHA-256　"+hash;return line;
+}));
+function selectTab(name){
+ tab=name;
+ for(const t of ["speed","physics","contact","scale"])$(t).setAttribute("aria-pressed",String(t===tab));
+ $("review").hidden=name==="scale"||name==="contact";
+ $("frozen").hidden=name!=="contact";
+ $("mesh-section").hidden=name!=="contact"||!data.mesh_depth.length;
+ $("sweep-section").hidden=name!=="contact"||!data.sweeps.length;
+ $("grip-section").hidden=name!=="contact"||!data.grips.length;
+ $("exploration").hidden=name!=="contact"||!data.exploration.length;
+ $("group-section").hidden=name!=="scale"||!data.grouping.length;
+ $("replays").hidden=name!=="contact"||!data.handoffs.length;
+ $("transfer-section").hidden=name!=="contact"||!data.transfers.length;
+ $("pick-section").hidden=name!=="contact"||!data.picks.length;
+ $("checks").hidden=name!=="physics"||!data.scoring.length;
+ $("train").hidden=name!=="scale"||!data.training.length;
+ $("fixed-contact").hidden=name!=="scale"||!data.ablation.length;
+ $("clock-section").hidden=name!=="scale"||!data.realtime.length;
+ $("deck-section").hidden=name!=="scale"||!data.withdrawals.length;
+ $("probe-section").hidden=name!=="scale"||!data.incidents.length;
+ $("equations").hidden=name!=="physics"||!data.systems.length;
+ $("window-errors").hidden=name!=="scale"||!data.scale.some(r=>!r.valid_segment);
+ $("full-batch").hidden=name!=="scale"||!data.batched.length;
+ $("mixed").hidden=name!=="scale"||!data.mix.length;
+ $("learning-section").hidden=name!=="scale"||!data.learning.length;
+ $("rejected-section").hidden=name!=="scale"||!data.rejected.length;
+ $("branches").hidden=name!=="physics"||!data.interventions.length;
+ $("phaseLabel").hidden=name!=="speed";
+ if(name==="scale"){scaling();return}
+ if(name==="contact"){contact();return}
+ if(name==="speed"){
+  const picked=flat.findLastIndex(x=>x.r.name===data.native&&x.r.accepted);
+  choices($("trial"),flat.map(({g,r},i)=>[i,r.name+" · "+g.id+" · 第 "+g.repeat+" 次 · "+verdict(r)]),picked>=0?picked:last(flat,x=>x.r.name===data.native));
+  choices($("phase"),Object.entries(phases));
+ }else{
+  choices($("trial"),data.episodes.map((r,i)=>[i,mode[r.mode]+" · "+r.name+" · "+r.group+" · "+verdict(r)]),last(data.episodes,x=>x.name===data.preset&&x.mode==="paced"&&x.ok&&x.balance!=null));
+ }
+ selectTrial(true);
+}
+function selectTrial(reset=false){
+ const prev=reset?"":$("field").value;
+ const names=tab==="speed"?["period","force","count"]:["position","angle","force","count",...(data.episodes[+$("trial").value].residual.length?["residual"]:[])];
+ choices($("field"),names.map(k=>[k,metrics[k][0]]),Math.max(0,names.indexOf(prev)));
+ show();
+}
+function show(){
+ const id=+$("trial").value,k=$("field").value;
+ const [label,unit,precision]=metrics[k];
+ let v,from=0,until,names;
+ if(tab==="speed"){
+  const {g,r,b}=flat[id];
+  const ph=$("phase").value;
+  const bounds=Object.values(data.phases),ix=Object.keys(data.phases).indexOf(ph);
+  from=ix>0?bounds[ix-1]:0;until=ix>=0?bounds[ix]:r.n;
+  v=[b[k],r[k]];names=["原生 GPU",r.name];
+  $("headline").textContent="同一动作流 · "+mode[r.mode];
+  const seconds=x=>x.period.slice(from,until).reduce((s,v)=>s+v,0)/1000;
+  const a=seconds(b),c=seconds(r);
+  $("stats").innerHTML=stat("原生 GPU / s",num(a))+stat(r.name+" / s",num(c))+stat("窗口提速",num(a/c)+"×")+stat("窗口实时系数",num((until-from)*.04/c,3));
+  $("evidence").innerHTML=[mark(r.ok,"整段任务通过","整段任务未过"),mark(g.selected===r.name,"工具选中",r.accepted?"通过筛选":"工具未选中"),"整段 P95 "+num(r.p95,1)+" ms","最慢一秒 RTF "+num(r.slow,3),"峰值接触数 "+(r.contacts??"—"),status(r)].join("　");
+  $("reason").textContent="配对整段目标为 RTF ≥ "+g.target+"。独占计算指 NVML 采样未发现其他计算进程，桌面图形负载仍可能存在。计时含逐子步接触检查和主机计分，剔除构建与预热。";
+  head(["轮次 / 配置","任务","整段 RTF","P95 / ms","最慢一秒","对 CPU RMS / mm","设备"]);
+  $("rows").innerHTML=data.pairs.flatMap(q=>q.runs.map(x=>row([q.id+" · "+q.repeat+" / "+x.name,mark(x.ok,"通过",verdict(x)),num(x.rtf,3),num(x.p95,1),num(x.slow,3),num(x.rms,4),status(x)],x.key===r.key||x.key===b.key))).join("");
+  $("runs-title").textContent="完整运行记录";
+  $("caption").textContent="高亮为当前配对。每组第一行是原生基线。此处只测原生接触流程，退化接触修正另列于物理复验。共卡和任务失败照录，不能作为通过证据。位置 RMS 统计托盘与十个盒子的刚体原点。";
+ }else{
+  const r=data.episodes[id],dual=k==="count"||k==="force";
+  v=dual?[0,1].map(i=>r[k].map(p=>p[i])):[r[k]];
+  names=dual?["CPU 4.1","GPU · "+r.name]:[label];
+  until=v[0].length;
+  $("headline").textContent=mode[r.mode]+" · "+r.name;
+  $("stats").innerHTML=stat("任务验收",mark(r.ok,"通过",verdict(r)))+stat("合格盒数",r.packed)+stat("位置 RMS / mm",num(r.rms,4))+stat("最大误差 / mm",num(r.peak,3));
+  $("evidence").textContent="位置峰值在 "+r.where+" · "+num(r.when)+" s　"+r.n+" 个控制周期　溢出周期 "+r.nocon+"　"+(r.balance==null?"无动量记录":"动量残差最大分量 "+num(r.balance,5)+" N");
+  $("reason").textContent="位置误差按一个托盘与十个盒子逐物体计算。角度误差按侧壁计算。单接触峰值为一个周期内所有子步的最大法向力。失触会取消交接资格，即使末态位置仍接近。";
+  head(["验证组 / 配置","轨迹","结果","步数","合格盒","RMS / mm","最大 / mm","动量峰值 / N","承载零法向","无探针 RTF"]);
+  $("rows").innerHTML=data.episodes.map(x=>row([x.group+" / "+x.name,mode[x.mode],mark(x.ok,"通过",verdict(x)),x.n,x.packed,num(x.rms,4),num(x.peak,3),num(x.balance,5),x.loaded_zero??"—",x.timed&&!x.shared?num(x.rtf,3):"—"],x===r)).join("");
+  $("runs-title").textContent="逐轨迹复验";
+  $("caption").textContent="失败轨迹通过表示观察到了指定的失败机理。倾覆、搭桥在可恢复点切段，跌落在越桌后终止。带双重计分或独立动量核对的运行仅用于物理验证。";
+ }
+ $("n").textContent=$("rows").children.length+" 条记录";
+ $("legend").innerHTML=names.map((s,i)=>'<span class="'+(i||names.length===1?"good":"base")+'">'+s+"</span>").join("");
+ $("unit").textContent=label+" / "+unit;
+ peak=from;
+ for(let i=from+1;i<until;i++)if(v.at(-1)[i]>v.at(-1)[peak])peak=i;
+ plot={v,from,until,names,unit,precision,label};
+ Object.assign($("scrub"),{min:from,max:until-1,value:peak});
+ draw();
+}
+function draw(){
+ if(tab==="scale"||tab==="contact"||!plot)return;
+ const {v,from,until,names,precision,label,unit}=plot;
+ const el=$("plot"),w=el.clientWidth,h=el.clientHeight;
+ const left=precision===6?76:54,right=w-19,top=16,bottom=h-32;
+ const max=Math.max(...v.map(seq=>Math.max(...seq.slice(from,until))));
+ const count=unit==="盒",high=count?Math.max(1,Math.ceil(max)):(max===0?1:max*1.04);
+ const x=i=>left+(right-left)*(i-from)/Math.max(1,until-1-from);
+ const y=t=>bottom-(bottom-top)*t/high;
+ plot.x=x;plot.y=y;plot.left=left;plot.right=right;
+ el.setAttribute("aria-label",label+"，横轴为仿真时间，纵轴单位 "+unit+"。使用下方滑块逐步查看。");
+ const text=(x,y,t,a="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+"</text>";
+ const line=(x,y,u,v)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'"/>';
+ let html="";
+ const lines=count?high:4;
+ for(let i=0;i<=lines;i++){
+  const val=high*i/lines;
+  html+=line(left,y(val),right,y(val))+text(left-8,y(val)+4,num(val,count?0:high>=10?1:Math.min(precision+1,5)),"end");
+ }
+ const ticks=Math.max(1,Math.floor((right-left)/100));
+ for(let j=0;j<=ticks;j++){
+  const at=Math.round(from+(until-from-1)*j/ticks);
+  html+=text(x(at),bottom+22,num((at+1)*.04,2)+" s",j===ticks?"end":j?"middle":"start");
+ }
+ for(let k=0;k<names.length;k++){
+  const base=v.length===2&&k===0;
+  let path="";
+  for(let i=from;i<until;i++)path+=(i===from?"M":"L")+x(i).toFixed(1)+","+y(v[k][i]).toFixed(2);
+  html+='<path fill="none" stroke-width="1.45" stroke="var(--'+(base?'a':'b')+')" '+(base?'stroke-dasharray="5 3" ':'')+'d="'+path+'"/>';
+ }
+ el.innerHTML=html+'<g id="cursor"></g>';scrub();
+}
+function scrub(){
+ const {v,names,x,y,unit,precision}=plot,i=+$("scrub").value;
+ $("detail").value=num((i+1)*.04)+" s　"+v.map((a,j)=>names[j]+" "+num(a[i],precision)+" "+unit).join("　");
+ $("cursor").innerHTML='<path stroke="var(--muted)" stroke-dasharray="3 3" d="M'+x(i)+' 10V'+y(0)+'"/>'+v.map((a,j)=>'<circle cx="'+x(i)+'" cy="'+y(a[i])+'" fill="var(--'+(v.length===2&&!j?"a":"b")+')" r="3.5"/>').join("");
+}
+function contact(){
+ const items=data.cases;
+ choices($("case"),items.map((x,i)=>[i,(x.hull?"hull / ":x.grazing?"grazing / ":"")+x.key+" · "+num(x.time_s,4)+" s · "+(x.hull?"托底与连杆擦过":x.grazing?"盒壳单点切触":x.reason==="zero"?"托底零法向":"指垫漏检")]),Math.max(0,items.findIndex(x=>x.reason==="loss")));
+ const span=r=>num(r.start/25)+" – "+num(r.stop/25);
+ $("transfers").innerHTML=data.transfers.map(r=>row([r.preset,r.stage==="folded"?"折平":"搬运",span(r),r.n,mark(!r.ends,r.ends,r.ends),mark(!r.faults,r.faults,r.faults),r.hulls])).join("");
+ $("picks").innerHTML=data.picks.map(r=>row([r.preset,span(r),r.n,r.carried,r.delivered,mark(r.packed===r.n,r.packed,r.packed),r.losses,r.sat])).join("");
+ const count=(g,f)=>g.trials.filter(f).length;
+ $("stress").innerHTML=data.handoffs.map(g=>row([g.preset,count(g,r=>r.valid)+" / "+g.trials.length,count(g,r=>r.delivered&&r.valid),count(g,r=>r.first_loss_s!=null),g.trials.reduce((s,r)=>s+r.loaded_zero_normals,0),num(Math.max(...g.trials.map(r=>r.peak_zero_normal_N)),4)],g.preset===data.preset)).join("");
+ showCase();
+}
+function showCase(){
+ const r=data.cases[+$("case").value],n=r.native_pair.length;
+ const gap=a=>a.length?num(1e6*Math.min(...a.map(p=>p[3])),3):"漏检";
+ $("distances").innerHTML=stat("几何间隙 / µm",num(1e6*r.sat_gap_m,3))+stat("CPU 4.1 / µm",num(1e6*r.cpu_gap_m,3))+stat("原生 GPU / µm",gap(r.native_pair))+stat("修正 GPU / µm",gap(r.recovered_pair));
+ const dot=Math.min(...r.recovered_pair.map(p=>r.sat_direction.reduce((s,x,i)=>s+p[4+i]*x,0)));
+ const description=(r.hull?"旧版未覆盖夹爪连杆的大凸包，载荷 "+num(r.normal_load_N[1],5)+" N，触发坐标系故障。":"")+(r.grazing||r.hull?"双精度几何显示微小正隙，原生单精度却给出极浅的负距和零法向。两者均小于 1 µm 的碰撞容差。保持原有深度和位置，仅用实时凸包分离轴补全坐标系。":n?n+" 行法向原为零。保留接触位置与深度，使用同组非重合的见证点求法向。":"原生记录前、中、后子步的指垫载荷为 "+r.normal_load_N.map(v=>num(v,2)).join(" / ")+" N。独立方向重试检出 "+r.recovered_pair.length+" 个接触点。");
+ $("contact-detail").textContent=r.geoms.join(" × ")+"　"+description+"　修正法向与分离轴点积最小值为 "+num(dot,6)+"。";
+ $("controls-info").textContent="间隙为负表示压入，为正表示分离。下方将可动实体沿双精度几何法向微移，各次均从冻结姿态重新搜索接触。";
+ $("runs-title").textContent="压入与分离对照";
+ $("n").textContent="当前姿态 "+r.controls.length+" 组";
+ head(["目标间隙 / µm","分离轴 / µm","CPU / µm","原生接触点","修正接触点","修正间隙 / µm","符号一致"]);
+ $("rows").innerHTML=r.controls.map(x=>row([x.target_um,num(x.sat_gap_m*1e6,3),num(x.cpu_gap_m*1e6,3),x.native,x.robust,x.robust?num(1e6*x.robust_m,3):"—",mark(!!x.robust===(x.target_um<0),"是","否")])).join("");
+ $("caption").textContent="分离轴由原始凸包顶点、面法向和边向量独立计算。完整样本有 "+data.cases.length+" 个冻结姿态、"+data.cases.reduce((s,x)=>s+x.controls.length,0)+" 组微移。局部扰动用于排查数值退化，无法替代材料和接触参数实测。";
+}
+const sci=n=>n===0?"0":n.toExponential(2);
+const kind=x=>({missing:"漏检",reversed:"反向",zero:"零法向",present:"有接触",uncertain:"待确认"})[x]||x;
+const um=x=>x==null?"—":num(1e6*x,3);
+if(data.realtime.length){
+ choices($("clock-select"),data.realtime.map((x,i)=>[i,x.name]),last(data.realtime,x=>x.preset===data.preset));
+ const stageName={draw:"抽托",transfer:"搬托",open:"撑开",pack:"搬盒",insert:"插盒",withdraw:"撤手"};
+ function showClock(){
+  const c=data.realtime[+$("clock-select").value];
+  $("clock-values").innerHTML=[["任务",c.passed?"通过":"未过"],["按期率",num(c.on_time_pct)+"%"],["最长连续超时",c.longest_late_streak+" 步"],["最大迟到",num(c.max_late_ms)+" ms"]].map(([k,v])=>stat(k,v)).join("");
+  $("clock-results").innerHTML=[["全程",c],...Object.entries(c.phases)].map(([key,x])=>row([stageName[key]??key,x.on_time+" / "+x.steps,num(x.on_time_pct)+"%",num(x.active_p95_ms),x.longest_late_streak,num(x.max_late_ms)],x===c)).join("");
+  $("clock-note").textContent=(c.exclusive?"未检测到其他计算进程。":"未能确认独占 GPU。")+"单步执行不超过 40 ms 的有 "+c.active_within_40ms+" 步，实际按期完成 "+c.on_time+" 步。共等待 "+num(c.idle_s,3)+" s，末步迟到 "+num(c.final_late_ms)+" ms。此处包含调度等待，独立于不限速测量。";
+ }
+ change("clock-select",showClock);showClock();
+}
+$("sweep-counts").innerHTML=data.sweeps.map(s=>row([s.device+" / "+s.seed,s.queries,s.deep,s.untouched_deep,s.contradictions,s.submicron,um(s.max_untouched_error_m)])).join("");
+$("sweep-results").innerHTML=data.sweeps.flatMap(s=>["checked","precise"].map(key=>{
+ const v=s[key];
+ const label=s.full?(key==="checked"?"全轴严格组":"sat"):key;
+ return row([s.device+" / "+label,v.replaced,v.replaced_submicron,v.rejected,um(v.max_depth_error_m),um(v.max_witness_error_m),num(v.min_dot,6)]);
+})).join("");
+const screens=data.sweeps.filter(s=>s.screen);
+$("screen-audit").hidden=!screens.length;
+$("screen-summary").textContent=screens.map(({device,screen:s})=>device+" 初筛发现 "+s.selected+" 处矛盾，全轴检查另发现 "+s.missed+" 处，其中 "+s.rejected+" 处拒绝。").join(" ");
+$("screen-rows").innerHTML=screens.flatMap(({device,screen:s})=>s.missed_indices.map((index,i)=>row([device,index,um(s.native_gap_m[i]),um(s.input_gap_m[i]),um(s.corrected_gap_m[i])]))).join("");
+$("fault-audit").hidden=!data.faults.length;
+$("fault-rows").innerHTML=data.faults.map(f=>{
+ const p=f.pose, depth=rows=>rows.length?um(Math.min(...rows.map(r=>r[3]))):"—";
+ const before=p.rejected_dot==null?"—":num(p.rejected_dot,6);
+ return row([f.group+" / "+f.tick,f.names.join(" × "),um(f.depth_m),depth(p.native),um(p.cpu_gap_m),um(p.sat_gap_m),f.target,depth(p.result),before+" → "+num(p.min_dot,6),f.tests-1]);
+}).join("");
+$("rejected-rows").innerHTML=data.rejected.map(x=>row([x.name,x.preset+" / "+x.seed,x.update+" / "+x.updates,x.step==null?"—":x.step+" / "+x.world,x.flags==null?"—":"0x"+x.flags.toString(16),x.count??"—",x.captured?x.captured+" 条":"仅错误行"])).join("");
+if(data.faults.length){
+ choices($("fault-select"),data.faults.map((f,i)=>[i,f.group+" · "+f.tick+" · "+(f.kind==="depth"?"深度高估":f.kind==="shallow"?"深度低估":"方向")+" · "+f.target]),last(data.faults,f=>f.target===data.batch_preset));
+ function showFault(){
+  const f=data.faults[+$("fault-select").value], count=f.offsets.filter(x=>x.retry!=null).length;
+  let detail=f.kind!=="orientation"?"有 "+count+" 个姿态触发深度重搜。":"检查 "+f.pairs_checked+" 个候选对，定位到一处法向反转。";
+  if(f.pose.cpu_clip){
+   const p=f.pose;
+   detail+="多点接触与 CPU 位置最大差 "+um(p.clip_position_error_m)+" µm。理想表面残差，CPU "+um(p.cpu_surface_error_m)+" µm，GPU "+um(p.surface_error_m)+" µm。"+(p.surface_pass&&p.cpu_surface_pass?"均在 2 µm 内。":"超出 2 µm 几何检查限值。");
+  }
+  $("fault-context").textContent=f.names.join(" × ")+" · 动作索引 "+f.step+" · 世界 "+f.world+" · 子步 "+f.tick+" · 拒绝时法向力 "+num(f.normal_N,3)+" N。"+detail;
+  $("offset-rows").innerHTML=f.offsets.map(x=>row([x.offset??"原姿态",um(x.cpu),um(x.sat),um(x.raw),um(x.retry),um(x.native),um(x.final),x.points,num(x.dot,6)],x.offset==null)).join("");
+ }
+ change("fault-select",showFault);showFault();
+}
+if(data.mesh_depth.length){
+ const deepest=rows=>rows.length?Math.min(...rows.map(r=>r[3])):null;
+ choices($("mesh-select"),data.mesh_depth.map(({source:s,preset},i)=>[i,preset+" · "+s.group+" / "+s.repeat+" · 世界 "+s.world]),last(data.mesh_depth,x=>x.preset===data.preset));
+ function showDepth(){
+  const {source:s,measurements:tests}=data.mesh_depth[+$("mesh-select").value],a=tests[0];
+  $("mesh-detail").textContent=s.names.join(" × ")+" · 原配置 "+s.preset+" · 动作索引 "+s.step+" · 子步索引 "+s.tick+" · 两项索引均从 0 开始";
+  $("mesh-values").innerHTML=[["原生 GPU",deepest(a.native)],["重算 GPU",deepest(a.result)],["CPU",a.cpu_gap_m],["独立分离轴",a.sat_gap_m]].map(([label,v])=>stat(label,um(v))).join("");
+  $("mesh-rows").innerHTML=tests.map(t=>{
+   const v=deepest(t.result),u=deepest(t.native);
+   const verdict=v==null?"分离":v<-.0016?"穿入超限":"接触";
+   return row([t.target_um??"原始姿态",um(u),um(v),um(t.cpu_gap_m),um(t.sat_gap_m),um(t.surface_error_m),t.native.length+" → "+t.result.length,verdict],t.target_um==null);
+  }).join("");
+ }
+ change("mesh-select",showDepth);showDepth();
+}
+$("ambiguities").innerHTML=data.exploration.map(x=>row([x.preset+" · "+x.seed+" / "+x.world,x.step+" / "+x.substep,x.geoms.join(" × "),um(x.rejected),num(x.dot,6),um(x.cpu),um(x.sat),um(x.gap),um(x.surface),mark(x.total===x.checked,x.checked+" / "+x.total,x.checked+" / "+x.total)])).join("");
+$("group-order").innerHTML=data.grouping.map(x=>row([x.preset,({pick2:"第二盒搬运",insert:"插盒",mixed:"混合起点"})[x.stage],x.worlds,x.tile,x.candidates,mark(x.pairs_sha256===x.native_pairs_sha256,"一致","有差异"),x.contacts,mark(x.contacts_sha256===x.native_contacts_sha256,"一致","有差异")])).join("");
+if(data.grips.length){
+ const items=data.grips;
+ $("grip-total").textContent=items.length+" 个异常几何对 · "+items.filter(e=>!e.survived).length+" 个来自未通过世界";
+ choices($("grip-select"),items.map((e,i)=>[i,e.name+" · 世界 "+e.world+" · "+num(e.time,4)+" s · "+kind(e.kind)]),Math.max(0,items.findIndex(e=>e.kind==="reversed")));
+ function showGrip(){
+  const e=items[+$("grip-select").value];
+  $("grip-detail").textContent="盒 "+e.box+" · "+e.names.join(" × ")+" · "+(e.survived?"该世界最终完成六盒":"该世界最终未通过")+"。两侧指垫载荷 "+e.force.map(f=>num(f,3)).join(" / ")+" N，分离轴间隙 "+um(e.sat)+" µm，CPU 间隙 "+um(e.cpu)+" µm。";
+  $("grip-rows").innerHTML=e.versions.map(v=>row([v.name,kind(v.reproduced),v.original+" → "+v.count,um(v.gap),num(v.dot,6),um(v.plane),um(v.surface),mark(v.ok,"通过","未过"),v.controls?mark(v.controls===v.passed,v.passed+" / "+v.controls,v.passed+" / "+v.controls):"—"],v.name===data.batch_preset)).join("");
+  const miss=e.versions.filter(v=>v.misses.length).map(v=>v.name+" 未通过的微移为 "+v.misses.join("、")+" µm。");
+  const origin=e.versions[0].native_plane;
+  $("grip-check").textContent=(origin==null?"原生复算缺少接触点。":"原生复算最深点偏离中面 "+um(origin)+" µm。")+miss.join("");
+ }
+ change("grip-select",showGrip);showGrip();
+}
+$("learning").innerHTML=data.learning.map(x=>row([x.preset+" / "+x.seed,x.worlds,x.horizon,x.updates,x.transitions,x.terminations,x.truncations,sci(Math.min(...x.actor_step_l2))+" – "+sci(Math.max(...x.actor_step_l2))])).join("");
+$("scores").innerHTML=data.scoring.map(x=>row([mode[x.mode],x.preset,x.n,sci(x.reward),sci(x.geometry),mark(x.end,"一致","有差异"),mark(x.ok,"符合","未过")])).join("");
+$("timing").innerHTML=data.training.map(x=>row([x.key+" / "+x.preset,mark(x.ok,"通过","未过"),num(x.clock,0),num(x.wall),num(x.rtf,4),num(25*x.rtf),num(x.p95),num(x.on_time,1)+"%",num(x.slow,3),x.speedup?num(x.speedup)+"×":"—",num(x.rms,4),status(x)])).join("");
+$("train-cpu").innerHTML=data.training.map(({key,preset,ok,cpu:c})=>row([key+" / "+preset,mark(ok,c.packed_at_stop,c.packed_at_stop),c.packed_mismatch_frames+" / "+c.common_steps,num(c.longest_mismatch_steps/25),num(c.position_rms_mm,4),num(c.max_position_mm,3),num(c.wrist_force_rms_N,4),c.max_abs_control_error==null?"—":sci(c.max_abs_control_error)])).join("");
+$("mixture").innerHTML=data.mix.map(x=>row([x.preset,x.transitions,x.reset_counts.success||0,x.reset_counts.off_table||0,x.reset_counts.invalid_contact||0,sci(x.max_reward_delta),mark(x.matched_reset&&x.matched_termination&&x.passed,"一致","未过")])).join("");
+const reasons={order:"运行顺序不平衡",input:"输入或记录方式不同",support_logging:"托底力记录量不同",shared:"未确认独占",invalid:"有无效世界",task:"六盒任务未全部通过",missing_contacts:"缺少接触记录",zero_normal:"存在零法向",settings:"物理设置不同或缺失"};
+$("linear-runs").innerHTML=data.ablation.map(x=>row([
+ x.group+" / "+x.repeat+" / "+x.preset,mark(x.passed_worlds===1,x.final_packed[0],x.final_packed[0]),x.zero_normal_rows,
+ num(x.wall_s),num(x.rtf,4),num(x.transitions_per_second),num(x.p95_period_ms),num(x.slowest_second_rtf,3),
+ num(x.position_rms_mm,4),num(x.max_position_mm,3),num(x.wrist_force_rms_N,4),status({shared:x.shared_gpu})
+])).join("");
+$("linear-result").textContent=data.solver_pairs.map(x=>x.group+" · "+(x.speedup==null?
+ "不计算倍率，"+x.rejected_by.map(k=>reasons[k]).join("、"):
+ "四轮均通过，吞吐中位数从 "+num(x.baseline_per_s)+" 提高到 "+num(x.candidate_per_s)+" 转移/s，倍率 "+num(x.speedup,3)+"×")+"。").join(" ");
+$("stops").innerHTML=data.systems.map(x=>row([
+ x.preset,x.iterations,x.skipped,x.alpha_stops,x.improvement_stops,x.gradient_stops,x.decrement_stops,x.max_iterations
+])).join("");
+$("matrices").innerHTML=data.systems.map(x=>row([
+ x.preset,x.checked,x.constraint_rows,x.sliding_blocks,sci(x.max_row_force_scaled_error),sci(x.max_projection_scaled_error),
+ sci(x.max_hessian_scaled_error),sci(x.max_relative_residual),sci(x.max_backward_error),sci(x.max_relative_direction_error)
+])).join("");
+$("window-issues").innerHTML=data.scale.filter(x=>!x.valid_segment).map(x=>row([
+ x.group+" / "+(x.repeat+1),x.settings,phases[x.stage]||x.stage,x.worlds,num(x.transitions_per_second),
+ "0x"+x.flags.toString(16),(x.motor_mismatches||[]).map(m=>m.world).join("、")||"—",
+ (x.motor_mismatches||[]).map(m=>m.last_reset_candidates.join("、")||"未匹配").join(" / ")||"—"
+])).join("");
+if(data.withdrawals.length){
+ const events=[];
+ $("deck-runs").innerHTML=data.withdrawals.map(x=>{
+  const low=x.losses.reduce((a,b)=>!a||b.min_N<a.min_N?b:a,null);
+  for(const e of x.losses)events.push({...e,name:x.name,sample:x.samples.find(s=>!s.control&&s.world===e.world&&s.step===e.step&&s.box===e.box)});
+  return row([x.name,x.prior_eligible,x.losses.length,x.worlds_with_loss,num(low?.min_N,4),
+   low?[low.world,low.box,low.step,low.min_tick].join(" / "):"—",low?num(low.longest*.5,1):"—"]);
+ }).join("");
+ $("deck-losses").hidden=!events.length;
+ if(events.length){
+  choices($("deck-event"),events.map((e,i)=>[i,e.name+" · 世界 "+e.world+" · 盒 "+e.box+" · 第 "+e.step+" 步"]));
+  function lost(){
+   const e=events[+$("deck-event").value];
+   $("deck-detail").textContent="首个未过子步 "+e.first_tick+"，共 "+e.count+" / 80 个，最长连续 "+num(e.longest*.5,1)+" ms。最低 "+num(e.min_N,5)+" N（子步 "+e.min_tick+"），周期均值 "+num(e.mean_N,5)+" N。";
+   const kinds={active_constraints:"有效约束",inactive_contacts:"接触未激活",overlap_without_contacts:"重叠但无接触点",separated:"几何分离",near_touch_or_disagreement:"近切或判据不一致"};
+   $("deck-frames").innerHTML=e.loads.map((load,i)=>{
+    const tick=e.first_sample+i, f=e.sample?.frames.find(v=>v.tick===tick);
+    return row([tick,num(load,5),f?f.active+" / "+f.points:"—",f?num(f.uncertainty_m*1e6,3):"—",f?kinds[f.evidence]:"仅有载荷"],tick===e.min_tick);
+   }).join("");
+  }
+  change("deck-event",lost);lost();
+ }
+ $("deck-geometry").hidden=!data.deck_sweeps.length;
+ $("deck-comparison").innerHTML=data.deck_sweeps.flatMap(r=>r.result.orders.map(v=>row([r.device,v.first,r.result.uncertain,v.missed,v.extra,num(v.max_miss_m*1e6,4),num(v.max_extra_m*1e6,4)]))).join("");
+}
+if(data.incidents.length){
+ const records=[];
+ const labels={control:"预选对照",lost_support:"支撑丢失",missed_goal:"末步未成功",end_or_invalid:"非预期结束或无效"};
+ $("probe-runs").innerHTML=data.incidents.map(x=>{
+  for(const e of x.records)records.push({...e,name:x.name});
+  return row([x.name,x.preset,phases[x.stage]||x.stage,x.windows+" × "+x.steps,x.ends,x.integrity_failures,
+   x.device_faults,x.nonfinite,x.incidents,x.records.length]);
+ }).join("");
+ choices($("probe-event"),records.map((e,i)=>[i,e.name+" / "+e.repeat+" · 世界 "+e.world+" · 第 "+e.step+" 步 · "+e.reasons.map(r=>labels[r]).join("、")]));
+ function inspectProbe(){
+  const e=records[+$("probe-event").value],g=e.deepest,f=e.flags;
+  const lines=["合格 "+f[6]+" 盒 · 终止 "+f[0]+" · 超时 "+f[1]+" · 设备标记 0x"+f[5].toString(16)+" · 首次越界子步 "+(e.first_invalid??"无"),
+   "最大单接触 "+num(e.max_contact_N,3)+" N · 最大单垫对单盒载荷 "+num(e.peak_metrics[5],3)+" N · 零法向行 "+e.zero_normals];
+  if(g)lines.push("最深接触 "+g.geoms.join(" × ")+"（子步 "+g.tick+"） · GPU 间距 "+num(g.gpu_m*1000,5)+" mm · CPU 间距 "+num(g.cpu_m*1000,5)+" mm");
+  $("probe-detail").replaceChildren(...lines.map(s=>{const el=document.createElement("span");el.textContent=s;el.style.display="block";return el}));
+  $("probe-cartons").innerHTML=e.support_min_N.map((v,i)=>row([i,e.previous?(e.previous[i]?"是":"否"):"—",num(v,5),e.support_min_tick[i],e.below_or_at_threshold[i]])).join("");
+ }
+ change("probe-event",inspectProbe);inspectProbe();
+}
+if(data.batched.length){
+ $("parallel-pairs").hidden=!data.batch_pairs.length;
+ $("pair-results").innerHTML=data.batch_pairs.map(x=>row([x.group,x.baseline,x.candidate,num(x.baseline_per_s,1),num(x.candidate_per_s,1),x.speedup==null?"—":num(x.speedup,3)+"×",mark(!x.rejected_by.length,"通过",x.rejected_by.map(k=>reasons[k]).join("、"))])).join("");
+ const runName=x=>x.group+" / "+x.repeat+" / "+x.preset;
+ $("parallel").innerHTML=data.batched.map(x=>row([runName(x),mark(x.passed_worlds===x.worlds,x.passed_worlds+" / "+x.worlds,x.passed_worlds+" / "+x.worlds),x.valid_worlds,x.early_ends,x.error_worlds,x.loaded_zero_normal_rows==null?"—":mark(!x.loaded_zero_normal_rows,0,x.loaded_zero_normal_rows),num(x.wall_s,1),num(x.transitions_per_second,1),num(x.p95_period_ms,1),num(x.position_rms_mm,3),num(x.max_position_mm,3),status({shared:x.shared_gpu})])).join("");
+ choices($("batch-select"),data.batched.map((x,i)=>[i,runName(x)]),last(data.batched,x=>x.preset===data.batch_preset));
+ const batch=()=>data.batched[+$("batch-select").value];
+ function inspectWorld(){
+  const x=batch(),w=+$("world-select").value;
+  const end=x.first_end_steps[w];
+  const parts=[
+   (w%2?"原参考":"视频时序")+" · "+(x.passed[w]?"通过":"未通过")+" · 对照末步合格 "+x.packed_at_stop[w]+" 盒 · "+(end?"首次结束于第 "+end+" 步":"无结束标记"),
+   "该轮整批最慢一秒始于 "+num(x.slow_window_start_s,2)+" s · 窗口吞吐 "+num(25*x.worlds*x.slowest_second_rtf,1)+" 转移/s",
+   "位置 RMS "+num(x.rms_by_world_mm[w],4)+" mm · 峰值 "+num(x.peak_by_world_mm[w],3)+" mm，发生于 "+num(x.peak_step_by_world[w]/25,2)+" s",
+   "腕力 RMS "+num(x.wrist_force_rms_by_world_N[w],3)+" N · 腕矩 RMS "+num(x.wrist_torque_rms_by_world_Nm[w],4)+" N·m",
+   "合格盒数与 CPU 不同的周期共 "+x.packed_mismatch_by_world[w]+" 个，最长连续 "+num(x.longest_mismatch_steps_by_world[w]/25,2)+" s"
+  ];
+  if(x.force_windows){
+   const f=x.force_windows[w%2];
+   const axis=(f.hand==="right"?"右":"左")+"腕局部 "+f.axis+" 轴";
+   parts.push("同动作组最大腕力差 "+num(f.peak_N,3)+" N · 世界 "+f.world+" · 第 "+f.step+" 步（"+num(f.step/25,2)+" s） · "+axis+" · CPU "+num(f.cpu_N,3)+" N，GPU "+num(f.gpu_N,3)+" N");
+   parts.push("该帧同轴绝对差中位数 "+num(f.median_N,3)+" N，超过 5 N 的世界 "+f.above_5N+" / "+f.matched_worlds+" · 峰值世界连续超过 5 N 的样本 "+(f.clipped?"至少 ":"")+f.consecutive_samples+" 个。5 N 只用于描述误差。");
+  }
+  if(x.errors[w])parts.push("第 "+x.first_error[w]+" 步首次报告设备错误 · 整程错误位 0x"+x.errors[w].toString(16)+(x.errors[w]&4194304?"，含接触坐标系故障":""));
+  if(end&&end<x.control_steps)parts.push("提前结束后的步数排除在位置与交接比较之外。");
+  if(x.delivery_mismatch_by_world){
+   const list=items=>items.length?"盒 "+items.join("、"):"无";
+   const interrupted=x.interrupted_transit[w].map(e=>"盒 "+e.box+"（第 "+e.first_step+" 步）");
+   parts.push("交接标记与 CPU 不同的周期共 "+x.delivery_mismatch_by_world[w]+" 个 · 搬运标记在交接前中断 "+(interrupted.join("、")||"无"));
+   parts.push("对照结束时缺少交接 "+list(x.missing_delivery[w])+" · 已落座且搬过、仍缺交接 "+list(x.seated_without_handoff[w]));
+   parts.push("积分时承载零法向 "+x.loaded_zero_by_world[w]+" 行"+(x.sat_completions_by_world?" · 法向补全 "+x.sat_completions_by_world[w]+" 次，其中大凸包 "+x.hull_completions_by_world[w]+" 次（均含观测前向）":" · 原生版无补全"));
+   if(x.last_support_loss?.[w].length)parts.push("对照末步失去持续支撑的原合格盒 "+x.last_support_loss[w].join("、")+"。至少一个 0.5 ms 子步的托底力未超过盒重的 45%。");
+   if(x.last_carton_flags)parts.push("对照末步十盒标记（盒 0 到 9） · "+x.last_carton_flags[w].join(" / "));
+   if(x.recovered_by_world)parts.push("独立搜索新增 "+x.recovered_by_world[w]+" 对 · 重算反向接触 "+x.replaced_by_world[w]+" 对（含观测前向）");
+   for(const e of x.grip_losses.filter(e=>e.world===w)){
+    parts.push("盒 "+e.carton+" 于 "+num(e.time_s,4)+" s 中断（第 "+e.step+" 步，子步 "+(e.tick+1)+"） · 指垫载荷 "+e.pad_N.map(v=>num(v,3)).join(" / ")+" N · 托底 "+num(e.deck_N,3)+" N");
+    for(const p of x.grip_geometry[e.record].pairs.filter(p=>p.kind!=="present")){
+     parts.push(p.names.join(" × ")+" · "+kind(p.kind)+" · SAT "+um(p.sat_gap_m)+" µm · CPU "+um(p.cpu_gap_m)+" µm");
+    }
+   }
+  }
+  $("world-detail").replaceChildren(...parts.map((s,i)=>{
+   const el=document.createElement(i===0?"strong":"span");
+   el.textContent=s;el.style.display="block";return el;
+  }));
+ }
+ function inspectBatch(){
+  const x=batch(),prev=+$("world-select").value;
+  choices($("world-select"),x.passed.map((ok,i)=>[i,i+(ok?"":" · 未通过")+(x.errors[i]?" · 设备错误":"")+(x.loaded_zero_by_world?.[i]?" · 零法向":"")]),Math.min(prev,x.worlds-1));
+  inspectWorld();
+ }
+ change("batch-select",inspectBatch);change("world-select",inspectWorld);inspectBatch();
+}
+function scaling(){
+ $("runs-title").textContent="相同动作窗口的总吞吐";
+ $("n").textContent=data.scale.length+" 个窗口";
+ head(["阶段","世界数","配置","步数 / 世界","设备物理 / s","主机计分 / s","GPU 计分 / s","GPU 计分 P95 / ms","合格窗口"]);
+ const rows=[...data.scale].sort((a,b)=>b.steps-a.steps||a.stage.localeCompare(b.stage)||a.worlds-b.worlds||a.settings.localeCompare(b.settings,undefined,{numeric:true}));
+ const groups=new Map();
+ for(const r of rows){
+  const key=[r.stage,r.worlds,r.settings,r.steps].join("/");
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(r);
+ }
+ $("rows").innerHTML=[...groups.values()].map(group=>{
+  const r=group[0],ok=group.filter(x=>x.valid_segment&&x.shared_gpu===false);
+  function med(level,k="transitions_per_second"){
+   const a=ok.filter(x=>x.level===level).map(x=>x[k]).sort((p,q)=>p-q);
+   if(a.length!==group.filter(x=>x.level===level).length)return "—";
+   const i=Math.floor(a.length/2);
+   return !a.length?"—":num(a.length%2?a[i]:.5*(a[i-1]+a[i]),1)+(a.length===1?"*":"");
+  }
+  return row([({insert:"插盒",draw:"抽托",pick2:"第二盒搬运"})[r.stage]||r.stage,r.worlds,r.settings,r.steps,med("device"),med("gym"),med("tensor"),med("tensor","p95_period_ms"),mark(ok.length===group.length,ok.length+" / "+group.length,ok.length+" / "+group.length)],r.settings===data.preset)
+ }).join("");
+ $("caption").textContent="各世界从相同阶段起点执行同一短段动作。吞吐为所有世界的转移总数除以耗时。仅在全部重复均有效且独占时计算中位数。星号表示只有一次测量，横线表示无记录或未全部合格。设备物理不含奖励和终止，后两列保留完整计分。P95 按整批控制周期统计。请在同一阶段、相同步数内比较，短段无法验证整条轨迹。";
+}
+const edits={success:"取消整理",tip:"取消水平推入",bridge:"改为直提",drop:"取消俯转"};
+$("edits").innerHTML=data.interventions.flatMap(g=>g.pairs.map(p=>{
+ const summary=r=>p.mode==="success"?r.packed+" 盒":p.mode==="drop"?(r.off_table?"越桌":r.right_contact_at_end?"仍接触":"失触"):num(r.peak_tilt_deg,1)+"°";
+ return row([edits[p.mode],g.preset,p.executed_steps,summary(p.original),summary(p.edited),mark(p.passed,"符合","未过")]);
+})).join("");
+for(const t of ["speed","physics","contact","scale"])$(t).addEventListener("click",()=>selectTab(t));
+change("case",showCase);
+change("trial",()=>selectTrial());change("field",show);change("phase",show);
+$("peak").addEventListener("click",()=>{$("scrub").value=peak;scrub()});
+$("scrub").addEventListener("input",scrub);
+$("plot").addEventListener("pointerdown",e=>{
+ const {from,until,left,right}=plot;
+ const offset=e.clientX-$("plot").getBoundingClientRect().left;
+ $("scrub").value=Math.round(from+(offset-left)/(right-left)*(until-1-from));scrub();
+});
+const widths=new ResizeObserver(entries=>entries.forEach(({target})=>{
+ const box=target.parentElement;
+ box.classList.toggle("has-overflow",target.offsetWidth>box.clientWidth+1);
+}));
+document.querySelectorAll(".scroll table").forEach(t=>widths.observe(t));
+new ResizeObserver(draw).observe($("plot"));
+selectTab("speed");
+</script>
+</html>

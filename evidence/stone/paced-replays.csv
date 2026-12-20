@@ -1,0 +1,13 @@
+replay,dt_ms,impratio,valid,match,exceeded,steps,peak_deviation_during_actions_mm,extra_drift_mm,held_s
+nominal,0.5,20,True,True,,3977,0.0,0.0,0.0
+_hold30,0.5,20,True,True,,3977,0.0,0.6805943075579555,30.0
+_0.00025,0.25,20,True,True,,3977,4.041928512336003,0.0,0.0
+_0.0003125,0.3125,20,True,True,,3977,4.176966863165817,0.0,0.0
+_0.0004,0.4,20,True,True,,3977,1.207820273177895,0.0,0.0
+_0.000625,0.625,20,True,True,,3977,2.0134986417222858,0.0,0.0
+_0.0008,0.8,20,True,False,,3977,6.037456172048915,0.0,0.0
+_0.001,1.0,20,False,False,max_panel_join_mm,764,1.4338706530004221e-06,0.0,0.0
+_impratio18,0.5,18,True,True,,3977,2.1366832379574747,0.0,0.0
+_impratio22,0.5,22,True,True,,3977,3.742290542429337,0.0,0.0
+_impratio10,0.5,10,False,False,max_panel_join_mm,1707,5.322834389139432,0.0,0.0
+_impratio40,0.5,40,False,False,"max_seam_mm,max_panel_join_mm",1208,4.923540849863522,0.0,0.0

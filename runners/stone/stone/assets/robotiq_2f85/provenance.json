@@ -1,0 +1,52 @@
+{
+  "2f85.xml": {
+    "git_blob": "6dc10a53bed97db0acd4a088b55eaf2defd6571d",
+    "sha256": "d48aca5f9151798ffd38111ce4e8b2081f3ec2d4f525161b33643451580010de",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/2f85.xml"
+  },
+  "LICENSE": {
+    "git_blob": "78c0f73570702ddd1fa0a7140d3bb7308ddd9774",
+    "sha256": "3d5edd18d1e22a17666e9bb84270171ed5ac90b192d24e0177fd171708ea2316",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/LICENSE"
+  },
+  "assets/base.stl": {
+    "git_blob": "1b3bb6af165ee13361dec7b8346ba7f8b6c6b22d",
+    "sha256": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/base.stl"
+  },
+  "assets/base_mount.stl": {
+    "git_blob": "69ace5fe7be5e9ae55b39111622959a931ab9b7f",
+    "sha256": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/base_mount.stl"
+  },
+  "assets/coupler.stl": {
+    "git_blob": "170b0dad58d839c2d2f7d1d8328df4413a76057d",
+    "sha256": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/coupler.stl"
+  },
+  "assets/driver.stl": {
+    "git_blob": "57595939f486f75f55dc2ef49b8f805d56f78f58",
+    "sha256": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/driver.stl"
+  },
+  "assets/follower.stl": {
+    "git_blob": "3cda9be71fb61d292b3c98848f0d820a11610422",
+    "sha256": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/follower.stl"
+  },
+  "assets/pad.stl": {
+    "git_blob": "fa0ef62b3dea4dd2e0c55005beb744c8fafc0066",
+    "sha256": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/pad.stl"
+  },
+  "assets/silicone_pad.stl": {
+    "git_blob": "9a0de4352fd9a9adbd48ee8768d78553b9a407f8",
+    "sha256": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/silicone_pad.stl"
+  },
+  "assets/spring_link.stl": {
+    "git_blob": "d92de810c4039750286e788d065008090086b06e",
+    "sha256": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/robotiq_2f85/assets/spring_link.stl"
+  }
+}

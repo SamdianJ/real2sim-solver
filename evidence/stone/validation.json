@@ -1,0 +1,450 @@
+{
+  "steps": [
+    {
+      "dt_ms": 0.25,
+      "success": "match",
+      "tip": "match",
+      "bridge": "match",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 0.3125,
+      "success": "match",
+      "tip": "match",
+      "bridge": "match",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 0.4,
+      "success": "match",
+      "tip": "match",
+      "bridge": "match",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 0.5,
+      "success": "match",
+      "tip": "match",
+      "bridge": "match",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 0.625,
+      "success": "match",
+      "tip": "other",
+      "bridge": "reject",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 0.8,
+      "success": "other",
+      "tip": "reject",
+      "bridge": "reject",
+      "drop": "match"
+    },
+    {
+      "dt_ms": 1.0,
+      "success": "reject",
+      "tip": "reject",
+      "bridge": "reject",
+      "drop": "reject"
+    }
+  ],
+  "dwell": [
+    {
+      "dt_ms": 0.25,
+      "retained": true,
+      "observed_s": 30.8,
+      "max_drift_mm": 0.3582963781880739
+    },
+    {
+      "dt_ms": 0.3125,
+      "retained": true,
+      "observed_s": 30.8,
+      "max_drift_mm": 0.46112214711937166
+    },
+    {
+      "dt_ms": 0.4,
+      "retained": true,
+      "observed_s": 30.8,
+      "max_drift_mm": 0.49077231161444856
+    },
+    {
+      "dt_ms": 0.5,
+      "retained": true,
+      "observed_s": 30.8,
+      "max_drift_mm": 0.5196437501471879
+    },
+    {
+      "dt_ms": 0.625,
+      "retained": true,
+      "observed_s": 30.8,
+      "max_drift_mm": 0.4806540131925495
+    }
+  ],
+  "perturbations": {
+    "closed_0.01": {
+      "success": {
+        "n": 8,
+        "matches": 8,
+        "valid_other": 0,
+        "rejected": 0,
+        "outcomes": {
+          "success": 8
+        }
+      },
+      "tip": {
+        "n": 8,
+        "matches": 5,
+        "valid_other": 1,
+        "rejected": 2,
+        "outcomes": {
+          "tip_over_rim": 5,
+          "invalid_contact": 2,
+          "policy_ended": 1
+        }
+      },
+      "bridge": {
+        "n": 8,
+        "matches": 6,
+        "valid_other": 0,
+        "rejected": 2,
+        "outcomes": {
+          "bridge_from_stock": 6,
+          "invalid_contact": 2
+        }
+      },
+      "drop": {
+        "n": 8,
+        "matches": 8,
+        "valid_other": 0,
+        "rejected": 0,
+        "outcomes": {
+          "off_table": 8
+        }
+      }
+    },
+    "open_0.01": {
+      "success": {
+        "n": 8,
+        "matches": 8,
+        "valid_other": 0,
+        "rejected": 0,
+        "outcomes": {
+          "success": 8
+        }
+      },
+      "tip": {
+        "n": 8,
+        "matches": 7,
+        "valid_other": 0,
+        "rejected": 1,
+        "outcomes": {
+          "tip_over_rim": 7,
+          "invalid_contact": 1
+        }
+      },
+      "bridge": {
+        "n": 8,
+        "matches": 5,
+        "valid_other": 0,
+        "rejected": 3,
+        "outcomes": {
+          "bridge_from_stock": 5,
+          "invalid_contact": 3
+        }
+      },
+      "drop": {
+        "n": 8,
+        "matches": 8,
+        "valid_other": 0,
+        "rejected": 0,
+        "outcomes": {
+          "off_table": 8
+        }
+      }
+    },
+    "stress_0.08": {
+      "success": {
+        "n": 8,
+        "matches": 8,
+        "valid_other": 0,
+        "rejected": 0,
+        "outcomes": {
+          "success": 8
+        }
+      },
+      "tip": {
+        "n": 8,
+        "matches": 3,
+        "valid_other": 1,
+        "rejected": 4,
+        "outcomes": {
+          "policy_ended": 1,
+          "invalid_contact": 4,
+          "tip_over_rim": 3
+        }
+      },
+      "bridge": {
+        "n": 8,
+        "matches": 2,
+        "valid_other": 0,
+        "rejected": 6,
+        "outcomes": {
+          "invalid_contact": 6,
+          "bridge_from_stock": 2
+        }
+      },
+      "drop": {
+        "n": 8,
+        "matches": 5,
+        "valid_other": 0,
+        "rejected": 3,
+        "outcomes": {
+          "off_table": 5,
+          "invalid_contact": 3
+        }
+      }
+    }
+  },
+  "rejected_interventions": 9,
+  "interventions_count": 23,
+  "repeat": [
+    {
+      "mode": "tip",
+      "key": "without_xy",
+      "dt_ms": 0.25,
+      "integrity": true,
+      "packed": 0,
+      "peak_deg": 42.42314447159766,
+      "matched_loss_s": 50.88,
+      "loss_s": 50.88,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "tip",
+      "key": "without_xy",
+      "dt_ms": 0.5,
+      "integrity": true,
+      "packed": 0,
+      "peak_deg": 40.563458952642996,
+      "matched_loss_s": 50.88,
+      "loss_s": 50.88,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "bridge",
+      "key": "vertical_pick",
+      "dt_ms": 0.25,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 1.7043990910459452,
+      "matched_loss_s": 97.32000000000001,
+      "loss_s": 97.32000000000001,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "bridge",
+      "key": "vertical_pick",
+      "dt_ms": 0.5,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 1.7033005991976629,
+      "matched_loss_s": 97.32000000000001,
+      "loss_s": 97.32000000000001,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "drop",
+      "key": "grip_66mm",
+      "dt_ms": 0.25,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 76.44829932938843,
+      "matched_loss_s": null,
+      "loss_s": 140.24,
+      "extra_s": 0.44,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "off_table"
+    },
+    {
+      "mode": "drop",
+      "key": "grip_66mm",
+      "dt_ms": 0.5,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 79.7006856127404,
+      "matched_loss_s": null,
+      "loss_s": 140.24,
+      "extra_s": 0.44,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "off_table"
+    },
+    {
+      "mode": "drop",
+      "key": "pitch_0pct",
+      "dt_ms": 0.25,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 15.469946207783202,
+      "matched_loss_s": null,
+      "loss_s": null,
+      "extra_s": 2.0,
+      "both_pads_final_N": [
+        8.523227088494153,
+        8.418418118452722
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "drop",
+      "key": "pitch_0pct",
+      "dt_ms": 0.5,
+      "integrity": true,
+      "packed": 3,
+      "peak_deg": 15.426779510895209,
+      "matched_loss_s": null,
+      "loss_s": null,
+      "extra_s": 2.0,
+      "both_pads_final_N": [
+        8.53776222626257,
+        8.403453877287298
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "success",
+      "key": "no_straightening",
+      "dt_ms": 0.25,
+      "integrity": true,
+      "packed": 4,
+      "peak_deg": 4.061048751425366,
+      "matched_loss_s": null,
+      "loss_s": null,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    },
+    {
+      "mode": "success",
+      "key": "no_straightening",
+      "dt_ms": 0.5,
+      "integrity": true,
+      "packed": 4,
+      "peak_deg": 4.061311310779156,
+      "matched_loss_s": null,
+      "loss_s": null,
+      "extra_s": 0,
+      "both_pads_final_N": [
+        0.0,
+        0.0
+      ],
+      "final_outcome": "running"
+    }
+  ],
+  "stroke": [
+    {
+      "stroke_mm": 9,
+      "remaining_mm": -0.5504265458330675,
+      "valid": false,
+      "exceeded": "max_seam_mm,max_lower_indentation_mm",
+      "outcome": "invalid_contact",
+      "match": false
+    },
+    {
+      "stroke_mm": 10,
+      "remaining_mm": -0.40646872599465134,
+      "valid": false,
+      "exceeded": "max_seam_mm",
+      "outcome": "invalid_contact",
+      "match": false
+    },
+    {
+      "stroke_mm": 11,
+      "remaining_mm": -0.2868929689376305,
+      "valid": true,
+      "exceeded": "",
+      "outcome": "bridge_from_stock",
+      "match": true
+    },
+    {
+      "stroke_mm": 12,
+      "remaining_mm": 0.24487871594795863,
+      "valid": true,
+      "exceeded": "",
+      "outcome": "bridge_from_stock",
+      "match": true
+    },
+    {
+      "stroke_mm": 13,
+      "remaining_mm": 1.2315857058004944,
+      "valid": false,
+      "exceeded": "max_panel_join_mm",
+      "outcome": "invalid_contact",
+      "match": false
+    },
+    {
+      "stroke_mm": 14,
+      "remaining_mm": 2.180278314661484,
+      "valid": false,
+      "exceeded": "max_panel_join_mm",
+      "outcome": "invalid_contact",
+      "match": false
+    },
+    {
+      "stroke_mm": 15,
+      "remaining_mm": 3.1953220928654744,
+      "valid": false,
+      "exceeded": "max_panel_join_mm",
+      "outcome": "invalid_contact",
+      "match": false
+    }
+  ],
+  "opening": {
+    "reference": {
+      "before_mm": 38.512488270233824,
+      "at_transfer_mm": 135.57401171702588,
+      "maximum_mm": 137.96715649583075,
+      "valid": true
+    },
+    "without_widening": {
+      "before_mm": 38.512488270233824,
+      "at_transfer_mm": 38.51248827023912,
+      "maximum_mm": 38.51248827023912,
+      "valid": true
+    },
+    "width_mm": 78.74000000000001,
+    "source": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+    "note": "Rigid-pose proxy at nominal upper edges. Ignores local yielding and bevel. Both trials stop before the insertion, so no post-rejection data enter this comparison."
+  },
+  "notes": "Each one of 16 seeds shares realized parameters and initial qpos across four scenarios. Seeds 8300..8307 are run with feedback and fixed actions. Seeds 9300..9307 use feedback only. The +/-1% and +/-8% spreads are stress assumptions, not measured distributions. Reject means one or more physical checks failed. It is never a positive mechanism match. Nominal interventions start from a common integrated prefix. Ten follow-up trials reintegrate those commands from scratch, with up to two more seconds for drop controls. Dwell replay lengthens the success timer only. Check retained, not the original episode flag."
+}

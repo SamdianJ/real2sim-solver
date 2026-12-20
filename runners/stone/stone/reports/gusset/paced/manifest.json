@@ -1,0 +1,13 @@
+{
+  "env": "StonePackingGusset-v0",
+  "steps": 3977,
+  "seed": 0,
+  "source": "ccfbaefcd68a8da367f5f25afde7f5858131d96ec84e962eb1ca32cb7232619c",
+  "files": {
+    "actions.npz": "6633675d2baf81b4d8a437f8d9bfe7116cfbf4185f19ff2d1f3fe8e028423f18",
+    "transitions.npz": "4346e1297bceb45f44f5cbd23b5ea3faf9860ebdf83a10ea9c85e041381ba92a"
+  },
+  "action_key": "success",
+  "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+  "description": "One additional timing fit on expert #1. Same setup, common prefix. Never treat as an independent holdout. Arrays follow ../dataset/manifest.json. Grasp timing fit after the common opening."
+}

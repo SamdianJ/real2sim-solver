@@ -1,0 +1,166 @@
+{
+  "env": "StonePackingGusset-v0",
+  "rate_hz": 25,
+  "steps": 11324,
+  "episodes": [
+    {
+      "episode_id": 0,
+      "name": "success",
+      "begin": 0,
+      "end_exclusive": 3977,
+      "outcome": "success",
+      "gym_outcome": "success",
+      "seed": 0,
+      "source_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+      "commands_sha256": "73dcea4749bc260893c8adee8ae713917a585f24cd39ae0350ab0467d717a064"
+    },
+    {
+      "episode_id": 1,
+      "name": "tip",
+      "begin": 3977,
+      "end_exclusive": 5288,
+      "outcome": "tip_over_rim",
+      "gym_outcome": "running",
+      "seed": 0,
+      "source_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+      "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858"
+    },
+    {
+      "episode_id": 2,
+      "name": "bridge",
+      "begin": 5288,
+      "end_exclusive": 7820,
+      "outcome": "bridge_from_stock",
+      "gym_outcome": "running",
+      "seed": 0,
+      "source_sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9",
+      "commands_sha256": "cd5bac889e2c6c1daf2b89998f559e5fbb70d8fb5ebf3eb2a1b7a85c65df6944"
+    },
+    {
+      "episode_id": 3,
+      "name": "drop",
+      "begin": 7820,
+      "end_exclusive": 11324,
+      "outcome": "off_table",
+      "gym_outcome": "off_table",
+      "seed": 0,
+      "source_sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698",
+      "commands_sha256": "d3c3365e2f19669029980defdcf9387e83922e1b5b2a906ab04aab4d50b60f38"
+    }
+  ],
+  "files": {
+    "transitions.npz": "0d85ff3b6e38277e4d16b1791a6eed0bce1162d6ef07a8579614d227a646f9a5",
+    "actions.npz": "579a6c93420e47b8e77fb76dbd0444ba270bdca4a33db663d7603f82ca473d6e"
+  },
+  "observation": {
+    "qpos_then_qvel": [
+      "left_x",
+      "left_y",
+      "left_z",
+      "left_yaw",
+      "left_pitch",
+      "left_roll",
+      "left_rq_right_driver_joint",
+      "right_x",
+      "right_y",
+      "right_z",
+      "right_yaw",
+      "right_pitch",
+      "right_roll",
+      "right_rq_right_driver_joint"
+    ],
+    "ctrl": 14,
+    "local_wrenches": 12
+  },
+  "action": "Left, right. Each dx, dy, dz, dyaw, dpitch, dgap, droll, normalized [-1,1].",
+  "interpretation": "Use obs, action, reward, next_obs. Reset after episode_end. Only terminated suppresses value bootstrap. Demonstration cuts are recoverable. Use positive_demo to select the single successful trajectory. The shared prefixes are not independent training or evaluation samples.",
+  "arrays": {
+    "obs": {
+      "shape": [
+        11324,
+        54
+      ],
+      "dtype": "float32"
+    },
+    "action": {
+      "shape": [
+        11324,
+        14
+      ],
+      "dtype": "float32"
+    },
+    "reward": {
+      "shape": [
+        11324
+      ],
+      "dtype": "float32"
+    },
+    "next_obs": {
+      "shape": [
+        11324,
+        54
+      ],
+      "dtype": "float32"
+    },
+    "terminated": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "truncated": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "episode_end": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "valid": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "success": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "time_s": {
+      "shape": [
+        11324
+      ],
+      "dtype": "float64"
+    },
+    "packed_after": {
+      "shape": [
+        11324
+      ],
+      "dtype": "int16"
+    },
+    "episode_id": {
+      "shape": [
+        11324
+      ],
+      "dtype": "int16"
+    },
+    "positive_demo": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    },
+    "demonstration_cut": {
+      "shape": [
+        11324
+      ],
+      "dtype": "bool"
+    }
+  }
+}

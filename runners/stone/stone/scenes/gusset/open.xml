@@ -1,0 +1,1561 @@
+<mujoco model="Stone | carton display tray">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" meshdir="../../assets/robotiq_2f85/assets" />
+  <option timestep="0.0005" solver="Newton" cone="elliptic" integrator="implicitfast" iterations="40" tolerance="1e-10" impratio="20" gravity="0 0 -9.81" />
+  <size memory="24M" />
+  <visual>
+    <global offwidth="1280" offheight="960" azimuth="90" elevation="-35" />
+    <quality shadowsize="2048" offsamples="2" />
+    <map znear="0.012" zfar="8" shadowscale="1.2" />
+    <headlight ambient="0.39 0.39 0.39" diffuse="0.39 0.39 0.39" specular="0.08 0.08 0.08" />
+  </visual>
+  <statistic center="0 0 0.13" extent="1.7" />
+  <default>
+    <geom condim="3" solref="0.002 1" solimp="0.95 0.995 0.0007" friction="0.38 0.001 0.0001" />
+    <default class="2f85">
+      <mesh scale="0.001 0.001 0.001" />
+      <general biastype="affine" />
+      <joint axis="1 0 0" />
+      <default class="driver">
+        <joint range="0 0.8" armature="0.005" damping="0.1" solimplimit="0.985 0.999 0.00025" solreflimit="0.002 1" />
+      </default>
+      <default class="follower">
+        <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.985 0.999 0.00025" solreflimit="0.002 1" />
+      </default>
+      <default class="spring_link">
+        <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" solreflimit="0.002 1" solimplimit="0.985 0.999 0.00025" />
+      </default>
+      <default class="coupler">
+        <joint range="-1.57 0" armature="0.001" solimplimit="0.985 0.999 0.00025" solreflimit="0.002 1" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+        <default class="pad_box1">
+          <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="0.7" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1" />
+        </default>
+        <default class="pad_box2">
+          <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="0.6" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="silver" rgba="0.69803921569 0.75294117647 0.80784313725 1" specular="0.15" shininess="0.3" />
+    <material name="steel" rgba="0.4 0.47058823529 0.53333333333 1" specular="0.15" shininess="0.3" />
+    <material name="graphite" rgba="0.15294117647 0.2 0.26666666667 1" specular="0.15" shininess="0.3" />
+    <material name="rubber" rgba="0.10196078431 0.12941176471 0.15294117647 1" specular="0.15" shininess="0.3" />
+    <material name="aqua" rgba="0.16470588235 0.83921568627 0.83921568627 1" specular="0.15" shininess="0.3" />
+    <material name="copper" rgba="0.65490196078 0.28235294118 0.17254901961 1" specular="0.15" shininess="0.3" />
+    <material name="rust" rgba="0.52941176471 0.21568627451 0.14509803922 1" specular="0.15" shininess="0.3" />
+    <material name="leaf" rgba="0.43529411765 0.59607843137 0.27843137255 1" specular="0.15" shininess="0.3" />
+    <material name="ivory" rgba="1 0.94509803922 0.77647058824 1" specular="0.15" shininess="0.3" />
+    <material name="gold" rgba="1 0.70588235294 0.27058823529 1" specular="0.15" shininess="0.3" />
+    <material name="kraft" rgba="0.82745098039 0.62745098039 0.4 1" specular="0.15" shininess="0.3" />
+    <material name="blue" rgba="0.12941176471 0.25882352941 0.54117647059 1" specular="0.15" shininess="0.3" />
+    <material name="slate" rgba="0.20784313725 0.26274509804 0.31764705882 1" specular="0.15" shininess="0.3" />
+    <material name="table" rgba="0.64705882353 0.65882352941 0.67450980392 1" specular="0.15" shininess="0.3" />
+    <material name="amber" rgba="0.81176470588 0.45882352941 0.15294117647 1" specular="0.15" shininess="0.3" />
+    <material name="azure" rgba="0.19215686275 0.5568627451 0.77254901961 1" specular="0.15" shininess="0.3" />
+    <material name="liner" rgba="0.78823529412 0.59215686275 0.38039215686 1" specular="0.15" shininess="0.3" />
+    <material name="metal" rgba="0.58 0.58 0.58 1" />
+    <material name="silicone" rgba="0.1882 0.1882 0.1882 1" />
+    <material name="gray" rgba="0.4627 0.4627 0.4627 1" />
+    <material name="black" rgba="0.149 0.149 0.149 1" />
+    <mesh class="2f85" file="base_mount.stl" />
+    <mesh class="2f85" file="base.stl" />
+    <mesh class="2f85" file="driver.stl" />
+    <mesh class="2f85" file="coupler.stl" />
+    <mesh class="2f85" file="follower.stl" />
+    <mesh class="2f85" file="pad.stl" />
+    <mesh class="2f85" file="silicone_pad.stl" />
+    <mesh class="2f85" file="spring_link.stl" />
+    <mesh name="west_panel_shape" vertex="0 -0.12003 -0.00397 0.052 -0.06803 -0.00397 0.052 0.06803 -0.00397 0 0.12003 -0.00397 0 -0.12003 -0.00097 0.052 -0.06803 -0.00097 0.052 0.06803 -0.00097 0 0.12003 -0.00097" inertia="convex" />
+    <mesh name="east_panel_shape" vertex="0 -0.12003 -0.00397 0.052 -0.06803 -0.00397 0.052 0.06803 -0.00397 0 0.12003 -0.00397 0 -0.12003 -0.00097 0.052 -0.06803 -0.00097 0.052 0.06803 -0.00097 0 0.12003 -0.00097" inertia="convex" />
+    <mesh name="south_panel_shape" vertex="0 -0.22295 0.00097 0.01248 -0.22295 0.00097 0.01248 0.22295 0.00097 0 0.22295 0.00097 0 -0.22295 0.00397 0.01248 -0.22295 0.00397 0.01248 0.22295 0.00397 0 0.22295 0.00397" inertia="convex" />
+    <mesh name="south_rib0_shape" vertex="0.0128752 -0.22257841667 0.00097 0.0512096 -0.22257841667 0.00097 0.0128752 -0.18653483333 0.00097 0.0128752 -0.22257841667 0.00397 0.0512096 -0.22257841667 0.00397 0.0128752 -0.18653483333 0.00397" inertia="convex" />
+    <mesh name="south_rib1_shape" vertex="0.0128752 -0.18467691667 0.00097 0.0512096 -0.14863333333 0.00097 0.0128752 -0.11258975 0.00097 0.0128752 -0.18467691667 0.00397 0.0512096 -0.14863333333 0.00397 0.0128752 -0.11258975 0.00397" inertia="convex" />
+    <mesh name="south_rib2_shape" vertex="0.0128752 -0.11036025 0.00097 0.0512096 -0.074316666667 0.00097 0.0128752 -0.038273083333 0.00097 0.0128752 -0.11036025 0.00397 0.0512096 -0.074316666667 0.00397 0.0128752 -0.038273083333 0.00397" inertia="convex" />
+    <mesh name="south_rib3_shape" vertex="0.0128752 -0.036043583333 0.00097 0.0512096 0 0.00097 0.0128752 0.036043583333 0.00097 0.0128752 -0.036043583333 0.00397 0.0512096 0 0.00397 0.0128752 0.036043583333 0.00397" inertia="convex" />
+    <mesh name="south_rib4_shape" vertex="0.0128752 0.038273083333 0.00097 0.0512096 0.074316666667 0.00097 0.0128752 0.11036025 0.00097 0.0128752 0.038273083333 0.00397 0.0512096 0.074316666667 0.00397 0.0128752 0.11036025 0.00397" inertia="convex" />
+    <mesh name="south_rib5_shape" vertex="0.0128752 0.11258975 0.00097 0.0512096 0.14863333333 0.00097 0.0128752 0.18467691667 0.00097 0.0128752 0.11258975 0.00397 0.0512096 0.14863333333 0.00397 0.0128752 0.18467691667 0.00397" inertia="convex" />
+    <mesh name="south_rib6_shape" vertex="0.0128752 0.18653483333 0.00097 0.0512096 0.22257841667 0.00097 0.0128752 0.22257841667 0.00097 0.0128752 0.18653483333 0.00397 0.0512096 0.22257841667 0.00397 0.0128752 0.22257841667 0.00397" inertia="convex" />
+    <mesh name="south_web0_shape" vertex="0.0132704 -0.18579166667 0.00097 0.0516048 -0.22183525 0.00097 0.0516048 -0.14974808333 0.00097 0.0132704 -0.18579166667 0.00397 0.0516048 -0.22183525 0.00397 0.0516048 -0.14974808333 0.00397" inertia="convex" />
+    <mesh name="south_web1_shape" vertex="0.0132704 -0.111475 0.00097 0.0516048 -0.14751858333 0.00097 0.0516048 -0.075431416667 0.00097 0.0132704 -0.111475 0.00397 0.0516048 -0.14751858333 0.00397 0.0516048 -0.075431416667 0.00397" inertia="convex" />
+    <mesh name="south_web2_shape" vertex="0.0132704 -0.037158333333 0.00097 0.0516048 -0.073201916667 0.00097 0.0516048 -0.00111475 0.00097 0.0132704 -0.037158333333 0.00397 0.0516048 -0.073201916667 0.00397 0.0516048 -0.00111475 0.00397" inertia="convex" />
+    <mesh name="south_web3_shape" vertex="0.0132704 0.037158333333 0.00097 0.0516048 0.00111475 0.00097 0.0516048 0.073201916667 0.00097 0.0132704 0.037158333333 0.00397 0.0516048 0.00111475 0.00397 0.0516048 0.073201916667 0.00397" inertia="convex" />
+    <mesh name="south_web4_shape" vertex="0.0132704 0.111475 0.00097 0.0516048 0.075431416667 0.00097 0.0516048 0.14751858333 0.00097 0.0132704 0.111475 0.00397 0.0516048 0.075431416667 0.00397 0.0516048 0.14751858333 0.00397" inertia="convex" />
+    <mesh name="south_web5_shape" vertex="0.0132704 0.18579166667 0.00097 0.0516048 0.14974808333 0.00097 0.0516048 0.22183525 0.00097 0.0132704 0.18579166667 0.00397 0.0516048 0.14974808333 0.00397 0.0516048 0.22183525 0.00397" inertia="convex" />
+    <mesh name="north_panel_shape" vertex="0 -0.22295 0.00097 0.01248 -0.22295 0.00097 0.01248 0.22295 0.00097 0 0.22295 0.00097 0 -0.22295 0.00397 0.01248 -0.22295 0.00397 0.01248 0.22295 0.00397 0 0.22295 0.00397" inertia="convex" />
+    <mesh name="north_rib0_shape" vertex="0.0128752 -0.22257841667 0.00097 0.0512096 -0.22257841667 0.00097 0.0128752 -0.18653483333 0.00097 0.0128752 -0.22257841667 0.00397 0.0512096 -0.22257841667 0.00397 0.0128752 -0.18653483333 0.00397" inertia="convex" />
+    <mesh name="north_rib1_shape" vertex="0.0128752 -0.18467691667 0.00097 0.0512096 -0.14863333333 0.00097 0.0128752 -0.11258975 0.00097 0.0128752 -0.18467691667 0.00397 0.0512096 -0.14863333333 0.00397 0.0128752 -0.11258975 0.00397" inertia="convex" />
+    <mesh name="north_rib2_shape" vertex="0.0128752 -0.11036025 0.00097 0.0512096 -0.074316666667 0.00097 0.0128752 -0.038273083333 0.00097 0.0128752 -0.11036025 0.00397 0.0512096 -0.074316666667 0.00397 0.0128752 -0.038273083333 0.00397" inertia="convex" />
+    <mesh name="north_rib3_shape" vertex="0.0128752 -0.036043583333 0.00097 0.0512096 0 0.00097 0.0128752 0.036043583333 0.00097 0.0128752 -0.036043583333 0.00397 0.0512096 0 0.00397 0.0128752 0.036043583333 0.00397" inertia="convex" />
+    <mesh name="north_rib4_shape" vertex="0.0128752 0.038273083333 0.00097 0.0512096 0.074316666667 0.00097 0.0128752 0.11036025 0.00097 0.0128752 0.038273083333 0.00397 0.0512096 0.074316666667 0.00397 0.0128752 0.11036025 0.00397" inertia="convex" />
+    <mesh name="north_rib5_shape" vertex="0.0128752 0.11258975 0.00097 0.0512096 0.14863333333 0.00097 0.0128752 0.18467691667 0.00097 0.0128752 0.11258975 0.00397 0.0512096 0.14863333333 0.00397 0.0128752 0.18467691667 0.00397" inertia="convex" />
+    <mesh name="north_rib6_shape" vertex="0.0128752 0.18653483333 0.00097 0.0512096 0.22257841667 0.00097 0.0128752 0.22257841667 0.00097 0.0128752 0.18653483333 0.00397 0.0512096 0.22257841667 0.00397 0.0128752 0.22257841667 0.00397" inertia="convex" />
+    <mesh name="north_web0_shape" vertex="0.0132704 -0.18579166667 0.00097 0.0516048 -0.22183525 0.00097 0.0516048 -0.14974808333 0.00097 0.0132704 -0.18579166667 0.00397 0.0516048 -0.22183525 0.00397 0.0516048 -0.14974808333 0.00397" inertia="convex" />
+    <mesh name="north_web1_shape" vertex="0.0132704 -0.111475 0.00097 0.0516048 -0.14751858333 0.00097 0.0516048 -0.075431416667 0.00097 0.0132704 -0.111475 0.00397 0.0516048 -0.14751858333 0.00397 0.0516048 -0.075431416667 0.00397" inertia="convex" />
+    <mesh name="north_web2_shape" vertex="0.0132704 -0.037158333333 0.00097 0.0516048 -0.073201916667 0.00097 0.0516048 -0.00111475 0.00097 0.0132704 -0.037158333333 0.00397 0.0516048 -0.073201916667 0.00397 0.0516048 -0.00111475 0.00397" inertia="convex" />
+    <mesh name="north_web3_shape" vertex="0.0132704 0.037158333333 0.00097 0.0516048 0.00111475 0.00097 0.0516048 0.073201916667 0.00097 0.0132704 0.037158333333 0.00397 0.0516048 0.00111475 0.00397 0.0516048 0.073201916667 0.00397" inertia="convex" />
+    <mesh name="north_web4_shape" vertex="0.0132704 0.111475 0.00097 0.0516048 0.075431416667 0.00097 0.0516048 0.14751858333 0.00097 0.0132704 0.111475 0.00397 0.0516048 0.075431416667 0.00397 0.0516048 0.14751858333 0.00397" inertia="convex" />
+    <mesh name="north_web5_shape" vertex="0.0132704 0.18579166667 0.00097 0.0516048 0.14974808333 0.00097 0.0516048 0.22183525 0.00097 0.0132704 0.18579166667 0.00397 0.0516048 0.14974808333 0.00397 0.0516048 0.22183525 0.00397" inertia="convex" />
+    <mesh name="west_south_tab_shape" vertex="0.005 0.0025 -0.00075 0.052 0.0025 -0.00075 0.052 0.0495 -0.00075 0.005 0.0025 0.00075 0.052 0.0025 0.00075 0.052 0.0495 0.00075" inertia="convex" />
+    <mesh name="west_north_tab_shape" vertex="0.005 -0.0025 -0.00075 0.052 -0.0025 -0.00075 0.052 -0.0495 -0.00075 0.005 -0.0025 0.00075 0.052 -0.0025 0.00075 0.052 -0.0495 0.00075" inertia="convex" />
+    <mesh name="east_south_tab_shape" vertex="0.005 -0.0025 -0.00075 0.052 -0.0025 -0.00075 0.052 -0.0495 -0.00075 0.005 -0.0025 0.00075 0.052 -0.0025 0.00075 0.052 -0.0495 0.00075" inertia="convex" />
+    <mesh name="east_north_tab_shape" vertex="0.005 0.0025 -0.00075 0.052 0.0025 -0.00075 0.052 0.0495 -0.00075 0.005 0.0025 0.00075 0.052 0.0025 0.00075 0.052 0.0495 0.00075" inertia="convex" />
+    <mesh name="cap_shape" vertex="0 -0.11938 0 0 -0.11938 0.048 -0.005 -0.11938 0.063 -0.0225 -0.11938 0.063 -0.0225 -0.11938 0 0 0.11938 0 0 0.11938 0.048 -0.005 0.11938 0.063 -0.0225 0.11938 0.063 -0.0225 0.11938 0" inertia="convex" />
+    <mesh name="lower_shape" vertex="-0.0114 -0.11938 0 -0.007 -0.11938 0 0 -0.11938 0.013 0 -0.11938 0.26807 -0.007 -0.11938 0.28107 -0.0114 -0.11938 0.28107 -0.0114 0.11938 0 -0.007 0.11938 0 0 0.11938 0.013 0 0.11938 0.26807 -0.007 0.11938 0.28107 -0.0114 0.11938 0.28107" inertia="convex" />
+  </asset>
+  <worldbody>
+    <light pos="-0.65 -0.65 2.1" dir="0.28 0.26 -1" diffuse="0.65 0.65 0.65" specular="0.25 0.25 0.25" />
+    <camera name="calibrated" pos="-0.027998 -0.688301 0.774137" xyaxes="0.999993 0.002039 0.003137 -0.003604 0.749802 0.661652" fovy="75.77368" />
+    <camera name="overview" pos="0 -1.64 1.55" xyaxes="1 0 0 0 0.659 0.752" fovy="37" />
+    <camera name="bench" pos="0.06 -1.7 1.31" xyaxes="1 0 0 0 0.56 0.828" fovy="34" />
+    <camera name="feed" pos="-1 -0.97 0.59" xyaxes="0.805 -0.593 0 0.307 0.417 0.857" fovy="43" />
+    <camera name="front" pos="0 -1.09 0.74" xyaxes="1 0 0 0 0.477 0.879" fovy="43" />
+    <camera name="top" pos="0 0 1.76" xyaxes="1 0 0 0 1 0" fovy="40" />
+    <camera name="detail" pos="0.41 -0.68 0.59" xyaxes="0.86 0.51 0 -0.265 0.45 0.85" fovy="39" />
+    <camera name="expert" pos="0.099813 -0.676792 0.77246" xyaxes="0.999596 0.027286 0.007937 -0.025687 0.748177 0.663001" fovy="75.7229394" />
+    <camera name="registered" pos="0.10511282414 -0.64958314014 0.76084613981" xyaxes="0.99957216323 0.028025289987 0.0083709984846 -0.026682573526 0.75650021976 0.65344889454" fovy="76.96152468" />
+    <camera name="insert" pos="0.27 -1.13 0.66" xyaxes="0.97 0.24 0 -0.063 0.253 0.967" fovy="40" />
+    <geom name="table" type="box" size="0.9 0.368 0.0275" pos="0 0.018 -0.0275" material="table" friction="0.44 0.001 0.0001" priority="3" />
+    <geom name="ground" type="box" size="10 10 0.05" pos="0 0 -0.8" material="slate" />
+    <geom name="leg-1_-1" type="box" size="0.0245 0.0245 0.3475" pos="-0.825 -0.273 -0.4025" material="steel" />
+    <geom name="leg-1_1" type="box" size="0.0245 0.0245 0.3475" pos="-0.825 0.309 -0.4025" material="steel" />
+    <geom name="leg1_-1" type="box" size="0.0245 0.0245 0.3475" pos="0.825 -0.273 -0.4025" material="steel" />
+    <geom name="leg1_1" type="box" size="0.0245 0.0245 0.3475" pos="0.825 0.309 -0.4025" material="steel" />
+    <geom name="trim" type="box" size="0.895 0.0005 0.004" pos="0 -0.3505 -0.043" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-7" type="box" size="0.001 0.0005 0.006" pos="-0.7 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-6" type="box" size="0.001 0.0005 0.006" pos="-0.6 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-5" type="box" size="0.001 0.0005 0.006" pos="-0.5 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-4" type="box" size="0.001 0.0005 0.006" pos="-0.4 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-3" type="box" size="0.001 0.0005 0.006" pos="-0.3 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-2" type="box" size="0.001 0.0005 0.006" pos="-0.2 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick-1" type="box" size="0.001 0.0005 0.006" pos="-0.1 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick0" type="box" size="0.001 0.0005 0.006" pos="0 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick1" type="box" size="0.001 0.0005 0.006" pos="0.1 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick2" type="box" size="0.001 0.0005 0.006" pos="0.2 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick3" type="box" size="0.001 0.0005 0.006" pos="0.3 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick4" type="box" size="0.001 0.0005 0.006" pos="0.4 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick5" type="box" size="0.001 0.0005 0.006" pos="0.5 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick6" type="box" size="0.001 0.0005 0.006" pos="0.6 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <geom name="tick7" type="box" size="0.001 0.0005 0.006" pos="0.7 -0.3505 -0.017" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+    <body name="left" pos="-0.49 -0.21 0.46" gravcomp="1">
+      <inertial pos="0 0 0.173" mass="0.42" diaginertia="0.00062 0.00061 0.0005" />
+      <joint name="left_x" type="slide" axis="1 0 0" range="-0.89 0.89" ref="-0.49" armature="0.12" />
+      <joint name="left_y" type="slide" axis="0 1 0" range="-0.61 0.45" ref="-0.21" armature="0.12" />
+      <joint name="left_z" type="slide" axis="0 0 1" range="-0.075 0.82" ref="0.46" armature="0.12" />
+      <joint name="left_yaw" type="hinge" axis="0 0 1" range="-3.65 3.65" ref="0" armature="0.015" />
+      <joint name="left_pitch" type="hinge" axis="0 1 0" range="-1.72 1.72" ref="0" armature="0.015" />
+      <joint name="left_roll" type="hinge" axis="1 0 0" range="-1.45 1.45" armature="0.015" />
+      <geom name="left_wrist" type="cylinder" size="0.0375 0.01875" pos="0 0 0.16122" material="graphite" />
+      <geom name="left_collar" type="cylinder" size="0.037 0.014" pos="0 0 0.19397" material="silver" />
+      <geom name="left_cam_case" type="box" size="0.0425 0.012 0.0145" pos="0 0.090203 0.144925" material="black" euler="-0.356738 0 0" />
+      <geom name="left_bracket" type="box" size="0.008 0.028 0.003" pos="0 0.06 0.16347" material="steel" />
+      <geom type="cylinder" name="left_ring0" pos="0 0 0.14397" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="left_ring1" pos="0 0 0.17797" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="left_ring2" pos="0 0 0.20447" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="left_plug" pos="0 0 0.20747" size="0.024 0.001" material="graphite" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="left_lens-1" type="cylinder" size="0.008 0.0012" pos="-0.03 0.085203 0.129925" euler="-0.356738 0 0" material="steel" contype="0" conaffinity="0" group="2" />
+      <geom name="left_lens1" type="cylinder" size="0.008 0.0012" pos="0.03 0.085203 0.129925" euler="-0.356738 0 0" material="steel" contype="0" conaffinity="0" group="2" />
+      <camera name="left_camera" pos="0 0.090203 0.127925" xyaxes="1 0 0 0 0.93704096092 -0.34921946904" fovy="83.558338846" />
+      <site name="left_tcp" size="0.002" rgba="1 0 0 0" />
+      <body name="left_rq_base_mount" pos="0 0 0.13547" childclass="2f85" quat="0 1 0 0" gravcomp="1">
+        <geom class="visual" mesh="base_mount" material="black" />
+        <geom class="collision" mesh="base_mount" name="left_rq_base_mount_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+        <body name="left_rq_base" pos="0 0 0.0038" quat="1 0 0 -1" gravcomp="1">
+          <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+          <geom class="visual" mesh="base" material="black" />
+          <geom class="collision" mesh="base" name="left_palm" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+          <site name="left_rq_pinch" pos="0 0 0.145" type="sphere" group="5" rgba="0.9 0.9 0.9 1" size="0.005" />
+          <body name="left_rq_right_driver" pos="0 0.0306011 0.054904" gravcomp="1">
+            <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+            <joint name="left_rq_right_driver_joint" class="driver" />
+            <geom class="visual" mesh="driver" material="gray" />
+            <geom class="collision" mesh="driver" name="left_rq_right_driver_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="left_rq_right_coupler" pos="0 0.0315 -0.0041" gravcomp="1">
+              <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+              <joint name="left_rq_right_coupler_joint" class="coupler" />
+              <geom class="visual" mesh="coupler" material="black" />
+              <geom class="collision" mesh="coupler" name="left_rq_right_coupler_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            </body>
+          </body>
+          <body name="left_rq_right_spring_link" pos="0 0.0132 0.0609" gravcomp="1">
+            <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+            <joint name="left_rq_right_spring_link_joint" class="spring_link" />
+            <geom class="visual" mesh="spring_link" material="black" />
+            <geom class="collision" mesh="spring_link" name="left_rq_right_spring_link_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="left_rq_right_follower" pos="0 0.055 0.0375" gravcomp="1">
+              <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+              <joint name="left_rq_right_follower_joint" class="follower" />
+              <geom class="visual" mesh="follower" material="black" />
+              <geom class="collision" mesh="follower" name="left_rq_right_follower_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+              <body name="left_rq_right_pad" pos="0 -0.0189 0.01352" gravcomp="1">
+                <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                <geom class="visual" mesh="pad" />
+                <body name="left_rq_right_silicone_pad" gravcomp="1">
+                  <geom class="visual" mesh="silicone_pad" material="black" />
+                </body>
+                <geom name="left_plus_pad" type="box" size="0.011 0.004 0.01875" pos="0 -0.0026 0.01875" priority="5" friction="0.9 0.001 0.0001" rgba="0 0 0 0" group="3" mass="0" />
+              </body>
+            </body>
+          </body>
+          <body name="left_rq_left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1" gravcomp="1">
+            <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+            <joint name="left_rq_left_driver_joint" class="driver" />
+            <geom class="visual" mesh="driver" material="gray" />
+            <geom class="collision" mesh="driver" name="left_rq_left_driver_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="left_rq_left_coupler" pos="0 0.0315 -0.0041" gravcomp="1">
+              <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+              <joint name="left_rq_left_coupler_joint" class="coupler" />
+              <geom class="visual" mesh="coupler" material="black" />
+              <geom class="collision" mesh="coupler" name="left_rq_left_coupler_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            </body>
+          </body>
+          <body name="left_rq_left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1" gravcomp="1">
+            <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+            <joint name="left_rq_left_spring_link_joint" class="spring_link" />
+            <geom class="visual" mesh="spring_link" material="black" />
+            <geom class="collision" mesh="spring_link" name="left_rq_left_spring_link_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="left_rq_left_follower" pos="0 0.055 0.0375" gravcomp="1">
+              <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+              <joint name="left_rq_left_follower_joint" class="follower" />
+              <geom class="visual" mesh="follower" material="black" />
+              <geom class="collision" mesh="follower" name="left_rq_left_follower_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+              <body name="left_rq_left_pad" pos="0 -0.0189 0.01352" gravcomp="1">
+                <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                <geom class="visual" mesh="pad" />
+                <body name="left_rq_left_silicone_pad" gravcomp="1">
+                  <geom class="visual" mesh="silicone_pad" material="black" />
+                </body>
+                <geom name="left_minus_pad" type="box" size="0.011 0.004 0.01875" pos="0 -0.0026 0.01875" priority="5" friction="0.9 0.001 0.0001" rgba="0 0 0 0" group="3" mass="0" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <site name="left_sensor" pos="0 0 -0.007" rgba="0 0 0 0" size="0.002" />
+      </body>
+    </body>
+    <body name="right" pos="0.39 -0.25 0.49" gravcomp="1">
+      <inertial pos="0 0 0.173" mass="0.42" diaginertia="0.00062 0.00061 0.0005" />
+      <joint name="right_x" type="slide" axis="1 0 0" range="-0.89 0.89" ref="0.39" armature="0.12" />
+      <joint name="right_y" type="slide" axis="0 1 0" range="-0.61 0.45" ref="-0.25" armature="0.12" />
+      <joint name="right_z" type="slide" axis="0 0 1" range="-0.075 0.82" ref="0.49" armature="0.12" />
+      <joint name="right_yaw" type="hinge" axis="0 0 1" range="-3.65 3.65" ref="0" armature="0.015" />
+      <joint name="right_pitch" type="hinge" axis="0 1 0" range="-1.72 1.72" ref="0" armature="0.015" />
+      <joint name="right_roll" type="hinge" axis="1 0 0" range="-1.45 1.45" armature="0.015" />
+      <geom name="right_wrist" type="cylinder" size="0.0375 0.01875" pos="0 0 0.16122" material="graphite" />
+      <geom name="right_collar" type="cylinder" size="0.037 0.014" pos="0 0 0.19397" material="silver" />
+      <geom name="right_cam_case" type="box" size="0.0425 0.012 0.0145" pos="0 0.089934 0.143593" material="black" euler="-0.361907 0 0" />
+      <geom name="right_bracket" type="box" size="0.008 0.028 0.003" pos="0 0.06 0.16347" material="steel" />
+      <geom type="cylinder" name="right_ring0" pos="0 0 0.14397" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="right_ring1" pos="0 0 0.17797" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="right_ring2" pos="0 0 0.20447" size="0.0377 0.0014" material="steel" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" name="right_plug" pos="0 0 0.20747" size="0.024 0.001" material="graphite" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="right_lens-1" type="cylinder" size="0.008 0.0012" pos="-0.03 0.084934 0.128593" euler="-0.361907 0 0" material="steel" contype="0" conaffinity="0" group="2" />
+      <geom name="right_lens1" type="cylinder" size="0.008 0.0012" pos="0.03 0.084934 0.128593" euler="-0.361907 0 0" material="steel" contype="0" conaffinity="0" group="2" />
+      <camera name="right_camera" pos="0 0.089934 0.126593" xyaxes="1 0 0 0 0.93522333536 -0.35405834689" fovy="87.310058971" />
+      <site name="right_tcp" size="0.002" rgba="1 0 0 0" />
+      <body name="right_rq_base_mount" pos="0 0 0.13547" childclass="2f85" quat="0 1 0 0" gravcomp="1">
+        <geom class="visual" mesh="base_mount" material="black" />
+        <geom class="collision" mesh="base_mount" name="right_rq_base_mount_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+        <body name="right_rq_base" pos="0 0 0.0038" quat="1 0 0 -1" gravcomp="1">
+          <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+          <geom class="visual" mesh="base" material="black" />
+          <geom class="collision" mesh="base" name="right_palm" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+          <site name="right_rq_pinch" pos="0 0 0.145" type="sphere" group="5" rgba="0.9 0.9 0.9 1" size="0.005" />
+          <body name="right_rq_right_driver" pos="0 0.0306011 0.054904" gravcomp="1">
+            <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+            <joint name="right_rq_right_driver_joint" class="driver" />
+            <geom class="visual" mesh="driver" material="gray" />
+            <geom class="collision" mesh="driver" name="right_rq_right_driver_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="right_rq_right_coupler" pos="0 0.0315 -0.0041" gravcomp="1">
+              <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+              <joint name="right_rq_right_coupler_joint" class="coupler" />
+              <geom class="visual" mesh="coupler" material="black" />
+              <geom class="collision" mesh="coupler" name="right_rq_right_coupler_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            </body>
+          </body>
+          <body name="right_rq_right_spring_link" pos="0 0.0132 0.0609" gravcomp="1">
+            <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+            <joint name="right_rq_right_spring_link_joint" class="spring_link" />
+            <geom class="visual" mesh="spring_link" material="black" />
+            <geom class="collision" mesh="spring_link" name="right_rq_right_spring_link_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="right_rq_right_follower" pos="0 0.055 0.0375" gravcomp="1">
+              <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+              <joint name="right_rq_right_follower_joint" class="follower" />
+              <geom class="visual" mesh="follower" material="black" />
+              <geom class="collision" mesh="follower" name="right_rq_right_follower_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+              <body name="right_rq_right_pad" pos="0 -0.0189 0.01352" gravcomp="1">
+                <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                <geom class="visual" mesh="pad" />
+                <body name="right_rq_right_silicone_pad" gravcomp="1">
+                  <geom class="visual" mesh="silicone_pad" material="black" />
+                </body>
+                <geom name="right_plus_pad" type="box" size="0.011 0.004 0.01875" pos="0 -0.0026 0.01875" priority="5" friction="0.9 0.001 0.0001" rgba="0 0 0 0" group="3" mass="0" />
+              </body>
+            </body>
+          </body>
+          <body name="right_rq_left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1" gravcomp="1">
+            <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+            <joint name="right_rq_left_driver_joint" class="driver" />
+            <geom class="visual" mesh="driver" material="gray" />
+            <geom class="collision" mesh="driver" name="right_rq_left_driver_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="right_rq_left_coupler" pos="0 0.0315 -0.0041" gravcomp="1">
+              <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+              <joint name="right_rq_left_coupler_joint" class="coupler" />
+              <geom class="visual" mesh="coupler" material="black" />
+              <geom class="collision" mesh="coupler" name="right_rq_left_coupler_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            </body>
+          </body>
+          <body name="right_rq_left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1" gravcomp="1">
+            <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+            <joint name="right_rq_left_spring_link_joint" class="spring_link" />
+            <geom class="visual" mesh="spring_link" material="black" />
+            <geom class="collision" mesh="spring_link" name="right_rq_left_spring_link_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+            <body name="right_rq_left_follower" pos="0 0.055 0.0375" gravcomp="1">
+              <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+              <joint name="right_rq_left_follower_joint" class="follower" />
+              <geom class="visual" mesh="follower" material="black" />
+              <geom class="collision" mesh="follower" name="right_rq_left_follower_hull" rgba="0 0 0 0" friction="0.38 0.001 0.0001" />
+              <body name="right_rq_left_pad" pos="0 -0.0189 0.01352" gravcomp="1">
+                <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                <geom class="visual" mesh="pad" />
+                <body name="right_rq_left_silicone_pad" gravcomp="1">
+                  <geom class="visual" mesh="silicone_pad" material="black" />
+                </body>
+                <geom name="right_minus_pad" type="box" size="0.011 0.004 0.01875" pos="0 -0.0026 0.01875" priority="5" friction="0.9 0.001 0.0001" rgba="0 0 0 0" group="3" mass="0" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <site name="right_sensor" pos="0 0 -0.007" rgba="0 0 0 0" size="0.002" />
+      </body>
+    </body>
+    <body name="tray" pos="0 -0.044 0.0022" quat="0.99984687891 0 0 -0.017499106785">
+      <freejoint name="tray" />
+      <geom name="deck" type="box" size="0.225 0.125 0.002" pos="0 0 0" mass="0.085" material="kraft" friction="0.48 0.001 0.0001" priority="2" />
+      <body name="west" pos="-0.22747 -0 0.00597" quat="0.70710678119 0 -0.70710678119 0">
+        <joint name="west" type="hinge" axis="0 -1 0" ref="1.5707963268" limited="false" stiffness="-0.15 0 0.30490321965" springref="0.8693981634" damping="0.018" frictionloss="0.012" solreffriction="0.003 1" />
+        <geom name="west_panel" type="mesh" mesh="west_panel_shape" material="blue" mass="0.0061223941838" priority="2" friction="0.48 0.001 0.0001" />
+        <geom name="west_panel_liner" type="mesh" mesh="west_panel_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+        <site name="west_edge" pos="0.052 0 -0.00247" size="0.001" rgba="0 0 0 0" />
+        <geom name="west_mark0" type="cylinder" pos="0.025 -0.05453 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_hole0" type="cylinder" pos="0.026 -0.05453 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_dot0" type="cylinder" pos="0.03 -0.04953 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_mark1" type="cylinder" pos="0.025 0 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_hole1" type="cylinder" pos="0.026 0 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_dot1" type="cylinder" pos="0.03 0.005 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_mark2" type="cylinder" pos="0.025 0.05453 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_hole2" type="cylinder" pos="0.026 0.05453 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="west_dot2" type="cylinder" pos="0.03 0.05953 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <body name="west_south_wing" pos="0 -0.12253 0" quat="1 -3.0616169979e-17 -3.0616169979e-17 0">
+          <joint name="west_south_diag" type="hinge" axis="-0.70710678119 -0.70710678119 0" ref="8.6595605624e-17" damping="0.00165" limited="false" />
+          <geom name="west_south_tab" type="mesh" mesh="west_south_tab_shape" material="blue" mass="0.00034574605772" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="west_south_tab_liner" type="mesh" mesh="west_south_tab_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="west_south_leaf" pos="0.052 0 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+        <body name="west_north_wing" pos="0 0.12253 0" quat="1 3.0616169979e-17 -3.0616169979e-17 0">
+          <joint name="west_north_diag" type="hinge" axis="0.70710678119 -0.70710678119 0" ref="8.6595605624e-17" damping="0.00165" limited="false" />
+          <geom name="west_north_tab" type="mesh" mesh="west_north_tab_shape" material="blue" mass="0.00034574605772" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="west_north_tab_liner" type="mesh" mesh="west_north_tab_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="west_north_leaf" pos="0.052 0 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="east" pos="0.22747 -2.785704074e-17 0.00597" quat="4.3297802812e-17 0.70710678119 -4.3297802812e-17 0.70710678119">
+        <joint name="east" type="hinge" axis="0 -1 0" ref="1.5707963268" limited="false" stiffness="-0.15 0 0.30490321965" springref="0.8693981634" damping="0.018" frictionloss="0.012" solreffriction="0.003 1" />
+        <geom name="east_panel" type="mesh" mesh="east_panel_shape" material="blue" mass="0.0061223941838" priority="2" friction="0.48 0.001 0.0001" />
+        <geom name="east_panel_liner" type="mesh" mesh="east_panel_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+        <site name="east_edge" pos="0.052 0 -0.00247" size="0.001" rgba="0 0 0 0" />
+        <geom name="east_mark0" type="cylinder" pos="0.025 -0.05453 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_hole0" type="cylinder" pos="0.026 -0.05453 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_dot0" type="cylinder" pos="0.03 -0.04953 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_mark1" type="cylinder" pos="0.025 0 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_hole1" type="cylinder" pos="0.026 0 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_dot1" type="cylinder" pos="0.03 0.005 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_mark2" type="cylinder" pos="0.025 0.05453 -0.00083" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_hole2" type="cylinder" pos="0.026 0.05453 -0.00055" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="east_dot2" type="cylinder" pos="0.03 0.05953 -0.00027" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <body name="east_south_wing" pos="0 0.12253 0" quat="1 3.0616169979e-17 -3.0616169979e-17 0">
+          <joint name="east_south_diag" type="hinge" axis="0.70710678119 -0.70710678119 0" ref="8.6595605624e-17" damping="0.00165" limited="false" />
+          <geom name="east_south_tab" type="mesh" mesh="east_south_tab_shape" material="blue" mass="0.00034574605772" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="east_south_tab_liner" type="mesh" mesh="east_south_tab_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="east_south_leaf" pos="0.052 0 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+        <body name="east_north_wing" pos="0 -0.12253 0" quat="1 -3.0616169979e-17 -3.0616169979e-17 0">
+          <joint name="east_north_diag" type="hinge" axis="-0.70710678119 -0.70710678119 0" ref="8.6595605624e-17" damping="0.00165" limited="false" />
+          <geom name="east_north_tab" type="mesh" mesh="east_north_tab_shape" material="blue" mass="0.00034574605772" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="east_north_tab_liner" type="mesh" mesh="east_north_tab_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="east_north_leaf" pos="0.052 0 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="south" pos="-7.502798615e-18 -0.12253 0.00597" quat="0.5 0.5 -0.5 0.5">
+        <joint name="south" type="hinge" axis="0 -1 0" ref="1.5707963268" limited="false" stiffness="-0.078 0 0.20309699049" springref="0.95107626241" damping="0.00936" frictionloss="0.00624" solreffriction="0.003 1" />
+        <geom name="south_panel" type="mesh" mesh="south_panel_shape" material="blue" mass="0.0034839632882" priority="2" friction="0.48 0.001 0.0001" />
+        <geom name="south_panel_liner" type="mesh" mesh="south_panel_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+        <body name="south_rib0">
+          <joint name="south_rib0" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.1375" damping="0.0055" limited="false" />
+          <geom name="south_rib0" type="mesh" mesh="south_rib0_shape" material="blue" mass="0.00045968960052" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib0_liner" type="mesh" mesh="south_rib0_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib0_tip" pos="0.052 -0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web0">
+            <joint name="south_web0" type="hinge" pos="0.01248 -0.18579166667 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web0" type="mesh" mesh="south_web0_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web0_liner" type="mesh" mesh="south_web0_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join0_left" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="south_mark0" type="cylinder" pos="0.025 -0.189 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_hole0" type="cylinder" pos="0.026 -0.189 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_dot0" type="cylinder" pos="0.03 -0.184 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+          <site name="east_south_rail" pos="0.052 -0.22747 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+        <body name="south_rib1">
+          <joint name="south_rib1" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="south_rib1" type="mesh" mesh="south_rib1_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib1_liner" type="mesh" mesh="south_rib1_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib1_tip" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join0_right" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web1">
+            <joint name="south_web1" type="hinge" pos="0.01248 -0.111475 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web1" type="mesh" mesh="south_web1_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web1_liner" type="mesh" mesh="south_web1_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join1_left" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="south_mark1" type="cylinder" pos="0.025 -0.0945 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_hole1" type="cylinder" pos="0.026 -0.0945 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_dot1" type="cylinder" pos="0.03 -0.0895 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="south_rib2">
+          <joint name="south_rib2" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="south_rib2" type="mesh" mesh="south_rib2_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib2_liner" type="mesh" mesh="south_rib2_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib2_tip" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join1_right" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web2">
+            <joint name="south_web2" type="hinge" pos="0.01248 -0.037158333333 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web2" type="mesh" mesh="south_web2_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web2_liner" type="mesh" mesh="south_web2_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join2_left" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <body name="south_rib3">
+          <joint name="south_rib3" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="south_rib3" type="mesh" mesh="south_rib3_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib3_liner" type="mesh" mesh="south_rib3_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib3_tip" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join2_right" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web3">
+            <joint name="south_web3" type="hinge" pos="0.01248 0.037158333333 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web3" type="mesh" mesh="south_web3_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web3_liner" type="mesh" mesh="south_web3_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join3_left" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          </body>
+          <site name="south_edge" pos="0.052 0 0.00247" size="0.001" rgba="0 0 0 0" />
+          <geom name="south_mark2" type="cylinder" pos="0.025 0 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          <geom name="south_hole2" type="cylinder" pos="0.026 0 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+          <geom name="south_dot2" type="cylinder" pos="0.03 0.005 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        </body>
+        <body name="south_rib4">
+          <joint name="south_rib4" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="south_rib4" type="mesh" mesh="south_rib4_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib4_liner" type="mesh" mesh="south_rib4_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib4_tip" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join3_right" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web4">
+            <joint name="south_web4" type="hinge" pos="0.01248 0.111475 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web4" type="mesh" mesh="south_web4_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web4_liner" type="mesh" mesh="south_web4_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join4_left" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="south_mark3" type="cylinder" pos="0.025 0.0945 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_hole3" type="cylinder" pos="0.026 0.0945 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_dot3" type="cylinder" pos="0.03 0.0995 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="south_rib5">
+          <joint name="south_rib5" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="south_rib5" type="mesh" mesh="south_rib5_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib5_liner" type="mesh" mesh="south_rib5_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib5_tip" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join4_right" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="south_web5">
+            <joint name="south_web5" type="hinge" pos="0.01248 0.18579166667 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="south_web5" type="mesh" mesh="south_web5_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="south_web5_liner" type="mesh" mesh="south_web5_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="south_join5_left" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="south_mark4" type="cylinder" pos="0.025 0.189 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_hole4" type="cylinder" pos="0.026 0.189 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="south_dot4" type="cylinder" pos="0.03 0.194 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="south_rib6">
+          <joint name="south_rib6" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.1375" damping="0.0055" limited="false" />
+          <geom name="south_rib6" type="mesh" mesh="south_rib6_shape" material="blue" mass="0.00045968960052" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="south_rib6_liner" type="mesh" mesh="south_rib6_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="south_rib6_tip" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="south_join5_right" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="west_south_rail" pos="0.052 0.22747 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="north" pos="-7.502798615e-18 0.12253 0.00597" quat="0.5 -0.5 -0.5 -0.5">
+        <joint name="north" type="hinge" axis="0 -1 0" ref="1.5707963268" limited="false" stiffness="-0.078 0 0.20309699049" springref="0.95107626241" damping="0.00936" frictionloss="0.00624" solreffriction="0.003 1" />
+        <geom name="north_panel" type="mesh" mesh="north_panel_shape" material="blue" mass="0.0034839632882" priority="2" friction="0.48 0.001 0.0001" />
+        <geom name="north_panel_liner" type="mesh" mesh="north_panel_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+        <body name="north_rib0">
+          <joint name="north_rib0" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.1375" damping="0.0055" limited="false" />
+          <geom name="north_rib0" type="mesh" mesh="north_rib0_shape" material="blue" mass="0.00045968960052" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib0_liner" type="mesh" mesh="north_rib0_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib0_tip" pos="0.052 -0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web0">
+            <joint name="north_web0" type="hinge" pos="0.01248 -0.18579166667 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web0" type="mesh" mesh="north_web0_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web0_liner" type="mesh" mesh="north_web0_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join0_left" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="north_mark0" type="cylinder" pos="0.025 -0.189 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_hole0" type="cylinder" pos="0.026 -0.189 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_dot0" type="cylinder" pos="0.03 -0.184 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+          <site name="west_north_rail" pos="0.052 -0.22747 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+        <body name="north_rib1">
+          <joint name="north_rib1" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="north_rib1" type="mesh" mesh="north_rib1_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib1_liner" type="mesh" mesh="north_rib1_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib1_tip" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join0_right" pos="0.052 -0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web1">
+            <joint name="north_web1" type="hinge" pos="0.01248 -0.111475 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web1" type="mesh" mesh="north_web1_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web1_liner" type="mesh" mesh="north_web1_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join1_left" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="north_mark1" type="cylinder" pos="0.025 -0.0945 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_hole1" type="cylinder" pos="0.026 -0.0945 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_dot1" type="cylinder" pos="0.03 -0.0895 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="north_rib2">
+          <joint name="north_rib2" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="north_rib2" type="mesh" mesh="north_rib2_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib2_liner" type="mesh" mesh="north_rib2_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib2_tip" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join1_right" pos="0.052 -0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web2">
+            <joint name="north_web2" type="hinge" pos="0.01248 -0.037158333333 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web2" type="mesh" mesh="north_web2_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web2_liner" type="mesh" mesh="north_web2_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join2_left" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <body name="north_rib3">
+          <joint name="north_rib3" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="north_rib3" type="mesh" mesh="north_rib3_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib3_liner" type="mesh" mesh="north_rib3_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib3_tip" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join2_right" pos="0.052 0 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web3">
+            <joint name="north_web3" type="hinge" pos="0.01248 0.037158333333 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web3" type="mesh" mesh="north_web3_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web3_liner" type="mesh" mesh="north_web3_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join3_left" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          </body>
+          <site name="north_edge" pos="0.052 0 0.00247" size="0.001" rgba="0 0 0 0" />
+          <geom name="north_mark2" type="cylinder" pos="0.025 0 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          <geom name="north_hole2" type="cylinder" pos="0.026 0 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+          <geom name="north_dot2" type="cylinder" pos="0.03 0.005 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        </body>
+        <body name="north_rib4">
+          <joint name="north_rib4" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="north_rib4" type="mesh" mesh="north_rib4_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib4_liner" type="mesh" mesh="north_rib4_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib4_tip" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join3_right" pos="0.052 0.074316666667 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web4">
+            <joint name="north_web4" type="hinge" pos="0.01248 0.111475 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web4" type="mesh" mesh="north_web4_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web4_liner" type="mesh" mesh="north_web4_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join4_left" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="north_mark3" type="cylinder" pos="0.025 0.0945 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_hole3" type="cylinder" pos="0.026 0.0945 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_dot3" type="cylinder" pos="0.03 0.0995 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="north_rib5">
+          <joint name="north_rib5" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.275" damping="0.003" limited="false" />
+          <geom name="north_rib5" type="mesh" mesh="north_rib5_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib5_liner" type="mesh" mesh="north_rib5_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib5_tip" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join4_right" pos="0.052 0.14863333333 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <body name="north_web5">
+            <joint name="north_web5" type="hinge" pos="0.01248 0.18579166667 0.00247" axis="0.72853995873 -0.68500330549 0" limited="false" damping="0.00018" stiffness="0.008" />
+            <geom name="north_web5" type="mesh" mesh="north_web5_shape" material="blue" mass="0.00091937920105" priority="2" friction="0.48 0.001 0.0001" />
+            <geom name="north_web5_liner" type="mesh" mesh="north_web5_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+            <site name="north_join5_left" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+            <geom name="north_mark4" type="cylinder" pos="0.025 0.189 0.00411" size="0.006 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_hole4" type="cylinder" pos="0.026 0.189 0.00439" size="0.004 0.000135" material="blue" mass="0" contype="0" conaffinity="0" group="2" />
+            <geom name="north_dot4" type="cylinder" pos="0.03 0.194 0.00467" size="0.002 0.000135" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="north_rib6">
+          <joint name="north_rib6" type="hinge" pos="0.01248 0 0.00247" axis="0 -1 0" stiffness="0.1375" damping="0.0055" limited="false" />
+          <geom name="north_rib6" type="mesh" mesh="north_rib6_shape" material="blue" mass="0.00045968960052" priority="2" friction="0.48 0.001 0.0001" />
+          <geom name="north_rib6_liner" type="mesh" mesh="north_rib6_shape" pos="0 0 -9e-05" material="liner" mass="0" contype="0" conaffinity="0" group="2" />
+          <site name="north_rib6_tip" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="north_join5_right" pos="0.052 0.22295 0.00247" size="0.0003" rgba="0 0 0 0" />
+          <site name="east_north_rail" pos="0.052 0.22747 0" size="0.0004" rgba="0 0 0 0" />
+        </body>
+      </body>
+    </body>
+    <body name="box0" pos="0.45037 -0.02262 0.172285">
+      <freejoint name="box0" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box0" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box0_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box0_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box0_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box0_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box0_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box0_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box0_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box0_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box0_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box0_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box0_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box0_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box0_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box0_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box0_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box0_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box0_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box0_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box1" pos="0.53741 -0.02262 0.172285">
+      <freejoint name="box1" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box1" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box1_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box1_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box1_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box1_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box1_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box1_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box1_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box1_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box1_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box1_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box1_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box1_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box1_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box1_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box1_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box1_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box1_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box1_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box2" pos="0.62445 -0.02262 0.172285">
+      <freejoint name="box2" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box2" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box2_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box2_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box2_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box2_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box2_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box2_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box2_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box2_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box2_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box2_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box2_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box2_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box2_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box2_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box2_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box2_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box2_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box2_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box3" pos="0.71149 -0.02262 0.172285">
+      <freejoint name="box3" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box3" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box3_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box3_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box3_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box3_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box3_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box3_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box3_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box3_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box3_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box3_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box3_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box3_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box3_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box3_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box3_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box3_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box3_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box3_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box4" pos="0.79853 -0.02262 0.172285">
+      <freejoint name="box4" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box4" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box4_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box4_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box4_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box4_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box4_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box4_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box4_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box4_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box4_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box4_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box4_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box4_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box4_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box4_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box4_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box4_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box4_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box4_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box5" pos="0.45037 0.21714 0.172285">
+      <freejoint name="box5" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box5" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box5_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box5_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box5_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box5_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box5_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box5_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box5_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box5_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box5_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box5_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box5_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box5_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box5_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box5_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box5_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box5_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box5_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box5_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box6" pos="0.53741 0.21714 0.172285">
+      <freejoint name="box6" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box6" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box6_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box6_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box6_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box6_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box6_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box6_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box6_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box6_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box6_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box6_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box6_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box6_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box6_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box6_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box6_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box6_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box6_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box6_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box7" pos="0.62445 0.21714 0.172285">
+      <freejoint name="box7" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box7" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box7_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box7_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box7_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box7_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box7_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box7_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box7_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box7_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box7_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box7_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box7_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box7_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box7_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box7_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box7_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box7_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box7_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box7_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box8" pos="0.71149 0.21714 0.172285">
+      <freejoint name="box8" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box8" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box8_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box8_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box8_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box8_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box8_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box8_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box8_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box8_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box8_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box8_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box8_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box8_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box8_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box8_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box8_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box8_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box8_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box8_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+    <body name="box9" pos="0.79853 0.21714 0.172285">
+      <freejoint name="box9" />
+      <inertial pos="0 0 -0.0017177889447" mass="0.796" diaginertia="0.011638801991 0.0082686474412 0.0041926862383" />
+      <geom name="box9" type="box" size="0.02797 0.11938 0.140585" pos="0 0 -0.0315" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <geom name="box9_top" type="box" size="0.01687 0.11938 0.0315" pos="0 0 0.140585" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      <body name="box9_minus" pos="-0.03937 0 0.109085" quat="0 0 0 1">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box9_minus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box9_minus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box9_base_minus" pos="-0.03937 0 -0.172035" quat="0 0 0 1">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box9_base_minus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box9_base_minus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box9_bar-1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_title-1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_accent-1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_bowl-1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_-1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <body name="box9_plus" pos="0.03937 0 0.109085" quat="1 0 0 0">
+        <inertial pos="-0.01125 0 0.0315" mass="0.008" diaginertia="4.0650225067e-05 2.9835e-06 3.8341725067e-05" />
+        <joint name="box9_plus" type="slide" axis="-1 0 0" range="-0.0003 0.0165" stiffness="2200" damping="9" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box9_plus" type="mesh" mesh="cap_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+      </body>
+      <body name="box9_base_plus" pos="0.03937 0 -0.172035" quat="1 0 0 0">
+        <inertial pos="-0.0055 0 0.140585" mass="0.014" diaginertia="0.00015874005758 9.2384283717e-05 6.6659013867e-05" />
+        <joint name="box9_base_plus" type="slide" axis="-1 0 0" range="-0.0003 0.011" stiffness="1700" damping="12" armature="0.008" solreflimit="0.002 1" />
+        <geom name="box9_base_plus" type="mesh" mesh="lower_shape" material="copper" friction="0.38 0.001 0.0001" priority="1" />
+        <geom name="box9_bar1" type="box" size="0.00013 0.1146048 0.01152797" pos="0.00013 0 0.23758865" material="leaf" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_title1" type="box" size="0.00013 0.0907288 0.0140585" pos="0.00013 0 0.1940073" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_accent1" type="box" size="0.00013 0.1146048 0.003795795" pos="0.00013 0 0.16757732" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_bowl1" type="box" size="0.00013 0.1146048 0.04076965" pos="0.00013 0 0.07394771" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_0_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_0_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0662559 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_1_1" type="cylinder" size="0.016 0.00011" pos="0.00038 -0.0220853 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_1_2" type="cylinder" size="0.007 0.00011" pos="0.0006 -0.0220853 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_2_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0220853 0.0731042" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_2_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0220853 0.0731042" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_3_1" type="cylinder" size="0.016 0.00011" pos="0.00038 0.0662559 0.084351" euler="0 1.5707963268 0" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+        <geom name="box9_grain_1_3_2" type="cylinder" size="0.007 0.00011" pos="0.0006 0.0662559 0.084351" euler="0 1.5707963268 0" material="amber" mass="0" contype="0" conaffinity="0" group="2" />
+      </body>
+      <geom name="box9_info" type="box" size="0.0228346 0.0002 0.1180914" pos="0 -0.11958 -0.0427468" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line0" type="box" size="0.012330684 0.00014 0.00240919" pos="0 -0.11992 0.0472276" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line1" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.03204442" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line2" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 0.01686124" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line3" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 0.00167806" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line4" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.01350512" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line5" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.0286883" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line6" type="box" size="0.012330684 0.00014 0.000791591" pos="0 -0.11992 -0.04387148" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line7" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.05905466" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_line8" type="box" size="0.018724372 0.00014 0.000791591" pos="0 -0.11992 -0.07423784" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_sku" type="box" size="0.017582642 0.00016 0.00860425" pos="0 -0.11994 -0.1299095" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_seam" type="box" size="0.00169291 0.11902186 0.00016" pos="0 0 0.172245" material="rust" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_tab" type="box" size="0.01587 0.0226822 0.0002" pos="0 0.0931164 0.172605" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_band" type="box" size="0.01587 0.005969 0.000225" pos="0 0.0644652 0.172605" material="azure" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_lid0" type="box" size="0.014283 0.007 0.00019" pos="0 0.005969 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_lid1" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.01575816 0.172615" material="ivory" mass="0" contype="0" conaffinity="0" group="2" />
+      <geom name="box9_lid2" type="box" size="0.0101568 0.007 0.00019" pos="0 -0.03748532 0.172615" material="gold" mass="0" contype="0" conaffinity="0" group="2" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left_x" joint="left_x" kp="16000" kv="294" ctrlrange="-0.89 0.89" forcerange="-115 115" />
+    <position name="left_y" joint="left_y" kp="16000" kv="294" ctrlrange="-0.61 0.45" forcerange="-115 115" />
+    <position name="left_z" joint="left_z" kp="16000" kv="294" ctrlrange="-0.075 0.82" forcerange="-115 115" />
+    <position name="left_yaw" joint="left_yaw" kp="220" kv="4.5" ctrlrange="-3.65 3.65" forcerange="-12 12" />
+    <position name="left_pitch" joint="left_pitch" kp="220" kv="4.5" ctrlrange="-1.72 1.72" forcerange="-12 12" />
+    <position name="left_roll" joint="left_roll" kp="220" kv="4.5" ctrlrange="-1.45 1.45" forcerange="-12 12" />
+    <position name="left_pinch" tendon="left_rq_split" kp="80" kv="1.65" ctrlrange="0 0.8" forcerange="-4.6 4.6" />
+    <position name="right_x" joint="right_x" kp="16000" kv="294" ctrlrange="-0.89 0.89" forcerange="-115 115" />
+    <position name="right_y" joint="right_y" kp="16000" kv="294" ctrlrange="-0.61 0.45" forcerange="-115 115" />
+    <position name="right_z" joint="right_z" kp="16000" kv="294" ctrlrange="-0.075 0.82" forcerange="-115 115" />
+    <position name="right_yaw" joint="right_yaw" kp="220" kv="4.5" ctrlrange="-3.65 3.65" forcerange="-12 12" />
+    <position name="right_pitch" joint="right_pitch" kp="220" kv="4.5" ctrlrange="-1.72 1.72" forcerange="-12 12" />
+    <position name="right_roll" joint="right_roll" kp="220" kv="4.5" ctrlrange="-1.45 1.45" forcerange="-12 12" />
+    <position name="right_pinch" tendon="right_rq_split" kp="80" kv="1.65" ctrlrange="0 0.8" forcerange="-4.6 4.6" />
+  </actuator>
+  <tendon>
+    <fixed name="left_rq_split">
+      <joint joint="left_rq_right_driver_joint" coef="0.5" />
+      <joint joint="left_rq_left_driver_joint" coef="0.5" />
+    </fixed>
+    <fixed name="right_rq_split">
+      <joint joint="right_rq_right_driver_joint" coef="0.5" />
+      <joint joint="right_rq_left_driver_joint" coef="0.5" />
+    </fixed>
+    <fixed name="west_overfold" stiffness="3" springlength="-3.1415926536 1.5707963268">
+      <joint joint="west" coef="1" />
+    </fixed>
+    <fixed name="east_overfold" stiffness="3" springlength="-3.1415926536 1.5707963268">
+      <joint joint="east" coef="1" />
+    </fixed>
+    <fixed name="south_overfold" stiffness="3" springlength="-3.1415926536 1.5707963268">
+      <joint joint="south" coef="1" />
+    </fixed>
+    <spatial name="south_join0" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join0_left" />
+      <site site="south_join0_right" />
+    </spatial>
+    <fixed name="south_twist0" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib0" coef="1" />
+      <joint joint="south_rib1" coef="-1" />
+    </fixed>
+    <fixed name="south_bend0" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="south_rib0" coef="1" />
+      <joint joint="south_rib1" coef="-2" />
+      <joint joint="south_rib2" coef="1" />
+    </fixed>
+    <spatial name="south_join1" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join1_left" />
+      <site site="south_join1_right" />
+    </spatial>
+    <fixed name="south_twist1" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib1" coef="1" />
+      <joint joint="south_rib2" coef="-1" />
+    </fixed>
+    <fixed name="south_bend1" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="south_rib1" coef="1" />
+      <joint joint="south_rib2" coef="-2" />
+      <joint joint="south_rib3" coef="1" />
+    </fixed>
+    <spatial name="south_join2" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join2_left" />
+      <site site="south_join2_right" />
+    </spatial>
+    <fixed name="south_twist2" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib2" coef="1" />
+      <joint joint="south_rib3" coef="-1" />
+    </fixed>
+    <fixed name="south_bend2" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="south_rib2" coef="1" />
+      <joint joint="south_rib3" coef="-2" />
+      <joint joint="south_rib4" coef="1" />
+    </fixed>
+    <spatial name="south_join3" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join3_left" />
+      <site site="south_join3_right" />
+    </spatial>
+    <fixed name="south_twist3" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib3" coef="1" />
+      <joint joint="south_rib4" coef="-1" />
+    </fixed>
+    <fixed name="south_bend3" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="south_rib3" coef="1" />
+      <joint joint="south_rib4" coef="-2" />
+      <joint joint="south_rib5" coef="1" />
+    </fixed>
+    <spatial name="south_join4" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join4_left" />
+      <site site="south_join4_right" />
+    </spatial>
+    <fixed name="south_twist4" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib4" coef="1" />
+      <joint joint="south_rib5" coef="-1" />
+    </fixed>
+    <fixed name="south_bend4" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="south_rib4" coef="1" />
+      <joint joint="south_rib5" coef="-2" />
+      <joint joint="south_rib6" coef="1" />
+    </fixed>
+    <spatial name="south_join5" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="south_join5_left" />
+      <site site="south_join5_right" />
+    </spatial>
+    <fixed name="south_twist5" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="south_rib5" coef="1" />
+      <joint joint="south_rib6" coef="-1" />
+    </fixed>
+    <fixed name="north_overfold" stiffness="3" springlength="-3.1415926536 1.5707963268">
+      <joint joint="north" coef="1" />
+    </fixed>
+    <spatial name="north_join0" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join0_left" />
+      <site site="north_join0_right" />
+    </spatial>
+    <fixed name="north_twist0" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib0" coef="1" />
+      <joint joint="north_rib1" coef="-1" />
+    </fixed>
+    <fixed name="north_bend0" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="north_rib0" coef="1" />
+      <joint joint="north_rib1" coef="-2" />
+      <joint joint="north_rib2" coef="1" />
+    </fixed>
+    <spatial name="north_join1" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join1_left" />
+      <site site="north_join1_right" />
+    </spatial>
+    <fixed name="north_twist1" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib1" coef="1" />
+      <joint joint="north_rib2" coef="-1" />
+    </fixed>
+    <fixed name="north_bend1" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="north_rib1" coef="1" />
+      <joint joint="north_rib2" coef="-2" />
+      <joint joint="north_rib3" coef="1" />
+    </fixed>
+    <spatial name="north_join2" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join2_left" />
+      <site site="north_join2_right" />
+    </spatial>
+    <fixed name="north_twist2" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib2" coef="1" />
+      <joint joint="north_rib3" coef="-1" />
+    </fixed>
+    <fixed name="north_bend2" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="north_rib2" coef="1" />
+      <joint joint="north_rib3" coef="-2" />
+      <joint joint="north_rib4" coef="1" />
+    </fixed>
+    <spatial name="north_join3" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join3_left" />
+      <site site="north_join3_right" />
+    </spatial>
+    <fixed name="north_twist3" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib3" coef="1" />
+      <joint joint="north_rib4" coef="-1" />
+    </fixed>
+    <fixed name="north_bend3" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="north_rib3" coef="1" />
+      <joint joint="north_rib4" coef="-2" />
+      <joint joint="north_rib5" coef="1" />
+    </fixed>
+    <spatial name="north_join4" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join4_left" />
+      <site site="north_join4_right" />
+    </spatial>
+    <fixed name="north_twist4" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib4" coef="1" />
+      <joint joint="north_rib5" coef="-1" />
+    </fixed>
+    <fixed name="north_bend4" stiffness="0.045662160053" springlength="0" damping="1.3698648016e-05">
+      <joint joint="north_rib4" coef="1" />
+      <joint joint="north_rib5" coef="-2" />
+      <joint joint="north_rib6" coef="1" />
+    </fixed>
+    <spatial name="north_join5" stiffness="0" damping="0" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0009" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="north_join5_left" />
+      <site site="north_join5_right" />
+    </spatial>
+    <fixed name="north_twist5" stiffness="0.37676609105" springlength="0" damping="0.00011302982732">
+      <joint joint="north_rib5" coef="1" />
+      <joint joint="north_rib6" coef="-1" />
+    </fixed>
+    <spatial name="west_south_seam" stiffness="1800" damping="0.55" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0012" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="west_south_leaf" />
+      <site site="west_south_rail" />
+    </spatial>
+    <spatial name="west_north_seam" stiffness="1800" damping="0.55" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0012" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="west_north_leaf" />
+      <site site="west_north_rail" />
+    </spatial>
+    <spatial name="east_south_seam" stiffness="1800" damping="0.55" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0012" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="east_south_leaf" />
+      <site site="east_south_rail" />
+    </spatial>
+    <spatial name="east_north_seam" stiffness="1800" damping="0.55" springlength="0" width="0.0003" rgba="0 0 0 0" limited="true" range="0 0.0012" solreflimit="0.001 1" solimplimit="0.97 0.997 0.0006">
+      <site site="east_north_leaf" />
+      <site site="east_north_rail" />
+    </spatial>
+  </tendon>
+  <contact>
+    <exclude body1="left_rq_base" body2="left_rq_left_driver" />
+    <exclude body1="left_rq_base" body2="left_rq_right_driver" />
+    <exclude body1="left_rq_base" body2="left_rq_left_spring_link" />
+    <exclude body1="left_rq_base" body2="left_rq_right_spring_link" />
+    <exclude body1="left_rq_right_coupler" body2="left_rq_right_follower" />
+    <exclude body1="left_rq_left_coupler" body2="left_rq_left_follower" />
+    <exclude body1="right_rq_base" body2="right_rq_left_driver" />
+    <exclude body1="right_rq_base" body2="right_rq_right_driver" />
+    <exclude body1="right_rq_base" body2="right_rq_left_spring_link" />
+    <exclude body1="right_rq_base" body2="right_rq_right_spring_link" />
+    <exclude body1="right_rq_right_coupler" body2="right_rq_right_follower" />
+    <exclude body1="right_rq_left_coupler" body2="right_rq_left_follower" />
+    <pair geom1="deck" geom2="west_panel" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="east_panel" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="south_panel" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="north_panel" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="west_south_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="west_panel" geom2="west_south_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="west_north_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="west_panel" geom2="west_north_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="east_south_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="east_panel" geom2="east_south_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="deck" geom2="east_north_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="east_panel" geom2="east_north_tab" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib0" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib0" geom2="south_web0" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib1" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib1" geom2="south_web1" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib2" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib2" geom2="south_web2" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib3" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib3" geom2="south_web3" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib4" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib4" geom2="south_web4" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib5" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_rib5" geom2="south_web5" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="south_panel" geom2="south_rib6" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib0" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib0" geom2="north_web0" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib1" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib1" geom2="north_web1" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib2" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib2" geom2="north_web2" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib3" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib3" geom2="north_web3" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib4" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib4" geom2="north_web4" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib5" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_rib5" geom2="north_web5" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+    <pair geom1="north_panel" geom2="north_rib6" condim="3" friction="0.48 0.48 0.001 0.0001 0.0001" solref="0.002 1" solimp="0.95 0.995 0.0007" />
+  </contact>
+  <equality>
+    <connect anchor="0 0 0" body1="left_rq_right_follower" body2="left_rq_right_coupler" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <connect anchor="0 0 0" body1="left_rq_left_follower" body2="left_rq_left_coupler" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <joint joint1="left_rq_right_driver_joint" joint2="left_rq_left_driver_joint" polycoef="0 1 0 0 0" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <connect anchor="0 0 0" body1="right_rq_right_follower" body2="right_rq_right_coupler" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <connect anchor="0 0 0" body1="right_rq_left_follower" body2="right_rq_left_coupler" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <joint joint1="right_rq_right_driver_joint" joint2="right_rq_left_driver_joint" polycoef="0 1 0 0 0" solimp="0.99 0.999 0.0003" solref="0.002 1" />
+    <connect name="south_join0" site1="south_join0_left" site2="south_join0_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="south_join1" site1="south_join1_left" site2="south_join1_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="south_join2" site1="south_join2_left" site2="south_join2_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="south_join3" site1="south_join3_left" site2="south_join3_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="south_join4" site1="south_join4_left" site2="south_join4_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="south_join5" site1="south_join5_left" site2="south_join5_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join0" site1="north_join0_left" site2="north_join0_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join1" site1="north_join1_left" site2="north_join1_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join2" site1="north_join2_left" site2="north_join2_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join3" site1="north_join3_left" site2="north_join3_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join4" site1="north_join4_left" site2="north_join4_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+    <connect name="north_join5" site1="north_join5_left" site2="north_join5_right" solref="0.003 1" solimp="0.98 0.997 0.0006" />
+  </equality>
+  <sensor>
+    <force name="left_force" site="left_sensor" />
+    <torque name="left_torque" site="left_sensor" />
+    <force name="right_force" site="right_sensor" />
+    <torque name="right_torque" site="right_sensor" />
+  </sensor>
+  <keyframe>
+    <key name="home" ctrl="-0.49 -0.21 0.46024612817 0 0 0 0.0067168738415 0.39 -0.25 0.49024612817 0 0 0 0.0067168738415" />
+  </keyframe>
+</mujoco>

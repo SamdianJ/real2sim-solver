@@ -1,0 +1,210 @@
+{
+  "schema": "C10/MatchedEdgePairs-1",
+  "versions": {
+    "mujoco": "4.1.0",
+    "runtime": "4.1.0",
+    "mjwarp": "4.1.0",
+    "newton": "1.9.0",
+    "warp": "1.20.1"
+  },
+  "modes": {
+    "tip": {
+      "report_sha256": "bffdf9ef0f1808580109fb370c44d94e118f60df73a82c67da23efb0a9523f11",
+      "samples_sha256": "c7b5e9d9a3a010c78f7ffb70be95cb59bb5cf57d9c279d4f3425446fddfdf8eb",
+      "stage": "before_tip",
+      "initial_sha256": "42877043f1b3d6af34cef64aa158a41a453777a1e62198878474afe54190eb79",
+      "treatment": "without_xy",
+      "actions": [
+        "8efdef9343f1f2a6b8f56a230d049c8b51a0cc90053122adfc036ca84f295f3f",
+        "43bedaa2d2ca7a77a080b20ebe4853f0ded2707fe4580b5046c9ceca50a94360"
+      ],
+      "planned_steps": 67,
+      "schedules": {
+        "sat_edges_ridge": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 2.2227901499718428,
+          "crossings": []
+        },
+        "sat_edges_ridge_grouped": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 2.1806638687849045,
+          "crossings": []
+        }
+      }
+    },
+    "bridge": {
+      "report_sha256": "e92d53efbd15b5cf0b4f3a76f3ea2c24164bdaa6e85c951af4fb4a6be5fe6764",
+      "samples_sha256": "9c5301f99118710e03422f929ff7a7e4d9d0c6d0341c120c1e63e9a61154cdf3",
+      "stage": "before_bridge",
+      "initial_sha256": "3f492e4b2f81a4f3753a86590a2ce48a7de05368e14a3383b35ea784f764d511",
+      "treatment": "vertical_pick",
+      "actions": [
+        "cb5d2a3421b4df887d88f35135ed25afe54d8201c851f36b78f7eac785eb906c",
+        "2fde76fca296e2e2d962a5cf20695004ecad3867e8baf1ad1758eb774ec40713"
+      ],
+      "planned_steps": 102,
+      "schedules": {
+        "sat_edges_ridge": {
+          "passed": 8,
+          "attempts": 10,
+          "invalid": 2,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 3.497387981042266,
+          "crossings": [
+            {
+              "repeat": 3,
+              "branch": 0,
+              "step": 50,
+              "tick": 29,
+              "metric": "join_mm",
+              "value": 2.8166386764496565,
+              "limit": 2.5,
+              "end_time_s": 99.175
+            },
+            {
+              "repeat": 7,
+              "branch": 0,
+              "step": 50,
+              "tick": 29,
+              "metric": "join_mm",
+              "value": 2.5991604197770357,
+              "limit": 2.5,
+              "end_time_s": 99.175
+            }
+          ]
+        },
+        "sat_edges_ridge_grouped": {
+          "passed": 6,
+          "attempts": 10,
+          "invalid": 4,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 3.3328430727124214,
+          "crossings": [
+            {
+              "repeat": 2,
+              "branch": 0,
+              "step": 50,
+              "tick": 30,
+              "metric": "join_mm",
+              "value": 2.655154559761286,
+              "limit": 2.5,
+              "end_time_s": 99.1755
+            },
+            {
+              "repeat": 4,
+              "branch": 0,
+              "step": 50,
+              "tick": 27,
+              "metric": "join_mm",
+              "value": 2.5773353409022093,
+              "limit": 2.5,
+              "end_time_s": 99.174
+            },
+            {
+              "repeat": 8,
+              "branch": 0,
+              "step": 49,
+              "tick": 35,
+              "metric": "join_mm",
+              "value": 2.5031298864632845,
+              "limit": 2.5,
+              "end_time_s": 99.138
+            },
+            {
+              "repeat": 10,
+              "branch": 0,
+              "step": 50,
+              "tick": 29,
+              "metric": "join_mm",
+              "value": 2.8904746286571026,
+              "limit": 2.5,
+              "end_time_s": 99.175
+            }
+          ]
+        }
+      }
+    },
+    "drop": {
+      "report_sha256": "6c3f93ad7a939e2ee4864c240fce6d5c6b5999a2e78d890b5a0cc9718cab4858",
+      "samples_sha256": "bb1648bc02e2ef0584bd2560d905829826adb3f19200b338fa7bf73a3188b0f3",
+      "stage": "before_drop",
+      "initial_sha256": "9d69db2de5926167bd5cb6fbd7463b4ed4edf67b5e11fbd50ff211dff69665bb",
+      "treatment": "pitch_0pct",
+      "actions": [
+        "9c76cdda445a83959061332dcf5b8be8de1ce4ccfad4b5cef3a4bc9e368c0ebf",
+        "201c88f2cb22aeb7474fa45183824b9dc0216b0ce94b8d99732312a9b96116da"
+      ],
+      "planned_steps": 29,
+      "schedules": {
+        "sat_edges_ridge": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 0.13108592247590423,
+          "crossings": []
+        },
+        "sat_edges_ridge_grouped": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 0.13110076542943716,
+          "crossings": []
+        }
+      }
+    },
+    "success": {
+      "report_sha256": "b41c6986727ad5c05a6efdb30fcb6384d9c69f1ccad30d5147aaaf9d8357661d",
+      "samples_sha256": "e8e7d9f3fd60756f24c2324433bbc337412899c5d09472d60e8eaf43f24572d6",
+      "stage": "straighten",
+      "initial_sha256": "a8b3b852dae73eebd5c085ae11fc5678574bb1f1cd29e081b85ee45862c5c33c",
+      "treatment": "no_straightening",
+      "actions": [
+        "cab2ac6c02ba3c74e1827650322768f33edc654fda2188d1a762cdd369f3be4f",
+        "82e0f61dbbf18e5a28f1fb6f7f2ef5dd7e1404f1fbfb7a930e2a07bf8b1bd42b"
+      ],
+      "planned_steps": 271,
+      "schedules": {
+        "sat_edges_ridge": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 0.12646654795389622,
+          "crossings": []
+        },
+        "sat_edges_ridge_grouped": {
+          "passed": 10,
+          "attempts": 10,
+          "invalid": 0,
+          "misses": 0,
+          "original_seen": 10,
+          "edited_seen": 0,
+          "peak_join_mm": 0.12584081559907645,
+          "crossings": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>C10 · Stone 双腕撑开折叠纸托并装入六盒 · 工作流评审</title>
+<style>
+:root{--ink:#182d3f;--muted:#4e6273;--paper:#fff;--bg:#f3f6f7;--line:#d9e3e7;--brand:#00685e;--tint:#e5f4ee;--blue:#235c86;--ok:#096554;--okbg:#e1f4ea;--part:#825006;--partbg:#fff0cc;--miss:#5e4694;--missbg:#f0eafd;--fail:#a22837;--failbg:#ffe6e7}
+@media(prefers-color-scheme:dark){:root{--ink:#e1edf3;--muted:#abbfcd;--paper:#18252e;--bg:#101b23;--line:#334957;--brand:#83d5c1;--tint:#203f3d;--blue:#89c7f0;--ok:#88d8bb;--okbg:#183f37;--part:#fbd084;--partbg:#4a381b;--miss:#cbb7ff;--missbg:#3b2c55;--fail:#ffa7ad;--failbg:#4e2831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main,header>div,footer{width:min(1300px,94vw);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast,.links,.meta,.tabs,.tools,.step-title,.states,.detail-head,.doc-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mast{justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}
+.logo{font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--brand)}
+.mast a,.tabs a,.step-title,.jumplink{text-decoration:none}
+.mast a:hover,.jumplink:hover{text-decoration:underline}
+.title-block{padding:23px 0 20px}
+h1,h2,h3,p{margin:0}
+h1{font-weight:680;font-size:clamp(21px,2.1vw,30px);line-height:1.3;letter-spacing:-.02em}
+.meta{font-size:13px;color:var(--muted);gap:7px 15px;margin:10px 0 0}
+.meta b{color:var(--ink)}
+.scope{max-width:116ch;color:var(--muted);margin:9px 0 0;text-wrap:pretty}
+.tabs{gap:0 28px;font-weight:600}
+.tabs a{display:inline-block;color:var(--muted);padding:12px 0 10px;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--brand);border-color:var(--brand)}
+[hidden]{display:none!important}
+main{padding:21px 0 32px}
+.tools{justify-content:space-between;margin-bottom:14px;font-size:14px}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:.38em .75em;max-width:100%}
+label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.states{gap:6px}
+.pill{background:var(--bg);color:var(--muted);font-size:12px;font-weight:630;white-space:nowrap;display:inline-block;padding:3px 9px;border-radius:5px}
+.met{color:var(--ok);background:var(--okbg)}
+.partial{color:var(--part);background:var(--partbg)}
+.missing{color:var(--miss);background:var(--missbg)}
+.failed{color:var(--fail);background:var(--failbg)}
+.columns{display:grid;gap:20px;align-items:start;grid-template-columns:minmax(380px,43%) minmax(0,1fr)}
+.rail,.detail,.doc{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+.group h3{padding:9px 16px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.05em}
+.group:first-child h3{border-radius:12px 12px 0 0}
+.step-title{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;color:var(--ink);padding:9px 15px 9px 12px;border-left:4px solid transparent;border-top:1px solid var(--line);font-size:14px}
+.step-title .num{font:500 14px ui-monospace,monospace;color:var(--muted)}
+.step-title .name{font-weight:560;line-height:1.4;overflow-wrap:anywhere}
+.step-title small{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:2px}
+.step-title[aria-current=step],.step-title:hover{color:var(--brand);background:var(--tint);border-left-color:var(--brand)}
+.step-title[aria-current=step] .name{font-weight:700}
+.detail{padding:23px 25px;position:sticky;top:12px}
+.detail-head{justify-content:space-between;margin-bottom:12px}
+h2{font-size:20px;line-height:1.38}
+.detail p{margin:11px 0;overflow-wrap:anywhere}
+.detail p:first-of-type{font-size:14px;color:var(--muted)}
+.detail p:nth-of-type(2){padding:13px 16px;border-radius:7px;background:var(--tint);color:var(--ink)}
+.detail strong{color:var(--brand)}
+.detail p:last-of-type{padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.detail a[href^="../../"],.doc td a[href^="../../"]{display:inline-block}
+.jumplink{display:inline-block;font-size:14px;font-weight:600;margin:10px 0 2px}
+.doc{padding:24px 28px;overflow-wrap:anywhere}
+.doc h2{margin:32px 0 10px}
+.doc h2:first-child{margin-top:0}
+.doc pre{background:var(--bg);border-radius:6px;padding:14px;white-space:pre-wrap}
+.doc h3{margin:24px 0 10px;color:var(--brand)}
+.doc p{margin:12px 0;max-width:108ch}
+.doc p strong{font-weight:650}
+.doc .scroll{width:100%;overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;color:var(--muted)}
+td:first-child{font-weight:550}
+#decision td:first-child,#decision td:nth-child(2),#decision td:last-child{min-width:8em}
+#physical td{min-width:9em}
+#training table,#sources table{min-width:750px}
+tr:hover td{background:var(--tint)}
+code{font: .94em ui-monospace,monospace;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px;padding:10px 0 28px;border-top:1px solid var(--line)}
+@media(max-width:860px){
+  .columns{display:block}.detail{position:static;padding:18px;margin-top:14px}.rail{width:100%}
+  .tabs{gap:0 16px;font-size:14px}.doc{padding:16px}.step-title{min-height:50px}
+  .group:has(.step-title[aria-current=step]){scroll-margin-top:12px}
+  .detail{scroll-margin:10px}
+  .mobile-back{display:block}
+}
+@media(min-width:861px){.mobile-back{display:none}}
+@media(max-width:550px){
+  .mast{gap:8px}.links{gap:6px 11px}.meta{gap:4px 12px}.title-block{padding:16px 0 12px}.scope{font-size:14px}
+  .step-title{padding:10px 9px 10px 8px;gap:6px;grid-template-columns:20px minmax(0,1fr) auto}.pill{font-size:11px;padding:3px 5px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.tabs a{padding:7px 0 6px}
+  .doc table{min-width:650px}.states{gap:5px}body{font-size:14px}h2{font-size:18px}
+}
+@media print{
+  :root{--ink:#162635;--muted:#3e515d;--paper:white;--bg:white;--line:#b9c7ce;--tint:#f4f8f8;--brand:#153c4b;--blue:#153c4b}
+  body{font-size:10pt}main,header>div,footer{width:100%}
+  .links,.tabs,.tools,.rail,.jumplink,.mobile-back{display:none!important}
+  main [hidden],.columns,.detail,.doc{display:block!important}
+  .doc,.detail{border:none;padding:0;position:static;margin:1.5em 0}
+  .detail,tr{break-inside:avoid}
+  .doc .scroll{overflow:visible}.doc table, #training table,#sources table{min-width:0;font-size:8pt;table-layout:fixed}
+  th,td{padding:4px;min-width:0!important}h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="mast">
+  <div class="links"><span class="logo">Real2Sim</span><span>C10 · v1.1.0 · 2026-12-20</span></div>
+  <nav class="links" aria-label="文件">
+    <a href="REPORT.zh.md">技术报告</a>
+    <a href="ACCEPTANCE.zh.md">验收报告</a>
+    <a href="workflow.json">原始记录</a>
+    <a href="../../schema/workflow.schema.json">Schema</a>
+    <a id="language" href="REVIEW.en.html" lang="en">English</a>
+  </nav>
+</div>
+<div class="title-block">
+<h1>Stone 双腕撑开折叠纸托并装入六盒</h1>
+<div class="meta">
+  <b>gpu-grouped · L1 未通过</b>
+  <span>实物确认 未定</span>
+  <span>实物样本 0</span>
+  <span>有评审记录的步骤 0/14</span>
+</div>
+<p class="scope">可用于双腕撑托和六盒装盘机理研究、带异常检查的训练试验。此次选取 4.1 分组纯 GPU 路径评估 L1。整臂真机执行与实时控制另评。</p>
+</div>
+<nav class="tabs" aria-label="评审视图">
+<a id="tab-handoffs" href="#handoffs">团队交接</a>
+<a id="tab-decision" href="#decision">验收结论</a>
+<a id="tab-physical" href="#physical">机理与轨迹</a>
+<a id="tab-training" href="#training">RL 指标</a>
+<a id="tab-sources" href="#sources">证据索引</a>
+<a id="tab-guide" href="#guide">工作流说明</a>
+</nav>
+</div>
+</header>
+<main>
+<noscript><a href="ACCEPTANCE.zh.md">打开完整报告</a></noscript>
+<section id="handoffs" aria-labelledby="tab-handoffs">
+<div class="tools">
+  <label>主责团队
+    <select id="owner">
+      <option value="all">全部 · 14</option>
+<option value="ego">Ego · 1</option><option value="solver">Solver · 5</option><option value="calibration">标定 · 3</option><option value="modeling">建模 · 1</option><option value="task_rl">Task/RL · 3</option><option value="rollout">Rollout · 1</option>    </select>
+  </label>
+  <div class="states" aria-live="polite">
+<span data-count="met" class="pill met">限定范围达成 <span>4</span></span><span data-count="partial" class="pill partial">部分达成 <span>8</span></span><span data-count="missing" class="pill missing">缺关键证据 <span>1</span></span><span data-count="failed" class="pill failed">实测未过 <span>1</span></span>  </div>
+</div>
+<div class="columns">
+<nav class="rail" aria-label="十四步评审">
+<div class="group">
+<h3>01–03　Ego 与任务边界</h3>
+<a class="step-title" href="#step-01" data-owner="ego" data-status="partial">
+  <span class="num">01</span>
+  <span class="name">Ego 与行业任务分析<small>Ego</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-02" data-owner="solver" data-status="met">
+  <span class="num">02</span>
+  <span class="name">关键物理响应<small>Solver</small></span>
+  <span class="pill met">限定范围达成</span>
+</a>
+<a class="step-title" href="#step-03" data-owner="solver" data-status="partial">
+  <span class="num">03</span>
+  <span class="name">模型选择、时间预算与验证计划<small>Solver</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+</div>
+<div class="group">
+<h3>04–11　仿真任务</h3>
+<a class="step-title" href="#step-04" data-owner="solver" data-status="partial">
+  <span class="num">04</span>
+  <span class="name">求解器能力与改造<small>Solver</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-05" data-owner="calibration" data-status="partial">
+  <span class="num">05</span>
+  <span class="name">参数与可辨识性<small>标定</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-06" data-owner="calibration" data-status="partial">
+  <span class="num">06</span>
+  <span class="name">先验与不确定性<small>标定</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-07" data-owner="solver" data-status="met">
+  <span class="num">07</span>
+  <span class="name">物理原型 Template<small>Solver</small></span>
+  <span class="pill met">限定范围达成</span>
+</a>
+<a class="step-title" href="#step-08" data-owner="calibration" data-status="missing">
+  <span class="num">08</span>
+  <span class="name">后验与实验辨识<small>标定</small></span>
+  <span class="pill missing">缺关键证据</span>
+</a>
+<a class="step-title" href="#step-09" data-owner="modeling" data-status="partial">
+  <span class="num">09</span>
+  <span class="name">资产与场景精建<small>建模</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-10" data-owner="task_rl" data-status="partial">
+  <span class="num">10</span>
+  <span class="name">机器人与任务实例<small>Task/RL</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+<a class="step-title" href="#step-11" data-owner="task_rl" data-status="met">
+  <span class="num">11</span>
+  <span class="name">参考轨迹与失败对照<small>Task/RL</small></span>
+  <span class="pill met">限定范围达成</span>
+</a>
+</div>
+<div class="group">
+<h3>12–14　训练环境与复验</h3>
+<a class="step-title" href="#step-12" data-owner="task_rl" data-status="met">
+  <span class="num">12</span>
+  <span class="name">RL 环境封装<small>Task/RL</small></span>
+  <span class="pill met">限定范围达成</span>
+</a>
+<a class="step-title" href="#step-13" data-owner="rollout" data-status="failed">
+  <span class="num">13</span>
+  <span class="name">Rollout 与策略验收<small>Rollout</small></span>
+  <span class="pill failed">实测未过</span>
+</a>
+<a class="step-title" href="#step-14" data-owner="solver" data-status="partial">
+  <span class="num">14</span>
+  <span class="name">场景优化与烘焙<small>Solver</small></span>
+  <span class="pill partial">部分达成</span>
+</a>
+</div>
+</nav>
+<div class="detail" aria-live="polite">
+<article id="step-01" hidden>
+  <div class="detail-head"><h2>01　Ego 与行业任务分析</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 Ego · 协作 Task/RL、标定 · 交给 Solver、Task/RL、标定</p>
+<p><strong>放行条件</strong>　能区分目的、工艺约束与个人习惯，关键分歧有责任人和证据。</p>
+<p><strong>来源、时钟与可观测性</strong>　仓库主片是仿真。实拍仅有匿名统计。另 97 段有 38 段双侧可读，38 段均长边先起。</p>
+<p><strong>行业依据、专家意见与分歧</strong>　先撑托、再交接和末盒斜插是示范路径。六盒排列以外的硬性工艺要求尚待现场复核。</p>
+<p><strong>目标、等价路径与禁止行为</strong>　先独立撑开顶托，再完成六盒交接和撤手自立。允许不同腕路径，禁止直接写入纸托或纸盒状态。</p>
+<p><strong>缺口</strong>　原片不可公开复提。缺现场工艺、允许的替代手法和失败频度的独立签核。</p>
+<p><strong>下一步</strong>　请操作与质检人员复核空托能否靠第一盒撑开、哪些整理动作可省、如何判断外倾。</p>
+<p>输入步骤 Ego · 必要时退回 <a href="#step-01">01</a> · 证据 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../evidence/stone/handoffs.json">E06</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-02" hidden>
+  <div class="detail-head"><h2>02　关键物理响应</h2><span class="pill met">限定范围达成</span></div>
+  <p>主责 Solver · 协作 Ego、标定、建模 · 交给 标定、建模、Task/RL</p>
+<p><strong>放行条件</strong>　每种关键响应均有施力、传力、独立读数和可推翻的假设。</p>
+<p><strong>材料、本构与耦合边界</strong>　已识别叠层摩擦、折痕储能与耗散、角片传力、长边柔顺、指垫夹持、盒侧压缩与二次支撑。未主张能预测湿度、破坏或长期蠕变。</p>
+<p>输入步骤 <a href="#step-01">01</a> · 必要时退回 <a href="#step-01">01</a>、<a href="#step-02">02</a> · 证据 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-03" hidden>
+  <div class="detail-head"><h2>03　模型选择、时间预算与验证计划</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 Solver · 协作 标定、Task/RL、Rollout · 交给 标定、建模、Rollout</p>
+<p><strong>放行条件</strong>　模型、排除项、时间预算、拒绝条件与独立验证计划同时明确。</p>
+<p><strong>备选模型、取舍和失效边界</strong>　纸托在实物上按薄壳理解，仿真选被动折面。底板刚性，胶接不破坏。适合比较展开顺序和传力，不评价损伤。</p>
+<p>NVIDIA GeForce RTX 5070 Ti Laptop GPU · <code>control_hz</code> 25 Hz · <code>dt_ms</code> 0.5 ms · <code>substeps</code> 80 substeps · <code>min_rtf</code> 0.8 RTF · <code>min_train_steps_per_s</code> — · <code>max_memory_mib</code> — · <code>deadline_ms</code> 40 ms · <code>min_on_time_pct</code> —</p>
+<p>RTF 目标仅适用于原生碰撞六盒回放。40 ms 是控制周期，实时准时率另报。</p>
+<p><strong>数值验证、实物确认、UQ 与动力学</strong>　分别检查步长、守恒与边界，比较实拍角部时序和留出终态，扰动几何与摩擦观察判定翻转。</p>
+<p><strong>缺口</strong>　缺端到端训练吞吐、显存上限和允许漏期比例。实物力与定量外形验收尚未闭合。</p>
+<p><strong>下一步</strong>　在定版前约定训练预算和物理误差容限，为在线控制另定截止时刻通过率。</p>
+<p>输入步骤 <a href="#step-01">01</a>、<a href="#step-02">02</a> · 必要时退回 <a href="#step-01">01</a>、<a href="#step-02">02</a>、<a href="#step-03">03</a> · 证据 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/sat.json">E21</a></p>
+<a class="jumplink" href="#decision">查看验收结论 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-04" hidden>
+  <div class="detail-head"><h2>04　求解器能力与改造</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 Solver · 协作 标定、Rollout · 交给 建模、Task/RL、Rollout</p>
+<p><strong>放行条件</strong>　区分原生能力、模型扩展与性能优化，每种改动通过同条件回归。</p>
+<p><strong>原生能力及缺失机理</strong>　MuJoCo 4.1.0 经 Newton 1.9.0 和 MJWarp 4.1.0 执行。被动折翼由模型提供，接触方向、薄壁碰撞和退化接触另做检查。</p>
+<p><strong>实现路径与性能对照</strong>　原生碰撞路径固定 0.5 ms、关闭接触缩减，配对 RTF 0.454 → 0.815。固定接触的装配与求解对照另计 1.48×。</p>
+<p><strong>越界检测、降级和回归</strong>　临界精度扩展在两种调度中各将 729 个固定姿态的报警从 10 降为 0，9/9 次重启通过。CPU 重算单列为混合路径。</p>
+<p><strong>缺口</strong>　纯 GPU 训练中止仍存在。临界接触修正只通过局部复核，未形成整场训练结论。</p>
+<p><strong>下一步</strong>　锁定同一求解路径复查异常接触、原失败种子、局部冲量及全轨。</p>
+<p>输入步骤 <a href="#step-02">02</a>、<a href="#step-03">03</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-04">04</a> · 证据 <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/workflow/precision.json">E18</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></p>
+<a class="jumplink" href="#decision">查看验收结论 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-05" hidden>
+  <div class="detail-head"><h2>05　参数与可辨识性</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 标定 · 协作 Solver、Ego · 交给 Solver、建模</p>
+<p><strong>放行条件</strong>　区分物性、几何、驱动和数值量，声明参数混淆、可行域与最小补测。</p>
+<p><strong>可辨识量与混淆项</strong>　六章记录列出 9 组标定问题和 12 个建议通道。视频约束相位、位移和倾角。仅看运动难以分开摩擦、夹力和质量。</p>
+<p><strong>激励、读数与拒绝准则</strong>　按单折痕往复、角部双侧加载、盒侧压缩和分载荷滑移设计试验。每组有拒绝条件。</p>
+<p><strong>缺口</strong>　尚缺逐参数可行范围、灵敏度与相关性。相似角度曲线可以对应不同折矩。</p>
+<p><strong>下一步</strong>　先分离角片几何与接缝刚度，再区分折痕储能、耗散和腕部加载。</p>
+<p>输入步骤 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-04">04</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-05">05</a> · 证据 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-06" hidden>
+  <div class="detail-head"><h2>06　先验与不确定性</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 标定 · 协作 Ego、Solver、建模 · 交给 Solver、建模、Task/RL</p>
+<p><strong>放行条件</strong>　值、单位和来源可追溯，范围有依据，或已证明未知项不改变目标结论。</p>
+<p><strong>联合变化与结论敏感性</strong>　3.17.0 的 ±1% 与 ±8% 扰动合计 96 次，73 次机理相符、2 次有效但结果不同、21 次越界。扰动幅度仅用于压力测试。</p>
+<p><strong>缺口</strong>　关键物性的可信区间、批次变化和联合分布缺实测依据。</p>
+<p><strong>下一步</strong>　给每个主导参数标注来源、上下界和相关性。优先缩小会翻转失效结论的组合。</p>
+<p>输入步骤 <a href="#step-05">05</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-05">05</a>、<a href="#step-06">06</a> · 证据 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/validation.json">E04</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../runners/stone/stone/paper.py">E29</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-07" hidden>
+  <div class="detail-head"><h2>07　物理原型 Template</h2><span class="pill met">限定范围达成</span></div>
+  <p>主责 Solver · 协作 建模、标定、Task/RL · 交给 标定、建模、Task/RL</p>
+<p><strong>放行条件</strong>　关键机制能被激励、测量、独立复跑和反证，原型的必需参数均可配置。</p>
+<p><strong>必要几何、配置与自由度</strong>　自由顶托、四折轴、四角折翼、柔顺侧壁、双腕与可压盒已在可运行模型中联动。原型具有运行所需的有效参数，真实值仍待第 8 步。</p>
+<p><strong>单机制试验、负对照与输出</strong>　左腕长边蓝带降到基线 20% 时，短边余量为实拍 75%、旧模型 0%、斜折版 78.3%。时差为 0.90、0、1.76 s。早期光学对照的动作窗不同，不能单独归因。4.1 CPU 同初态动作对照 12/12。</p>
+<p>输入步骤 <a href="#step-03">03</a>、<a href="#step-04">04</a>、<a href="#step-05">05</a>、<a href="#step-06">06</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-04">04</a>、<a href="#step-05">05</a>、<a href="#step-06">06</a> · 证据 <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../runners/stone/stone/paper.py">E29</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-08" hidden>
+  <div class="detail-head"><h2>08　后验与实验辨识</h2><span class="pill missing">缺关键证据</span></div>
+  <p>主责 标定 · 协作 Ego、Solver · 交给 Solver、建模、Task/RL</p>
+<p><strong>放行条件</strong>　同一组参数解释拟合及独立留出响应。豁免需证明先验不确定性不影响用途。</p>
+<p><strong>样件、仪器、激励和划分</strong>　拟测空托慢速与多速往复，按样件和速度划分拟合与留出。称盒、测盒厚和指垫滑移另做。</p>
+<p><strong>拟合结果、区间与留出残差</strong>　视频用于约束时序。未形成力学后验。</p>
+<p><strong>补测或豁免的依据</strong>　时差和末态仍有偏差，不能豁免。记录为空的观测表只定义采集格式。</p>
+<p><strong>缺口</strong>　可核验台架样本 0。无同步测力、独立拟合与留出残差或后验范围。</p>
+<p><strong>下一步</strong>　先拆托核刀模与胶线，再同步测开合折矩、双侧角度和卸载残余，留出另一只托和不同速度。</p>
+<p>输入步骤 <a href="#step-05">05</a>、<a href="#step-06">06</a>、<a href="#step-07">07</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-05">05</a>、<a href="#step-06">06</a>、<a href="#step-07">07</a> · 证据 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-09" hidden>
+  <div class="detail-head"><h2>09　资产与场景精建</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 建模 · 协作 Ego、Solver、标定 · 交给 Solver、Task/RL</p>
+<p><strong>放行条件</strong>　渲染、碰撞和惯量几何分别有依据，换资产后关键响应和负对照仍达标。</p>
+<p><strong>图纸、坐标、尺寸与材料</strong>　有候选 2F-85 网格和 11 层折托。名义总厚 6 × 78.74 = 472.44 mm，直立内宽按 450 − 3 ≈ 447 mm 估算，相差 25.44 mm。尺寸均为假设。实测需分开记录盒侧压缩、倾斜与盘壁挠曲。</p>
+<p><strong>代理几何和替换前后响应</strong>　渲染外观、碰撞接缝与力学折轴可分别检查。缺实测资产替换前后的等效性试验。</p>
+<p><strong>缺口</strong>　刀模、胶线、装载与实机相机误差未核实。末态仿真盒顶与盘沿跨度比 1.025，低于 12 段留出影像的 1.119–1.276。</p>
+<p><strong>下一步</strong>　先量单盒厚度与直立内宽，复核相机与尺度。再替换实测刀模、惯量和侧壁，复测跨度、相位与插入力。</p>
+<p>输入步骤 <a href="#step-01">01</a>、<a href="#step-07">07</a>、<a href="#step-08">08</a> · 必要时退回 <a href="#step-02">02</a>、<a href="#step-03">03</a>、<a href="#step-07">07</a>、<a href="#step-08">08</a>、<a href="#step-09">09</a> · 证据 <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-10" hidden>
+  <div class="detail-head"><h2>10　机器人与任务实例</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 Task/RL · 协作 Ego、建模、Solver · 交给 Rollout、标定</p>
+<p><strong>放行条件</strong>　本体能够执行允许的操作。成功、真实失败、超时和数值异常可独立判别。</p>
+<p><strong>本体、可达性、驱动和传感</strong>　双腕各 6 自由度和 1 个夹距。候选夹爪 2F-85，臂部用代理几何。</p>
+<p><strong>独立判据、工况分布及防作弊</strong>　25 Hz。对向受力至少 40 ms，空托脱手保持至少 160 ms。逐盒双垫承重、提离与转运，交接须托底分担至少 30% 重量并重叠至少 8 ms。末态六盒倾角小于 4°，撤手后连续 20 步满足全部判据。</p>
+<p><strong>缺口</strong>　代理本体可执行仿真任务，尚缺实际夹爪型号、整臂运动、驱动限制及现场工艺容差。</p>
+<p><strong>下一步</strong>　由任务团队会同 Ego 复核本体对应关系和工艺判据，验证整臂可达性与碰撞。</p>
+<p>输入步骤 <a href="#step-01">01</a>、<a href="#step-03">03</a>、<a href="#step-09">09</a> · 必要时退回 <a href="#step-01">01</a>、<a href="#step-03">03</a>、<a href="#step-09">09</a>、<a href="#step-10">10</a> · 证据 <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-11" hidden>
+  <div class="detail-head"><h2>11　参考轨迹与失败对照</h2><span class="pill met">限定范围达成</span></div>
+  <p>主责 Task/RL · 协作 Ego、Solver · 交给 Rollout、标定</p>
+<p><strong>放行条件</strong>　从规定初态仅施加允许动作，完整复现成功及指定失败。单变量干预能检验原因。</p>
+<p><strong>参考、对齐与完整复跑</strong>　仅对 CPU 4.1 参考任务判达成。两条同源成功参考、三条失败，从初态在 0.5、0.25、0.125 ms 下共通过 15/15。成功参考各 3,977 步。</p>
+<p><strong>失败触发、反事实与无效轨迹</strong>　GPU 0.5 ms 常规 4/5、分组 5/5，0.25 ms 各 5/5。常规横搭后板内接缝 2.553 mm 超 2.5 mm。80 对干预通过 74 对。横搭的 20 对中常规 2 对、分组 4 对超限，均不计真实失败。</p>
+<p>输入步骤 <a href="#step-07">07</a>、<a href="#step-09">09</a>、<a href="#step-10">10</a> · 必要时退回 <a href="#step-01">01</a>、<a href="#step-02">02</a>、<a href="#step-07">07</a>、<a href="#step-08">08</a>、<a href="#step-09">09</a>、<a href="#step-10">10</a> · 证据 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></p>
+<a class="jumplink" href="#physical">核对任务要求、物理响应与轨迹 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-12" hidden>
+  <div class="detail-head"><h2>12　RL 环境封装</h2><span class="pill met">限定范围达成</span></div>
+  <p>主责 Task/RL · 协作 Solver、Rollout · 交给 Rollout</p>
+<p><strong>放行条件</strong>　接口、奖励、重置、故障隔离与特权信息边界经测试，目标等级有对应测试方案。</p>
+<p><strong>观测、动作与奖励</strong>　仅对封装与接口检查判达成。Gymnasium 和 GPU 张量路径，54 维本体量、14 维动作。全态用于审计，奖励按进度与独立终态判据计算。</p>
+<p><strong>重置、故障隔离与训练路径</strong>　CPU 核验 23 个起点。GPU 两种调度各测 24 个混合环境的 2,520 个转移。同一步重置保留末观测。严格训练遇错拒绝，另测混合重算。</p>
+<p>输入步骤 <a href="#step-03">03</a>、<a href="#step-10">10</a>、<a href="#step-11">11</a> · 必要时退回 <a href="#step-03">03</a>、<a href="#step-10">10</a>、<a href="#step-11">11</a>、<a href="#step-12">12</a> · 证据 <a href="../../runners/stone/stone/gpu/tensor.py">E10</a> <a href="../../runners/stone/stone/paper_gym.py">E07</a> <a href="../../runners/stone/stone/reports/gusset41/verified.json">E08</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a></p>
+<a class="jumplink" href="#training">核对训练数据 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-13" hidden>
+  <div class="detail-head"><h2>13　Rollout 与策略验收</h2><span class="pill failed">实测未过</span></div>
+  <p>主责 Rollout · 协作 Task/RL、Solver、标定 · 交给 Task/RL、Solver、建模</p>
+<p><strong>放行条件</strong>　同一交付配置满足声明等级。四项 RL 结论按任务范围独立报告。</p>
+<p><strong>可训练性</strong>　32 次纯 GPU 更新试验有 23 场完整，共 575 次更新、294,400 个环境步。仅统计完整场次。</p>
+<p><strong>稳定性</strong>　9 场因接触坐标系错误 0x400000 中止。混合训练 8/8，3 个环境控制窗由 CPU 重算。两种调度各 51,200 步。</p>
+<p><strong>可扩展性</strong>　已测 64 环境动作回放与 32 环境训练。单环境分离轴版及 64 环境调度版有各自基线。缺 L2/L3 训练规模证据。</p>
+<p><strong>可学习性</strong>　4.1 冻结开盘策略在配对留出起点成功 59/64，固定动作 40/64、随机 6/64。整盘仅有参考驱动。</p>
+<p><strong>缺口</strong>　目标分组纯 GPU 路径 16 场中止 5 场。缺同一配置的显存稳态趋势与训练数据无污染审计，未证明六盒全任务可学习性。</p>
+<p><strong>下一步</strong>　冻结配置，重测原失败种子并加新种子。保留全分母。另以未见布局和材料从复位评估整盘策略。</p>
+<p>输入步骤 <a href="#step-10">10</a>、<a href="#step-11">11</a>、<a href="#step-12">12</a> · 必要时退回 <a href="#step-03">03</a>、<a href="#step-04">04</a>、<a href="#step-08">08</a>、<a href="#step-09">09</a>、<a href="#step-10">10</a>、<a href="#step-11">11</a>、<a href="#step-12">12</a> · 证据 <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a> <a href="../../evidence/stone/workflow/launches.json">E24</a> <a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a> <a href="../../evidence/stone/workflow/throughput.json">E20</a></p>
+<a class="jumplink" href="#training">核对训练数据 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+<article id="step-14" hidden>
+  <div class="detail-head"><h2>14　场景优化与烘焙</h2><span class="pill partial">部分达成</span></div>
+  <p>主责 Solver · 协作 建模、Task/RL、Rollout · 交给 Rollout、Task/RL</p>
+<p><strong>放行条件</strong>　冻结优化前后配置，在同一预算下复测物理、失败分布、策略和性能。达标可有据跳过。</p>
+<p><strong>瓶颈、优化项和计时</strong>　64 环境碰撞调度对照 199.96 → 411.89 环境步/秒。单环境分离轴对照 18.83 → 25.90 步/秒。末盒用时 46.90 s，预算 27.44 s。</p>
+<p><strong>烘焙边界和失效条件</strong>　装配对照含静态预计算。几何、拓扑、材料、接触规则或引擎变化需复查对应缓存和约束。禁止烘焙物体轨迹或目标接触。</p>
+<p><strong>同条件回归与发布范围</strong>　整盘测速、训练和固定姿态精度试验是独立对照，倍率不叠乘。局部修正尚未成为统一交付版本。</p>
+<p><strong>缺口</strong>　缺同一烘焙版本的性能、全轨、干预与训练共同验收。单环境定时 25 Hz 准时率仅 50.04% 与 51.14%。</p>
+<p><strong>下一步</strong>　先定位横搭超限和训练接触异常，再对冻结资产做成对回归。若应用有实时要求，单独复测末盒延迟。</p>
+<p>输入步骤 <a href="#step-03">03</a>、<a href="#step-09">09</a>、<a href="#step-13">13</a> · 必要时退回 <a href="#step-03">03</a>、<a href="#step-04">04</a>、<a href="#step-07">07</a>、<a href="#step-09">09</a>、<a href="#step-10">10</a>、<a href="#step-11">11</a>、<a href="#step-12">12</a>、<a href="#step-13">13</a> · 证据 <a href="../../evidence/stone/workflow/throughput.json">E20</a> <a href="../../evidence/stone/workflow/sat.json">E21</a> <a href="../../evidence/stone/workflow/native.json">E19</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></p>
+<a class="jumplink" href="#training">核对训练数据 →</a>
+  <a class="mobile-back" href="#handoffs">↑ 返回交接清单</a>
+</article>
+</div>
+</div>
+</section>
+<section id="decision" class="doc" aria-labelledby="tab-decision" hidden>
+<h2>六个验收维度</h2><table>
+<thead>
+<tr>
+<th>验收维度</th>
+<th>结论</th>
+<th>证据支持的范围</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务可行性</td>
+<td>限定范围达成</td>
+<td>双腕代理从折平初态完成六盒交接和撤手。真实整臂可行性待确认。</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/handoffs.json">E06</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td>物理与动力学</td>
+<td>部分达成</td>
+<td>步长、接触与求解系统已有数值复核。实测载荷、末态跨度、横搭接缝仍限制适用范围。</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/diagnostics.json">E17</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+<tr>
+<td>防作弊</td>
+<td>限定范围达成</td>
+<td>限定在现有参考动作。只驱动腕爪，要求空托自持和逐盒承重交接，保留干预及超限。策略探索仍须复查。</td>
+<td><a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../runners/stone/stone/paper_gym.py">E07</a> <a href="../../runners/stone/stone/audit.py">E26</a> <a href="../../runners/stone/stone/scenes/gusset/models.json">E25</a></td>
+</tr>
+<tr>
+<td>标定</td>
+<td>缺关键证据</td>
+<td>有光学约束和建议试验。台架样本为零，未得到可追溯的力学后验。</td>
+<td><a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../cases/C10/observations.csv">E11</a></td>
+</tr>
+<tr>
+<td>成功与失败机理</td>
+<td>部分达成</td>
+<td>CPU 三种失败与配对干预可复现。GPU 横搭对步长敏感。缺独立真机失败样本及其频度。</td>
+<td><a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a></td>
+</tr>
+<tr>
+<td>RL 有效性</td>
+<td>实测未过</td>
+<td>接口能更新，开盘策略有留出结果。交付候选尚未通过 L1，六盒整盘自主成功率未测。</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a> <a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+</tbody>
+</table>
+<h2>按优先级补齐</h2>
+<table>
+<thead>
+<tr>
+<th>步骤与主责</th>
+<th>下一步</th>
+<th>关闭条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#step-01">01 Ego 与行业任务分析</a> · Ego</td>
+<td>和工艺、质检及机器人负责人确认作业边界与验收条件。</td>
+<td>明确允许手法、可接受外倾和本体配置，保留分歧与签核。</td>
+</tr>
+<tr>
+<td><a href="#step-08">08 后验与实验辨识</a> · 标定</td>
+<td>拆托测角片、胶线、内宽和盒厚，先做同步双侧撑开与卸载试验。</td>
+<td>同一组参数预测独立样件的角度、力矩和末态跨度，公布残差与区间。</td>
+</tr>
+<tr>
+<td><a href="#step-04">04 求解器能力与改造</a> · Solver</td>
+<td>用同初态重放横搭越界及训练中止。</td>
+<td>保留失败原档，确认接触方向、冲量及边界，对同一候选复测五轨和动作干预。</td>
+</tr>
+<tr>
+<td><a href="#step-13">13 Rollout 与策略验收</a> · Rollout</td>
+<td>对同一交付配置做连续 L1 验收，并独立训练和评估整盘策略。</td>
+<td>同配置满足全部 L1 条件，另报含随机和固定基线的整盘留出结果。</td>
+</tr>
+</tbody>
+</table></section>
+<section id="physical" class="doc" aria-labelledby="tab-physical" hidden>
+<h2>从真实要求到验收判据</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>性质与负责人</th>
+<th>要求或问题</th>
+<th>检查方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top</code></td>
+<td>项目判据 · Ego</td>
+<td>只抽出顶托。</td>
+<td>记录下层随动与误带。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>视频观察 · Ego</td>
+<td>可读样本中长边先起。</td>
+<td>按原时钟比较左右腕色带阈值与遮挡，记录不可读分母。 <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>self_hold</code></td>
+<td>项目判据 · Task/RL</td>
+<td>放首盒前空托脱手自持至少 160 ms。</td>
+<td>查两腕分离和空托保持，禁止直接写角度。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../runners/stone/stone/audit.py">E26</a></td>
+</tr>
+<tr>
+<td><code>assist</code></td>
+<td>待决 · Ego</td>
+<td>现场能否让首盒辅助开托？</td>
+<td>请工艺与质检核对允许手法。若允许，分开验收两种任务定义。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>transfer</code></td>
+<td>项目判据 · Task/RL</td>
+<td>六次可追溯的载荷交接。</td>
+<td>逐盒检查夹持、提离、转运与承重，分开记录失触和二次支撑。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>待决 · Ego</td>
+<td>撤手后的允许外倾和包装受损标准待定。</td>
+<td>请质检复核项目倾角和保持时间。损伤当前不在模型范围。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+</tbody>
+</table>
+<h2>从物理响应追到参数和测量</h2>
+<table>
+<thead>
+<tr>
+<th>响应与阶段</th>
+<th>传力与模型</th>
+<th>参数组与信号</th>
+<th>可推翻假设的试验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抽托与搬运</strong> <code>draw</code><br>抽出顶托、悬提落桌<br>要求 <code>top</code></td>
+<td>指垫夹住顶层，牵引克服层间摩擦，下层与桌面提供反力。 自由叠层与指垫接触，观察下层跟随。</td>
+<td>叠层摩擦和预压、垫面摩擦和夹力<br><code>draw_y</code> <code>gap_r</code> <code>pad_n</code> <code>wrist_fz</code></td>
+<td>改变预压，检验起滑位移和带起下层的趋势。 <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><strong>折翼带动与回弹</strong> <code>erect</code><br>双腕撑开、压长边并卸载<br>要求 <code>order</code> <code>self_hold</code> <code>assist</code></td>
+<td>两腕对推短端，斜折翼受拉，长边先起，卸载后空托自持。 被动折轴、斜折翼、弹性接缝与可弯长边。</td>
+<td>主折痕刚度与损耗、角片形状与接缝刚度、长边弯曲与残余量<br><code>fold_q</code> <code>fold_m</code> <code>lag</code> <code>bow</code> <code>pad_n</code></td>
+<td>比较同一短端角度下的长边响应及撤手后保持。旧四板同步展开是反例。 <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+<tr>
+<td><strong>夹持和逐盒交接</strong> <code>carry</code><br>首盒交接、连续装四盒<br>要求 <code>transfer</code></td>
+<td>双垫摩擦承重，托底接管，桌面反力改变。 闭链夹爪、垫面摩擦、托底接触。</td>
+<td>垫面摩擦和夹力、桌面摩擦与托盘质量<br><code>gap_r</code> <code>pad_n</code> <code>wrist_fz</code> <code>deck_fz</code></td>
+<td>同步检查双垫接触和托底承重。仅有落座记录不计成功。 <a href="../../evidence/stone/protocol-4.1.json">E05</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><strong>末盒拨缝、斜插与稳定</strong> <code>insert</code><br>拨缝、末盒斜插、整理撤手<br>要求 <code>transfer</code> <code>finish</code></td>
+<td>夹爪与相邻纸盒传力，长边挠曲，盒侧受压，撤手后回闭。 上下两段侧压行程与柔顺侧壁。</td>
+<td>盒厚、重量和侧压曲线、长边弯曲与残余量、撤手后漂移、桌面摩擦与托盘质量<br><code>compression</code> <code>bow</code> <code>tilt</code> <code>deck_fz</code></td>
+<td>变换入射角并取消整理，核对侧压、倾角、末态跨度和撤手漂移。 <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/image-priors.json">E01</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><strong>丢失夹持后的三种结果</strong> <code>loss</code><br>首盒交接、连续装四盒、末盒斜插<br>要求 <code>transfer</code> <code>finish</code></td>
+<td>失触后，腕部、盘沿和桌面的二次支撑决定倾覆、横搭或越沿。 自由刚体、接触史与桌沿边界。</td>
+<td>垫面摩擦和夹力、失触与二次支撑<br><code>pad_n</code> <code>tilt</code> <code>deck_fz</code> <code>edge_y</code></td>
+<td>只改水平分量、提起方向或俯仰，检查原失效是否消失。数值超限单列。 <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="signals.zh.csv">通道、单位和采样建议</a> · <a href="observations.csv">观测表</a></p>
+<h2>先验与待辨识量</h2>
+<p>范围空缺表示缺可信上下界。判据、图像代理量和材料参数的含义不同。</p>
+<table>
+<thead>
+<tr>
+<th>标定组 / 参数</th>
+<th>类型</th>
+<th>含义</th>
+<th>名义值与单位</th>
+<th>范围与依据</th>
+<th>混淆项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stack</code> / <code>tray_mu</code></td>
+<td>假设</td>
+<td>托盘表面摩擦输入，叠层共用</td>
+<td>0.48</td>
+<td>—</td>
+<td>预压、层间法向力 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>grip</code> / <code>pad_mu</code></td>
+<td>假设</td>
+<td>指垫表面摩擦输入</td>
+<td>0.9</td>
+<td>—</td>
+<td>夹力、重量和垫面磨损 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">E02</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_k</code></td>
+<td>假设</td>
+<td>折矩曲线的正尺度 k，短端关节的一次项为 −k，另有三次项</td>
+<td>0.15 N·m/rad</td>
+<td>—</td>
+<td>角部结构与参考角 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>rail_ratio</code></td>
+<td>假设</td>
+<td>长边折矩、阻尼和干摩擦项相对短端的倍率</td>
+<td>0.52</td>
+<td>—</td>
+<td>纸纹与角片传力 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/gusset.py">E28</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_drag</code></td>
+<td>假设</td>
+<td>短端等效转动阻尼</td>
+<td>0.018 N·m·s/rad</td>
+<td>—</td>
+<td>加载速度、接缝阻尼 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>crease</code> / <code>crease_loss</code></td>
+<td>假设</td>
+<td>短端折轴摩擦损失力矩</td>
+<td>0.012 N·m</td>
+<td>—</td>
+<td>速率相关耗散与迟滞 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>seam_k</code></td>
+<td>假设</td>
+<td>弹性连接刚度，另有高拉伸约束</td>
+<td>1800 N/m</td>
+<td>—</td>
+<td>胶线、折翼尺寸与主折矩 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>seam_c</code></td>
+<td>假设</td>
+<td>接缝阻尼</td>
+<td>0.55 N·s/m</td>
+<td>—</td>
+<td>折轴耗散 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>seam</code> / <code>board</code></td>
+<td>假设</td>
+<td>侧壁厚度，角片按其一半构造</td>
+<td>0.003 m</td>
+<td>—</td>
+<td>胶层厚度、堆叠预压 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>bow</code> / <code>rail_root</code></td>
+<td>假设</td>
+<td>长边上部各格分摊的等效根部转动刚度</td>
+<td>1.65 N·m/rad</td>
+<td>—</td>
+<td>侧壁边界、压痕、折角 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/paper.py">E29</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>bow</code> / <code>rail_bend</code></td>
+<td>假设</td>
+<td>侧壁转角二阶差分的弯曲系数</td>
+<td>0.012 N·m²/rad</td>
+<td>—</td>
+<td>离散尺度、透视与真实弯曲 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/paper.py">E29</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a></td>
+</tr>
+<tr>
+<td><code>slide</code> / <code>table_mu</code></td>
+<td>假设</td>
+<td>桌面几何的摩擦输入，接触对有效值另查</td>
+<td>0.44</td>
+<td>—</td>
+<td>摩擦合成、托底质量与交接冲量 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>slide</code> / <code>base_mass</code></td>
+<td>假设</td>
+<td>仅托底质量，另有侧壁与角片</td>
+<td>0.085 kg</td>
+<td>—</td>
+<td>面密度与预压 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../runners/stone/stone/gusset.py">E28</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>tray_x</code></td>
+<td>假设</td>
+<td>长向折轴间距</td>
+<td>0.45 m</td>
+<td>—</td>
+<td>折角和侧壁弯曲 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>width</code></td>
+<td>假设</td>
+<td>候选单盒宽度</td>
+<td>0.07874 m</td>
+<td>—</td>
+<td>倾角与侧压 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>mass</code></td>
+<td>假设</td>
+<td>候选盒质量</td>
+<td>0.84 kg</td>
+<td>—</td>
+<td>夹力与重心 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/handoffs.json">E06</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>face_k</code></td>
+<td>假设</td>
+<td>盒上段侧压刚度</td>
+<td>2200 N/m</td>
+<td>—</td>
+<td>包装与内容物 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>fit</code> / <code>lower_k</code></td>
+<td>假设</td>
+<td>盒下段侧压刚度</td>
+<td>1700 N/m</td>
+<td>—</td>
+<td>内容物与行程限制 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../runners/stone/stone/scenes/gusset/full.xml">E03</a> <a href="../../evidence/stone/image-priors.json">E01</a></td>
+</tr>
+<tr>
+<td><code>dwell</code> / <code>dwell</code></td>
+<td>判据</td>
+<td>计分保持时长，早期另查 30 秒</td>
+<td>0.8 s</td>
+<td>—</td>
+<td>观察时长与蠕变 <a href="../../runners/stone/stone/config.py">E27</a> <a href="../../evidence/stone/validation.json">E04</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><code>loss</code> / <code>loss_event</code></td>
+<td>推断</td>
+<td>失触、倾覆与越沿按事件判别</td>
+<td>— s, N</td>
+<td>—</td>
+<td>遮挡与二次支撑 <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+</tbody>
+</table>
+<h2>参考动作与失败首因</h2>
+<table>
+<thead>
+<tr>
+<th>轨迹</th>
+<th>预期</th>
+<th>涉及响应</th>
+<th>触发及结果</th>
+<th>复核和干预</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>success</code></td>
+<td>成功</td>
+<td><code>draw</code> <code>erect</code> <code>carry</code> <code>insert</code></td>
+<td>从折平初态逐盒装入，整理后撤手。</td>
+<td>取消整理检验合格盒数是否减少。 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+<tr>
+<td><code>paced</code></td>
+<td>成功</td>
+<td><code>draw</code> <code>erect</code> <code>carry</code> <code>insert</code></td>
+<td>同源时序参考，仍须六次承重交接。</td>
+<td>用原时钟和相同物理判据复核，不能当作独立真机成功样本。 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/protocol-4.1.json">E05</a></td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>失败</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>横向推入后失触，左侧二次支撑，盒体倾覆。</td>
+<td>去掉水平分量，检查倾覆是否消失。 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>失败</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>浅夹未提离，桌面与盘沿共同承重。</td>
+<td>同一初态改为直提。接缝超限单列无效。 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a> <a href="../../evidence/stone/workflow/drives500.json">E14</a> <a href="../../evidence/stone/workflow/drives250.json">E15</a></td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>失败</td>
+<td><code>carry</code> <code>loss</code></td>
+<td>转出时失夹，随后越过桌沿。未模拟触地结果。</td>
+<td>保留夹距并取消俯转，检查是否仍脱手。 <a href="../../evidence/stone/workflow/cpu.json">E12</a> <a href="../../evidence/stone/workflow/controls.json">E13</a> <a href="../../evidence/stone/workflow/pairs.json">E16</a></td>
+</tr>
+</tbody>
+</table></section>
+<section id="training" class="doc" aria-labelledby="tab-training" hidden>
+<h2>训练等级与测试范围</h2>
+<p>一行对应一个固定配置。只统计完整场次的环境步与更新，中断场次保留在分母。缺数值用横线表示。回放、策略训练和实物确认分别计数。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>并行</th>
+<th>完成/启动</th>
+<th>中止</th>
+<th>完成种子</th>
+<th>环境步</th>
+<th>最长完整单场</th>
+<th>更新</th>
+<th>恢复步占比</th>
+<th>最高等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu-regular</code></td>
+<td>32</td>
+<td>12/16</td>
+<td>4</td>
+<td>12</td>
+<td>153,600</td>
+<td>12,800</td>
+<td>300</td>
+<td>—</td>
+<td>未获级</td>
+</tr>
+<tr>
+<td><code>gpu-grouped</code></td>
+<td>32</td>
+<td>11/16</td>
+<td>5</td>
+<td>11</td>
+<td>140,800</td>
+<td>12,800</td>
+<td>275</td>
+<td>—</td>
+<td>未获级</td>
+</tr>
+<tr>
+<td><code>hybrid-regular</code></td>
+<td>32</td>
+<td>4/4</td>
+<td>0</td>
+<td>4</td>
+<td>51,200</td>
+<td>12,800</td>
+<td>100</td>
+<td>2 / 51,200 (3.91e-05)</td>
+<td>未获级</td>
+</tr>
+<tr>
+<td><code>hybrid-grouped</code></td>
+<td>32</td>
+<td>4/4</td>
+<td>0</td>
+<td>4</td>
+<td>51,200</td>
+<td>12,800</td>
+<td>100</td>
+<td>1 / 51,200 (1.95e-05)</td>
+<td>未获级</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>预设</th>
+<th>L1 未满足</th>
+<th>未证实</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu-regular</code></td>
+<td><code>sat_edges_ridge</code></td>
+<td>中止</td>
+<td>恢复率、无效数据入训、显存趋势</td>
+<td><a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/launches.json">E24</a></td>
+</tr>
+<tr>
+<td><code>gpu-grouped</code></td>
+<td><code>sat_edges_ridge_grouped</code></td>
+<td>中止</td>
+<td>恢复率、无效数据入训、显存趋势</td>
+<td><a href="../../evidence/stone/workflow/strict.json">E22</a> <a href="../../evidence/stone/workflow/launches.json">E24</a></td>
+</tr>
+<tr>
+<td><code>hybrid-regular</code></td>
+<td><code>sat_edges_ridge</code></td>
+<td>环境步数</td>
+<td>无效数据入训、显存趋势</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+<tr>
+<td><code>hybrid-grouped</code></td>
+<td><code>sat_edges_ridge_grouped</code></td>
+<td>环境步数</td>
+<td>无效数据入训、显存趋势</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">E23</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>gpu-regular / gpu-grouped</strong> · C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop　32 环境，四类重置，每场 25 次更新，采样长度 16。 完整场次记录了策略和价值网络更新。异常批次在更新前被拒绝。中止摘要保存了预设和种子，缺完整超参数和求解开关，整场数据审计和显存趋势待补。</p>
+<p><strong>hybrid-regular / hybrid-grouped</strong> · C10 / MuJoCo 4.1.0 / Newton 1.9.0 / MJWarp 4.1.0 / Warp 1.20.1 / RTX 5070 Ti Laptop　32 环境，四类重置，每场 25 次更新，采样长度 16。 按环境和动作记录 CPU 重新积分。缺逐步污染审计和显存趋势，计时有共卡样本。</p>
+<table>
+<thead>
+<tr>
+<th>工程目标</th>
+<th>并行数 ≥</th>
+<th>环境步 ≥</th>
+<th>种子 ≥</th>
+<th>恢复率 &lt;</th>
+<th>随机化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>32</td>
+<td>100,000</td>
+<td>3</td>
+<td>1e-03</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>128</td>
+<td>10,000,000</td>
+<td>5</td>
+<td>1e-05</td>
+<td>基础</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>1024</td>
+<td>100,000,000</td>
+<td>10</td>
+<td>1e-06</td>
+<td>完整</td>
+</tr>
+</tbody>
+</table>
+<p>共同条件为无非预期中止、无无效转移入训、显存无持续增长、更新有效。等级只描述工程运行，另查独立策略表现与任务物理。</p>
+<h2>独立策略评估</h2>
+<p><strong>子任务</strong> · CPU 4.1 脚本接近后的双腕撑开　沿用冻结策略，训练种子 1200–1263，留出 7200–7263，三组起点配对。 <a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">E09</a></p>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>方法编号</th>
+<th>成功/总数</th>
+<th>有效未成功</th>
+<th>无效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>策略</td>
+<td><code>policy</code></td>
+<td>59/64</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>基线</td>
+<td><code>blind</code></td>
+<td>40/64</td>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr>
+<td>基线</td>
+<td><code>random</code></td>
+<td>6/64</td>
+<td>33</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></section>
+<section id="sources" class="doc" aria-labelledby="tab-sources" hidden>
+<h2>证据索引</h2>
+<p>完整文件哈希和双语案例版本见验收记录。实验摘要只支持表内范围，复跑所需的原始输入和权重以各协议的可用性为准。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>来源</th>
+<th>类别</th>
+<th>SHA-256 前 12 位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E01</td>
+<td><a href="../../evidence/stone/image-priors.json">匿名视频统计与遮挡</a></td>
+<td><code>optical_summary</code></td>
+<td><code>f66345ef1512</code></td>
+</tr>
+<tr>
+<td>E02</td>
+<td><a href="../../runners/stone/stone/assets/robotiq_2f85/provenance.json">候选夹爪网格来源</a></td>
+<td><code>asset</code></td>
+<td><code>f17f26ddf9b1</code></td>
+</tr>
+<tr>
+<td>E03</td>
+<td><a href="../../runners/stone/stone/scenes/gusset/full.xml">归档场景与折痕几何</a></td>
+<td><code>asset</code></td>
+<td><code>c848a94d41e3</code></td>
+</tr>
+<tr>
+<td>E04</td>
+<td><a href="../../evidence/stone/validation.json">早期步长、保持和参数扰动</a></td>
+<td><code>simulation_result</code></td>
+<td><code>331a1ef56b0d</code></td>
+</tr>
+<tr>
+<td>E05</td>
+<td><a href="../../evidence/stone/protocol-4.1.json">仓库 4.1 驱动与计分协议</a></td>
+<td><code>protocol</code></td>
+<td><code>d33e054e7f05</code></td>
+</tr>
+<tr>
+<td>E06</td>
+<td><a href="../../evidence/stone/handoffs.json">逐盒交接证据</a></td>
+<td><code>simulation_result</code></td>
+<td><code>42ea0e1bf962</code></td>
+</tr>
+<tr>
+<td>E07</td>
+<td><a href="../../runners/stone/stone/paper_gym.py">动作回放与终止语义</a></td>
+<td><code>code</code></td>
+<td><code>baae84d467d0</code></td>
+</tr>
+<tr>
+<td>E08</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/verified.json">4.1 阶段起点复核</a></td>
+<td><code>simulation_result</code></td>
+<td><code>0de8c12999d7</code></td>
+</tr>
+<tr>
+<td>E09</td>
+<td><a href="../../runners/stone/stone/reports/gusset41/opening/metrics.json">4.1 冻结开盘策略留出集</a></td>
+<td><code>rl_result</code></td>
+<td><code>3fb2f522ff82</code></td>
+</tr>
+<tr>
+<td>E10</td>
+<td><a href="../../runners/stone/stone/gpu/tensor.py">仓库 GPU 张量接口</a></td>
+<td><code>code</code></td>
+<td><code>d68444ef0d94</code></td>
+</tr>
+<tr>
+<td>E11</td>
+<td><a href="../../cases/C10/observations.csv">空白观测模板，非样本</a></td>
+<td><code>protocol</code></td>
+<td><code>af9f216344ef</code></td>
+</tr>
+<tr>
+<td>E12</td>
+<td><a href="../../evidence/stone/workflow/cpu.json">CPU 三步长五轨</a></td>
+<td><code>simulation_result</code></td>
+<td><code>395eec1a7e00</code></td>
+</tr>
+<tr>
+<td>E13</td>
+<td><a href="../../evidence/stone/workflow/controls.json">CPU 配对干预</a></td>
+<td><code>simulation_result</code></td>
+<td><code>4b1639b1e699</code></td>
+</tr>
+<tr>
+<td>E14</td>
+<td><a href="../../evidence/stone/workflow/drives500.json">交叉棱边版 0.5 ms</a></td>
+<td><code>simulation_result</code></td>
+<td><code>90347554a897</code></td>
+</tr>
+<tr>
+<td>E15</td>
+<td><a href="../../evidence/stone/workflow/drives250.json">交叉棱边版 0.25 ms</a></td>
+<td><code>simulation_result</code></td>
+<td><code>b271517a47d5</code></td>
+</tr>
+<tr>
+<td>E16</td>
+<td><a href="../../evidence/stone/workflow/pairs.json">GPU 80 对动作干预</a></td>
+<td><code>simulation_result</code></td>
+<td><code>36e8193c6a1c</code></td>
+</tr>
+<tr>
+<td>E17</td>
+<td><a href="../../evidence/stone/workflow/diagnostics.json">求解、混合重置与重复性</a></td>
+<td><code>simulation_result</code></td>
+<td><code>f05145243b8f</code></td>
+</tr>
+<tr>
+<td>E18</td>
+<td><a href="../../evidence/stone/workflow/precision.json">临界接触局部复核</a></td>
+<td><code>simulation_result</code></td>
+<td><code>da02e2abe21e</code></td>
+</tr>
+<tr>
+<td>E19</td>
+<td><a href="../../evidence/stone/workflow/native.json">原生碰撞配对测速</a></td>
+<td><code>benchmark</code></td>
+<td><code>17044a3e79fa</code></td>
+</tr>
+<tr>
+<td>E20</td>
+<td><a href="../../evidence/stone/workflow/throughput.json">固定碰撞的求解与调度对照</a></td>
+<td><code>benchmark</code></td>
+<td><code>aa73c1cc6513</code></td>
+</tr>
+<tr>
+<td>E21</td>
+<td><a href="../../evidence/stone/workflow/sat.json">单环境分离轴与 25 Hz 截止时刻</a></td>
+<td><code>benchmark</code></td>
+<td><code>19b1d546517f</code></td>
+</tr>
+<tr>
+<td>E22</td>
+<td><a href="../../evidence/stone/workflow/strict.json">32 次纯 GPU 训练含中止</a></td>
+<td><code>rl_result</code></td>
+<td><code>4ec4d12c891b</code></td>
+</tr>
+<tr>
+<td>E23</td>
+<td><a href="../../evidence/stone/workflow/hybrid.json">8 次混合恢复训练</a></td>
+<td><code>rl_result</code></td>
+<td><code>ed8fd6da2381</code></td>
+</tr>
+<tr>
+<td>E24</td>
+<td><a href="../../evidence/stone/workflow/launches.json">逐场训练参数与原始摘要哈希</a></td>
+<td><code>rl_result</code></td>
+<td><code>a4248bd6050b</code></td>
+</tr>
+<tr>
+<td>E25</td>
+<td><a href="../../runners/stone/stone/scenes/gusset/models.json">模型指纹与驱动边界</a></td>
+<td><code>asset</code></td>
+<td><code>e5d6d257fac7</code></td>
+</tr>
+<tr>
+<td>E26</td>
+<td><a href="../../runners/stone/stone/audit.py">接触和承重计分逻辑</a></td>
+<td><code>code</code></td>
+<td><code>0621c1b6fc78</code></td>
+</tr>
+<tr>
+<td>E27</td>
+<td><a href="../../runners/stone/stone/config.py">任务参数与场景预设</a></td>
+<td><code>code</code></td>
+<td><code>604d920404bb</code></td>
+</tr>
+<tr>
+<td>E28</td>
+<td><a href="../../runners/stone/stone/gusset.py">被动折轴和角片连接的生成规则</a></td>
+<td><code>code</code></td>
+<td><code>c968a104a100</code></td>
+</tr>
+<tr>
+<td>E29</td>
+<td><a href="../../runners/stone/stone/paper.py">侧壁离散与弯曲能量</a></td>
+<td><code>code</code></td>
+<td><code>830560b89d6b</code></td>
+</tr>
+</tbody>
+</table></section>
+<section id="guide" class="doc" aria-labelledby="tab-guide" hidden>
+<h2>从第一视角示范到可训练环境</h2><p><strong>建议保留 14 个交付点，按三次决策组织协作。</strong> 第一次决定真实任务要求什么，第二次决定仿真可以解释什么，第三次决定哪一版环境可以交给训练。工程原型、物理确认、训练稳定性和策略成功率分别下结论。后续团队可以拿未确认的原型做开发，报告要把上游的适用边界一并带过去。</p>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>首次约定</th>
+<th>用什么决定</th>
+<th>未满足时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ego → 可检验的任务定义</td>
+<td>01–03，Task/RL 提前参加</td>
+<td>明确目标、必要工艺、可替代路径、禁止行为、真实失败、候选本体和预算。预留独立验证数据</td>
+<td>对存在分歧的条件分别建假设，写清由谁、用什么判定</td>
+</tr>
+<tr>
+<td>任务定义 → 可执行的仿真任务</td>
+<td>02–11，原型和辨识可反复迭代</td>
+<td>关键响应有传力路径，几何与模型能承载它，参数有依据或明确标成未知，成功与失败能用干预区分</td>
+<td>分清机理缺失、几何偏差、参数混淆和数值误差，回到对应步骤</td>
+</tr>
+<tr>
+<td>仿真任务 → 可交付的 RL 环境</td>
+<td>12–14，13 对发布配置复验</td>
+<td>同一配置的接口、连续训练、策略评估和物理回归都有记录。按用途给出放行或限制</td>
+<td>故障隔离、留存原失败、定向修改、同条件复验。更换配置重新计数</td>
+</tr>
+</tbody>
+</table>
+<h2>一个场景，一条证据链</h2>
+<p>沿用 <a href="../../schema/case.zh.schema.json">案例 Schema</a> 的六章物理事实。每个场景增加一份 <code>workflow.json</code>，用案例 ID、版本和两种语言原文的 SHA-256 绑定。流程 Schema 的 <code>x-handoff</code> 定义每步的输入、建议主责、协作者、接收者、输出、验收条件、六章字段和退回路径。实例记录实际分工、结论、证据、评审、缺口和下一步。两份 <code>ACCEPTANCE.*.md</code> 验收报告和两份离线 <code>REVIEW.*.html</code> 评审页从同一份记录生成。数字、样本、证据路径和结论状态只录一次。</p>
+<p>评审时沿一条具体问题往下走。例如 Stone 的<strong>空托为什么能立起来</strong>。</p>
+<ol>
+<li><strong>真实要求</strong>　当前协议要求空托离手后保持。视频能看见长边先起。现场是否允许用第一盒辅助，仍由工艺与质检确认。</li>
+<li><strong>因果假设</strong>　双腕把力施加在短端，角部斜折翼传力，长边翻起，卸载时由折痕和接缝共同决定残余开口。若四板被同步驱动，观察不到相位差。</li>
+<li><strong>可区分的测量</strong>　固定短边角度比较长边角度，测加载与卸载折矩、撤手残余。遮挡时记录不可读。左右腕同一段视频属于同一试次。</li>
+<li><strong>原型和任务</strong>　只下发腕爪动作，纸托根部自由。新旧模型先按原时钟比对，再在相同初态、加载和观测模型下做干预。换刀模或接缝后重复。</li>
+<li><strong>验收</strong>　左腕长边色带降到初始 20% 时，实拍短边剩余 75%，旧版 0%，斜折版 78.3%。滞后分别为 0.90、0、1.76 秒，动作窗口和遮挡会影响结果。当前支持展开次序，仍缺力学标定。<a href="../../evidence/stone/image-priors.json">实拍统计</a> 与 <a href="../../cases/C10/ACCEPTANCE.zh.md#step-07">模型复核</a></li>
+</ol>
+<h2>六个团队的 14 个交付点</h2>
+<p>这里的分工是工作流建议。主责维护记录，接收方检查是否足以支撑下一步。完整协作名单和退回路径见 Schema 和各场景的验收报告。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>主责 → 主要接收方</th>
+<th>交付物和检查问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 任务、语义与行业分析</td>
+<td>Ego → Solver、Task/RL、标定</td>
+<td>原片来源与时钟、遮挡和动作段、操作者动机、工艺依据、分歧表。换一种做法是否仍合格？</td>
+</tr>
+<tr>
+<td>02 关键物理</td>
+<td>Solver → 标定、建模、Task/RL</td>
+<td>实体及状态、材料本构、多物理耦合、接触与约束。哪条传力链解释哪个可观察响应？</td>
+</tr>
+<tr>
+<td>03 模型与时间预算</td>
+<td>Solver → 标定、建模、Rollout</td>
+<td>比较候选模型和遗漏项。冻结尺度、误差容限、时间和显存预算、验证集及拒绝规则</td>
+</tr>
+<tr>
+<td>04 Solver 选择与扩展</td>
+<td>Solver → 建模、Task/RL、Rollout</td>
+<td>建立最小反例和原生基线。分开记录模型扩展、求解修正及加速，约定失效回退</td>
+</tr>
+<tr>
+<td>05 参数与辨识设计</td>
+<td>标定 → Solver、建模</td>
+<td>参数、单位、范围、可辨识组合、混淆项、激励及测量分辨率。什么实验能打破混淆？</td>
+</tr>
+<tr>
+<td>06 无实验先验与 UQ</td>
+<td>标定 → Solver、建模、Task/RL</td>
+<td>来源、名义值、区间依据、相关性和传播。哪些取值会翻转成功、失败或安全判断？</td>
+</tr>
+<tr>
+<td>07 物理原型</td>
+<td>Solver → 标定、建模、Task/RL</td>
+<td>可运行的最小几何、模型、参数表、传感读数及负对照。要求参数入口完整，允许真实值尚未确定</td>
+</tr>
+<tr>
+<td>08 后验与实验辨识</td>
+<td>标定 → Solver、建模、Task/RL</td>
+<td>样件与仪器、训练和留出划分、后验范围、独立残差。剩余不确定性能否改变结论？</td>
+</tr>
+<tr>
+<td>09 场景与资产精建</td>
+<td>建模 → Solver、Task/RL</td>
+<td>来源、坐标、尺寸，分别交付外观、碰撞和惯量。替换前后关键响应与负对照是否等效？</td>
+</tr>
+<tr>
+<td>10 机器人与任务实例</td>
+<td>Task/RL → Rollout、标定</td>
+<td>落实本体、驱动限值、可达性、传感延迟、初始化分布、独立计分与终止逻辑</td>
+</tr>
+<tr>
+<td>11 参考轨迹</td>
+<td>Task/RL → Rollout、标定</td>
+<td>从复位完成任务，原始时钟对齐，记录失败首因、二次支撑与单变量反事实。保留无效样本</td>
+</tr>
+<tr>
+<td>12 RL 环境</td>
+<td>Task/RL → Rollout</td>
+<td>观测、动作、奖励、重置、特权边界、故障隔离及目标等级测试方案。覆盖异步终止</td>
+</tr>
+<tr>
+<td>13 Rollout 验收</td>
+<td>Rollout → Task/RL、Solver、建模</td>
+<td>完整启动清单、可训练性、稳定性、可扩展性、可学习性。按配置、种子和任务范围分层</td>
+</tr>
+<tr>
+<td>14 场景优化与烘焙</td>
+<td>Solver 牵头，建模和 Task/RL 参与 → Rollout 复验</td>
+<td>按瓶颈选改动，提交缓存依赖、失效条件和成对计时。回到 11–13，变更物理时回到 07–09</td>
+</tr>
+</tbody>
+</table>
+<h2>评审中最容易漏掉的决定</h2>
+<h3>01–03　先冻结任务边界，再选模型</h3>
+<p>Ego 负责人汇总操作者、工艺/质检、设备资料与 Lightwheel 内部经验。逐条记录来源、适用设备、可见事实、对动机的解释、可接受变体、禁用行为、未决意见和裁决人。先由 Task/RL 提供本体能力范围和验收草案，10 再落实具体型号和可执行谓词。每一项要求都应允许写“原视频不能判定”。预先按场地、样件、人员、工况或整次作业分配开发、标定与留出集。记录同源剪辑，避免同一次操作的邻帧跨集。</p>
+<p><strong>网线插拔示例</strong>　先向机房人员确认工单目标端口、允许动作、理线要求和验收是否包含链路恢复。把插头对准、插到底、卡扣锁止、解锁拔出、端口正确和链路恢复分别记录。若仿真只能观察机械行为，就只验收到锁止与解锁，链路状态交给设备读数。以下资料仅用于示例。</p>
+<ul>
+<li><a href="https://docs.oracle.com/en/industries/communications/acme-packet/acme-packet-4900/install/cabling-acme-packet-system.html">Oracle 4900 接线说明</a>提到该设备的插入卡合和线缆张力。<a href="https://docs.oracle.com/cd/E51475_01/pdf/E52874.pdf#page=34">另一设备的拆卸说明</a>提供按下卡扣的操作例。还需现场核对连接器、保护套、空间和工艺版本。</li>
+<li><a href="https://webstore.iec.ch/en/publication/2327">IEC 60512-13-2 试验 13b</a>的插拔力方法排除了锁止、卡扣等机构影响。可把基线插拔阻力与卡扣保持能力分开设计试验。不能用该条目推得现场锁止力阈值。</li>
+<li>一个可检验的假设是“只靠摩擦也能让插头暂时留在端口”。可在匹配样件和规定载荷范围内比较卡扣有效与解锁状态的位移、回弹和保持，留出另一条线。只有终态位姿或声音时，把锁止力标为未知。</li>
+</ul>
+<h3>03–08　把物理模型、求解误差与参数不确定性分开</h3>
+<p>建模决策以目标响应和测试预算为依据。每种响应至少给出动作、传力、可测量、竞争解释、可推翻它的试验及允许误差。最小原型可以舍去纹理，仍要保留决定受力的几何、质量、接触、边界和自由度。</p>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>应提供的证据</th>
+<th>Stone 中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verification，数值实现是否解对</td>
+<td>单元解析或独立计算、步长/网格/容差收敛、跨后端差异、异常窗口重启</td>
+<td>横搭在 GPU 常规调度 0.5 ms 超限，0.25 ms 复跑通过，须保留原异常</td>
+</tr>
+<tr>
+<td>Validation，能否解释实物</td>
+<td>预先定义的留出场景、测量过程与仪器误差、事件及幅值残差</td>
+<td>末态跨度比 1.025 低于 12 段留出实拍的 1.119–1.276，须检查透视、尺寸和柔顺性</td>
+</tr>
+<tr>
+<td>UQ，结论在何处可信</td>
+<td>参数区间与依据、结构误差、测量误差、数值波动、相关性和判定翻转区域</td>
+<td>早期 ±1% 与 ±8% 是假设扰动，无法推出量产概率</td>
+</tr>
+<tr>
+<td>动力学，力如何传递</td>
+<td>接触方向、过程冲量、动量账、载荷转移和不合理能量注入</td>
+<td>同步检查指垫承重、托底接管、桌面反力与撤手漂移</td>
+</tr>
+</tbody>
+</table>
+<p>沿用项目的 VVUG 用语，Uncertainty Qualification 给出适用范围。六章 <code>uncertainty_quantification</code> 存定量依据。可参照 <a href="https://standards.nasa.gov/standard/NASA/NASA-STD-7009">NASA-STD-7009</a> 对模型使用情境和证据的组织方式，项目未据此声明合规。</p>
+<p><strong>模型与 Solver 的分界</strong>　若几何省掉角片，先恢复几何和传力自由度。若原生求解能表达受力，先用最低复杂度模型验证。若无法表示本构记忆、薄壁接触或耦合，再以最小反例比较外部模型与内核改造。若对同一方程的解随步长或接触顺序改变，应查数值误差。若解稳定但实测偏差随速度系统变化，优先查本构和参数。分别固定几何、输入、接触和数值精度做对照。</p>
+<p><strong>预算分三个时钟</strong>　例如 25 Hz 控制、0.5 ms 积分、每动作 80 子步。另报整段回放 RTF、固定硬件的端到端训练环境步/秒与峰值显存。实时控制另报每动作的 40 ms 截止时刻达成率、尾延迟与最慢阶段。由目标训练步数和可用训练时长反推吞吐要求，并说明渲染、重置、学习更新、编译预热是否计入。未约定的预算留空。</p>
+<p><strong>何时进入第 08 步</strong>　先区分可辨识参数、只能联合辨识的组合、尚不可辨识的量与纯数值量。优先量测可降低决策不确定性的项。多组物性产生相同观测时，增加独立激励或传感器。若所有合理参数都解释不了同一留出响应，退回 02–04 或 09。只有证据表明未知量不改变声明用途的结论，并由接收方记录接受，才能在该用途下豁免实验。后续用途改变需要重评。</p>
+<h3>09–14　锁定配置，再判断能否交付</h3>
+<ul>
+<li>建模团队分别记录渲染网格、碰撞代理、质量与惯量、传感器坐标和单位。替换任一部分时，检查关键接触位置、容差、载荷和失败分界。纯外观替换也要检查视觉策略。</li>
+<li>Task/RL 按已认可的目标和工艺限制独立计分。禁止直接写物体状态、暗加外力、读取未来轨迹或把评分真值泄漏给策略。参考动作允许替代手法。逐例检查成功、真实操作失败、超时、数值无效与训练中止。反事实只需消除目标事件，另报整段能否成功。</li>
+<li>Rollout 对实际观测和动作跑最小训练，检查更新、重置、终态观测和故障隔离。外部时限截断与任务终止分开，估值要用正确的末观测，参见 <a href="https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/">Gymnasium 时限说明</a>。无效转移不得进入训练，重算或隔离要留下对应环境和时间窗。</li>
+<li>Solver 与建模按实际瓶颈决定是否烘焙。可缓存确定不变的拓扑、静态几何派生量和稀疏结构。禁止缓存目标接触、未来动作、成功位姿或省掉困难工况。引擎、资产、数值参数、接触规则或随机化范围改变后重审缓存。若采用神经模拟器，另列训练域、域外检测、长时误差、失败边界和回退成本。<a href="https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html">学习型模拟器的长序列误差研究</a>提供方法参考。Stone 现有证据未验证这条路线。</li>
+<li>优化前后使用相同动作、初态、种子、预算口径和冻结策略，比较关键响应、成功/失败分布、无效率、吞吐与延迟。必要时重训比较样本效率。若原版已满足所声明的预算，可以附测量证据和接收记录跳过 14。最终 13 复核所发布的版本。</li>
+</ul>
+<h3>L1–L3 的工程口径</h3>
+<table>
+<thead>
+<tr>
+<th>项目内目标</th>
+<th style="text-align: right;">同时并行环境至少</th>
+<th style="text-align: right;">完整环境步至少</th>
+<th style="text-align: right;">不同完成种子至少</th>
+<th style="text-align: right;">恢复步占比严格小于</th>
+<th>域随机化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>L2</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">10,000,000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻⁵</td>
+<td>基础</td>
+</tr>
+<tr>
+<td>L3</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">100,000,000</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻⁶</td>
+<td>完整</td>
+</tr>
+</tbody>
+</table>
+<p><strong>共同条件</strong>　零非预期中止、零无效转移入训、显存稳态无持续增长、学习器确有有效更新。上述是项目工程目标。团队预先登记一组完整启动计划及稳定性观察窗口，按同一环境、资产、数值版本、硬件、后端、重置分布和训练方案汇总。每场记录原始种子和结局。只计完整场次的步数，保留所有中止。汇总量不代表单场连续时长，应同时查最长完整场次及分布。若项目要求单场持续指定时长，单列该约束。</p>
+<p>一个环境完成一次控制转移计一步。32 并行 × 16 步 × 25 次更新为 12,800 环境步。恢复率按受影响的环境转移数除以完整环境步数，重复尝试同一步只算一次。存在中止或恢复记录缺失时，不给全场恢复率。混合重算和纯 GPU、不同调度或烘焙版本分别统计。基础随机化要登记主要扰动轴和范围，完整随机化覆盖本任务批准的联合分布、边界和留出组合。范围需有依据。</p>
+<p><strong>Rollout 报四项</strong>　可训练性给实际更新和数据正确性。稳定性给中止、恢复、异常和显存时间序列。可扩展性给固定条件下并行数、吞吐、显存曲线及瓶颈。可学习性给任务范围、观测权限、训练预算、独立起点上的策略与基线、失败分布及样本量。参考轨迹、阶段起点、脚本接近后的子任务、从完整初态运行的策略各有分母。工程等级不能推出实体物理已确认或整任务已学会。</p>
+<h2>填写、评审和更新</h2>
+<ol>
+<li>按<a href="../../CONTRIBUTING.zh.md">提交规范</a>建立双语六章案例。已有双语案例可直接初始化。下例以尚未建流程记录的 C11 为例，初始化拒绝覆盖。</li>
+<li>在 <code>workflow.json</code> 中指定用途、目标等级、实际分工和受评配置。按 <code>properties.steps.properties.步骤号</code> 查看交接说明及输出字段。描述性文本成对写 <code>zh</code> 与 <code>en</code>。证据使用仓库相对路径、类型和完整哈希。公开方法、原始观测、仿真结果和专家意见分别归档。</li>
+<li>固定六章记录与证据后执行渲染和检查。案例更新时，先检查受影响的结论和评审，再更新两种语言的绑定哈希。旧版结果注明适用配置。不得通过刷新哈希跳过复验。</li>
+</ol>
+<pre><code class="language-sh">python tools/workflow.py init C11 --as-of 2026-12-20
+python tools/workflow.py render C11
+python tools/workflow.py check
+python tools/check.py
+python -m unittest discover -s tests
+</code></pre>
+<p>维护者在 <a href="../../tools/workflow_model.py">workflow_model.py</a> 更新共用规则，执行 <code>python tools/workflow.py schema</code> 后重验所有实例。<a href="../../tools/workflow.py">检查器</a>验证结构、关联、证据是否改变、免验条件和等级计数。<code>check</code> 成功只说明记录一致。技术结论由人核实。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>何时使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pending</code></td>
+<td>待评估。初始化允许输出为空</td>
+</tr>
+<tr>
+<td><code>met</code></td>
+<td>本步骤声明范围有支持证据。单步达成不表示整体验收或正式签核</td>
+</tr>
+<tr>
+<td><code>partial</code></td>
+<td>有部分证据，列出缺口、改进动作</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>缺决定性证据，列明需补的数据和原因</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>实测触发拒绝条件，保留失败原始记录和可复验动作</td>
+</tr>
+<tr>
+<td><code>waived</code></td>
+<td>仅 08 或 14。给出用途、豁免理由、证据和接收方接受记录</td>
+</tr>
+</tbody>
+</table>
+<h3>填写时如何连接六个团队</h3>
+<table>
+<thead>
+<tr>
+<th>结构化字段</th>
+<th>填写规则</th>
+<th>Stone 示范</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01.outputs.criteria</code> → <code>02.outputs.responses</code></td>
+<td>用要求 ID 关联响应。区分可见事实、项目判据、待决事项和有证据的专家确认</td>
+<td><code>order</code>、<code>self_hold</code>、<code>assist</code> 同时关联 <code>erect</code>，能看到观测、规则和争议的区别</td>
+</tr>
+<tr>
+<td><code>02.responses</code> → 六章原字段 → <code>06.outputs.priors</code></td>
+<td>用实体、阶段、标定组和信号的稳定 ID 找到原定义。一个标定组可有多个独立参数</td>
+<td><code>insert</code> 对应 <code>fit</code>、<code>bow</code> 等组，<code>fit</code> 下分别记 <code>width</code>、<code>mass</code>、<code>face_k</code> 和 <code>lower_k</code></td>
+</tr>
+<tr>
+<td><code>06.priors</code> → <code>08.outputs.estimates</code></td>
+<td>用 <code>prior_id</code> 继承单位。按独立样件或工况填拟合和留出编号，记录区间、方法、误差、误差单位与预先约定的上限</td>
+<td><code>crease_k</code> 只有模型名义值。后验数组为空，不能填零误差</td>
+</tr>
+<tr>
+<td><code>11.outputs.drives</code> → <code>02.responses</code></td>
+<td>每条轨迹关联被检验的响应、触发动作、干预与结果。记录失败首因和数值有效性</td>
+<td><code>bridge</code> 关联 <code>carry</code> 与 <code>loss</code>，用直提作对照</td>
+</tr>
+<tr>
+<td><code>13.outputs.campaigns</code> 与 <code>evaluations</code></td>
+<td>前者按配置存每次训练启动，后者按策略及基线存独立测试分母、成功及无效。用 <code>candidate</code> 指定本次受评路径</td>
+<td><code>gpu-grouped</code> 评估纯 GPU 训练。<code>opening</code> 为 CPU 子任务，不能拿来给前者判整盘成功</td>
+</tr>
+<tr>
+<td><code>dimensions</code>、<code>priorities</code> 和 <code>reviews</code></td>
+<td>分别维护六个结论、负责步骤与关闭试验、接收方或专家意见</td>
+<td>缺实测和实测失败分别交给标定和 Rollout，二者的关闭条件不同</td>
+</tr>
+</tbody>
+</table>
+<p>表中编号是 <code>steps</code> 下的键，省略的中间层均为 <code>outputs</code>。Stone 的 18 个模型假设与 1 个保持时间判据直接使用场景配置字段名作为 ID。<code>value</code> 存名义值，<code>unit</code> 存单位。缺实测范围时 <code>lower</code> 与 <code>upper</code> 一起留空。另有一项失触事件，按接触史判别。评审场景时，先看<a href="../../evidence/stone/workflow/README.md">证据的适用范围</a>，再决定能否沿用旧版结果。</p>
+<p><strong>专家评审记录建议</strong>　每条独立记录包含场景与版本、步骤和具体争议、引用的原片时间或协议、被检验假设、替代解释、支持及反对证据、适用边界、结论、下一责任人和重开条件。<code>reviews</code> 填团队、评审人、日期、<code>accept / revise / reject</code> 与归档的 <code>expert_review</code> 编号。行业专家由 Ego 组织并注明角色。仅有方法参考或用户认可模板，不能代填场景签核。</p>
+<p><strong>每场景的最终报告</strong>　先列声明用途和评审范围、六个验收维度、首要缺口和关闭条件，再列十四步交付状态、每个配置的等级判定与缺证、响应和参数映射、复核记录和证据索引。记录可供受限研究、仍须补测或拒绝交付的具体用途，保留各项原始结论。优先使用<a href="../../cases/C10/ACCEPTANCE.zh.md">已填的 Stone 报告</a>进行跨团队评审。</p></section>
+</main>
+<footer>
+工程复核与专家签核分开记录。每项结论仅适用于所列配置和范围。
+</footer>
+<script>
+const find=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const owner=find('owner'), rows=all('.step-title'), tabs=all('.tabs a');
+const start=rows.find(el=>el.dataset.status==='missing') || rows.find(el=>el.dataset.status==='failed') || rows[0];
+let active=start.hash.slice(1);
+const langLink=find('language'), other=langLink.getAttribute('href');
+function filterRows(){
+  for(const row of rows) row.hidden=owner.value!=='all' && row.dataset.owner!==owner.value;
+  for(const group of all('.group')) group.hidden=!group.querySelector('.step-title:not([hidden])');
+  for(const badge of all('[data-count]')){
+    const n=rows.filter(r=>!r.hidden && r.dataset.status===badge.dataset.count).length;
+    badge.hidden=!n;
+    badge.querySelector('span').textContent=n;
+  }
+}
+function show(scroll){
+  let id=location.hash.slice(1);
+  const selected=rows.find(el=>el.hash.slice(1)===id);
+  if(selected){
+    active=id;
+    if(selected.hidden) owner.value='all';
+    id='handoffs';
+  }
+  if(!tabs.some(t=>t.hash.slice(1)===id)) id='handoffs';
+  filterRows();
+  for(const t of tabs){
+    const key=t.hash.slice(1);
+    find(key).hidden=key!==id;
+    if(key===id) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current');
+  }
+  for(const el of rows){
+    const key=el.hash.slice(1);
+    find(key).hidden=key!==active;
+    if(key===active) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+  }
+  langLink.href=other+'#'+(id==='handoffs'?active:id);
+  if(scroll){
+    if(selected && window.matchMedia('(max-width:860px)').matches) document.querySelector('.detail').scrollIntoView({block:'start'});
+    else if(!selected) window.scrollTo(0,0);
+    else if(selected.getBoundingClientRect().top<0 || selected.getBoundingClientRect().bottom>window.innerHeight) selected.scrollIntoView({block:'nearest'});
+  }
+}
+owner.addEventListener('change',()=>{
+  filterRows();
+  const row=rows.find(el=>!el.hidden && el.hash.slice(1)===active)||rows.find(el=>!el.hidden);
+  if(row){history.replaceState(null,'',row.hash);show(false);}
+});
+for(const tbl of all('.doc table')){
+  const wrap=document.createElement('div');
+  wrap.className='scroll';tbl.before(wrap);wrap.append(tbl);
+}
+for(const anchor of all('a[href^="#"]')){
+  anchor.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    if(anchor.hash!==location.hash) history.pushState(null,'',anchor.hash);
+    show(true);
+  });
+}
+window.addEventListener('hashchange',()=>show(true));
+show(false);
+</script>
+</body>
+</html>

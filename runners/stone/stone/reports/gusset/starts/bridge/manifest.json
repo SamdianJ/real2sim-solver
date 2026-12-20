@@ -1,0 +1,53 @@
+{
+  "source": "bridge",
+  "trajectory_sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9",
+  "model": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+  "starts": {
+    "before_bridge": {
+      "steps": 2430,
+      "seconds": 97.2,
+      "filename": "before_bridge.npz",
+      "sha256": "4cb28abdfef94b4018342f1decc7371d385eef9fff82d0d883b32104194badbd",
+      "next_phase": "turn out",
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.42733511905254196,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      }
+    },
+    "recover_bridge": {
+      "steps": 2532,
+      "seconds": 101.28,
+      "filename": "recover_bridge.npz",
+      "sha256": "247a599154bd2bac80b1d16bd891e58eb0c1260b06d9355df68c3a105e392a2d",
+      "next_phase": null,
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 1.081015272818564,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "C10/CCD-1",
+  "cases": [
+    {
+      "step": 1126,
+      "tick": 69,
+      "clock_s": 45.074999999999996,
+      "reason": "zero",
+      "world": 2,
+      "key": "case0",
+      "trial": "pick1-0-1126-69-2-zero",
+      "start": 1083,
+      "stage": "pick1",
+      "mode": "success",
+      "replay": 0,
+      "preset": "robust",
+      "actions_sha256": "0d5f3e12711d45ef1b36a96335a94172ebc617e5ab73727fa8f0628fe27c9059",
+      "raw_npz_sha256": "aa8bcc8edad9cc3c50d46e47ff28094677903b74ed03bd8660d9a3287c853f61",
+      "raw_json_sha256": "27babdd9aedfff1a698c925ebc9cb29f708c231b6972c70066a6d83eadf00390"
+    },
+    {
+      "step": 1126,
+      "tick": 59,
+      "clock_s": 45.07,
+      "reason": "zero",
+      "world": 2,
+      "key": "case1",
+      "trial": "pick1-2-1126-59-2-zero",
+      "start": 1083,
+      "stage": "pick1",
+      "mode": "success",
+      "replay": 2,
+      "preset": "robust",
+      "actions_sha256": "0d5f3e12711d45ef1b36a96335a94172ebc617e5ab73727fa8f0628fe27c9059",
+      "raw_npz_sha256": "8fba8e2c0fb65eb347b9aafeb9cf4464e0d5735df8c26b8f1ba2160949c70606",
+      "raw_json_sha256": "3c91b98e12b7ea51ff55a7155e852a4bec0e49e9c6fdfc45239ad8963a2c1616"
+    }
+  ],
+  "versions": {
+    "mujoco": "4.1.0",
+    "runtime": "4.1.0",
+    "mjwarp": "4.1.0",
+    "newton": "1.9.0",
+    "warp": "1.20.1"
+  },
+  "source": "2 kHz capture of CUDA C10. Pick1 CPU prefix, then only the recorded success actions. Step and tick are zero based. Each qpos precedes the indicated contact substep. Contacts retain both grip sides and all singular frames, including preceding and following samples. Full MJCF geometry IDs.",
+  "columns": [
+    "g0",
+    "g1",
+    "distance_m",
+    "row",
+    "Fn_N",
+    "Ft1_N",
+    "Ft2_N",
+    "nx",
+    "ny",
+    "nz",
+    "t1x",
+    "t1y",
+    "t1z",
+    "t2x",
+    "t2y",
+    "t2z"
+  ],
+  "sha256": "f2334f1247b48acb6bfa9945840da1e50efd7a9ce1a54ed7690fc026ca8dbd0c"
+}

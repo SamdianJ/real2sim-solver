@@ -1,0 +1,13 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,draw_y,mm,,,,,,,
+,,,,,gap_r,mm,,,,,,,
+,,,,,pad_n,N,,,,,,,
+,,,,,wrist_fz,N,,,,,,,
+,,,,,fold_q,deg,,,,,,,
+,,,,,fold_m,N·m,,,,,,,
+,,,,,lag,s,,,,,,,
+,,,,,bow,mm,,,,,,,
+,,,,,compression,mm,,,,,,,
+,,,,,deck_fz,N,,,,,,,
+,,,,,tilt,deg,,,,,,,
+,,,,,edge_y,mm,,,,,,,

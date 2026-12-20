@@ -1,0 +1,34 @@
+{
+  "env": "StonePackingGusset-v0",
+  "seed": 0,
+  "mode": "paced",
+  "steps": 3977,
+  "gymnasium": "1.4.0",
+  "mujoco": "4.1.0",
+  "files": {
+    "sensors.npz": "8164834fe37f644882d8ebea4b61d4753226f8d841da48c485258987ab6ba785"
+  },
+  "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+  "elapsed_s": 286.10322118294425,
+  "exact_sensor_and_reward_float32": true,
+  "return_sum": 29.788359922134138,
+  "terminated": true,
+  "truncated": false,
+  "demonstration_cut": false,
+  "info": {
+    "is_success": true,
+    "packed": 6,
+    "stable_s": 0.8,
+    "setup_witnessed": true,
+    "tray_drawn": true,
+    "integrity": true,
+    "open": true,
+    "on_table": true,
+    "hands_off": true,
+    "outcome": "success",
+    "spilled": false,
+    "max_depth_mm": 0.8482981615034791,
+    "opposed_load_s": 2.5100000000000056,
+    "free_open_s": 10.55999999999995
+  }
+}

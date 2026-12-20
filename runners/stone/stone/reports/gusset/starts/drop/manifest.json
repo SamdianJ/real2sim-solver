@@ -1,0 +1,53 @@
+{
+  "source": "drop",
+  "trajectory_sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698",
+  "model": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+  "starts": {
+    "weak_grip": {
+      "steps": 3360,
+      "seconds": 134.4,
+      "filename": "weak_grip.npz",
+      "sha256": "c43f19699d451f4887a0dc7a1c4ac2b73574c9c55dd1e962fb8c04b468493eb5",
+      "next_phase": "squeeze",
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      }
+    },
+    "before_drop": {
+      "steps": 3476,
+      "seconds": 139.04,
+      "filename": "before_drop.npz",
+      "sha256": "aed04d0153a903cc9e8638f6c871cea1996ae68b07f4c2d0395907dd4a5eea00",
+      "next_phase": "turn out",
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      }
+    }
+  }
+}

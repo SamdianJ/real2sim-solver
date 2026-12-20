@@ -1,0 +1,345 @@
+{
+  "scope": "Fresh integration from normalized actions in a clean C10 environment. Full-state hashes are independent of the recorded CPU wall time. XML balance applies only to unmodified references. Control trajectories stop at their original command length.",
+  "runs": [
+    {
+      "mode": "success",
+      "treatment": null,
+      "steps": 3977,
+      "events": [],
+      "info": {
+        "is_success": true,
+        "packed": 6,
+        "stable_s": 0.8,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "success",
+        "spilled": false,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true,
+        "outcome": true,
+        "archived_trajectory_bytes": true,
+        "xml_momentum": true
+      },
+      "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+      "balance_sha256": "bd25a2fdfc125f47a029978b7ebc07f06ee965f3c99d9b572083a1d1948c5164",
+      "exact_xml_audit_match": true
+    },
+    {
+      "mode": "paced",
+      "treatment": null,
+      "steps": 3977,
+      "events": [],
+      "info": {
+        "is_success": true,
+        "packed": 6,
+        "stable_s": 0.8,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "success",
+        "spilled": false,
+        "max_depth_mm": 0.8569144829963543,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.55999999999995
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true,
+        "outcome": true,
+        "archived_trajectory_bytes": true,
+        "xml_momentum": true
+      },
+      "trajectory_sha256": "ccfbaefcd68a8da367f5f25afde7f5858131d96ec84e962eb1ca32cb7232619c",
+      "balance_sha256": "8fab47255ec6b2bda98101c7a01ba68b3304fc7192525b4561d2969e0c5159d6",
+      "exact_xml_audit_match": true
+    },
+    {
+      "mode": "tip",
+      "treatment": null,
+      "steps": 1311,
+      "events": [
+        {
+          "event": "tip_over_rim",
+          "time_s": 50.36,
+          "left_support_s": 2.08,
+          "first_support_s": 50.24,
+          "box": 0,
+          "peak_tilt_deg": 78.9269213236815,
+          "last_relative_xy_m": [
+            -0.08421500686497015,
+            -0.04588907990296037
+          ]
+        }
+      ],
+      "info": {
+        "is_success": false,
+        "packed": 0,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9692806614216856,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 11.159999999999938
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true,
+        "outcome": true,
+        "archived_trajectory_bytes": true,
+        "xml_momentum": true
+      },
+      "trajectory_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+      "balance_sha256": "463a68ab01d63ba7f5d3954b4b6e03c151943815c6b2e4ef85f34d23156ef2c6",
+      "exact_xml_audit_match": true
+    },
+    {
+      "mode": "bridge",
+      "treatment": null,
+      "steps": 2532,
+      "events": [
+        {
+          "event": "bridge_from_stock",
+          "time_s": 98.92,
+          "box": 6,
+          "peak_tilt_deg": 90.55614065520548,
+          "last_relative_xy_m": [
+            0.19007767281991358,
+            0.24135070466912287
+          ]
+        }
+      ],
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 1.081015272818564,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true,
+        "outcome": true,
+        "archived_trajectory_bytes": true,
+        "xml_momentum": true
+      },
+      "trajectory_sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9",
+      "balance_sha256": "de6e7de3068c826eebb85bd16364f1ae84fbfdfccd2f04a505e8a2763f3e0f50",
+      "exact_xml_audit_match": true
+    },
+    {
+      "mode": "drop",
+      "treatment": null,
+      "steps": 3504,
+      "events": [
+        {
+          "event": "lost_over_edge",
+          "time_s": 139.8,
+          "off_table_s": 140.16,
+          "box": 7,
+          "peak_tilt_deg": 42.474353265419055,
+          "last_relative_xy_m": [
+            0.17155686802181286,
+            -0.628781656326065
+          ]
+        }
+      ],
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "off_table",
+        "spilled": true,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true,
+        "outcome": true,
+        "archived_trajectory_bytes": true,
+        "xml_momentum": true
+      },
+      "trajectory_sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698",
+      "balance_sha256": "96ae74ab0cfff74b9aad103a7a9ec688798512a554a7ff68efb2920377a823ca",
+      "exact_xml_audit_match": true
+    },
+    {
+      "mode": "tip",
+      "treatment": "without_xy",
+      "steps": 1311,
+      "events": [],
+      "info": {
+        "is_success": false,
+        "packed": 0,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9692806614216856,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 11.159999999999938
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true
+      },
+      "trajectory_sha256": "34e04245617b98341e30edb002f326bbabfcf2bedfbea8c0b23ff6edfbf55722"
+    },
+    {
+      "mode": "bridge",
+      "treatment": "vertical_pick",
+      "steps": 2532,
+      "events": [],
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.42733511905254196,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true
+      },
+      "trajectory_sha256": "0310ace1ee80cd8f84000a0840a2425ec426e63ed0a9f7ff1a9350feee3c9b1f"
+    },
+    {
+      "mode": "drop",
+      "treatment": "pitch_0pct",
+      "steps": 3504,
+      "events": [],
+      "info": {
+        "is_success": false,
+        "packed": 3,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": false,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true
+      },
+      "trajectory_sha256": "cf6efde0e690d73f3d1ddb84bfe9bba99f91e034d7dcc293d3f7e1ac0e271ede"
+    },
+    {
+      "mode": "success",
+      "treatment": "no_straightening",
+      "steps": 3977,
+      "events": [],
+      "info": {
+        "is_success": false,
+        "packed": 4,
+        "stable_s": 0.0,
+        "setup_witnessed": true,
+        "tray_drawn": true,
+        "integrity": true,
+        "open": true,
+        "on_table": true,
+        "hands_off": true,
+        "outcome": "running",
+        "spilled": false,
+        "max_depth_mm": 0.9419601755657323,
+        "opposed_load_s": 2.511500000000006,
+        "free_open_s": 10.799999999999946
+      },
+      "checks": {
+        "initial_pose": true,
+        "model": true,
+        "episode_length": true,
+        "contact_events": true,
+        "final_info": true,
+        "no_external_force": true
+      },
+      "trajectory_sha256": "712ae79721045be9abab0b13b75d29cb982bd595c0a768eec1470f4f5a77282d"
+    }
+  ]
+}

@@ -1,0 +1,4347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:real2sim:workflow:1.0.0",
+  "title": "Real2Sim · Ego → Simulation task → RL environment",
+  "description": "Paired with immutable case editions. Run tools/workflow.py check for references, evidence, gates and reports.",
+  "x-levels": {
+    "L1": {
+      "worlds": 32,
+      "steps": 100000,
+      "seeds": 3,
+      "recovery_lt": 0.001,
+      "randomization": "optional",
+      "interruptions": 0,
+      "invalid_used": 0,
+      "memory_stable": true,
+      "updates_verified": true
+    },
+    "L2": {
+      "worlds": 128,
+      "steps": 10000000,
+      "seeds": 5,
+      "recovery_lt": 1e-05,
+      "randomization": "basic",
+      "interruptions": 0,
+      "invalid_used": 0,
+      "memory_stable": true,
+      "updates_verified": true
+    },
+    "L3": {
+      "worlds": 1024,
+      "steps": 100000000,
+      "seeds": 10,
+      "recovery_lt": 1e-06,
+      "randomization": "full",
+      "interruptions": 0,
+      "invalid_used": 0,
+      "memory_stable": true,
+      "updates_verified": true
+    }
+  },
+  "x-teams": {
+    "ego": {
+      "zh": "Ego",
+      "en": "Ego"
+    },
+    "solver": {
+      "zh": "Solver",
+      "en": "Solver"
+    },
+    "calibration": {
+      "zh": "标定",
+      "en": "Calibration"
+    },
+    "modeling": {
+      "zh": "建模",
+      "en": "Modeling"
+    },
+    "task_rl": {
+      "zh": "Task/RL",
+      "en": "Task/RL"
+    },
+    "rollout": {
+      "zh": "Rollout",
+      "en": "Rollout"
+    }
+  },
+  "x-status": {
+    "met": {
+      "zh": "限定范围达成",
+      "en": "Met in scope"
+    },
+    "partial": {
+      "zh": "部分达成",
+      "en": "Partial"
+    },
+    "missing": {
+      "zh": "缺关键证据",
+      "en": "Evidence missing"
+    },
+    "failed": {
+      "zh": "实测未过",
+      "en": "Failed"
+    },
+    "pending": {
+      "zh": "待评估",
+      "en": "Pending"
+    },
+    "waived": {
+      "zh": "有据豁免",
+      "en": "Waived with evidence"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "zh",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "kind": {
+          "enum": [
+            "case",
+            "optical_summary",
+            "protocol",
+            "asset",
+            "code",
+            "simulation_result",
+            "rl_result",
+            "measurement",
+            "expert_review",
+            "method",
+            "benchmark"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "zh": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "zh",
+        "en"
+      ],
+      "additionalProperties": false
+    },
+    "signoff": {
+      "type": "object",
+      "properties": {
+        "team": {
+          "enum": [
+            "ego",
+            "solver",
+            "calibration",
+            "modeling",
+            "task_rl",
+            "rollout"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "verdict": {
+          "enum": [
+            "accept",
+            "revise",
+            "reject"
+          ]
+        },
+        "record": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        }
+      },
+      "required": [
+        "team",
+        "reviewer",
+        "date",
+        "verdict",
+        "record"
+      ],
+      "additionalProperties": false
+    },
+    "criterion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "kind": {
+          "enum": [
+            "observed",
+            "project_rule",
+            "expert_confirmed",
+            "open"
+          ]
+        },
+        "claim": {
+          "$ref": "#/$defs/text"
+        },
+        "check": {
+          "$ref": "#/$defs/text"
+        },
+        "owner": {
+          "enum": [
+            "ego",
+            "solver",
+            "calibration",
+            "modeling",
+            "task_rl",
+            "rollout"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "claim",
+        "check",
+        "owner",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "calibration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "force_path": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "discriminator": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "criterion_ids",
+        "entities",
+        "stages",
+        "calibration",
+        "channels",
+        "force_path",
+        "model",
+        "discriminator",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "control_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dt_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "substeps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hardware": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "min_rtf": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_train_steps_per_s": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_memory_mib": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_ms": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_on_time_pct": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "control_hz",
+        "dt_ms",
+        "substeps",
+        "hardware",
+        "min_rtf",
+        "min_train_steps_per_s",
+        "max_memory_mib",
+        "deadline_ms",
+        "min_on_time_pct",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "prior": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "calibration_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "kind": {
+          "enum": [
+            "assumption",
+            "drawing",
+            "measured",
+            "inferred",
+            "protocol",
+            "unidentified"
+          ]
+        },
+        "nominal": {
+          "$ref": "#/$defs/text"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "range_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confounded_with": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "calibration_id",
+        "kind",
+        "nominal",
+        "value",
+        "unit",
+        "lower",
+        "upper",
+        "range_basis",
+        "confounded_with",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "estimate": {
+      "type": "object",
+      "properties": {
+        "prior_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "fit_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "holdout_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "estimate": {
+          "type": "number"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "basis": {
+          "$ref": "#/$defs/text"
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "metric": {
+          "$ref": "#/$defs/text"
+        },
+        "error_unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "holdout_error": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_error": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "prior_id",
+        "fit_ids",
+        "holdout_ids",
+        "estimate",
+        "lower",
+        "upper",
+        "basis",
+        "channel",
+        "metric",
+        "error_unit",
+        "holdout_error",
+        "max_error",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "drive": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "response_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "target": {
+          "enum": [
+            "success",
+            "failure"
+          ]
+        },
+        "trigger": {
+          "$ref": "#/$defs/text"
+        },
+        "intervention": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "response_ids",
+        "target",
+        "trigger",
+        "intervention",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "scope": {
+          "enum": [
+            "subtask",
+            "full_task"
+          ]
+        },
+        "task": {
+          "$ref": "#/$defs/text"
+        },
+        "split": {
+          "$ref": "#/$defs/text"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "role": {
+                "enum": [
+                  "policy",
+                  "baseline"
+                ]
+              },
+              "episodes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "success": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "invalid": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "episodes",
+              "success",
+              "invalid"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "task",
+        "split",
+        "results",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcome": {
+          "enum": [
+            "complete",
+            "numerical_stop",
+            "crash",
+            "other_stop"
+          ]
+        },
+        "completed_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_updates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recovered_steps": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "seed",
+        "outcome",
+        "completed_steps",
+        "completed_updates",
+        "recovered_steps"
+      ],
+      "additionalProperties": false
+    },
+    "campaign": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "preset": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "backend": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "hybrid"
+          ]
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "worlds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "randomization": {
+          "enum": [
+            "unknown",
+            "none",
+            "basic",
+            "full"
+          ]
+        },
+        "invalid_used": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memory_stable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updates_verified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "audit": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "preset",
+        "backend",
+        "build",
+        "scope",
+        "worlds",
+        "randomization",
+        "invalid_used",
+        "memory_stable",
+        "updates_verified",
+        "runs",
+        "evidence_ids",
+        "audit"
+      ],
+      "additionalProperties": false
+    },
+    "dimension": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "met",
+            "partial",
+            "missing",
+            "failed",
+            "pending"
+          ]
+        },
+        "assessment": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "assessment",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "workflow_version": {
+      "const": "1.0.0"
+    },
+    "case": {
+      "$ref": "#/$defs/case"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "target": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "candidate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "intended_use": {
+      "$ref": "#/$defs/text"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "steps": {
+      "type": "object",
+      "properties": {
+        "01": {
+          "title": "Ego 与行业任务分析 / Ego and operating practice",
+          "x-handoff": {
+            "title": {
+              "zh": "Ego 与行业任务分析",
+              "en": "Ego and operating practice"
+            },
+            "owner": "ego",
+            "consult": [
+              "task_rl",
+              "calibration"
+            ],
+            "to": [
+              "solver",
+              "task_rl",
+              "calibration"
+            ],
+            "needs": [],
+            "return_to": [
+              "01"
+            ],
+            "case_fields": [
+              "task",
+              "stages",
+              "video",
+              "acceptance.task"
+            ],
+            "gate": {
+              "zh": "能区分目的、工艺约束与个人习惯，关键分歧有责任人和证据。",
+              "en": "Separate intent, process constraints and personal preferences. Assign unresolved decisions."
+            },
+            "outputs": {
+              "source": {
+                "zh": "来源、时钟与可观测性",
+                "en": "Source, clock and visibility"
+              },
+              "practice": {
+                "zh": "行业依据、专家意见与分歧",
+                "en": "Practice, expert input and disagreements"
+              },
+              "intent": {
+                "zh": "目标、等价路径与禁止行为",
+                "en": "Goal, alternatives and prohibited actions"
+              },
+              "criteria": {
+                "zh": "可核查要求与待决事项",
+                "en": "Checkable requirements and open decisions"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "practice": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "intent": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "criteria": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/criterion"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "practice",
+                    "intent",
+                    "criteria"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "02": {
+          "title": "关键物理响应 / Critical physical responses",
+          "x-handoff": {
+            "title": {
+              "zh": "关键物理响应",
+              "en": "Critical physical responses"
+            },
+            "owner": "solver",
+            "consult": [
+              "ego",
+              "calibration",
+              "modeling"
+            ],
+            "to": [
+              "calibration",
+              "modeling",
+              "task_rl"
+            ],
+            "needs": [
+              "01"
+            ],
+            "return_to": [
+              "01",
+              "02"
+            ],
+            "case_fields": [
+              "entities",
+              "physics.behavior",
+              "stages",
+              "channels"
+            ],
+            "gate": {
+              "zh": "每种关键响应均有施力、传力、独立读数和可推翻的假设。",
+              "en": "Trace each response to a load path, an independent readout and a falsifiable hypothesis."
+            },
+            "outputs": {
+              "materials": {
+                "zh": "材料、本构与耦合边界",
+                "en": "Constitutive behavior and coupling"
+              },
+              "responses": {
+                "zh": "响应与场景字段的关联",
+                "en": "Response links"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "materials": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "responses": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/response"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "materials",
+                    "responses"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "03": {
+          "title": "模型选择、时间预算与验证计划 / Model, budget and validation design",
+          "x-handoff": {
+            "title": {
+              "zh": "模型选择、时间预算与验证计划",
+              "en": "Model, budget and validation design"
+            },
+            "owner": "solver",
+            "consult": [
+              "calibration",
+              "task_rl",
+              "rollout"
+            ],
+            "to": [
+              "calibration",
+              "modeling",
+              "rollout"
+            ],
+            "needs": [
+              "01",
+              "02"
+            ],
+            "return_to": [
+              "01",
+              "02",
+              "03"
+            ],
+            "case_fields": [
+              "physics",
+              "acceptance.physics",
+              "decision"
+            ],
+            "gate": {
+              "zh": "模型、排除项、时间预算、拒绝条件与独立验证计划同时明确。",
+              "en": "Specify model, omissions, time budgets, rejection tests and independent validation."
+            },
+            "outputs": {
+              "fidelity": {
+                "zh": "备选模型、取舍和失效边界",
+                "en": "Alternatives, trade-offs and limits"
+              },
+              "budget": {
+                "zh": "计算预算",
+                "en": "Compute budget"
+              },
+              "tests": {
+                "zh": "数值验证、实物确认、UQ 与动力学",
+                "en": "Verification, validation, UQ and dynamics"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fidelity": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "budget": {
+                      "$ref": "#/$defs/budget"
+                    },
+                    "tests": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "fidelity",
+                    "budget",
+                    "tests"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "04": {
+          "title": "求解器能力与改造 / Solver capability and changes",
+          "x-handoff": {
+            "title": {
+              "zh": "求解器能力与改造",
+              "en": "Solver capability and changes"
+            },
+            "owner": "solver",
+            "consult": [
+              "calibration",
+              "rollout"
+            ],
+            "to": [
+              "modeling",
+              "task_rl",
+              "rollout"
+            ],
+            "needs": [
+              "02",
+              "03"
+            ],
+            "return_to": [
+              "02",
+              "03",
+              "04"
+            ],
+            "case_fields": [
+              "engines",
+              "solver_plan",
+              "protocols"
+            ],
+            "gate": {
+              "zh": "区分原生能力、模型扩展与性能优化，每种改动通过同条件回归。",
+              "en": "Separate native capability, model extensions and acceleration. Retest each change under matched conditions."
+            },
+            "outputs": {
+              "mechanism": {
+                "zh": "原生能力及缺失机理",
+                "en": "Native coverage and missing behavior"
+              },
+              "acceleration": {
+                "zh": "实现路径与性能对照",
+                "en": "Implementation and performance control"
+              },
+              "fallback": {
+                "zh": "越界检测、降级和回归",
+                "en": "Detection, fallback and regression"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "mechanism": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "acceleration": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "fallback": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "mechanism",
+                    "acceleration",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "05": {
+          "title": "参数与可辨识性 / Parameters and identifiability",
+          "x-handoff": {
+            "title": {
+              "zh": "参数与可辨识性",
+              "en": "Parameters and identifiability"
+            },
+            "owner": "calibration",
+            "consult": [
+              "solver",
+              "ego"
+            ],
+            "to": [
+              "solver",
+              "modeling"
+            ],
+            "needs": [
+              "02",
+              "03",
+              "04"
+            ],
+            "return_to": [
+              "02",
+              "03",
+              "05"
+            ],
+            "case_fields": [
+              "calibration",
+              "channels"
+            ],
+            "gate": {
+              "zh": "区分物性、几何、驱动和数值量，声明参数混淆、可行域与最小补测。",
+              "en": "Separate material, geometry, drive and numerical quantities. Identify confounding, bounds and minimum tests."
+            },
+            "outputs": {
+              "identifiability": {
+                "zh": "可辨识量与混淆项",
+                "en": "Identifiable quantities and confounders"
+              },
+              "design": {
+                "zh": "激励、读数与拒绝准则",
+                "en": "Excitation, readouts and rejection"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "identifiability": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "design": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "identifiability",
+                    "design"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "06": {
+          "title": "先验与不确定性 / Priors and uncertainty",
+          "x-handoff": {
+            "title": {
+              "zh": "先验与不确定性",
+              "en": "Priors and uncertainty"
+            },
+            "owner": "calibration",
+            "consult": [
+              "ego",
+              "solver",
+              "modeling"
+            ],
+            "to": [
+              "solver",
+              "modeling",
+              "task_rl"
+            ],
+            "needs": [
+              "05"
+            ],
+            "return_to": [
+              "02",
+              "05",
+              "06"
+            ],
+            "case_fields": [
+              "calibration",
+              "acceptance.physics.uncertainty_quantification"
+            ],
+            "gate": {
+              "zh": "值、单位和来源可追溯，范围有依据，或已证明未知项不改变目标结论。",
+              "en": "Trace values and units to sources. Justify bounds or demonstrate that remaining unknowns do not change the conclusion."
+            },
+            "outputs": {
+              "priors": {
+                "zh": "参数组、区间与依据",
+                "en": "Parameter groups, intervals and grounds"
+              },
+              "propagation": {
+                "zh": "联合变化与结论敏感性",
+                "en": "Joint variation and sensitivity"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "priors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/prior"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "propagation": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "priors",
+                    "propagation"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "07": {
+          "title": "物理原型 Template / Physical prototype",
+          "x-handoff": {
+            "title": {
+              "zh": "物理原型 Template",
+              "en": "Physical prototype"
+            },
+            "owner": "solver",
+            "consult": [
+              "modeling",
+              "calibration",
+              "task_rl"
+            ],
+            "to": [
+              "calibration",
+              "modeling",
+              "task_rl"
+            ],
+            "needs": [
+              "03",
+              "04",
+              "05",
+              "06"
+            ],
+            "return_to": [
+              "02",
+              "03",
+              "04",
+              "05",
+              "06"
+            ],
+            "case_fields": [
+              "physics.proposed_model",
+              "stages",
+              "calibration",
+              "channels"
+            ],
+            "gate": {
+              "zh": "关键机制能被激励、测量、独立复跑和反证，原型的必需参数均可配置。",
+              "en": "Excite, measure, replay and challenge the critical mechanisms. Expose the parameters needed to run the prototype."
+            },
+            "outputs": {
+              "fixture": {
+                "zh": "必要几何、配置与自由度",
+                "en": "Minimum geometry, configuration and freedoms"
+              },
+              "controls": {
+                "zh": "单机制试验、负对照与输出",
+                "en": "Mechanism tests, negative controls and outputs"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fixture": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "controls": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "fixture",
+                    "controls"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "08": {
+          "title": "后验与实验辨识 / Experimental identification and update",
+          "x-handoff": {
+            "title": {
+              "zh": "后验与实验辨识",
+              "en": "Experimental identification and update"
+            },
+            "owner": "calibration",
+            "consult": [
+              "ego",
+              "solver"
+            ],
+            "to": [
+              "solver",
+              "modeling",
+              "task_rl"
+            ],
+            "needs": [
+              "05",
+              "06",
+              "07"
+            ],
+            "return_to": [
+              "02",
+              "03",
+              "05",
+              "06",
+              "07"
+            ],
+            "case_fields": [
+              "calibration",
+              "channels",
+              "acceptance.calibration",
+              "status.real_samples"
+            ],
+            "gate": {
+              "zh": "同一组参数解释拟合及独立留出响应。豁免需证明先验不确定性不影响用途。",
+              "en": "Evaluate the fitted model on independent conditions. A waiver needs evidence that prior uncertainty is immaterial for the intended use."
+            },
+            "outputs": {
+              "experiment": {
+                "zh": "样件、仪器、激励和划分",
+                "en": "Specimens, instruments, excitation and split"
+              },
+              "posterior": {
+                "zh": "拟合结果、区间与留出残差",
+                "en": "Fit, intervals and holdout residuals"
+              },
+              "estimates": {
+                "zh": "实物参数与留出检验",
+                "en": "Physical estimates and holdout tests"
+              },
+              "decision": {
+                "zh": "补测或豁免的依据",
+                "en": "Reason to measure or waive"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending",
+                "waived"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "experiment": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "posterior": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "estimates": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/estimate"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "decision": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "experiment",
+                    "posterior",
+                    "estimates",
+                    "decision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "09": {
+          "title": "资产与场景精建 / Production assets and scene",
+          "x-handoff": {
+            "title": {
+              "zh": "资产与场景精建",
+              "en": "Production assets and scene"
+            },
+            "owner": "modeling",
+            "consult": [
+              "ego",
+              "solver",
+              "calibration"
+            ],
+            "to": [
+              "solver",
+              "task_rl"
+            ],
+            "needs": [
+              "01",
+              "07",
+              "08"
+            ],
+            "return_to": [
+              "02",
+              "03",
+              "07",
+              "08",
+              "09"
+            ],
+            "case_fields": [
+              "entities",
+              "physics.omissions"
+            ],
+            "gate": {
+              "zh": "渲染、碰撞和惯量几何分别有依据，换资产后关键响应和负对照仍达标。",
+              "en": "Trace render, collision and inertial geometry separately. Retest responses and controls after asset substitution."
+            },
+            "outputs": {
+              "assets": {
+                "zh": "图纸、坐标、尺寸与材料",
+                "en": "Drawings, frames, dimensions and materials"
+              },
+              "parity": {
+                "zh": "代理几何和替换前后响应",
+                "en": "Proxies and asset substitution"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "assets": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "parity": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "assets",
+                    "parity"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "10": {
+          "title": "机器人与任务实例 / Robot and task instance",
+          "x-handoff": {
+            "title": {
+              "zh": "机器人与任务实例",
+              "en": "Robot and task instance"
+            },
+            "owner": "task_rl",
+            "consult": [
+              "ego",
+              "modeling",
+              "solver"
+            ],
+            "to": [
+              "rollout",
+              "calibration"
+            ],
+            "needs": [
+              "01",
+              "03",
+              "09"
+            ],
+            "return_to": [
+              "01",
+              "03",
+              "09",
+              "10"
+            ],
+            "case_fields": [
+              "task.initial",
+              "task.boundary",
+              "acceptance.task",
+              "acceptance.anti_cheat"
+            ],
+            "gate": {
+              "zh": "本体能够执行允许的操作。成功、真实失败、超时和数值异常可独立判别。",
+              "en": "The embodiment can execute allowed actions. Distinguish success, physical failure, timeout and numerical faults."
+            },
+            "outputs": {
+              "embodiment": {
+                "zh": "本体、可达性、驱动和传感",
+                "en": "Embodiment, reach, actuation and sensing"
+              },
+              "predicates": {
+                "zh": "独立判据、工况分布及防作弊",
+                "en": "Independent predicates, conditions and anti-cheat"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "embodiment": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "predicates": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "embodiment",
+                    "predicates"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "11": {
+          "title": "参考轨迹与失败对照 / Reference drives and failure controls",
+          "x-handoff": {
+            "title": {
+              "zh": "参考轨迹与失败对照",
+              "en": "Reference drives and failure controls"
+            },
+            "owner": "task_rl",
+            "consult": [
+              "ego",
+              "solver"
+            ],
+            "to": [
+              "rollout",
+              "calibration"
+            ],
+            "needs": [
+              "07",
+              "09",
+              "10"
+            ],
+            "return_to": [
+              "01",
+              "02",
+              "07",
+              "08",
+              "09",
+              "10"
+            ],
+            "case_fields": [
+              "stages",
+              "acceptance.mechanisms",
+              "protocols"
+            ],
+            "gate": {
+              "zh": "从规定初态仅施加允许动作，完整复现成功及指定失败。单变量干预能检验原因。",
+              "en": "Replay permitted actions from the specified start, including the target failures. Test causes with matched interventions."
+            },
+            "outputs": {
+              "references": {
+                "zh": "参考、对齐与完整复跑",
+                "en": "References, alignment and replay"
+              },
+              "failures": {
+                "zh": "失败触发、反事实与无效轨迹",
+                "en": "Failure triggers, interventions and invalid trials"
+              },
+              "drives": {
+                "zh": "逐轨迹的触发与对照",
+                "en": "Trigger and control for each drive"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "references": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "failures": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "drives": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/drive"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "references",
+                    "failures",
+                    "drives"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "12": {
+          "title": "RL 环境封装 / RL environment interface",
+          "x-handoff": {
+            "title": {
+              "zh": "RL 环境封装",
+              "en": "RL environment interface"
+            },
+            "owner": "task_rl",
+            "consult": [
+              "solver",
+              "rollout"
+            ],
+            "to": [
+              "rollout"
+            ],
+            "needs": [
+              "03",
+              "10",
+              "11"
+            ],
+            "return_to": [
+              "03",
+              "10",
+              "11",
+              "12"
+            ],
+            "case_fields": [
+              "acceptance.rl"
+            ],
+            "gate": {
+              "zh": "接口、奖励、重置、故障隔离与特权信息边界经测试，目标等级有对应测试方案。",
+              "en": "Test interfaces, rewards, resets, fault handling and privileged information. Define a test plan for the target tier."
+            },
+            "outputs": {
+              "interface": {
+                "zh": "观测、动作与奖励",
+                "en": "Observation, action and reward"
+              },
+              "resets": {
+                "zh": "重置、故障隔离与训练路径",
+                "en": "Resets, isolation and training path"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "interface": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "resets": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "interface",
+                    "resets"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "13": {
+          "title": "Rollout 与策略验收 / Rollout and policy evaluation",
+          "x-handoff": {
+            "title": {
+              "zh": "Rollout 与策略验收",
+              "en": "Rollout and policy evaluation"
+            },
+            "owner": "rollout",
+            "consult": [
+              "task_rl",
+              "solver",
+              "calibration"
+            ],
+            "to": [
+              "task_rl",
+              "solver",
+              "modeling"
+            ],
+            "needs": [
+              "10",
+              "11",
+              "12"
+            ],
+            "return_to": [
+              "03",
+              "04",
+              "08",
+              "09",
+              "10",
+              "11",
+              "12"
+            ],
+            "case_fields": [
+              "acceptance.rl",
+              "status.rl",
+              "acceptance.mechanisms"
+            ],
+            "gate": {
+              "zh": "同一交付配置满足声明等级。四项 RL 结论按任务范围独立报告。",
+              "en": "Qualify one delivery configuration. Report all four RL dimensions with explicit task scopes."
+            },
+            "outputs": {
+              "trainability": {
+                "zh": "可训练性",
+                "en": "Trainability"
+              },
+              "stability": {
+                "zh": "稳定性",
+                "en": "Stability"
+              },
+              "scalability": {
+                "zh": "可扩展性",
+                "en": "Scalability"
+              },
+              "learnability": {
+                "zh": "可学习性",
+                "en": "Learnability"
+              },
+              "evaluations": {
+                "zh": "独立策略评估",
+                "en": "Independent policy evaluations"
+              },
+              "campaigns": {
+                "zh": "逐配置训练记录",
+                "en": "Training by configuration"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "trainability": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "stability": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "scalability": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "learnability": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "evaluations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/evaluation"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "campaigns": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/campaign"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "trainability",
+                    "stability",
+                    "scalability",
+                    "learnability",
+                    "evaluations",
+                    "campaigns"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "14": {
+          "title": "场景优化与烘焙 / Scene optimization and baking",
+          "x-handoff": {
+            "title": {
+              "zh": "场景优化与烘焙",
+              "en": "Scene optimization and baking"
+            },
+            "owner": "solver",
+            "consult": [
+              "modeling",
+              "task_rl",
+              "rollout"
+            ],
+            "to": [
+              "rollout",
+              "task_rl"
+            ],
+            "needs": [
+              "03",
+              "09",
+              "13"
+            ],
+            "return_to": [
+              "03",
+              "04",
+              "07",
+              "09",
+              "10",
+              "11",
+              "12",
+              "13"
+            ],
+            "case_fields": [
+              "engines",
+              "solver_plan",
+              "protocols",
+              "acceptance.physics"
+            ],
+            "gate": {
+              "zh": "冻结优化前后配置，在同一预算下复测物理、失败分布、策略和性能。达标可有据跳过。",
+              "en": "Freeze both builds and retest physics, failures, policy and speed together. Document a waiver if already within budget."
+            },
+            "outputs": {
+              "profile": {
+                "zh": "瓶颈、优化项和计时",
+                "en": "Bottlenecks, changes and timing"
+              },
+              "invariants": {
+                "zh": "烘焙边界和失效条件",
+                "en": "Baking scope and invalidation"
+              },
+              "regression": {
+                "zh": "同条件回归与发布范围",
+                "en": "Matched regression and release scope"
+              }
+            }
+          },
+          "type": "object",
+          "properties": {
+            "owner": {
+              "enum": [
+                "ego",
+                "solver",
+                "calibration",
+                "modeling",
+                "task_rl",
+                "rollout"
+              ]
+            },
+            "consult": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "handoff_to": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ego",
+                  "solver",
+                  "calibration",
+                  "modeling",
+                  "task_rl",
+                  "rollout"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "status": {
+              "enum": [
+                "met",
+                "partial",
+                "missing",
+                "failed",
+                "pending",
+                "waived"
+              ]
+            },
+            "outputs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "profile": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "invariants": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "regression": {
+                      "$ref": "#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "profile",
+                    "invariants",
+                    "regression"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "gap": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "next_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviews": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/signoff"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "owner",
+            "consult",
+            "handoff_to",
+            "status",
+            "outputs",
+            "evidence_ids",
+            "gap",
+            "next_action",
+            "reviews"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "partial",
+                      "failed",
+                      "waived"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "outputs": {
+                    "type": "object"
+                  },
+                  "evidence_ids": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "partial",
+                      "missing",
+                      "failed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "gap": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "next_action": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/dimension"
+        },
+        "physics": {
+          "$ref": "#/$defs/dimension"
+        },
+        "anti_cheat": {
+          "$ref": "#/$defs/dimension"
+        },
+        "calibration": {
+          "$ref": "#/$defs/dimension"
+        },
+        "mechanisms": {
+          "$ref": "#/$defs/dimension"
+        },
+        "rl": {
+          "$ref": "#/$defs/dimension"
+        }
+      },
+      "required": [
+        "task",
+        "physics",
+        "anti_cheat",
+        "calibration",
+        "mechanisms",
+        "rl"
+      ],
+      "additionalProperties": false
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "enum": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14"
+            ]
+          },
+          "action": {
+            "$ref": "#/$defs/text"
+          },
+          "exit_test": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "step",
+          "action",
+          "exit_test"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "workflow_version",
+    "case",
+    "as_of",
+    "target",
+    "candidate",
+    "intended_use",
+    "evidence",
+    "steps",
+    "dimensions",
+    "priorities"
+  ],
+  "additionalProperties": false
+}

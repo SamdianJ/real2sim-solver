@@ -1,0 +1,193 @@
+{
+  "id": "stone-v1",
+  "case": "C10",
+  "source_id": "STONE-01",
+  "version": "1.0.0",
+  "scope": "Five simulated references from one deterministic start. The paced trajectory fits timing and shares a prefix with success. Counts exclude controls, simulation sweeps, reruns and policy evaluation. No bench measurements or expert sign-off.",
+  "working_directory": "runners/stone",
+  "environment": {
+    "gym_id": "StonePackingGusset-v0",
+    "mujoco": "3.17.0",
+    "gymnasium": "1.4.0",
+    "platform": "Linux x86_64 / CPython 3.14.8",
+    "dependencies": "runners/stone/requirements.txt",
+    "solver": "Newton",
+    "integrator": "implicitfast",
+    "cone": "elliptic",
+    "impratio": 20,
+    "solver_iterations": 40
+  },
+  "clock": {
+    "settling_s": 0.48,
+    "zero": "after settling",
+    "control_hz": 25,
+    "step_s": 0.0005,
+    "substeps": 80,
+    "horizon_s": 200,
+    "media": "evidence/stone/media.json"
+  },
+  "units": "SI, radians. Named fields with explicit degree, mm, ms or mN suffixes override SI.",
+  "axes": "World z up from the table, x right, y away from operator. Folds measure 0 degrees inward and 90 degrees upright.",
+  "inputs": {
+    "config": "runners/stone/stone/scenes/gusset/config.json",
+    "scene": "runners/stone/stone/scenes/gusset/full.xml",
+    "xml_sha256": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+    "fingerprint": "701c1fd7469ed99f250afcadb642c1b5ffdde7dd03856465eef3222515ea39b6",
+    "initial_qpos_sha256": "4197628d7afc9222e77e6c3268967bb4ae8247e0cb29ac38d1b6b5d02cffbb96",
+    "controls": "float32 in [-1,1], left then right, each [dx,dy,dz,dyaw,dpitch,dgap,droll]. Hash of contiguous action bytes. Only the wrists and grippers are actuated.",
+    "trajectory": "Original compressed full-state archive SHA-256. Recreate it from the bundled wrist actions and annotations with stone.reproduce. No full-state input during evaluation."
+  },
+  "references": [
+    {
+      "id": "success",
+      "scenario": "nominal",
+      "seed": 0,
+      "steps": 3977,
+      "duration_s": 159.08,
+      "packed": 6,
+      "outcome": "success",
+      "gym_outcome": "success",
+      "demonstration_cut": false,
+      "manifest": "runners/stone/stone/reports/gusset/dataset/manifest.json",
+      "action_key": "success",
+      "commands_sha256": "73dcea4749bc260893c8adee8ae713917a585f24cd39ae0350ab0467d717a064",
+      "trajectory_sha256": "0d114ea01f043b4cba406f01ffe8a7604dca60da6ccb2f71578291ad586e8779",
+      "result": "runners/stone/stone/reports/gusset/success/result.json",
+      "balance": "runners/stone/stone/reports/gusset/success/balance.json",
+      "peak_balance_residual_N": 0.00011702224350776754
+    },
+    {
+      "id": "paced",
+      "scenario": "nominal",
+      "seed": 0,
+      "steps": 3977,
+      "duration_s": 159.08,
+      "packed": 6,
+      "outcome": "success",
+      "gym_outcome": "success",
+      "demonstration_cut": false,
+      "manifest": "runners/stone/stone/reports/gusset/paced/manifest.json",
+      "action_key": "success",
+      "commands_sha256": "df1f2b51be8f407d0520f629d0ccb0d5c6d3f10df6cde388967ec16658059718",
+      "trajectory_sha256": "ccfbaefcd68a8da367f5f25afde7f5858131d96ec84e962eb1ca32cb7232619c",
+      "result": "runners/stone/stone/reports/gusset/paced/result.json",
+      "balance": "runners/stone/stone/reports/gusset/paced/balance.json",
+      "peak_balance_residual_N": 0.00012020760512406956
+    },
+    {
+      "id": "tip",
+      "scenario": "tip",
+      "seed": 0,
+      "steps": 1311,
+      "duration_s": 52.44,
+      "packed": 0,
+      "outcome": "tip_over_rim",
+      "gym_outcome": "running",
+      "demonstration_cut": true,
+      "manifest": "runners/stone/stone/reports/gusset/dataset/manifest.json",
+      "action_key": "tip",
+      "commands_sha256": "a6cf31d90f128b29c3c99a4e201320adb5c51b672bd02b8ce483171cfb1ab858",
+      "trajectory_sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+      "result": "runners/stone/stone/reports/gusset/tip/result.json",
+      "balance": "runners/stone/stone/reports/gusset/tip/balance.json",
+      "peak_balance_residual_N": 0.0001431376388847383
+    },
+    {
+      "id": "bridge",
+      "scenario": "bridge",
+      "seed": 0,
+      "steps": 2532,
+      "duration_s": 101.28,
+      "packed": 3,
+      "outcome": "bridge_from_stock",
+      "gym_outcome": "running",
+      "demonstration_cut": true,
+      "manifest": "runners/stone/stone/reports/gusset/dataset/manifest.json",
+      "action_key": "bridge",
+      "commands_sha256": "cd5bac889e2c6c1daf2b89998f559e5fbb70d8fb5ebf3eb2a1b7a85c65df6944",
+      "trajectory_sha256": "ee0b5ddef599eb98d3601f44fa84a31386d1102bc988c6e95f0c5a4bf99932d9",
+      "result": "runners/stone/stone/reports/gusset/bridge/result.json",
+      "balance": "runners/stone/stone/reports/gusset/bridge/balance.json",
+      "peak_balance_residual_N": 0.0004519102761406657
+    },
+    {
+      "id": "drop",
+      "scenario": "drop",
+      "seed": 0,
+      "steps": 3504,
+      "duration_s": 140.16,
+      "packed": 3,
+      "outcome": "off_table",
+      "gym_outcome": "off_table",
+      "demonstration_cut": false,
+      "manifest": "runners/stone/stone/reports/gusset/dataset/manifest.json",
+      "action_key": "drop",
+      "commands_sha256": "d3c3365e2f19669029980defdcf9387e83922e1b5b2a906ab04aab4d50b60f38",
+      "trajectory_sha256": "519d7978cf66058d696d1509ec11aa57be53994abb60e8992749ffbc5c79f698",
+      "result": "runners/stone/stone/reports/gusset/drop/result.json",
+      "balance": "runners/stone/stone/reports/gusset/drop/balance.json",
+      "peak_balance_residual_N": 0.00011702224350776754
+    }
+  ],
+  "gates": {
+    "source": [
+      "runners/stone/stone/invariants.py",
+      "runners/stone/stone/audit.py",
+      "runners/stone/stone/env.py",
+      "runners/stone/stone/rollout.py"
+    ],
+    "priority": "Reject nonfinite states, solver warnings, external forces or integrity failures before scoring mechanisms. Use the complete implementation for additional contact and reach gates.",
+    "integrity_max_mm": {
+      "contact_depth": 1.6,
+      "corner_seam": 3,
+      "facet_join": 2.5,
+      "upper_compression": 17,
+      "lower_compression": 11.5
+    },
+    "setup": "Draw the free upper tray under load, carry, open with opposing forces for at least 40 ms, stand open unloaded for at least 160 ms.",
+    "handoff": "Each carton needs bilateral pad carry, lift and at least 8 ms of overlap with deck support of at least 30% of weight.",
+    "success": "At least six handed-off cartons within the compliant footprint. Support above 45% of weight, tilt below 4 deg, base gap below 1.5 mm. Require alignment, compactness, low velocities, upright stock, flat supported tray with walls within 8 deg of upright and both hands clear for 20 consecutive samples.",
+    "contact_flags": "Left hand, right hand, tray rim, table and deck contacts sampled at the end of each 40 ms interval. Classify without the scenario name. Inspect force and moment records separately.",
+    "tip_over_rim": "Lift witnessed, rim contact above 45 deg and peak tilt above 62 deg. The example ends with secondary support by the left hand.",
+    "bridge_from_stock": "No lift, peak tilt above 62 deg and simultaneous rim/table contact above 60 deg. Confirm sustained dual support after hands leave.",
+    "lost_over_edge": "Lift and rise above 60 mm, then carton center z below -50 mm. Report first loss of right contact after rise and stop at off_table. No landing inference.",
+    "cuts": [
+      "tip",
+      "bridge"
+    ]
+  },
+  "controls": {
+    "tip": "without_xy",
+    "bridge": "vertical_pick",
+    "drop": "pitch_0pct",
+    "success": "no_straightening"
+  },
+  "policy": {
+    "environment": "StonePaperOpening-v0",
+    "scope": "Two decisions after scripted approach to a folded tray",
+    "algorithm": "finite-horizon fitted Q iteration",
+    "train_seed_range_inclusive": [
+      1200,
+      1263
+    ],
+    "evaluation_seed_range_inclusive": [
+      7200,
+      7263
+    ],
+    "training_pairs_per_seed": 16,
+    "baselines": [
+      "blind",
+      "random"
+    ],
+    "include_invalid_in_denominator": true,
+    "metrics": "runners/stone/stone/reports/gusset/opening/metrics.json"
+  },
+  "reproduction": [
+    "python -m stone.paper_quickstart",
+    "python -m stone.paper_gym success paced tip bridge drop --workers 5",
+    "python -m stone.reproduce success --out ../../work/C10/success --balance",
+    "python -m stone.reproduce tip --out ../../work/C10/without_xy --treatment without_xy",
+    "python -m stone.train_opening all --count 64 --workers 4 --out ../../work/C10/rl"
+  ],
+  "scope_limits": "The event evidence applies to these assumptions. The main video is simulated. Real recordings, the old model, physical material tests and a trained full-task policy are outside the package."
+}

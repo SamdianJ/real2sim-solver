@@ -1,0 +1,94 @@
+{
+  "mode": "tip",
+  "box": 0,
+  "first_s": 46.0,
+  "last_s": 52.44,
+  "sha256": "c7a2b7299dc305eb9d0e7d83c43adaa60404a1103431d5d5c050dc66347037b3",
+  "xml": "c848a94d41e366701f8fbabd8a3644d16d52d8f89353f5f15e39bc7a2b818ebd",
+  "qpos_error": 0.0,
+  "linear_impulse_error_Ns": 0.0,
+  "max_axis_moment_Nm": 0.39920711731580977,
+  "max_component_residual_Nm": 0.0004827561238031075,
+  "rms_component_residual_Nm": 3.84190401004977e-05,
+  "cumulative_residual_Nms": [
+    5.1781814355017244e-08,
+    -4.132663086703107e-06,
+    4.443823043299459e-06
+  ],
+  "last_800ms_mean_torque_Nm": {
+    "left_pad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "left_link": [
+      0.1617068256142245,
+      0.38324090298749325,
+      -0.004345279828407425
+    ],
+    "right_pad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_link": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "deck": [
+      -0.03493312593181315,
+      -0.266118739698278,
+      -0.03983968079542575
+    ],
+    "rim": [
+      -0.12677664140269967,
+      -0.11711965745493931,
+      0.04418797645800298
+    ],
+    "table": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "carton": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "other": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "end_average_residual_Nm": [
+    3.551673523357712e-12,
+    -1.075000071259851e-12,
+    4.337231527942254e-12
+  ],
+  "first_contact_s": {
+    "right_plus_pad": 46.0,
+    "right_minus_pad": 46.0,
+    "south_web2": 48.713,
+    "south_rib3": 48.732,
+    "south_web3": 48.851000000000006,
+    "deck": 49.41,
+    "north_rib2": 50.168000000000006,
+    "left_rq_right_coupler_hull": 50.215500000000006,
+    "north_web2": 50.243,
+    "north_web1": 50.299
+  },
+  "geometry_normal_impulse_Ns": {
+    "right_plus_pad": 60.482391798159696,
+    "right_minus_pad": 60.90707036918209,
+    "south_web2": 0.135101235474944,
+    "south_rib3": 0.8659685547085131,
+    "south_web3": 7.384179446894493,
+    "deck": 21.5940104146503,
+    "north_rib2": 0.03878539218467011,
+    "left_rq_right_coupler_hull": 6.464181026698843,
+    "north_web2": 0.09150403482002303,
+    "north_web1": 0.01009689410589488
+  }
+}

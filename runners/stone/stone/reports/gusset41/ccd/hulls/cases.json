@@ -1,0 +1,68 @@
+{
+  "schema": "C10/CCD-1",
+  "cases": [
+    {
+      "key": "case0",
+      "step": 347,
+      "tick": 21,
+      "clock_s": 13.891,
+      "world": 16,
+      "trial": "r1-w16-s347-t21-g94-41",
+      "source_group": "transfer3",
+      "stage": null,
+      "start": 0,
+      "mode": "success",
+      "reason": "zero",
+      "replay": 1,
+      "preset": "resolved",
+      "actions_sha256": "08751bd9d5f96864ed5e95e6c6e9b4cefdba31f4e21c49352ce285c8117c31b9",
+      "raw_npz_sha256": "e372a18fad2e236155ce6774789fba4485b852748f34bc7ab0e440c25e547673",
+      "raw_json_sha256": "c6ac3a896ab58749f3910f78028258003b4e36f0924147e3ec8107835dcd085e"
+    },
+    {
+      "key": "case1",
+      "step": 347,
+      "tick": 64,
+      "clock_s": 13.9125,
+      "world": 55,
+      "trial": "r3-w55-s347-t64-g94-41",
+      "source_group": "transfer5",
+      "stage": null,
+      "start": 0,
+      "mode": "success",
+      "reason": "zero",
+      "replay": 3,
+      "preset": "batch64",
+      "actions_sha256": "08751bd9d5f96864ed5e95e6c6e9b4cefdba31f4e21c49352ce285c8117c31b9",
+      "raw_npz_sha256": "57283cd67d0e3c7b2798b10e8ddc7eeb3f6fb2b376a2d1b58ed4c1f929f818c5",
+      "raw_json_sha256": "77bc2015ea520245cdbfbce227e6a8fd4251eb965f86d7c77715d5b51aa3a731"
+    }
+  ],
+  "versions": {
+    "mujoco": "4.1.0",
+    "runtime": "4.1.0",
+    "mjwarp": "4.1.0",
+    "newton": "1.9.0",
+    "warp": "1.20.1"
+  },
+  "source": "CUDA transfer probe from a saved CPU reset or folded start. Replayed the shared action prefix, recording the first numerical rejection for each world. Zero-based step and tick. The qpos precedes the forward that generated the contact. Tick 80 denotes the extra boundary forward. Only rows of the affected pair are stored. No adjacent loads are inferred. Full MJCF geometry IDs.",
+  "columns": [
+    "g0",
+    "g1",
+    "distance_m",
+    "row",
+    "Fn_N",
+    "Ft1_N",
+    "Ft2_N",
+    "nx",
+    "ny",
+    "nz",
+    "t1x",
+    "t1y",
+    "t1z",
+    "t2x",
+    "t2y",
+    "t2z"
+  ],
+  "sha256": "4639ad408c4a69928efca96151c426dcaa372c0eb4ab657de28ac4e7568179e0"
+}

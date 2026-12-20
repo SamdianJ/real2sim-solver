@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 518" width="1160" height="518" class="flow-svg" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Real2Sim 从示范到训练的十四步工作流</title>
+  <desc id="flow-desc">每行从左到右。先定义任务，再构建求解器、标定、资产、任务及轨迹，最后封装训练环境、执行 Rollout、优化并按原条件复验。</desc>
+  <defs>
+    <pattern id="pin-grid" x="6" y="6" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#dcd6f2"/></pattern>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#8765dd" stroke-linejoin="round" stroke-width="1.8"/></marker>
+    <linearGradient id="node-grad" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#6a39cd"/><stop offset="1" stop-color="#5323ad"/></linearGradient>
+  </defs>
+  <style>
+    .flow-svg text{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    .flow-svg .f-mono{font:600 14px "SFMono-Regular",Consolas,"Liberation Mono",monospace;letter-spacing:.4px}
+    .flow-svg .f-title{font-size:18px;font-weight:700;fill:#221936}
+    .flow-svg .f-role{font-size:14px;font-weight:500;fill:#554968}
+    .flow-svg .f-id{font-weight:700;fill:#6636c4}
+    .flow-svg .f-icon{fill:#efe8ff}
+    .flow-svg .f-box{fill:white;stroke:#dbd3ec;stroke-width:1.3}
+    .flow-svg .f-link:hover .f-box,.flow-svg .f-link:focus-visible .f-box{stroke:#7840e4;stroke-width:2.6}
+    .flow-svg .f-link[aria-current="step"] .f-box{fill:url(#node-grad);stroke:#6732c5}
+    .flow-svg .f-link[aria-current="step"] text{fill:white}
+    .flow-svg .f-link[aria-current="step"] .f-icon{fill:#865cdd}
+    .flow-svg .f-link:focus-visible{outline:none}
+    .flow-svg .f-link:focus-visible .f-icon{stroke:#ed9842;stroke-width:2.5}
+    .flow-svg .f-connector{fill:none;stroke:#8765dd;stroke-width:1.8;stroke-linecap:round;marker-end:url(#arrow-flow)}
+  </style>
+  <rect width="1160" height="518" fill="#f9f8ff" rx="20"/>
+  <rect width="1160" height="518" fill="url(#pin-grid)" rx="20"/>
+  <g>
+    <g transform="translate(19,22)">
+      <rect fill="#ede7ff" width="148" height="78" rx="13"/>
+      <text x="74" y="38" font-size="19" font-weight="700" fill="#46208a" text-anchor="middle">任务定义</text>
+      <text x="74" y="60" class="f-mono" text-anchor="middle" fill="#6846b2">EGO</text>
+    </g>
+      <g transform="translate(202,22)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">01</text>
+        <text x="55" y="32.5" class="f-title">任务与工艺</text>
+        <text x="55" y="58" class="f-role">Ego</text>
+      </g>
+<path class="f-connector" d="M488 61h27"/>      <g transform="translate(522,22)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">02</text>
+        <text x="55" y="32.5" class="f-title">关键物理响应</text>
+        <text x="55" y="58" class="f-role">Solver</text>
+      </g>
+<path class="f-connector" d="M808 61h27"/>      <g transform="translate(842,22)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">03</text>
+        <text x="55" y="32.5" class="f-title">模型与预算</text>
+        <text x="55" y="58" class="f-role">Solver</text>
+      </g>
+<path class="f-connector" d="M1128 61 h3 q10 0 10 10 v35 q0 10-10 10 H193 q-10 0-10 10 v35 q0 10 10 10 h3"/>    <g transform="translate(19,132)">
+      <rect fill="#e6dffe" width="148" height="188" rx="13"/>
+      <text x="74" y="93" font-size="19" font-weight="700" fill="#46208a" text-anchor="middle">仿真任务</text>
+      <text x="74" y="115" class="f-mono" text-anchor="middle" fill="#6846b2">SIMULATION</text>
+    </g>
+      <g transform="translate(202,132)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">04</text>
+        <text x="55" y="32.5" class="f-title">求解器能力</text>
+        <text x="55" y="58" class="f-role">Solver</text>
+      </g>
+<path class="f-connector" d="M408 171h27"/>      <g transform="translate(442,132)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">05</text>
+        <text x="55" y="32.5" class="f-title">参数可辨识性</text>
+        <text x="55" y="58" class="f-role">Calibration</text>
+      </g>
+<path class="f-connector" d="M648 171h27"/>      <g transform="translate(682,132)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">06</text>
+        <text x="55" y="32.5" class="f-title">先验与 UQ</text>
+        <text x="55" y="58" class="f-role">Calibration</text>
+      </g>
+<path class="f-connector" d="M888 171h27"/>      <g transform="translate(922,132)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">07</text>
+        <text x="55" y="32.5" class="f-title">物理原型</text>
+        <text x="55" y="58" class="f-role">Solver</text>
+      </g>
+<path class="f-connector" d="M1128 171 h3 q10 0 10 10 v35 q0 10-10 10 H193 q-10 0-10 10 v35 q0 10 10 10 h3"/>      <g transform="translate(202,242)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">08</text>
+        <text x="55" y="32.5" class="f-title">实验与后验</text>
+        <text x="55" y="58" class="f-role">Calibration</text>
+      </g>
+<path class="f-connector" d="M408 281h27"/>      <g transform="translate(442,242)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">09</text>
+        <text x="55" y="32.5" class="f-title">场景与资产</text>
+        <text x="55" y="58" class="f-role">建模</text>
+      </g>
+<path class="f-connector" d="M648 281h27"/>      <g transform="translate(682,242)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">10</text>
+        <text x="55" y="32.5" class="f-title">本体与任务</text>
+        <text x="55" y="58" class="f-role">Task / RL</text>
+      </g>
+<path class="f-connector" d="M888 281h27"/>      <g transform="translate(922,242)">
+        <rect class="f-box" width="200" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">11</text>
+        <text x="55" y="32.5" class="f-title">参考与反例</text>
+        <text x="55" y="58" class="f-role">Task / RL</text>
+      </g>
+<path class="f-connector" d="M1128 281 h3 q10 0 10 10 v35 q0 10-10 10 H193 q-10 0-10 10 v35 q0 10 10 10 h3"/>    <g transform="translate(19,352)">
+      <rect fill="#e7e6ff" width="148" height="78" rx="13"/>
+      <text x="74" y="38" font-size="19" font-weight="700" fill="#46208a" text-anchor="middle">训练环境</text>
+      <text x="74" y="60" class="f-mono" text-anchor="middle" fill="#6846b2">RL ENV</text>
+    </g>
+      <g transform="translate(202,352)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">12</text>
+        <text x="55" y="32.5" class="f-title">RL 环境封装</text>
+        <text x="55" y="58" class="f-role">Task / RL</text>
+      </g>
+<path class="f-connector" d="M488 391h27"/>      <g transform="translate(522,352)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">13</text>
+        <text x="55" y="32.5" class="f-title">Rollout 验收</text>
+        <text x="55" y="58" class="f-role">Rollout</text>
+      </g>
+<path class="f-connector" d="M808 391h27"/>      <g transform="translate(842,352)">
+        <rect class="f-box" width="280" height="78" rx="12"/>
+        <rect x="13" y="14" width="32" height="25" rx="7" class="f-icon"/>
+        <text x="29" y="31.5" text-anchor="middle" class="f-mono f-id">14</text>
+        <text x="55" y="32.5" class="f-title">场景优化</text>
+        <text x="55" y="58" class="f-role">Solver</text>
+      </g>
+  </g>
+  <g fill="#50368a">
+    <rect x="19" y="452" width="1122" height="48" rx="11" fill="#eee9fe"/>
+    <path d="M49 482v-6a5 5 0 0 1 5-5h10m-5-5 5 5-5 5" fill="none" stroke="#7646c7" stroke-width="2" stroke-linecap="round"/>
+    <text x="76" y="482" font-size="16" font-weight="700">实验不符</text>
+    <text x="156" y="482" font-size="16">08 → 02 / 05 / 07　重查机理、辨识与原型</text>
+    <path d="M578 462v28" stroke="#d1c3f1"/>
+    <path d="M610 482v-6a5 5 0 0 1 5-5h10m-5-5 5 5-5 5" fill="none" stroke="#7646c7" stroke-width="2" stroke-linecap="round"/>
+    <text x="637" y="482" font-size="16" font-weight="700">优化完成</text>
+    <text x="719" y="482" font-size="16">14 → 11–13　复跑轨迹、环境和训练</text>
+  </g>
+</svg>

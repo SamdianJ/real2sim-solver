@@ -10,3 +10,4 @@ runners/stone/stone/assets/** -text whitespace=cr-at-eol
 evidence/** -text whitespace=cr-at-eol
 evidence/video/*.mp4 binary
 evidence/video/*.jpg binary
+*.webp binary

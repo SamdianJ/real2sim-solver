@@ -1,10 +1,16 @@
 # Real2Sim Solver
 
+[![Real2Sim Solver](assets/cover.png)](https://samdianj.github.io/real2sim-solver/)
+
+**[进入交互主页](https://samdianj.github.io/real2sim-solver/)**　[流程图](https://samdianj.github.io/real2sim-solver/#workflow) · [Schema](https://samdianj.github.io/real2sim-solver/#schema) · [折角对照](https://samdianj.github.io/real2sim-solver/#comparison) · [视频与反例](https://samdianj.github.io/real2sim-solver/#trajectories) · [Stone 团队评审](https://samdianj.github.io/real2sim-solver/cases/C10/REVIEW.zh.html)
+
 从第一视角示范中找出影响成败的物理响应，为每条建模假设安排可推翻它的试验，再用同一配置评估训练。这里收录 14 步工作流、双语 Schema、校验工具和 Stone 双腕装盒案例。
 
 [工作流说明](docs/WORKFLOW.zh.md) · [English guide](docs/WORKFLOW.en.md) · [提交规范](CONTRIBUTING.zh.md) · [Stone 验收报告](cases/C10/ACCEPTANCE.zh.md) · [Assessment](cases/C10/ACCEPTANCE.en.md)
 
 ## 先决定要验证什么
+
+[![从真机示范到训练环境的十四步流程图](assets/workflow.svg)](https://samdianj.github.io/real2sim-solver/#workflow)
 
 | 决策 | 关键问题 | 归档 |
 | --- | --- | --- |
@@ -32,6 +38,6 @@ python tools/check.py
 python -m unittest discover -s tests
 ```
 
-修改案例后运行 `python tools/build.py` 与 `python tools/workflow.py render C10`。新增案例参考[中英文提交规范](CONTRIBUTING.zh.md)。流程工具从同一份记录生成双语验收报告与按团队筛选的离线评审页。
+运行 `python tools/build_site.py` 生成主页与流程图，使用 `python -m http.server 8000` 本地预览。修改案例后先运行 `python tools/build.py` 与 `python tools/workflow.py render C10`。新增案例参考[中英文提交规范](CONTRIBUTING.zh.md)。流程工具从同一份记录生成双语验收报告与按团队筛选的离线评审页。
 
 本案例沿用 [real2sim](https://github.com/SamdianJ/real2sim) 的六章案例结构，保留原始协议与文件校验值。夹爪资产见[来源清单](runners/stone/stone/assets/robotiq_2f85/provenance.json)及[原许可](runners/stone/stone/assets/robotiq_2f85/LICENSE)。

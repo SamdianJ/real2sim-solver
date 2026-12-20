@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <title>C10 · Stone 双腕撑开折叠纸托并装入六盒 · 工作流评审</title>
 <style>
-:root{--ink:#182d3f;--muted:#4e6273;--paper:#fff;--bg:#f3f6f7;--line:#d9e3e7;--brand:#00685e;--tint:#e5f4ee;--blue:#235c86;--ok:#096554;--okbg:#e1f4ea;--part:#825006;--partbg:#fff0cc;--miss:#5e4694;--missbg:#f0eafd;--fail:#a22837;--failbg:#ffe6e7}
-@media(prefers-color-scheme:dark){:root{--ink:#e1edf3;--muted:#abbfcd;--paper:#18252e;--bg:#101b23;--line:#334957;--brand:#83d5c1;--tint:#203f3d;--blue:#89c7f0;--ok:#88d8bb;--okbg:#183f37;--part:#fbd084;--partbg:#4a381b;--miss:#cbb7ff;--missbg:#3b2c55;--fail:#ffa7ad;--failbg:#4e2831}}
+:root{--ink:#221932;--muted:#5e5670;--paper:#fff;--bg:#f7f5fc;--line:#e3ddf0;--brand:#6635c4;--tint:#efeafe;--blue:#523292;--ok:#096554;--okbg:#e1f4ea;--part:#825006;--partbg:#fff0cc;--miss:#5e4694;--missbg:#f0eafd;--fail:#a22837;--failbg:#ffe6e7}
+@media(prefers-color-scheme:dark){:root{--ink:#e1edf3;--muted:#abbfcd;--paper:#211638;--bg:#130d25;--line:#45365d;--brand:#cfadff;--tint:#39285b;--blue:#d3baff;--ok:#88d8bb;--okbg:#183f37;--part:#fbd084;--partbg:#4a381b;--miss:#cbb7ff;--missbg:#3b2c55;--fail:#ffa7ad;--failbg:#4e2831}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.62 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 a{color:var(--blue);text-underline-offset:3px}
@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 28px;border-top:1px soli
 <header>
 <div>
 <div class="mast">
-  <div class="links"><span class="logo">Real2Sim</span><span>C10 · v1.1.0 · 2026-12-20</span></div>
+  <div class="links"><a class="logo" href="../../index.html">Real2Sim Solver</a><span>C10 · v1.1.0 · 2026-12-20</span></div>
   <nav class="links" aria-label="文件">
     <a href="REPORT.zh.md">技术报告</a>
     <a href="ACCEPTANCE.zh.md">验收报告</a>
@@ -1495,6 +1495,15 @@ python -m unittest discover -s tests
 工程复核与专家签核分开记录。每项结论仅适用于所列配置和范围。
 </footer>
 <script>
+if (location.hostname === 'samdianj.github.io') {
+  for (const link of document.querySelectorAll('a[href]')) {
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname.endsWith('.md')) {
+      const path = url.pathname.split('/real2sim-solver/')[1];
+      if (path) link.href = 'https://github.com/SamdianJ/real2sim-solver/blob/main/'+path+url.hash;
+    }
+  }
+}
 const find=id=>document.getElementById(id);
 const all=selector=>Array.from(document.querySelectorAll(selector));
 const owner=find('owner'), rows=all('.step-title'), tabs=all('.tabs a');

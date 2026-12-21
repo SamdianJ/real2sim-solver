@@ -1,19 +1,18 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "states": {
     "pass": {
+      "label": "Pass · 通过",
       "points": 1,
       "covered": 1
     },
     "fail": {
+      "label": "Measured failure · 实测失败",
       "points": 0,
       "covered": 1
     },
-    "missing": {
-      "points": 0,
-      "covered": 0
-    },
-    "pending": {
+    "none": {
+      "label": "None · 无",
       "points": 0,
       "covered": 0
     }
@@ -43,29 +42,48 @@
   "steps": {
     "01": {
       "title": "Domain Expertise",
-      "questions": {
+      "requirements": {
         "01.1": {
-          "question": "What must the operator accomplish?",
-          "pass": "Specify the initial state, intent, end state and allowed alternatives.",
+          "title": "Task intent and allowed alternatives",
+          "metric": "task_boundaries",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Specify the initial state, intent, end state and allowed alternatives.",
           "evidence": "A task brief and annotated observation.",
           "pitfall": "Treating one demonstration as the only legal path."
         },
         "01.2": {
-          "question": "Which practices matter?",
-          "pass": "Separate observed habits from process requirements and list open decisions.",
+          "title": "Operating practice",
+          "metric": "operating_practice",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Separate observed habits from process requirements and list open decisions.",
           "evidence": "A procedure, demonstration or operating standard with context.",
           "pitfall": "Assuming every visible motion is required."
         },
         "01.3": {
-          "question": "Have practitioners resolved the critical decisions?",
-          "pass": "Record acceptance of the critical process rules by relevant independent experts.",
+          "title": "Independent expert sign-off",
+          "metric": "expert_review",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Record acceptance of the critical process rules by relevant independent experts.",
           "evidence": "A dated operator or quality review with the scope and disputed rules.",
-          "pitfall": "Counting the model author as an external reviewer.",
-          "kind": "expert_review"
+          "pitfall": "Counting the model author as an external reviewer."
         },
         "01.4": {
-          "question": "What counts as success or failure?",
-          "pass": "Give observable acceptance and failure conditions, including prohibited shortcuts.",
+          "title": "Success and failure limits",
+          "metric": "acceptance_boundaries",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Give observable acceptance and failure conditions, including prohibited shortcuts.",
           "evidence": "A protocol with measurable limits and failure examples.",
           "pitfall": "Checking only the final appearance."
         }
@@ -73,28 +91,48 @@
     },
     "02": {
       "title": "Physical Mechanism Identification",
-      "questions": {
+      "requirements": {
         "02.1": {
-          "question": "Which material responses matter?",
-          "pass": "Identify dominant constitutive behavior and relevant couplings or justify exclusions.",
+          "title": "Material laws",
+          "metric": "material_models",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Identify dominant constitutive behavior and relevant couplings or justify exclusions.",
           "evidence": "Material observations or a documented model hypothesis.",
           "pitfall": "Naming materials without describing their response."
         },
         "02.2": {
-          "question": "What interactions govern motion?",
-          "pass": "List contacts, constraints and transitions that can affect the outcome.",
+          "title": "Contact and constraint coverage",
+          "metric": "contact_constraints",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "List contacts, constraints and transitions that can affect the outcome.",
           "evidence": "An interaction map or contact specification.",
           "pitfall": "Using a render mesh as the contact specification."
         },
         "02.3": {
-          "question": "How does the applied input propagate?",
-          "pass": "Trace the load or other physical input to each critical response.",
+          "title": "Load paths",
+          "metric": "load_paths",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Trace the load or other physical input to each critical response.",
           "evidence": "Linked actuators, interfaces and passive states.",
           "pitfall": "Prescribing motion of a passive object."
         },
         "02.4": {
-          "question": "How could the explanation be disproved?",
-          "pass": "Give an independent readout and a discriminating test for each critical mechanism.",
+          "title": "Response observability",
+          "metric": "response_observability",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Give an independent readout and a discriminating test for each critical mechanism.",
           "evidence": "A signal definition and a falsifiable prediction.",
           "pitfall": "Reading the imposed command as the response."
         }
@@ -102,28 +140,48 @@
     },
     "03": {
       "title": "Physics Modeling",
-      "questions": {
+      "requirements": {
         "03.1": {
-          "question": "Why this representation?",
-          "pass": "Relate degrees of freedom and fidelity choices to the target behavior and solver.",
+          "title": "Model selection",
+          "metric": "model_scope",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Relate degrees of freedom and fidelity choices to the target behavior and solver.",
           "evidence": "A model specification with tradeoffs.",
           "pitfall": "Choosing by rendering quality alone."
         },
         "03.2": {
-          "question": "Is the compute budget explicit?",
-          "pass": "Set clock, hardware and measurable cost targets for each claimed use.",
+          "title": "Runtime and memory budget",
+          "metric": "compute_budget",
+          "kinds": [
+            "benchmark"
+          ],
+          "rule": "range",
+          "criterion": "Set clock, hardware and measurable cost targets for each claimed use.",
           "evidence": "A scoped budget including the training target if claimed.",
           "pitfall": "Substituting a replay rate for a training budget."
         },
         "03.3": {
-          "question": "Where does the model stop working?",
-          "pass": "Identify simplifications, unresolved quantities and excluded claims.",
+          "title": "Exclusions and validity limits",
+          "metric": "model_limits",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Identify simplifications, unresolved quantities and excluded claims.",
           "evidence": "A limitations statement tied to specific mechanisms.",
           "pitfall": "Extrapolating outside tested conditions."
         },
         "03.4": {
-          "question": "How will the model be checked?",
-          "pass": "Plan numerical verification and independent real-world validation with rejection limits.",
+          "title": "Numerical and physical test plans",
+          "metric": "verification_plan",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Plan numerical verification and independent real-world validation with rejection limits.",
           "evidence": "A convergence protocol and held-out measurement plan with tolerances.",
           "pitfall": "Using agreement between solvers as physical confirmation."
         }
@@ -131,59 +189,97 @@
     },
     "04": {
       "title": "Solver Capability",
-      "questions": {
+      "requirements": {
         "04.1": {
-          "question": "Which behavior is native?",
-          "pass": "Map required mechanisms to versioned solver features and explicit limitations.",
+          "title": "Native solver coverage",
+          "metric": "solver_coverage",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Map required mechanisms to versioned solver features and explicit limitations.",
           "evidence": "An engine and feature inventory.",
           "pitfall": "Citing only the engine name."
         },
         "04.2": {
-          "question": "How are capability gaps handled?",
-          "pass": "Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.",
+          "title": "Targeted solver regression",
+          "metric": "solver_extensions",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.",
           "evidence": "A minimal reproducer or an implementation with observed results.",
           "pitfall": "Attributing an asset hack to a solver feature."
         },
         "04.3": {
-          "question": "Is numerical accuracy established?",
-          "pass": "Test critical states under refinement against tolerances and keep invalid outcomes.",
+          "title": "Numerical validity under intervention",
+          "metric": "numerical_validity",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Test critical states under refinement against tolerances and keep invalid outcomes.",
           "evidence": "Resolution or independent reference results for the assessed configuration.",
-          "pitfall": "Discarding divergent contact states.",
-          "kind": "simulation_result"
+          "pitfall": "Discarding divergent contact states."
         },
         "04.4": {
-          "question": "Does acceleration preserve behavior?",
-          "pass": "Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.",
+          "title": "Performance and accuracy regression",
+          "metric": "acceleration_regression",
+          "kinds": [
+            "benchmark"
+          ],
+          "rule": "audit",
+          "criterion": "Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.",
           "evidence": "Paired performance and physics runs including fallback behavior.",
-          "pitfall": "Combining unrelated speedups.",
-          "kind": "benchmark"
+          "pitfall": "Combining unrelated speedups."
         }
       }
     },
     "05": {
       "title": "Parameter Identifiability",
-      "questions": {
+      "requirements": {
         "05.1": {
-          "question": "Which parameters change the response?",
-          "pass": "List operative parameters, units and the responses they affect.",
+          "title": "Parameter inventory and units",
+          "metric": "parameter_units",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "List operative parameters, units and the responses they affect.",
           "evidence": "A parameter-to-signal inventory separating material, control and numerical quantities.",
           "pitfall": "Reporting engine defaults without units."
         },
         "05.2": {
-          "question": "What ranges can be resolved?",
-          "pass": "Identify feasible ranges and observation resolution for each critical parameter.",
+          "title": "Identifiable parameter range",
+          "metric": "identifiable_range",
+          "kinds": [
+            "measurement"
+          ],
+          "rule": "range",
+          "criterion": "Identify feasible ranges and observation resolution for each critical parameter.",
           "evidence": "Bounds supported by sensitivity or identifiability analysis.",
           "pitfall": "Declaring arbitrary search limits identifiable."
         },
         "05.3": {
-          "question": "What remains confounded?",
-          "pass": "Explain interchangeable effects and what the observations cannot distinguish.",
+          "title": "Parameter ambiguity",
+          "metric": "parameter_confounding",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Explain interchangeable effects and what the observations cannot distinguish.",
           "evidence": "An ambiguity analysis or competing explanations.",
           "pitfall": "Inferring friction uniquely from a single motion."
         },
         "05.4": {
-          "question": "Which experiment separates them?",
-          "pass": "Specify excitation, readout and rejection criterion for the unresolved groups.",
+          "title": "Excitation and measurement design",
+          "metric": "excitation_design",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Specify excitation, readout and rejection criterion for the unresolved groups.",
           "evidence": "A discriminating measurement protocol.",
           "pitfall": "Collecting more identical demonstrations."
         }
@@ -191,28 +287,48 @@
     },
     "06": {
       "title": "Prior & Uncertainty",
-      "questions": {
+      "requirements": {
         "06.1": {
-          "question": "Where do nominal values come from?",
-          "pass": "Record a value, unit and source or explicit assumption for each model input.",
+          "title": "Prior provenance",
+          "metric": "prior_sources",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Record a value, unit and source or explicit assumption for each model input.",
           "evidence": "A configuration linked to prior records and known unknowns.",
           "pitfall": "Calling an assumption a measurement."
         },
         "06.2": {
-          "question": "Are uncertainty bounds justified?",
-          "pass": "Support critical prior ranges and dependencies with data, drawings or theory.",
+          "title": "Supported parameter bounds",
+          "metric": "prior_bounds",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Support critical prior ranges and dependencies with data, drawings or theory.",
           "evidence": "A provenance record for each bound.",
           "pitfall": "Calling stress-test amplitudes a confidence interval."
         },
         "06.3": {
-          "question": "What changes the outcome?",
-          "pass": "Perturb critical inputs and record response or outcome changes, including invalid trials.",
+          "title": "Sensitivity study",
+          "metric": "sensitivity_sweep",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Perturb critical inputs and record response or outcome changes, including invalid trials.",
           "evidence": "A documented sensitivity sweep with denominators.",
           "pitfall": "Reporting only stable samples."
         },
         "06.4": {
-          "question": "How does uncertainty affect conclusions?",
-          "pass": "Propagate supported joint ranges to outcome uncertainty or bound decision changes.",
+          "title": "Propagated uncertainty",
+          "metric": "uncertainty_propagation",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "range",
+          "criterion": "Propagate supported joint ranges to outcome uncertainty or bound decision changes.",
           "evidence": "An uncertainty analysis tied to the intended use.",
           "pitfall": "Extrapolating real failure frequency from arbitrary perturbations."
         }
@@ -220,121 +336,196 @@
     },
     "07": {
       "title": "Physical Prototype",
-      "questions": {
+      "requirements": {
         "07.1": {
-          "question": "Does the prototype retain required freedoms?",
-          "pass": "Show geometry and states needed for the critical mechanisms, with free responses.",
+          "title": "Geometry and free motion",
+          "metric": "prototype_geometry",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Show geometry and states needed for the critical mechanisms, with free responses.",
           "evidence": "A runnable minimal model or documented equivalent.",
           "pitfall": "Pinning a state to guarantee success."
         },
         "07.2": {
-          "question": "Can the prototype be reconstructed?",
-          "pass": "Expose the required parameters, units, initial state and solver settings.",
+          "title": "Parameter completeness",
+          "metric": "prototype_parameters",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Expose the required parameters, units, initial state and solver settings.",
           "evidence": "Versioned model and parameter definitions.",
           "pitfall": "Hiding a tuned constant in a trajectory."
         },
         "07.3": {
-          "question": "Can the key response be elicited?",
-          "pass": "Obtain independent response measurements from a controlled excitation.",
+          "title": "Controlled response",
+          "metric": "prototype_response",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "range",
+          "criterion": "Obtain independent response measurements from a controlled excitation.",
           "evidence": "Simulation traces with input, readout and conditions.",
-          "pitfall": "Showing a plausible movie alone.",
-          "kind": "simulation_result"
+          "pitfall": "Showing a plausible movie alone."
         },
         "07.4": {
-          "question": "Can a counterexample be reproduced?",
-          "pass": "Vary one mechanism or action and check a predicted change under matched conditions.",
+          "title": "Matched negative controls",
+          "metric": "prototype_controls",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Vary one mechanism or action and check a predicted change under matched conditions.",
           "evidence": "A paired intervention with baseline and observed effect.",
-          "pitfall": "Changing the clock, actuator and mechanism together.",
-          "kind": "simulation_result"
+          "pitfall": "Changing the clock, actuator and mechanism together."
         }
       }
     },
     "08": {
       "title": "Experimental Identification",
-      "questions": {
+      "requirements": {
         "08.1": {
-          "question": "Is there a test design?",
-          "pass": "Specify signals, excitation, sample split and fitting versus independent checks.",
+          "title": "Experiment and split design",
+          "metric": "experiment_design",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Specify signals, excitation, sample split and fitting versus independent checks.",
           "evidence": "A planned protocol or a scoped uncertainty study justifying a waiver.",
           "pitfall": "Choosing the test set after fitting."
         },
         "08.2": {
-          "question": "Are real observations available?",
-          "pass": "Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.",
+          "title": "Physical specimens and instrument channels",
+          "metric": "bench_samples",
+          "kinds": [
+            "measurement"
+          ],
+          "rule": "audit",
+          "criterion": "Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.",
           "evidence": "Instrument records or a reviewed range-sweep result.",
-          "pitfall": "Counting an empty capture sheet as data.",
-          "kind": "measurement"
+          "pitfall": "Counting an empty capture sheet as data."
         },
         "08.3": {
-          "question": "Were parameters constrained by evidence?",
-          "pass": "Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.",
+          "title": "Fit error on measured samples",
+          "metric": "posterior_error",
+          "kinds": [
+            "measurement"
+          ],
+          "rule": "range",
+          "criterion": "Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.",
           "evidence": "Fitted intervals and residuals or a reviewed parameter-wise bound.",
-          "pitfall": "Rebranding nominal inputs as a posterior.",
-          "kind": "measurement"
+          "pitfall": "Rebranding nominal inputs as a posterior."
         },
         "08.4": {
-          "question": "Does the claim survive independent conditions?",
-          "pass": "Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.",
+          "title": "Independent holdout error",
+          "metric": "holdout_error",
+          "kinds": [
+            "measurement"
+          ],
+          "rule": "range",
+          "criterion": "Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.",
           "evidence": "Disjoint test IDs with errors or independent evidence for the bound.",
-          "pitfall": "Using a fitted demonstration as a holdout.",
-          "kind": "measurement"
+          "pitfall": "Using a fitted demonstration as a holdout."
         }
       }
     },
     "09": {
       "title": "Scene & Asset Modeling",
-      "questions": {
+      "requirements": {
         "09.1": {
-          "question": "Are scale and frames grounded?",
-          "pass": "Verify dimensions and coordinate registration against traceable references.",
+          "title": "Scale and spatial alignment",
+          "metric": "geometry_alignment",
+          "kinds": [
+            "optical_summary",
+            "measurement"
+          ],
+          "rule": "range",
+          "criterion": "Verify dimensions and coordinate registration against traceable references.",
           "evidence": "Measured dimensions, drawings or calibrated transforms.",
           "pitfall": "Treating nominal dimensions as surveyed values."
         },
         "09.2": {
-          "question": "Is visual geometry accounted for?",
-          "pass": "Document visual assets, provenance and their relation to simulation geometry.",
+          "title": "Rendering geometry and provenance",
+          "metric": "visual_assets",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Document visual assets, provenance and their relation to simulation geometry.",
           "evidence": "Render meshes, source files or calibrated scene views.",
           "pitfall": "Equating photorealism with mechanical accuracy."
         },
         "09.3": {
-          "question": "Are collision and inertia grounded?",
-          "pass": "Justify collision geometry, mass properties and interaction surfaces independently of appearance.",
+          "title": "Collision and inertial properties",
+          "metric": "collision_inertia",
+          "kinds": [
+            "measurement"
+          ],
+          "rule": "range",
+          "criterion": "Justify collision geometry, mass properties and interaction surfaces independently of appearance.",
           "evidence": "Measured or otherwise supported mass and contact models.",
           "pitfall": "Using one unverified mesh for every purpose."
         },
         "09.4": {
-          "question": "Do refined assets preserve responses?",
-          "pass": "Compare key responses and negative controls before and after substitution.",
+          "title": "Asset substitution regression",
+          "metric": "asset_regression",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Compare key responses and negative controls before and after substitution.",
           "evidence": "Matched prototype and final asset tests with limits.",
-          "pitfall": "Checking the final asset visually only.",
-          "kind": "simulation_result"
+          "pitfall": "Checking the final asset visually only."
         }
       }
     },
     "10": {
       "title": "Task Construction",
-      "questions": {
+      "requirements": {
         "10.1": {
-          "question": "Can the selected robot execute the task?",
-          "pass": "Check reach, actuation limits and collisions for the claimed embodiment.",
+          "title": "Robot reach and actuator limits",
+          "metric": "robot_feasibility",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Check reach, actuation limits and collisions for the claimed embodiment.",
           "evidence": "Robot specifications and feasibility checks.",
           "pitfall": "Treating a free wrist proxy as full-arm evidence."
         },
         "10.2": {
-          "question": "What can the robot control and observe?",
-          "pass": "Define actions, sensors, frames, units, limits and update timing.",
+          "title": "Controller and observations",
+          "metric": "control_interface",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Define actions, sensors, frames, units, limits and update timing.",
           "evidence": "An interface specification tied to implementation.",
           "pitfall": "Exposing privileged state as a real sensor."
         },
         "10.3": {
-          "question": "Can outcomes be scored independently?",
-          "pass": "Use measurable success and failure predicates across the task sequence.",
+          "title": "Task event detection",
+          "metric": "task_predicates",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Use measurable success and failure predicates across the task sequence.",
           "evidence": "An executable scorer or explicit event protocol.",
           "pitfall": "Using reward alone as success."
         },
         "10.4": {
-          "question": "Are shortcuts and faults separated?",
-          "pass": "Detect invalid actions, numerical faults and physical failures independently.",
+          "title": "Shortcut rejection",
+          "metric": "shortcut_controls",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Detect invalid actions, numerical faults and physical failures independently.",
           "evidence": "Negative controls and examples of rejected episodes.",
           "pitfall": "Counting a solver failure as a physical failure."
         }
@@ -342,60 +533,97 @@
     },
     "11": {
       "title": "Reference Trajectories",
-      "questions": {
+      "requirements": {
         "11.1": {
-          "question": "Can the reference be replayed from reset?",
-          "pass": "Specify initial state, permitted drives and synchronized clocks without object state injection.",
+          "title": "Initial state and input replay",
+          "metric": "reset_drive",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Specify initial state, permitted drives and synchronized clocks without object state injection.",
           "evidence": "A replay protocol with initial conditions and action history.",
           "pitfall": "Playing back object poses."
         },
         "11.2": {
-          "question": "Does successful behavior reproduce?",
-          "pass": "Reproduce the complete reference and verify required intermediate events and final conditions.",
+          "title": "Successful reference trajectories",
+          "metric": "success_replays",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Reproduce the complete reference and verify required intermediate events and final conditions.",
           "evidence": "Simulation logs for full successful executions.",
-          "pitfall": "Passing only the last frame.",
-          "kind": "simulation_result"
+          "pitfall": "Passing only the last frame."
         },
         "11.3": {
-          "question": "Do target failures reproduce?",
-          "pass": "Reproduce named failure modes and locate their first failure events.",
+          "title": "Failure reference trajectories",
+          "metric": "failure_replays",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Reproduce named failure modes and locate their first failure events.",
           "evidence": "Failure traces distinguishing physical events from invalid runs.",
-          "pitfall": "Aggregating all failures into a single count.",
-          "kind": "simulation_result"
+          "pitfall": "Aggregating all failures into a single count."
         },
         "11.4": {
-          "question": "Do matched interventions test the cause?",
-          "pass": "Change one relevant factor and verify the predicted effect on the target failure.",
+          "title": "Counterfactual interventions",
+          "metric": "interventions",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Change one relevant factor and verify the predicted effect on the target failure.",
           "evidence": "Paired controls with outcomes and invalid trials retained.",
-          "pitfall": "Using a different initial scene as control.",
-          "kind": "simulation_result"
+          "pitfall": "Using a different initial scene as control."
         }
       }
     },
     "12": {
       "title": "RL Environment",
-      "questions": {
+      "requirements": {
         "12.1": {
-          "question": "Does the interface run?",
-          "pass": "Exercise reset, observation, action and stepping with documented shapes and timing.",
+          "title": "Reset and step interface",
+          "metric": "environment_api",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Exercise reset, observation, action and stepping with documented shapes and timing.",
           "evidence": "Interface code and an executed smoke test.",
           "pitfall": "Listing an API without an execution."
         },
         "12.2": {
-          "question": "Do reward and termination reflect the task?",
-          "pass": "Check progression, independent success, failure and truncation signals.",
+          "title": "Reward and termination checks",
+          "metric": "reward_termination",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Check progression, independent success, failure and truncation signals.",
           "evidence": "Reward and termination definitions with tests.",
           "pitfall": "Equating a timeout with physical failure."
         },
         "12.3": {
-          "question": "Are resets and faults isolated?",
-          "pass": "Test asynchronous resets, terminal observations and rejected invalid transitions.",
+          "title": "Reset and fault isolation",
+          "metric": "fault_isolation",
+          "kinds": [
+            "simulation_result"
+          ],
+          "rule": "audit",
+          "criterion": "Test asynchronous resets, terminal observations and rejected invalid transitions.",
           "evidence": "Multi-environment tests with deliberately mixed conditions.",
           "pitfall": "Overwriting the last observation on reset."
         },
         "12.4": {
-          "question": "Are permissions and tier tests specified?",
-          "pass": "Separate policy inputs from audit state and define the intended tier test.",
+          "title": "Observation permissions and tier plan",
+          "metric": "observation_access",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Separate policy inputs from audit state and define the intended tier test.",
           "evidence": "An observation contract and launch plan tied to one configuration.",
           "pitfall": "Training with privileged signals omitted from the specification."
         }
@@ -403,68 +631,168 @@
     },
     "13": {
       "title": "Rollout Evaluation",
-      "questions": {
+      "requirements": {
         "13.1": {
-          "question": "Does learning actually run?",
-          "pass": "Demonstrate completed environment steps and verified learner updates.",
+          "title": "Verified training updates",
+          "metric": "learner_updates",
+          "kinds": [
+            "rl_result"
+          ],
+          "rule": "updates",
+          "criterion": "Demonstrate completed environment steps and verified learner updates.",
           "evidence": "Execution records with completed updates on the chosen configuration.",
-          "pitfall": "Reporting replay throughput as training.",
-          "kind": "rl_result"
+          "pitfall": "Reporting replay throughput as training."
         },
         "13.2": {
-          "question": "Is training stable?",
-          "pass": "Meet the target stop, recovery, invalid-data and memory conditions on one build.",
+          "title": "Launch and transition stability",
+          "metric": "launch_stability",
+          "kinds": [
+            "rl_result"
+          ],
+          "rule": "stability",
+          "criterion": "Meet the target stop, recovery, invalid-data and memory conditions on one build.",
           "evidence": "Complete launch accounting, including aborts, and memory and integrity audits.",
-          "pitfall": "Removing interrupted seeds.",
-          "kind": "rl_result"
+          "pitfall": "Removing interrupted seeds."
         },
         "13.3": {
-          "question": "Does training reach the target scale?",
-          "pass": "Meet parallelism, completed-step, distinct seed and randomization requirements together.",
+          "title": "Training scale",
+          "metric": "training_scale",
+          "kinds": [
+            "rl_result"
+          ],
+          "rule": "scale",
+          "criterion": "Meet parallelism, completed-step, distinct seed and randomization requirements together.",
           "evidence": "Training counts from the selected configuration.",
-          "pitfall": "Pooling different execution paths.",
-          "kind": "rl_result"
+          "pitfall": "Pooling different execution paths."
         },
         "13.4": {
-          "question": "Does the policy solve the full task?",
-          "pass": "Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.",
+          "title": "Whole-task learning",
+          "metric": "held_out_policy",
+          "kinds": [
+            "rl_result"
+          ],
+          "rule": "policy",
+          "criterion": "Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.",
           "evidence": "Held-out full-task policy and baseline results for the assessed setup.",
-          "pitfall": "Presenting subtask results as whole-task learning.",
-          "kind": "rl_result"
+          "pitfall": "Presenting subtask results as whole-task learning."
         }
       }
     },
     "14": {
       "title": "Scene Optimization",
-      "questions": {
+      "requirements": {
         "14.1": {
-          "question": "Where is the bottleneck?",
-          "pass": "Profile relevant costs and compare them with the stated budget.",
+          "title": "Bottleneck measurements",
+          "metric": "cost_profile",
+          "kinds": [
+            "benchmark"
+          ],
+          "rule": "audit",
+          "criterion": "Profile relevant costs and compare them with the stated budget.",
           "evidence": "Scoped timing by stage or subsystem.",
-          "pitfall": "Measuring only rendering speed.",
-          "kind": "benchmark"
+          "pitfall": "Measuring only rendering speed."
         },
         "14.2": {
-          "question": "What may be optimized?",
-          "pass": "Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.",
+          "title": "Optimization limits and cache invalidation",
+          "metric": "baking_limits",
+          "kinds": [
+            "expert_review"
+          ],
+          "rule": "audit",
+          "criterion": "Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.",
           "evidence": "An optimization boundary or accepted no-change rationale.",
           "pitfall": "Baking future actions or contact outcomes."
         },
         "14.3": {
-          "question": "Was the speed claim retested?",
-          "pass": "Measure before and after under the same conditions, or verify that the unchanged build meets budget.",
+          "title": "Paired throughput",
+          "metric": "paired_throughput",
+          "kinds": [
+            "benchmark"
+          ],
+          "rule": "speed",
+          "criterion": "Measure before and after under the same conditions, or verify that the unchanged build meets budget.",
           "evidence": "Paired benchmarks or a budget check for the waived path.",
-          "pitfall": "Multiplying speedups from separate experiments.",
-          "kind": "benchmark"
+          "pitfall": "Multiplying speedups from separate experiments."
         },
         "14.4": {
-          "question": "Did the release retain its behavior?",
-          "pass": "Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.",
+          "title": "Matched physics and policy regression",
+          "metric": "release_regression",
+          "kinds": [
+            "rl_result"
+          ],
+          "rule": "audit",
+          "criterion": "Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.",
           "evidence": "Matched physics and training regressions on a single release.",
-          "pitfall": "Combining physics and policy results from different builds.",
-          "kind": "rl_result"
+          "pitfall": "Combining physics and policy results from different builds."
         }
       }
+    }
+  },
+  "rules": {
+    "audit": {
+      "fields": {
+        "planned": "positive",
+        "tested": "positive",
+        "violations": "count"
+      },
+      "description": "A complete protocol audit with zero violations. A partial audit with no violation stays unverified."
+    },
+    "range": {
+      "fields": {
+        "samples": "positive",
+        "unit": "text",
+        "value": "number",
+        "min": "number",
+        "max": "number"
+      },
+      "description": "Compare a measured value against inclusive protocol bounds in the same unit."
+    },
+    "speed": {
+      "fields": {
+        "pairs": "positive",
+        "baseline_per_s": "rate",
+        "candidate_per_s": "rate"
+      },
+      "description": "The candidate must exceed baseline throughput in paired trials under the same workload."
+    },
+    "updates": {
+      "fields": {
+        "steps": "positive",
+        "updates": "count",
+        "verified_updates": "count"
+      },
+      "description": "At least one completed learner update and all reported updates verified."
+    },
+    "stability": {
+      "fields": {
+        "attempts": "positive",
+        "stops": "count",
+        "steps": "positive",
+        "recovered": "count",
+        "invalid_used": "count",
+        "memory_growth_mib": "number"
+      },
+      "description": "Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable."
+    },
+    "scale": {
+      "fields": {
+        "worlds": "positive",
+        "steps": "positive",
+        "seeds": "positive"
+      },
+      "description": "Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization."
+    },
+    "policy": {
+      "fields": {
+        "scope": "full_task",
+        "episodes": "positive",
+        "success": "count",
+        "invalid": "count",
+        "baseline_success": "count",
+        "baseline_invalid": "count",
+        "min_rate": "fraction"
+      },
+      "description": "Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes."
     }
   }
 }

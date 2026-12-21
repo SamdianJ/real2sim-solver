@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Evaluate a task · Real2Sim Solver</title>
+  <title>Submit evidence · Real2Sim Solver</title>
   <meta name="description" content="Trace task requirements to physical responses, experiments and training results. Evaluate a real-to-sim task across 14 steps and 56 evidence checks.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/main.css">
   <link rel="stylesheet" href="assets/evaluation.css">
   <script defer src="assets/site.js"></script>
-<script type="application/json" id="rubric">{"version": "1.0.0", "states": {"pass": {"points": 1, "covered": 1}, "fail": {"points": 0, "covered": 1}, "missing": {"points": 0, "covered": 0}, "pending": {"points": 0, "covered": 0}}, "phases": {"Task Understanding": ["01", "02", "03"], "Physics \u0026 Simulation": ["04", "05", "06", "07", "08", "09", "10", "11"], "Training Readiness": ["12", "13", "14"]}, "steps": {"01": {"title": "Domain Expertise", "questions": {"01.1": {"question": "What must the operator accomplish?", "pass": "Specify the initial state, intent, end state and allowed alternatives.", "evidence": "A task brief and annotated observation.", "pitfall": "Treating one demonstration as the only legal path."}, "01.2": {"question": "Which practices matter?", "pass": "Separate observed habits from process requirements and list open decisions.", "evidence": "A procedure, demonstration or operating standard with context.", "pitfall": "Assuming every visible motion is required."}, "01.3": {"question": "Have practitioners resolved the critical decisions?", "pass": "Record acceptance of the critical process rules by relevant independent experts.", "evidence": "A dated operator or quality review with the scope and disputed rules.", "pitfall": "Counting the model author as an external reviewer.", "kind": "expert_review"}, "01.4": {"question": "What counts as success or failure?", "pass": "Give observable acceptance and failure conditions, including prohibited shortcuts.", "evidence": "A protocol with measurable limits and failure examples.", "pitfall": "Checking only the final appearance."}}}, "02": {"title": "Physical Mechanism Identification", "questions": {"02.1": {"question": "Which material responses matter?", "pass": "Identify dominant constitutive behavior and relevant couplings or justify exclusions.", "evidence": "Material observations or a documented model hypothesis.", "pitfall": "Naming materials without describing their response."}, "02.2": {"question": "What interactions govern motion?", "pass": "List contacts, constraints and transitions that can affect the outcome.", "evidence": "An interaction map or contact specification.", "pitfall": "Using a render mesh as the contact specification."}, "02.3": {"question": "How does the applied input propagate?", "pass": "Trace the load or other physical input to each critical response.", "evidence": "Linked actuators, interfaces and passive states.", "pitfall": "Prescribing motion of a passive object."}, "02.4": {"question": "How could the explanation be disproved?", "pass": "Give an independent readout and a discriminating test for each critical mechanism.", "evidence": "A signal definition and a falsifiable prediction.", "pitfall": "Reading the imposed command as the response."}}}, "03": {"title": "Physics Modeling", "questions": {"03.1": {"question": "Why this representation?", "pass": "Relate degrees of freedom and fidelity choices to the target behavior and solver.", "evidence": "A model specification with tradeoffs.", "pitfall": "Choosing by rendering quality alone."}, "03.2": {"question": "Is the compute budget explicit?", "pass": "Set clock, hardware and measurable cost targets for each claimed use.", "evidence": "A scoped budget including the training target if claimed.", "pitfall": "Substituting a replay rate for a training budget."}, "03.3": {"question": "Where does the model stop working?", "pass": "Identify simplifications, unresolved quantities and excluded claims.", "evidence": "A limitations statement tied to specific mechanisms.", "pitfall": "Extrapolating outside tested conditions."}, "03.4": {"question": "How will the model be checked?", "pass": "Plan numerical verification and independent real-world validation with rejection limits.", "evidence": "A convergence protocol and held-out measurement plan with tolerances.", "pitfall": "Using agreement between solvers as physical confirmation."}}}, "04": {"title": "Solver Capability", "questions": {"04.1": {"question": "Which behavior is native?", "pass": "Map required mechanisms to versioned solver features and explicit limitations.", "evidence": "An engine and feature inventory.", "pitfall": "Citing only the engine name."}, "04.2": {"question": "How are capability gaps handled?", "pass": "Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.", "evidence": "A minimal reproducer or an implementation with observed results.", "pitfall": "Attributing an asset hack to a solver feature."}, "04.3": {"question": "Is numerical accuracy established?", "pass": "Test critical states under refinement against tolerances and keep invalid outcomes.", "evidence": "Resolution or independent reference results for the assessed configuration.", "pitfall": "Discarding divergent contact states.", "kind": "simulation_result"}, "04.4": {"question": "Does acceleration preserve behavior?", "pass": "Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.", "evidence": "Paired performance and physics runs including fallback behavior.", "pitfall": "Combining unrelated speedups.", "kind": "benchmark"}}}, "05": {"title": "Parameter Identifiability", "questions": {"05.1": {"question": "Which parameters change the response?", "pass": "List operative parameters, units and the responses they affect.", "evidence": "A parameter-to-signal inventory separating material, control and numerical quantities.", "pitfall": "Reporting engine defaults without units."}, "05.2": {"question": "What ranges can be resolved?", "pass": "Identify feasible ranges and observation resolution for each critical parameter.", "evidence": "Bounds supported by sensitivity or identifiability analysis.", "pitfall": "Declaring arbitrary search limits identifiable."}, "05.3": {"question": "What remains confounded?", "pass": "Explain interchangeable effects and what the observations cannot distinguish.", "evidence": "An ambiguity analysis or competing explanations.", "pitfall": "Inferring friction uniquely from a single motion."}, "05.4": {"question": "Which experiment separates them?", "pass": "Specify excitation, readout and rejection criterion for the unresolved groups.", "evidence": "A discriminating measurement protocol.", "pitfall": "Collecting more identical demonstrations."}}}, "06": {"title": "Prior \u0026 Uncertainty", "questions": {"06.1": {"question": "Where do nominal values come from?", "pass": "Record a value, unit and source or explicit assumption for each model input.", "evidence": "A configuration linked to prior records and known unknowns.", "pitfall": "Calling an assumption a measurement."}, "06.2": {"question": "Are uncertainty bounds justified?", "pass": "Support critical prior ranges and dependencies with data, drawings or theory.", "evidence": "A provenance record for each bound.", "pitfall": "Calling stress-test amplitudes a confidence interval."}, "06.3": {"question": "What changes the outcome?", "pass": "Perturb critical inputs and record response or outcome changes, including invalid trials.", "evidence": "A documented sensitivity sweep with denominators.", "pitfall": "Reporting only stable samples."}, "06.4": {"question": "How does uncertainty affect conclusions?", "pass": "Propagate supported joint ranges to outcome uncertainty or bound decision changes.", "evidence": "An uncertainty analysis tied to the intended use.", "pitfall": "Extrapolating real failure frequency from arbitrary perturbations."}}}, "07": {"title": "Physical Prototype", "questions": {"07.1": {"question": "Does the prototype retain required freedoms?", "pass": "Show geometry and states needed for the critical mechanisms, with free responses.", "evidence": "A runnable minimal model or documented equivalent.", "pitfall": "Pinning a state to guarantee success."}, "07.2": {"question": "Can the prototype be reconstructed?", "pass": "Expose the required parameters, units, initial state and solver settings.", "evidence": "Versioned model and parameter definitions.", "pitfall": "Hiding a tuned constant in a trajectory."}, "07.3": {"question": "Can the key response be elicited?", "pass": "Obtain independent response measurements from a controlled excitation.", "evidence": "Simulation traces with input, readout and conditions.", "pitfall": "Showing a plausible movie alone.", "kind": "simulation_result"}, "07.4": {"question": "Can a counterexample be reproduced?", "pass": "Vary one mechanism or action and check a predicted change under matched conditions.", "evidence": "A paired intervention with baseline and observed effect.", "pitfall": "Changing the clock, actuator and mechanism together.", "kind": "simulation_result"}}}, "08": {"title": "Experimental Identification", "questions": {"08.1": {"question": "Is there a test design?", "pass": "Specify signals, excitation, sample split and fitting versus independent checks.", "evidence": "A planned protocol or a scoped uncertainty study justifying a waiver.", "pitfall": "Choosing the test set after fitting."}, "08.2": {"question": "Are real observations available?", "pass": "Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.", "evidence": "Instrument records or a reviewed range-sweep result.", "pitfall": "Counting an empty capture sheet as data.", "kind": "measurement"}, "08.3": {"question": "Were parameters constrained by evidence?", "pass": "Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.", "evidence": "Fitted intervals and residuals or a reviewed parameter-wise bound.", "pitfall": "Rebranding nominal inputs as a posterior.", "kind": "measurement"}, "08.4": {"question": "Does the claim survive independent conditions?", "pass": "Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.", "evidence": "Disjoint test IDs with errors or independent evidence for the bound.", "pitfall": "Using a fitted demonstration as a holdout.", "kind": "measurement"}}}, "09": {"title": "Scene \u0026 Asset Modeling", "questions": {"09.1": {"question": "Are scale and frames grounded?", "pass": "Verify dimensions and coordinate registration against traceable references.", "evidence": "Measured dimensions, drawings or calibrated transforms.", "pitfall": "Treating nominal dimensions as surveyed values."}, "09.2": {"question": "Is visual geometry accounted for?", "pass": "Document visual assets, provenance and their relation to simulation geometry.", "evidence": "Render meshes, source files or calibrated scene views.", "pitfall": "Equating photorealism with mechanical accuracy."}, "09.3": {"question": "Are collision and inertia grounded?", "pass": "Justify collision geometry, mass properties and interaction surfaces independently of appearance.", "evidence": "Measured or otherwise supported mass and contact models.", "pitfall": "Using one unverified mesh for every purpose."}, "09.4": {"question": "Do refined assets preserve responses?", "pass": "Compare key responses and negative controls before and after substitution.", "evidence": "Matched prototype and final asset tests with limits.", "pitfall": "Checking the final asset visually only.", "kind": "simulation_result"}}}, "10": {"title": "Task Construction", "questions": {"10.1": {"question": "Can the selected robot execute the task?", "pass": "Check reach, actuation limits and collisions for the claimed embodiment.", "evidence": "Robot specifications and feasibility checks.", "pitfall": "Treating a free wrist proxy as full-arm evidence."}, "10.2": {"question": "What can the robot control and observe?", "pass": "Define actions, sensors, frames, units, limits and update timing.", "evidence": "An interface specification tied to implementation.", "pitfall": "Exposing privileged state as a real sensor."}, "10.3": {"question": "Can outcomes be scored independently?", "pass": "Use measurable success and failure predicates across the task sequence.", "evidence": "An executable scorer or explicit event protocol.", "pitfall": "Using reward alone as success."}, "10.4": {"question": "Are shortcuts and faults separated?", "pass": "Detect invalid actions, numerical faults and physical failures independently.", "evidence": "Negative controls and examples of rejected episodes.", "pitfall": "Counting a solver failure as a physical failure."}}}, "11": {"title": "Reference Trajectories", "questions": {"11.1": {"question": "Can the reference be replayed from reset?", "pass": "Specify initial state, permitted drives and synchronized clocks without object state injection.", "evidence": "A replay protocol with initial conditions and action history.", "pitfall": "Playing back object poses."}, "11.2": {"question": "Does successful behavior reproduce?", "pass": "Reproduce the complete reference and verify required intermediate events and final conditions.", "evidence": "Simulation logs for full successful executions.", "pitfall": "Passing only the last frame.", "kind": "simulation_result"}, "11.3": {"question": "Do target failures reproduce?", "pass": "Reproduce named failure modes and locate their first failure events.", "evidence": "Failure traces distinguishing physical events from invalid runs.", "pitfall": "Aggregating all failures into a single count.", "kind": "simulation_result"}, "11.4": {"question": "Do matched interventions test the cause?", "pass": "Change one relevant factor and verify the predicted effect on the target failure.", "evidence": "Paired controls with outcomes and invalid trials retained.", "pitfall": "Using a different initial scene as control.", "kind": "simulation_result"}}}, "12": {"title": "RL Environment", "questions": {"12.1": {"question": "Does the interface run?", "pass": "Exercise reset, observation, action and stepping with documented shapes and timing.", "evidence": "Interface code and an executed smoke test.", "pitfall": "Listing an API without an execution."}, "12.2": {"question": "Do reward and termination reflect the task?", "pass": "Check progression, independent success, failure and truncation signals.", "evidence": "Reward and termination definitions with tests.", "pitfall": "Equating a timeout with physical failure."}, "12.3": {"question": "Are resets and faults isolated?", "pass": "Test asynchronous resets, terminal observations and rejected invalid transitions.", "evidence": "Multi-environment tests with deliberately mixed conditions.", "pitfall": "Overwriting the last observation on reset."}, "12.4": {"question": "Are permissions and tier tests specified?", "pass": "Separate policy inputs from audit state and define the intended tier test.", "evidence": "An observation contract and launch plan tied to one configuration.", "pitfall": "Training with privileged signals omitted from the specification."}}}, "13": {"title": "Rollout Evaluation", "questions": {"13.1": {"question": "Does learning actually run?", "pass": "Demonstrate completed environment steps and verified learner updates.", "evidence": "Execution records with completed updates on the chosen configuration.", "pitfall": "Reporting replay throughput as training.", "kind": "rl_result"}, "13.2": {"question": "Is training stable?", "pass": "Meet the target stop, recovery, invalid-data and memory conditions on one build.", "evidence": "Complete launch accounting, including aborts, and memory and integrity audits.", "pitfall": "Removing interrupted seeds.", "kind": "rl_result"}, "13.3": {"question": "Does training reach the target scale?", "pass": "Meet parallelism, completed-step, distinct seed and randomization requirements together.", "evidence": "Training counts from the selected configuration.", "pitfall": "Pooling different execution paths.", "kind": "rl_result"}, "13.4": {"question": "Does the policy solve the full task?", "pass": "Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.", "evidence": "Held-out full-task policy and baseline results for the assessed setup.", "pitfall": "Presenting subtask results as whole-task learning.", "kind": "rl_result"}}}, "14": {"title": "Scene Optimization", "questions": {"14.1": {"question": "Where is the bottleneck?", "pass": "Profile relevant costs and compare them with the stated budget.", "evidence": "Scoped timing by stage or subsystem.", "pitfall": "Measuring only rendering speed.", "kind": "benchmark"}, "14.2": {"question": "What may be optimized?", "pass": "Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.", "evidence": "An optimization boundary or accepted no-change rationale.", "pitfall": "Baking future actions or contact outcomes."}, "14.3": {"question": "Was the speed claim retested?", "pass": "Measure before and after under the same conditions, or verify that the unchanged build meets budget.", "evidence": "Paired benchmarks or a budget check for the waived path.", "pitfall": "Multiplying speedups from separate experiments.", "kind": "benchmark"}, "14.4": {"question": "Did the release retain its behavior?", "pass": "Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.", "evidence": "Matched physics and training regressions on a single release.", "pitfall": "Combining physics and policy results from different builds.", "kind": "rl_result"}}}}}</script>
+<script type="application/json" id="rubric">{"version": "2.0.0", "states": {"pass": {"label": "Pass \u00b7 \u901a\u8fc7", "points": 1, "covered": 1}, "fail": {"label": "Measured failure \u00b7 \u5b9e\u6d4b\u5931\u8d25", "points": 0, "covered": 1}, "none": {"label": "None \u00b7 \u65e0", "points": 0, "covered": 0}}, "phases": {"Task Understanding": ["01", "02", "03"], "Physics \u0026 Simulation": ["04", "05", "06", "07", "08", "09", "10", "11"], "Training Readiness": ["12", "13", "14"]}, "steps": {"01": {"title": "Domain Expertise", "requirements": {"01.1": {"title": "Task intent and allowed alternatives", "metric": "task_boundaries", "kinds": ["expert_review"], "rule": "audit", "criterion": "Specify the initial state, intent, end state and allowed alternatives.", "evidence": "A task brief and annotated observation.", "pitfall": "Treating one demonstration as the only legal path."}, "01.2": {"title": "Operating practice", "metric": "operating_practice", "kinds": ["expert_review"], "rule": "audit", "criterion": "Separate observed habits from process requirements and list open decisions.", "evidence": "A procedure, demonstration or operating standard with context.", "pitfall": "Assuming every visible motion is required."}, "01.3": {"title": "Independent expert sign-off", "metric": "expert_review", "kinds": ["expert_review"], "rule": "audit", "criterion": "Record acceptance of the critical process rules by relevant independent experts.", "evidence": "A dated operator or quality review with the scope and disputed rules.", "pitfall": "Counting the model author as an external reviewer."}, "01.4": {"title": "Success and failure limits", "metric": "acceptance_boundaries", "kinds": ["expert_review"], "rule": "audit", "criterion": "Give observable acceptance and failure conditions, including prohibited shortcuts.", "evidence": "A protocol with measurable limits and failure examples.", "pitfall": "Checking only the final appearance."}}}, "02": {"title": "Physical Mechanism Identification", "requirements": {"02.1": {"title": "Material laws", "metric": "material_models", "kinds": ["expert_review"], "rule": "audit", "criterion": "Identify dominant constitutive behavior and relevant couplings or justify exclusions.", "evidence": "Material observations or a documented model hypothesis.", "pitfall": "Naming materials without describing their response."}, "02.2": {"title": "Contact and constraint coverage", "metric": "contact_constraints", "kinds": ["expert_review"], "rule": "audit", "criterion": "List contacts, constraints and transitions that can affect the outcome.", "evidence": "An interaction map or contact specification.", "pitfall": "Using a render mesh as the contact specification."}, "02.3": {"title": "Load paths", "metric": "load_paths", "kinds": ["expert_review"], "rule": "audit", "criterion": "Trace the load or other physical input to each critical response.", "evidence": "Linked actuators, interfaces and passive states.", "pitfall": "Prescribing motion of a passive object."}, "02.4": {"title": "Response observability", "metric": "response_observability", "kinds": ["expert_review"], "rule": "audit", "criterion": "Give an independent readout and a discriminating test for each critical mechanism.", "evidence": "A signal definition and a falsifiable prediction.", "pitfall": "Reading the imposed command as the response."}}}, "03": {"title": "Physics Modeling", "requirements": {"03.1": {"title": "Model selection", "metric": "model_scope", "kinds": ["expert_review"], "rule": "audit", "criterion": "Relate degrees of freedom and fidelity choices to the target behavior and solver.", "evidence": "A model specification with tradeoffs.", "pitfall": "Choosing by rendering quality alone."}, "03.2": {"title": "Runtime and memory budget", "metric": "compute_budget", "kinds": ["benchmark"], "rule": "range", "criterion": "Set clock, hardware and measurable cost targets for each claimed use.", "evidence": "A scoped budget including the training target if claimed.", "pitfall": "Substituting a replay rate for a training budget."}, "03.3": {"title": "Exclusions and validity limits", "metric": "model_limits", "kinds": ["expert_review"], "rule": "audit", "criterion": "Identify simplifications, unresolved quantities and excluded claims.", "evidence": "A limitations statement tied to specific mechanisms.", "pitfall": "Extrapolating outside tested conditions."}, "03.4": {"title": "Numerical and physical test plans", "metric": "verification_plan", "kinds": ["expert_review"], "rule": "audit", "criterion": "Plan numerical verification and independent real-world validation with rejection limits.", "evidence": "A convergence protocol and held-out measurement plan with tolerances.", "pitfall": "Using agreement between solvers as physical confirmation."}}}, "04": {"title": "Solver Capability", "requirements": {"04.1": {"title": "Native solver coverage", "metric": "solver_coverage", "kinds": ["expert_review"], "rule": "audit", "criterion": "Map required mechanisms to versioned solver features and explicit limitations.", "evidence": "An engine and feature inventory.", "pitfall": "Citing only the engine name."}, "04.2": {"title": "Targeted solver regression", "metric": "solver_extensions", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.", "evidence": "A minimal reproducer or an implementation with observed results.", "pitfall": "Attributing an asset hack to a solver feature."}, "04.3": {"title": "Numerical validity under intervention", "metric": "numerical_validity", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Test critical states under refinement against tolerances and keep invalid outcomes.", "evidence": "Resolution or independent reference results for the assessed configuration.", "pitfall": "Discarding divergent contact states."}, "04.4": {"title": "Performance and accuracy regression", "metric": "acceleration_regression", "kinds": ["benchmark"], "rule": "audit", "criterion": "Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.", "evidence": "Paired performance and physics runs including fallback behavior.", "pitfall": "Combining unrelated speedups."}}}, "05": {"title": "Parameter Identifiability", "requirements": {"05.1": {"title": "Parameter inventory and units", "metric": "parameter_units", "kinds": ["expert_review"], "rule": "audit", "criterion": "List operative parameters, units and the responses they affect.", "evidence": "A parameter-to-signal inventory separating material, control and numerical quantities.", "pitfall": "Reporting engine defaults without units."}, "05.2": {"title": "Identifiable parameter range", "metric": "identifiable_range", "kinds": ["measurement"], "rule": "range", "criterion": "Identify feasible ranges and observation resolution for each critical parameter.", "evidence": "Bounds supported by sensitivity or identifiability analysis.", "pitfall": "Declaring arbitrary search limits identifiable."}, "05.3": {"title": "Parameter ambiguity", "metric": "parameter_confounding", "kinds": ["expert_review"], "rule": "audit", "criterion": "Explain interchangeable effects and what the observations cannot distinguish.", "evidence": "An ambiguity analysis or competing explanations.", "pitfall": "Inferring friction uniquely from a single motion."}, "05.4": {"title": "Excitation and measurement design", "metric": "excitation_design", "kinds": ["expert_review"], "rule": "audit", "criterion": "Specify excitation, readout and rejection criterion for the unresolved groups.", "evidence": "A discriminating measurement protocol.", "pitfall": "Collecting more identical demonstrations."}}}, "06": {"title": "Prior \u0026 Uncertainty", "requirements": {"06.1": {"title": "Prior provenance", "metric": "prior_sources", "kinds": ["expert_review"], "rule": "audit", "criterion": "Record a value, unit and source or explicit assumption for each model input.", "evidence": "A configuration linked to prior records and known unknowns.", "pitfall": "Calling an assumption a measurement."}, "06.2": {"title": "Supported parameter bounds", "metric": "prior_bounds", "kinds": ["expert_review"], "rule": "audit", "criterion": "Support critical prior ranges and dependencies with data, drawings or theory.", "evidence": "A provenance record for each bound.", "pitfall": "Calling stress-test amplitudes a confidence interval."}, "06.3": {"title": "Sensitivity study", "metric": "sensitivity_sweep", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Perturb critical inputs and record response or outcome changes, including invalid trials.", "evidence": "A documented sensitivity sweep with denominators.", "pitfall": "Reporting only stable samples."}, "06.4": {"title": "Propagated uncertainty", "metric": "uncertainty_propagation", "kinds": ["simulation_result"], "rule": "range", "criterion": "Propagate supported joint ranges to outcome uncertainty or bound decision changes.", "evidence": "An uncertainty analysis tied to the intended use.", "pitfall": "Extrapolating real failure frequency from arbitrary perturbations."}}}, "07": {"title": "Physical Prototype", "requirements": {"07.1": {"title": "Geometry and free motion", "metric": "prototype_geometry", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Show geometry and states needed for the critical mechanisms, with free responses.", "evidence": "A runnable minimal model or documented equivalent.", "pitfall": "Pinning a state to guarantee success."}, "07.2": {"title": "Parameter completeness", "metric": "prototype_parameters", "kinds": ["expert_review"], "rule": "audit", "criterion": "Expose the required parameters, units, initial state and solver settings.", "evidence": "Versioned model and parameter definitions.", "pitfall": "Hiding a tuned constant in a trajectory."}, "07.3": {"title": "Controlled response", "metric": "prototype_response", "kinds": ["simulation_result"], "rule": "range", "criterion": "Obtain independent response measurements from a controlled excitation.", "evidence": "Simulation traces with input, readout and conditions.", "pitfall": "Showing a plausible movie alone."}, "07.4": {"title": "Matched negative controls", "metric": "prototype_controls", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Vary one mechanism or action and check a predicted change under matched conditions.", "evidence": "A paired intervention with baseline and observed effect.", "pitfall": "Changing the clock, actuator and mechanism together."}}}, "08": {"title": "Experimental Identification", "requirements": {"08.1": {"title": "Experiment and split design", "metric": "experiment_design", "kinds": ["expert_review"], "rule": "audit", "criterion": "Specify signals, excitation, sample split and fitting versus independent checks.", "evidence": "A planned protocol or a scoped uncertainty study justifying a waiver.", "pitfall": "Choosing the test set after fitting."}, "08.2": {"title": "Physical specimens and instrument channels", "metric": "bench_samples", "kinds": ["measurement"], "rule": "audit", "criterion": "Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.", "evidence": "Instrument records or a reviewed range-sweep result.", "pitfall": "Counting an empty capture sheet as data."}, "08.3": {"title": "Fit error on measured samples", "metric": "posterior_error", "kinds": ["measurement"], "rule": "range", "criterion": "Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.", "evidence": "Fitted intervals and residuals or a reviewed parameter-wise bound.", "pitfall": "Rebranding nominal inputs as a posterior."}, "08.4": {"title": "Independent holdout error", "metric": "holdout_error", "kinds": ["measurement"], "rule": "range", "criterion": "Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.", "evidence": "Disjoint test IDs with errors or independent evidence for the bound.", "pitfall": "Using a fitted demonstration as a holdout."}}}, "09": {"title": "Scene \u0026 Asset Modeling", "requirements": {"09.1": {"title": "Scale and spatial alignment", "metric": "geometry_alignment", "kinds": ["optical_summary", "measurement"], "rule": "range", "criterion": "Verify dimensions and coordinate registration against traceable references.", "evidence": "Measured dimensions, drawings or calibrated transforms.", "pitfall": "Treating nominal dimensions as surveyed values."}, "09.2": {"title": "Rendering geometry and provenance", "metric": "visual_assets", "kinds": ["expert_review"], "rule": "audit", "criterion": "Document visual assets, provenance and their relation to simulation geometry.", "evidence": "Render meshes, source files or calibrated scene views.", "pitfall": "Equating photorealism with mechanical accuracy."}, "09.3": {"title": "Collision and inertial properties", "metric": "collision_inertia", "kinds": ["measurement"], "rule": "range", "criterion": "Justify collision geometry, mass properties and interaction surfaces independently of appearance.", "evidence": "Measured or otherwise supported mass and contact models.", "pitfall": "Using one unverified mesh for every purpose."}, "09.4": {"title": "Asset substitution regression", "metric": "asset_regression", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Compare key responses and negative controls before and after substitution.", "evidence": "Matched prototype and final asset tests with limits.", "pitfall": "Checking the final asset visually only."}}}, "10": {"title": "Task Construction", "requirements": {"10.1": {"title": "Robot reach and actuator limits", "metric": "robot_feasibility", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Check reach, actuation limits and collisions for the claimed embodiment.", "evidence": "Robot specifications and feasibility checks.", "pitfall": "Treating a free wrist proxy as full-arm evidence."}, "10.2": {"title": "Controller and observations", "metric": "control_interface", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Define actions, sensors, frames, units, limits and update timing.", "evidence": "An interface specification tied to implementation.", "pitfall": "Exposing privileged state as a real sensor."}, "10.3": {"title": "Task event detection", "metric": "task_predicates", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Use measurable success and failure predicates across the task sequence.", "evidence": "An executable scorer or explicit event protocol.", "pitfall": "Using reward alone as success."}, "10.4": {"title": "Shortcut rejection", "metric": "shortcut_controls", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Detect invalid actions, numerical faults and physical failures independently.", "evidence": "Negative controls and examples of rejected episodes.", "pitfall": "Counting a solver failure as a physical failure."}}}, "11": {"title": "Reference Trajectories", "requirements": {"11.1": {"title": "Initial state and input replay", "metric": "reset_drive", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Specify initial state, permitted drives and synchronized clocks without object state injection.", "evidence": "A replay protocol with initial conditions and action history.", "pitfall": "Playing back object poses."}, "11.2": {"title": "Successful reference trajectories", "metric": "success_replays", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Reproduce the complete reference and verify required intermediate events and final conditions.", "evidence": "Simulation logs for full successful executions.", "pitfall": "Passing only the last frame."}, "11.3": {"title": "Failure reference trajectories", "metric": "failure_replays", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Reproduce named failure modes and locate their first failure events.", "evidence": "Failure traces distinguishing physical events from invalid runs.", "pitfall": "Aggregating all failures into a single count."}, "11.4": {"title": "Counterfactual interventions", "metric": "interventions", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Change one relevant factor and verify the predicted effect on the target failure.", "evidence": "Paired controls with outcomes and invalid trials retained.", "pitfall": "Using a different initial scene as control."}}}, "12": {"title": "RL Environment", "requirements": {"12.1": {"title": "Reset and step interface", "metric": "environment_api", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Exercise reset, observation, action and stepping with documented shapes and timing.", "evidence": "Interface code and an executed smoke test.", "pitfall": "Listing an API without an execution."}, "12.2": {"title": "Reward and termination checks", "metric": "reward_termination", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Check progression, independent success, failure and truncation signals.", "evidence": "Reward and termination definitions with tests.", "pitfall": "Equating a timeout with physical failure."}, "12.3": {"title": "Reset and fault isolation", "metric": "fault_isolation", "kinds": ["simulation_result"], "rule": "audit", "criterion": "Test asynchronous resets, terminal observations and rejected invalid transitions.", "evidence": "Multi-environment tests with deliberately mixed conditions.", "pitfall": "Overwriting the last observation on reset."}, "12.4": {"title": "Observation permissions and tier plan", "metric": "observation_access", "kinds": ["expert_review"], "rule": "audit", "criterion": "Separate policy inputs from audit state and define the intended tier test.", "evidence": "An observation contract and launch plan tied to one configuration.", "pitfall": "Training with privileged signals omitted from the specification."}}}, "13": {"title": "Rollout Evaluation", "requirements": {"13.1": {"title": "Verified training updates", "metric": "learner_updates", "kinds": ["rl_result"], "rule": "updates", "criterion": "Demonstrate completed environment steps and verified learner updates.", "evidence": "Execution records with completed updates on the chosen configuration.", "pitfall": "Reporting replay throughput as training."}, "13.2": {"title": "Launch and transition stability", "metric": "launch_stability", "kinds": ["rl_result"], "rule": "stability", "criterion": "Meet the target stop, recovery, invalid-data and memory conditions on one build.", "evidence": "Complete launch accounting, including aborts, and memory and integrity audits.", "pitfall": "Removing interrupted seeds."}, "13.3": {"title": "Training scale", "metric": "training_scale", "kinds": ["rl_result"], "rule": "scale", "criterion": "Meet parallelism, completed-step, distinct seed and randomization requirements together.", "evidence": "Training counts from the selected configuration.", "pitfall": "Pooling different execution paths."}, "13.4": {"title": "Whole-task learning", "metric": "held_out_policy", "kinds": ["rl_result"], "rule": "policy", "criterion": "Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.", "evidence": "Held-out full-task policy and baseline results for the assessed setup.", "pitfall": "Presenting subtask results as whole-task learning."}}}, "14": {"title": "Scene Optimization", "requirements": {"14.1": {"title": "Bottleneck measurements", "metric": "cost_profile", "kinds": ["benchmark"], "rule": "audit", "criterion": "Profile relevant costs and compare them with the stated budget.", "evidence": "Scoped timing by stage or subsystem.", "pitfall": "Measuring only rendering speed."}, "14.2": {"title": "Optimization limits and cache invalidation", "metric": "baking_limits", "kinds": ["expert_review"], "rule": "audit", "criterion": "Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.", "evidence": "An optimization boundary or accepted no-change rationale.", "pitfall": "Baking future actions or contact outcomes."}, "14.3": {"title": "Paired throughput", "metric": "paired_throughput", "kinds": ["benchmark"], "rule": "speed", "criterion": "Measure before and after under the same conditions, or verify that the unchanged build meets budget.", "evidence": "Paired benchmarks or a budget check for the waived path.", "pitfall": "Multiplying speedups from separate experiments."}, "14.4": {"title": "Matched physics and policy regression", "metric": "release_regression", "kinds": ["rl_result"], "rule": "audit", "criterion": "Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.", "evidence": "Matched physics and training regressions on a single release.", "pitfall": "Combining physics and policy results from different builds."}}}}, "rules": {"audit": {"fields": {"planned": "positive", "tested": "positive", "violations": "count"}, "description": "A complete protocol audit with zero violations. A partial audit with no violation stays unverified."}, "range": {"fields": {"samples": "positive", "unit": "text", "value": "number", "min": "number", "max": "number"}, "description": "Compare a measured value against inclusive protocol bounds in the same unit."}, "speed": {"fields": {"pairs": "positive", "baseline_per_s": "rate", "candidate_per_s": "rate"}, "description": "The candidate must exceed baseline throughput in paired trials under the same workload."}, "updates": {"fields": {"steps": "positive", "updates": "count", "verified_updates": "count"}, "description": "At least one completed learner update and all reported updates verified."}, "stability": {"fields": {"attempts": "positive", "stops": "count", "steps": "positive", "recovered": "count", "invalid_used": "count", "memory_growth_mib": "number"}, "description": "Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable."}, "scale": {"fields": {"worlds": "positive", "steps": "positive", "seeds": "positive"}, "description": "Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization."}, "policy": {"fields": {"scope": "full_task", "episodes": "positive", "success": "count", "invalid": "count", "baseline_success": "count", "baseline_invalid": "count", "min_rate": "fraction"}, "description": "Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes."}}}</script>
+<script type="application/json" id="contract">{"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:real2sim:evaluation:2.0.0", "$defs": {"artifact": {"type": "object", "properties": {"kind": {"enum": ["benchmark", "expert_review", "measurement", "optical_summary", "rl_result", "simulation_result"]}, "configuration": {"type": "string", "minLength": 1, "pattern": "\\S"}, "version": {"type": "string", "minLength": 1, "pattern": "\\S"}, "url": {"type": "string", "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"}, "locator": {"type": "string", "minLength": 1, "pattern": "\\S"}, "protocol": {"type": "string", "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"}, "measurements": {"type": "object", "minProperties": 1, "additionalProperties": false, "properties": {"task_boundaries": {"$ref": "#/$defs/audit"}, "operating_practice": {"$ref": "#/$defs/audit"}, "expert_review": {"$ref": "#/$defs/audit"}, "acceptance_boundaries": {"$ref": "#/$defs/audit"}, "material_models": {"$ref": "#/$defs/audit"}, "contact_constraints": {"$ref": "#/$defs/audit"}, "load_paths": {"$ref": "#/$defs/audit"}, "response_observability": {"$ref": "#/$defs/audit"}, "model_scope": {"$ref": "#/$defs/audit"}, "compute_budget": {"$ref": "#/$defs/range"}, "model_limits": {"$ref": "#/$defs/audit"}, "verification_plan": {"$ref": "#/$defs/audit"}, "solver_coverage": {"$ref": "#/$defs/audit"}, "solver_extensions": {"$ref": "#/$defs/audit"}, "numerical_validity": {"$ref": "#/$defs/audit"}, "acceleration_regression": {"$ref": "#/$defs/audit"}, "parameter_units": {"$ref": "#/$defs/audit"}, "identifiable_range": {"$ref": "#/$defs/range"}, "parameter_confounding": {"$ref": "#/$defs/audit"}, "excitation_design": {"$ref": "#/$defs/audit"}, "prior_sources": {"$ref": "#/$defs/audit"}, "prior_bounds": {"$ref": "#/$defs/audit"}, "sensitivity_sweep": {"$ref": "#/$defs/audit"}, "uncertainty_propagation": {"$ref": "#/$defs/range"}, "prototype_geometry": {"$ref": "#/$defs/audit"}, "prototype_parameters": {"$ref": "#/$defs/audit"}, "prototype_response": {"$ref": "#/$defs/range"}, "prototype_controls": {"$ref": "#/$defs/audit"}, "experiment_design": {"$ref": "#/$defs/audit"}, "bench_samples": {"$ref": "#/$defs/audit"}, "posterior_error": {"$ref": "#/$defs/range"}, "holdout_error": {"$ref": "#/$defs/range"}, "geometry_alignment": {"$ref": "#/$defs/range"}, "visual_assets": {"$ref": "#/$defs/audit"}, "collision_inertia": {"$ref": "#/$defs/range"}, "asset_regression": {"$ref": "#/$defs/audit"}, "robot_feasibility": {"$ref": "#/$defs/audit"}, "control_interface": {"$ref": "#/$defs/audit"}, "task_predicates": {"$ref": "#/$defs/audit"}, "shortcut_controls": {"$ref": "#/$defs/audit"}, "reset_drive": {"$ref": "#/$defs/audit"}, "success_replays": {"$ref": "#/$defs/audit"}, "failure_replays": {"$ref": "#/$defs/audit"}, "interventions": {"$ref": "#/$defs/audit"}, "environment_api": {"$ref": "#/$defs/audit"}, "reward_termination": {"$ref": "#/$defs/audit"}, "fault_isolation": {"$ref": "#/$defs/audit"}, "observation_access": {"$ref": "#/$defs/audit"}, "learner_updates": {"$ref": "#/$defs/updates"}, "launch_stability": {"$ref": "#/$defs/stability"}, "training_scale": {"$ref": "#/$defs/scale"}, "held_out_policy": {"$ref": "#/$defs/policy"}, "cost_profile": {"$ref": "#/$defs/audit"}, "baking_limits": {"$ref": "#/$defs/audit"}, "paired_throughput": {"$ref": "#/$defs/speed"}, "release_regression": {"$ref": "#/$defs/audit"}}}, "reviewer": {"type": "string", "minLength": 1, "pattern": "\\S"}, "reviewed_on": {"type": "string", "format": "date"}, "physics_url": {"type": "string", "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"}}, "required": ["kind", "configuration", "version", "url", "locator", "protocol", "measurements"], "additionalProperties": false, "allOf": [{"if": {"properties": {"kind": {"const": "expert_review"}}}, "then": {"required": ["reviewer", "reviewed_on"]}}, {"if": {"properties": {"measurements": {"required": ["release_regression"]}}}, "then": {"required": ["physics_url"]}}]}, "audit": {"type": "object", "properties": {"planned": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "tested": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "violations": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}}, "required": ["planned", "tested", "violations"], "additionalProperties": false}, "range": {"type": "object", "properties": {"samples": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "unit": {"type": "string", "minLength": 1, "pattern": "\\S"}, "value": {"type": "number", "minimum": -9007199254740991, "maximum": 9007199254740991}, "min": {"type": "number", "minimum": -9007199254740991, "maximum": 9007199254740991}, "max": {"type": "number", "minimum": -9007199254740991, "maximum": 9007199254740991}}, "required": ["samples", "unit", "value", "min", "max"], "additionalProperties": false}, "speed": {"type": "object", "properties": {"pairs": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "baseline_per_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 9007199254740991}, "candidate_per_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 9007199254740991}}, "required": ["pairs", "baseline_per_s", "candidate_per_s"], "additionalProperties": false}, "updates": {"type": "object", "properties": {"steps": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "updates": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "verified_updates": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}}, "required": ["steps", "updates", "verified_updates"], "additionalProperties": false}, "stability": {"type": "object", "properties": {"attempts": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "stops": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "steps": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "recovered": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "invalid_used": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "memory_growth_mib": {"type": "number", "minimum": -9007199254740991, "maximum": 9007199254740991}}, "required": ["attempts", "stops"], "additionalProperties": false}, "scale": {"type": "object", "properties": {"worlds": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "steps": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "seeds": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}}, "required": ["worlds", "steps", "seeds"], "additionalProperties": false}, "policy": {"type": "object", "properties": {"scope": {"const": "full_task"}, "episodes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}, "success": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "invalid": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "baseline_success": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "baseline_invalid": {"type": "integer", "minimum": 0, "maximum": 9007199254740991}, "min_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}, "required": ["scope", "episodes", "success", "invalid", "baseline_success", "baseline_invalid", "min_rate"], "additionalProperties": false}}, "type": "object", "properties": {"id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"}, "title": {"type": "string", "minLength": 1, "pattern": "\\S"}, "source": {"type": "string", "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"}, "version": {"type": "string", "minLength": 1, "pattern": "\\S"}, "task": {"type": "string", "minLength": 1, "pattern": "\\S"}, "mechanisms": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "minItems": 1, "uniqueItems": true}, "solvers": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "minItems": 1, "uniqueItems": true}, "scope": {"type": "string", "minLength": 1, "pattern": "\\S"}, "assessor": {"type": "string", "minLength": 1, "pattern": "\\S"}, "as_of": {"type": "string", "format": "date"}, "attribution": {"enum": ["self", "third_party"]}, "mode": {"enum": ["public", "reproducible"]}, "rubric_version": {"const": "2.0.0"}, "evidence": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}, "workflow_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "required": ["id", "title", "source", "version", "task", "mechanisms", "solvers", "scope", "assessor", "as_of", "attribution", "mode", "rubric_version"], "additionalProperties": false, "if": {"properties": {"mode": {"const": "public"}}}, "then": {"not": {"required": ["workflow_sha256"]}}, "else": {"required": ["workflow_sha256"], "not": {"required": ["evidence"]}}}</script>
+<script type="application/json" id="template">{"rubric_version": "2.0.0", "mode": "public", "id": "", "title": "", "source": "", "version": "", "task": "", "mechanisms": [], "solvers": [], "scope": "", "assessor": "", "attribution": "self", "as_of": "", "evidence": []}</script>
+<script type="application/json" id="example">{"rubric_version": "2.0.0", "mode": "public", "id": "T01", "title": "Illustrative slider test", "source": "https://example.org/slider", "version": "demo", "task": "Sliding", "mechanisms": ["Friction"], "solvers": ["Unknown"], "scope": "Synthetic example only", "assessor": "Example lab", "attribution": "self", "as_of": "2026-12-21", "evidence": [{"kind": "simulation_result", "configuration": "CPU, 1 ms", "version": "demo", "url": "https://example.org/log", "locator": "Table 1", "protocol": "https://example.org/plan#limits", "measurements": {"success_replays": {"planned": 10, "tested": 10, "violations": 0}, "failure_replays": {"planned": 10, "tested": 10, "violations": 2}, "interventions": {"planned": 10, "tested": 3, "violations": 0}}}]}</script>
+<script type="application/json" id="limits">{"worlds": 32, "steps": 100000, "seeds": 3, "recovery_lt": 0.001, "randomization": "optional", "interruptions": 0, "invalid_used": 0, "memory_stable": true, "updates_verified": true}</script>
 <script defer src="assets/editor.js"></script>
 </head>
 <body id="top">
@@ -20,667 +24,574 @@
     <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Primary">
       <a href="index.html#workflow">Framework</a><a href="index.html#schema">Evaluation</a>
-      <a href="index.html#gallery">Gallery</a><a href="evaluate.html">Evaluate a Task</a>
+      <a href="index.html#gallery">Gallery</a><a href="evaluate.html">Submit Evidence</a>
       <a href="index.html#docs">Documentation</a><a class="gh" href="https://github.com/SamdianJ/real2sim-solver">GitHub ↗</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="pale"><div class="wrap block compact">
-  <p class="eyebrow">Public assessment / v1.0.0</p>
-  <h1>Evaluate a task</h1>
-  <p class="deck">Review one version of a project using publicly accessible evidence. You can write in one language. Your draft stays in this browser.</p>
+  <p class="eyebrow">Evidence submission / v2.0.0</p>
+  <h1>Submit evidence</h1>
+  <p class="deck">Import one public case bundle or append measurement logs. The browser calculates all 56 results from the records you provide.</p>
   <div class="choices">
-    <label class="cta file-label">Import JSON<input type="file" id="import" accept=".json,application/json"></label>
-    <button id="clear">New assessment</button>
+    <label class="cta file-label">Import bundle<input type="file" id="import" accept=".json,application/json"></label>
+    <a href="schema/evidence-template.json" download>Blank template ↓</a>
+    <a href="schema/evidence-example.json" download>Example JSON ↓</a>
     <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">Submission guide ↗</a>
-    <a href="schema/evaluation.schema.json" download>Download schema ↓</a>
+    <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.zh.md">中文说明 ↗</a>
   </div>
-  <p id="notice" role="status"></p>
 </div></section>
-<noscript>Enable JavaScript to edit a local assessment.</noscript>
+<noscript>Enable JavaScript to process a bundle locally.</noscript>
 <div class="wrap editor">
-  <form id="editor" autocomplete="off" novalidate>
-    <section id="metadata">
-      <h2>1. Case information</h2>
-      <div class="fields">
-        <label>Case ID<input data-field="id" type="text" placeholder="Uppercase, ending in a digit, e.g. T01" required></label>
-        <label>Task name<input data-field="title" type="text" placeholder="Short descriptive title" required></label>
-        <label>Project URL<input data-field="source" type="url" placeholder="https://…" required></label>
-        <label>Assessed version<input data-field="version" type="text" placeholder="Commit, release or paper revision" required></label>
-        <label>Task type<input data-field="task" type="text" placeholder="e.g. Assembly" required></label>
-        <label>Assessor<input data-field="assessor" type="text" placeholder="Name or public handle" required></label>
-        <label>Physical mechanisms<input data-field="mechanisms" type="text" placeholder="Separate with commas" required></label>
-        <label>Solvers<input data-field="solvers" type="text" placeholder="Separate with commas or enter Unknown" required></label>
-        <label>Assessment date<input data-field="as_of" type="date" placeholder="" required></label>
-        <label>Assessment by<select data-field="attribution"><option value="third_party">Third-party reviewer</option><option value="self">Project author</option></select></label>
+  <div>
+    <section id="input">
+      <div class="bundle-tools"><h2>Case bundle</h2><button id="demo">Try an example</button><button id="clear">Clear</button></div>
+      <p>Use one version per case. Include a source URL, locator, configuration and protocol for each record. Your draft stays in this browser. Links require maintainer review.</p>
+      <label for="bundle">JSON · public assessment</label>
+      <textarea id="bundle" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="choices">
+        <label class="outline file-label">+ Append evidence files<input type="file" id="append" multiple accept=".json,application/json"></label>
+        <a href="#formats">Measurement formats ↓</a>
       </div>
-      <label>Scope<textarea data-field="scope" rows="3" placeholder="Describe the interaction, tested configuration and limits." required></textarea></label>
+      <p id="notice" role="status"></p>
+      <div id="issues" role="alert"></div>
+      <details id="warnings" hidden><summary></summary><ul></ul></details>
     </section>
-    <section id="references">
-      <h2>2. Evidence sources</h2>
-      <p>Give a precise location for each claim. Choose the kind of evidence the material contains. Reuse the same source across checks when appropriate.</p>
-      <div id="source-list"></div>
-      <template id="source-template">
-        <div class="reference">
-          <div><strong></strong><button type="button">Remove</button></div>
-          <label>Evidence type<select><option value="case" >case</option><option value="optical_summary" >optical summary</option><option value="protocol" >protocol</option><option value="asset" >asset</option><option value="code" >code</option><option value="simulation_result" >simulation result</option><option value="rl_result" >rl result</option><option value="measurement" >measurement</option><option value="expert_review" >expert review</option><option value="method" selected>method</option><option value="benchmark" >benchmark</option></select></label>
-          <label>Public URL<input type="url" placeholder="https://…" required></label>
-          <label>Evidence location<input type="text" placeholder="Page, table, file and line, or timecode" required></label>
-        </div>
-      </template>
-      <button class="outline" type="button" id="add">+ Add source</button>
+    <section id="results">
+      <h2>Computed results</h2>
+      <p>Missing, unreadable and inconclusive records show <b>None · 无</b>. Measured failures count toward coverage. Only verified passes earn points.</p>
+      <details class="inspection" id="inspection-01">
+        <summary><span>01 · Domain Expertise</span><b></b></summary>
+        <article class="evidence-row" id="result-01.1">
+          <h4>01.1 · Task intent and allowed alternatives</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>task_boundaries</code> · expert_review</p>
+          <p class="rule">Specify the initial state, intent, end state and allowed alternatives. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-01.2">
+          <h4>01.2 · Operating practice</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>operating_practice</code> · expert_review</p>
+          <p class="rule">Separate observed habits from process requirements and list open decisions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-01.3">
+          <h4>01.3 · Independent expert sign-off</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>expert_review</code> · expert_review</p>
+          <p class="rule">Record acceptance of the critical process rules by relevant independent experts. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-01.4">
+          <h4>01.4 · Success and failure limits</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>acceptance_boundaries</code> · expert_review</p>
+          <p class="rule">Give observable acceptance and failure conditions, including prohibited shortcuts. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-02">
+        <summary><span>02 · Physical Mechanism Identification</span><b></b></summary>
+        <article class="evidence-row" id="result-02.1">
+          <h4>02.1 · Material laws</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>material_models</code> · expert_review</p>
+          <p class="rule">Identify dominant constitutive behavior and relevant couplings or justify exclusions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-02.2">
+          <h4>02.2 · Contact and constraint coverage</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>contact_constraints</code> · expert_review</p>
+          <p class="rule">List contacts, constraints and transitions that can affect the outcome. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-02.3">
+          <h4>02.3 · Load paths</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>load_paths</code> · expert_review</p>
+          <p class="rule">Trace the load or other physical input to each critical response. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-02.4">
+          <h4>02.4 · Response observability</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>response_observability</code> · expert_review</p>
+          <p class="rule">Give an independent readout and a discriminating test for each critical mechanism. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-03">
+        <summary><span>03 · Physics Modeling</span><b></b></summary>
+        <article class="evidence-row" id="result-03.1">
+          <h4>03.1 · Model selection</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>model_scope</code> · expert_review</p>
+          <p class="rule">Relate degrees of freedom and fidelity choices to the target behavior and solver. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-03.2">
+          <h4>03.2 · Runtime and memory budget</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>compute_budget</code> · benchmark</p>
+          <p class="rule">Set clock, hardware and measurable cost targets for each claimed use. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-03.3">
+          <h4>03.3 · Exclusions and validity limits</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>model_limits</code> · expert_review</p>
+          <p class="rule">Identify simplifications, unresolved quantities and excluded claims. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-03.4">
+          <h4>03.4 · Numerical and physical test plans</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>verification_plan</code> · expert_review</p>
+          <p class="rule">Plan numerical verification and independent real-world validation with rejection limits. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-04">
+        <summary><span>04 · Solver Capability</span><b></b></summary>
+        <article class="evidence-row" id="result-04.1">
+          <h4>04.1 · Native solver coverage</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>solver_coverage</code> · expert_review</p>
+          <p class="rule">Map required mechanisms to versioned solver features and explicit limitations. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-04.2">
+          <h4>04.2 · Targeted solver regression</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>solver_extensions</code> · simulation_result</p>
+          <p class="rule">Demonstrate extensions, approximations or the adequacy of the native path on a relevant test. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-04.3">
+          <h4>04.3 · Numerical validity under intervention</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>numerical_validity</code> · simulation_result</p>
+          <p class="rule">Test critical states under refinement against tolerances and keep invalid outcomes. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-04.4">
+          <h4>04.4 · Performance and accuracy regression</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>acceleration_regression</code> · benchmark</p>
+          <p class="rule">Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-05">
+        <summary><span>05 · Parameter Identifiability</span><b></b></summary>
+        <article class="evidence-row" id="result-05.1">
+          <h4>05.1 · Parameter inventory and units</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>parameter_units</code> · expert_review</p>
+          <p class="rule">List operative parameters, units and the responses they affect. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-05.2">
+          <h4>05.2 · Identifiable parameter range</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>identifiable_range</code> · measurement</p>
+          <p class="rule">Identify feasible ranges and observation resolution for each critical parameter. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-05.3">
+          <h4>05.3 · Parameter ambiguity</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>parameter_confounding</code> · expert_review</p>
+          <p class="rule">Explain interchangeable effects and what the observations cannot distinguish. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-05.4">
+          <h4>05.4 · Excitation and measurement design</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>excitation_design</code> · expert_review</p>
+          <p class="rule">Specify excitation, readout and rejection criterion for the unresolved groups. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-06">
+        <summary><span>06 · Prior &amp; Uncertainty</span><b></b></summary>
+        <article class="evidence-row" id="result-06.1">
+          <h4>06.1 · Prior provenance</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prior_sources</code> · expert_review</p>
+          <p class="rule">Record a value, unit and source or explicit assumption for each model input. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-06.2">
+          <h4>06.2 · Supported parameter bounds</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prior_bounds</code> · expert_review</p>
+          <p class="rule">Support critical prior ranges and dependencies with data, drawings or theory. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-06.3">
+          <h4>06.3 · Sensitivity study</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>sensitivity_sweep</code> · simulation_result</p>
+          <p class="rule">Perturb critical inputs and record response or outcome changes, including invalid trials. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-06.4">
+          <h4>06.4 · Propagated uncertainty</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>uncertainty_propagation</code> · simulation_result</p>
+          <p class="rule">Propagate supported joint ranges to outcome uncertainty or bound decision changes. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-07">
+        <summary><span>07 · Physical Prototype</span><b></b></summary>
+        <article class="evidence-row" id="result-07.1">
+          <h4>07.1 · Geometry and free motion</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prototype_geometry</code> · simulation_result</p>
+          <p class="rule">Show geometry and states needed for the critical mechanisms, with free responses. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-07.2">
+          <h4>07.2 · Parameter completeness</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prototype_parameters</code> · expert_review</p>
+          <p class="rule">Expose the required parameters, units, initial state and solver settings. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-07.3">
+          <h4>07.3 · Controlled response</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prototype_response</code> · simulation_result</p>
+          <p class="rule">Obtain independent response measurements from a controlled excitation. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-07.4">
+          <h4>07.4 · Matched negative controls</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>prototype_controls</code> · simulation_result</p>
+          <p class="rule">Vary one mechanism or action and check a predicted change under matched conditions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-08">
+        <summary><span>08 · Experimental Identification</span><b></b></summary>
+        <article class="evidence-row" id="result-08.1">
+          <h4>08.1 · Experiment and split design</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>experiment_design</code> · expert_review</p>
+          <p class="rule">Specify signals, excitation, sample split and fitting versus independent checks. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-08.2">
+          <h4>08.2 · Physical specimens and instrument channels</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>bench_samples</code> · measurement</p>
+          <p class="rule">Provide measurements with units and specimen identities, or independently bound the effect over the full prior range. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-08.3">
+          <h4>08.3 · Fit error on measured samples</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>posterior_error</code> · measurement</p>
+          <p class="rule">Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-08.4">
+          <h4>08.4 · Independent holdout error</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>holdout_error</code> · measurement</p>
+          <p class="rule">Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-09">
+        <summary><span>09 · Scene &amp; Asset Modeling</span><b></b></summary>
+        <article class="evidence-row" id="result-09.1">
+          <h4>09.1 · Scale and spatial alignment</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>geometry_alignment</code> · optical_summary / measurement</p>
+          <p class="rule">Verify dimensions and coordinate registration against traceable references. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-09.2">
+          <h4>09.2 · Rendering geometry and provenance</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>visual_assets</code> · expert_review</p>
+          <p class="rule">Document visual assets, provenance and their relation to simulation geometry. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-09.3">
+          <h4>09.3 · Collision and inertial properties</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>collision_inertia</code> · measurement</p>
+          <p class="rule">Justify collision geometry, mass properties and interaction surfaces independently of appearance. Compare a measured value against inclusive protocol bounds in the same unit.</p>
+          <p class="rule">Required fields · samples, unit, value, min, max</p>
+        </article>
+        <article class="evidence-row" id="result-09.4">
+          <h4>09.4 · Asset substitution regression</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>asset_regression</code> · simulation_result</p>
+          <p class="rule">Compare key responses and negative controls before and after substitution. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-10">
+        <summary><span>10 · Task Construction</span><b></b></summary>
+        <article class="evidence-row" id="result-10.1">
+          <h4>10.1 · Robot reach and actuator limits</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>robot_feasibility</code> · simulation_result</p>
+          <p class="rule">Check reach, actuation limits and collisions for the claimed embodiment. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-10.2">
+          <h4>10.2 · Controller and observations</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>control_interface</code> · simulation_result</p>
+          <p class="rule">Define actions, sensors, frames, units, limits and update timing. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-10.3">
+          <h4>10.3 · Task event detection</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>task_predicates</code> · simulation_result</p>
+          <p class="rule">Use measurable success and failure predicates across the task sequence. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-10.4">
+          <h4>10.4 · Shortcut rejection</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>shortcut_controls</code> · simulation_result</p>
+          <p class="rule">Detect invalid actions, numerical faults and physical failures independently. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-11">
+        <summary><span>11 · Reference Trajectories</span><b></b></summary>
+        <article class="evidence-row" id="result-11.1">
+          <h4>11.1 · Initial state and input replay</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>reset_drive</code> · simulation_result</p>
+          <p class="rule">Specify initial state, permitted drives and synchronized clocks without object state injection. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-11.2">
+          <h4>11.2 · Successful reference trajectories</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>success_replays</code> · simulation_result</p>
+          <p class="rule">Reproduce the complete reference and verify required intermediate events and final conditions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-11.3">
+          <h4>11.3 · Failure reference trajectories</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>failure_replays</code> · simulation_result</p>
+          <p class="rule">Reproduce named failure modes and locate their first failure events. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-11.4">
+          <h4>11.4 · Counterfactual interventions</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>interventions</code> · simulation_result</p>
+          <p class="rule">Change one relevant factor and verify the predicted effect on the target failure. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-12">
+        <summary><span>12 · RL Environment</span><b></b></summary>
+        <article class="evidence-row" id="result-12.1">
+          <h4>12.1 · Reset and step interface</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>environment_api</code> · simulation_result</p>
+          <p class="rule">Exercise reset, observation, action and stepping with documented shapes and timing. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-12.2">
+          <h4>12.2 · Reward and termination checks</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>reward_termination</code> · simulation_result</p>
+          <p class="rule">Check progression, independent success, failure and truncation signals. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-12.3">
+          <h4>12.3 · Reset and fault isolation</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>fault_isolation</code> · simulation_result</p>
+          <p class="rule">Test asynchronous resets, terminal observations and rejected invalid transitions. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-12.4">
+          <h4>12.4 · Observation permissions and tier plan</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>observation_access</code> · expert_review</p>
+          <p class="rule">Separate policy inputs from audit state and define the intended tier test. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-13">
+        <summary><span>13 · Rollout Evaluation</span><b></b></summary>
+        <article class="evidence-row" id="result-13.1">
+          <h4>13.1 · Verified training updates</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>learner_updates</code> · rl_result</p>
+          <p class="rule">Demonstrate completed environment steps and verified learner updates. At least one completed learner update and all reported updates verified.</p>
+          <p class="rule">Required fields · steps, updates, verified_updates</p>
+        </article>
+        <article class="evidence-row" id="result-13.2">
+          <h4>13.2 · Launch and transition stability</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>launch_stability</code> · rl_result</p>
+          <p class="rule">Meet the target stop, recovery, invalid-data and memory conditions on one build. Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable.</p>
+          <p class="rule">Required fields · attempts, stops, steps, recovered, invalid_used, memory_growth_mib</p>
+        </article>
+        <article class="evidence-row" id="result-13.3">
+          <h4>13.3 · Training scale</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>training_scale</code> · rl_result</p>
+          <p class="rule">Meet parallelism, completed-step, distinct seed and randomization requirements together. Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization.</p>
+          <p class="rule">Required fields · worlds, steps, seeds</p>
+        </article>
+        <article class="evidence-row" id="result-13.4">
+          <h4>13.4 · Whole-task learning</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>held_out_policy</code> · rl_result</p>
+          <p class="rule">Demonstrate full-task success on independent starts against a baseline with invalid episodes retained. Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes.</p>
+          <p class="rule">Required fields · scope, episodes, success, invalid, baseline_success, baseline_invalid, min_rate</p>
+        </article>
+      </details>
+      <details class="inspection" id="inspection-14">
+        <summary><span>14 · Scene Optimization</span><b></b></summary>
+        <article class="evidence-row" id="result-14.1">
+          <h4>14.1 · Bottleneck measurements</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>cost_profile</code> · benchmark</p>
+          <p class="rule">Profile relevant costs and compare them with the stated budget. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-14.2">
+          <h4>14.2 · Optimization limits and cache invalidation</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>baking_limits</code> · expert_review</p>
+          <p class="rule">Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+        <article class="evidence-row" id="result-14.3">
+          <h4>14.3 · Paired throughput</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>paired_throughput</code> · benchmark</p>
+          <p class="rule">Measure before and after under the same conditions, or verify that the unchanged build meets budget. The candidate must exceed baseline throughput in paired trials under the same workload.</p>
+          <p class="rule">Required fields · pairs, baseline_per_s, candidate_per_s</p>
+        </article>
+        <article class="evidence-row" id="result-14.4">
+          <h4>14.4 · Matched physics and policy regression</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>release_regression</code> · rl_result</p>
+          <p class="rule">Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds. A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+          <p class="rule">Required fields · planned, tested, violations</p>
+        </article>
+      </details>
     </section>
-    <section id="checks">
-      <h2>3. Review the checks</h2>
-      <p>Use <b>Missing</b> for undisclosed evidence and <b>Pending</b> for items you have yet to review. Both stay in the denominator.</p>
-      <label>Step<select id="select-step">
-<option value="01">01 · Domain Expertise</option><option value="02">02 · Physical Mechanism Identification</option><option value="03">03 · Physics Modeling</option><option value="04">04 · Solver Capability</option><option value="05">05 · Parameter Identifiability</option><option value="06">06 · Prior &amp; Uncertainty</option><option value="07">07 · Physical Prototype</option><option value="08">08 · Experimental Identification</option><option value="09">09 · Scene &amp; Asset Modeling</option><option value="10">10 · Task Construction</option><option value="11">11 · Reference Trajectories</option><option value="12">12 · RL Environment</option><option value="13">13 · Rollout Evaluation</option><option value="14">14 · Scene Optimization</option>      </select></label>
-      <div data-panel="01" hidden>
-        <article class="check" data-q="01.1">
-          <h3>01.1 · What must the operator accomplish?</h3>
-          <p>Specify the initial state, intent, end state and allowed alternatives.</p>
-          <p class="rule">Evidence · A task brief and annotated observation.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="01.2">
-          <h3>01.2 · Which practices matter?</h3>
-          <p>Separate observed habits from process requirements and list open decisions.</p>
-          <p class="rule">Evidence · A procedure, demonstration or operating standard with context.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="01.3">
-          <h3>01.3 · Have practitioners resolved the critical decisions?</h3>
-          <p>Record acceptance of the critical process rules by relevant independent experts.</p>
-          <p class="rule">Evidence · A dated operator or quality review with the scope and disputed rules. (expert review)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="01.4">
-          <h3>01.4 · What counts as success or failure?</h3>
-          <p>Give observable acceptance and failure conditions, including prohibited shortcuts.</p>
-          <p class="rule">Evidence · A protocol with measurable limits and failure examples.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="02" hidden>
-        <article class="check" data-q="02.1">
-          <h3>02.1 · Which material responses matter?</h3>
-          <p>Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p>
-          <p class="rule">Evidence · Material observations or a documented model hypothesis.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="02.2">
-          <h3>02.2 · What interactions govern motion?</h3>
-          <p>List contacts, constraints and transitions that can affect the outcome.</p>
-          <p class="rule">Evidence · An interaction map or contact specification.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="02.3">
-          <h3>02.3 · How does the applied input propagate?</h3>
-          <p>Trace the load or other physical input to each critical response.</p>
-          <p class="rule">Evidence · Linked actuators, interfaces and passive states.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="02.4">
-          <h3>02.4 · How could the explanation be disproved?</h3>
-          <p>Give an independent readout and a discriminating test for each critical mechanism.</p>
-          <p class="rule">Evidence · A signal definition and a falsifiable prediction.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="03" hidden>
-        <article class="check" data-q="03.1">
-          <h3>03.1 · Why this representation?</h3>
-          <p>Relate degrees of freedom and fidelity choices to the target behavior and solver.</p>
-          <p class="rule">Evidence · A model specification with tradeoffs.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="03.2">
-          <h3>03.2 · Is the compute budget explicit?</h3>
-          <p>Set clock, hardware and measurable cost targets for each claimed use.</p>
-          <p class="rule">Evidence · A scoped budget including the training target if claimed.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="03.3">
-          <h3>03.3 · Where does the model stop working?</h3>
-          <p>Identify simplifications, unresolved quantities and excluded claims.</p>
-          <p class="rule">Evidence · A limitations statement tied to specific mechanisms.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="03.4">
-          <h3>03.4 · How will the model be checked?</h3>
-          <p>Plan numerical verification and independent real-world validation with rejection limits.</p>
-          <p class="rule">Evidence · A convergence protocol and held-out measurement plan with tolerances.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="04" hidden>
-        <article class="check" data-q="04.1">
-          <h3>04.1 · Which behavior is native?</h3>
-          <p>Map required mechanisms to versioned solver features and explicit limitations.</p>
-          <p class="rule">Evidence · An engine and feature inventory.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="04.2">
-          <h3>04.2 · How are capability gaps handled?</h3>
-          <p>Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p>
-          <p class="rule">Evidence · A minimal reproducer or an implementation with observed results.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="04.3">
-          <h3>04.3 · Is numerical accuracy established?</h3>
-          <p>Test critical states under refinement against tolerances and keep invalid outcomes.</p>
-          <p class="rule">Evidence · Resolution or independent reference results for the assessed configuration. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="04.4">
-          <h3>04.4 · Does acceleration preserve behavior?</h3>
-          <p>Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p>
-          <p class="rule">Evidence · Paired performance and physics runs including fallback behavior. (benchmark)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="05" hidden>
-        <article class="check" data-q="05.1">
-          <h3>05.1 · Which parameters change the response?</h3>
-          <p>List operative parameters, units and the responses they affect.</p>
-          <p class="rule">Evidence · A parameter-to-signal inventory separating material, control and numerical quantities.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="05.2">
-          <h3>05.2 · What ranges can be resolved?</h3>
-          <p>Identify feasible ranges and observation resolution for each critical parameter.</p>
-          <p class="rule">Evidence · Bounds supported by sensitivity or identifiability analysis.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="05.3">
-          <h3>05.3 · What remains confounded?</h3>
-          <p>Explain interchangeable effects and what the observations cannot distinguish.</p>
-          <p class="rule">Evidence · An ambiguity analysis or competing explanations.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="05.4">
-          <h3>05.4 · Which experiment separates them?</h3>
-          <p>Specify excitation, readout and rejection criterion for the unresolved groups.</p>
-          <p class="rule">Evidence · A discriminating measurement protocol.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="06" hidden>
-        <article class="check" data-q="06.1">
-          <h3>06.1 · Where do nominal values come from?</h3>
-          <p>Record a value, unit and source or explicit assumption for each model input.</p>
-          <p class="rule">Evidence · A configuration linked to prior records and known unknowns.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="06.2">
-          <h3>06.2 · Are uncertainty bounds justified?</h3>
-          <p>Support critical prior ranges and dependencies with data, drawings or theory.</p>
-          <p class="rule">Evidence · A provenance record for each bound.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="06.3">
-          <h3>06.3 · What changes the outcome?</h3>
-          <p>Perturb critical inputs and record response or outcome changes, including invalid trials.</p>
-          <p class="rule">Evidence · A documented sensitivity sweep with denominators.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="06.4">
-          <h3>06.4 · How does uncertainty affect conclusions?</h3>
-          <p>Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p>
-          <p class="rule">Evidence · An uncertainty analysis tied to the intended use.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="07" hidden>
-        <article class="check" data-q="07.1">
-          <h3>07.1 · Does the prototype retain required freedoms?</h3>
-          <p>Show geometry and states needed for the critical mechanisms, with free responses.</p>
-          <p class="rule">Evidence · A runnable minimal model or documented equivalent.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="07.2">
-          <h3>07.2 · Can the prototype be reconstructed?</h3>
-          <p>Expose the required parameters, units, initial state and solver settings.</p>
-          <p class="rule">Evidence · Versioned model and parameter definitions.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="07.3">
-          <h3>07.3 · Can the key response be elicited?</h3>
-          <p>Obtain independent response measurements from a controlled excitation.</p>
-          <p class="rule">Evidence · Simulation traces with input, readout and conditions. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="07.4">
-          <h3>07.4 · Can a counterexample be reproduced?</h3>
-          <p>Vary one mechanism or action and check a predicted change under matched conditions.</p>
-          <p class="rule">Evidence · A paired intervention with baseline and observed effect. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="08" hidden>
-        <article class="check" data-q="08.1">
-          <h3>08.1 · Is there a test design?</h3>
-          <p>Specify signals, excitation, sample split and fitting versus independent checks.</p>
-          <p class="rule">Evidence · A planned protocol or a scoped uncertainty study justifying a waiver.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="08.2">
-          <h3>08.2 · Are real observations available?</h3>
-          <p>Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p>
-          <p class="rule">Evidence · Instrument records or a reviewed range-sweep result. (measurement)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="08.3">
-          <h3>08.3 · Were parameters constrained by evidence?</h3>
-          <p>Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p>
-          <p class="rule">Evidence · Fitted intervals and residuals or a reviewed parameter-wise bound. (measurement)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="08.4">
-          <h3>08.4 · Does the claim survive independent conditions?</h3>
-          <p>Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p>
-          <p class="rule">Evidence · Disjoint test IDs with errors or independent evidence for the bound. (measurement)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="09" hidden>
-        <article class="check" data-q="09.1">
-          <h3>09.1 · Are scale and frames grounded?</h3>
-          <p>Verify dimensions and coordinate registration against traceable references.</p>
-          <p class="rule">Evidence · Measured dimensions, drawings or calibrated transforms.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="09.2">
-          <h3>09.2 · Is visual geometry accounted for?</h3>
-          <p>Document visual assets, provenance and their relation to simulation geometry.</p>
-          <p class="rule">Evidence · Render meshes, source files or calibrated scene views.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="09.3">
-          <h3>09.3 · Are collision and inertia grounded?</h3>
-          <p>Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p>
-          <p class="rule">Evidence · Measured or otherwise supported mass and contact models.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="09.4">
-          <h3>09.4 · Do refined assets preserve responses?</h3>
-          <p>Compare key responses and negative controls before and after substitution.</p>
-          <p class="rule">Evidence · Matched prototype and final asset tests with limits. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="10" hidden>
-        <article class="check" data-q="10.1">
-          <h3>10.1 · Can the selected robot execute the task?</h3>
-          <p>Check reach, actuation limits and collisions for the claimed embodiment.</p>
-          <p class="rule">Evidence · Robot specifications and feasibility checks.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="10.2">
-          <h3>10.2 · What can the robot control and observe?</h3>
-          <p>Define actions, sensors, frames, units, limits and update timing.</p>
-          <p class="rule">Evidence · An interface specification tied to implementation.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="10.3">
-          <h3>10.3 · Can outcomes be scored independently?</h3>
-          <p>Use measurable success and failure predicates across the task sequence.</p>
-          <p class="rule">Evidence · An executable scorer or explicit event protocol.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="10.4">
-          <h3>10.4 · Are shortcuts and faults separated?</h3>
-          <p>Detect invalid actions, numerical faults and physical failures independently.</p>
-          <p class="rule">Evidence · Negative controls and examples of rejected episodes.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="11" hidden>
-        <article class="check" data-q="11.1">
-          <h3>11.1 · Can the reference be replayed from reset?</h3>
-          <p>Specify initial state, permitted drives and synchronized clocks without object state injection.</p>
-          <p class="rule">Evidence · A replay protocol with initial conditions and action history.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="11.2">
-          <h3>11.2 · Does successful behavior reproduce?</h3>
-          <p>Reproduce the complete reference and verify required intermediate events and final conditions.</p>
-          <p class="rule">Evidence · Simulation logs for full successful executions. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="11.3">
-          <h3>11.3 · Do target failures reproduce?</h3>
-          <p>Reproduce named failure modes and locate their first failure events.</p>
-          <p class="rule">Evidence · Failure traces distinguishing physical events from invalid runs. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="11.4">
-          <h3>11.4 · Do matched interventions test the cause?</h3>
-          <p>Change one relevant factor and verify the predicted effect on the target failure.</p>
-          <p class="rule">Evidence · Paired controls with outcomes and invalid trials retained. (simulation result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="12" hidden>
-        <article class="check" data-q="12.1">
-          <h3>12.1 · Does the interface run?</h3>
-          <p>Exercise reset, observation, action and stepping with documented shapes and timing.</p>
-          <p class="rule">Evidence · Interface code and an executed smoke test.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="12.2">
-          <h3>12.2 · Do reward and termination reflect the task?</h3>
-          <p>Check progression, independent success, failure and truncation signals.</p>
-          <p class="rule">Evidence · Reward and termination definitions with tests.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="12.3">
-          <h3>12.3 · Are resets and faults isolated?</h3>
-          <p>Test asynchronous resets, terminal observations and rejected invalid transitions.</p>
-          <p class="rule">Evidence · Multi-environment tests with deliberately mixed conditions.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="12.4">
-          <h3>12.4 · Are permissions and tier tests specified?</h3>
-          <p>Separate policy inputs from audit state and define the intended tier test.</p>
-          <p class="rule">Evidence · An observation contract and launch plan tied to one configuration.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="13" hidden>
-        <article class="check" data-q="13.1">
-          <h3>13.1 · Does learning actually run?</h3>
-          <p>Demonstrate completed environment steps and verified learner updates.</p>
-          <p class="rule">Evidence · Execution records with completed updates on the chosen configuration. (rl result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="13.2">
-          <h3>13.2 · Is training stable?</h3>
-          <p>Meet the target stop, recovery, invalid-data and memory conditions on one build.</p>
-          <p class="rule">Evidence · Complete launch accounting, including aborts, and memory and integrity audits. (rl result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="13.3">
-          <h3>13.3 · Does training reach the target scale?</h3>
-          <p>Meet parallelism, completed-step, distinct seed and randomization requirements together.</p>
-          <p class="rule">Evidence · Training counts from the selected configuration. (rl result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="13.4">
-          <h3>13.4 · Does the policy solve the full task?</h3>
-          <p>Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p>
-          <p class="rule">Evidence · Held-out full-task policy and baseline results for the assessed setup. (rl result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div data-panel="14" hidden>
-        <article class="check" data-q="14.1">
-          <h3>14.1 · Where is the bottleneck?</h3>
-          <p>Profile relevant costs and compare them with the stated budget.</p>
-          <p class="rule">Evidence · Scoped timing by stage or subsystem. (benchmark)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="14.2">
-          <h3>14.2 · What may be optimized?</h3>
-          <p>Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p>
-          <p class="rule">Evidence · An optimization boundary or accepted no-change rationale.</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="14.3">
-          <h3>14.3 · Was the speed claim retested?</h3>
-          <p>Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p>
-          <p class="rule">Evidence · Paired benchmarks or a budget check for the waived path. (benchmark)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-        <article class="check" data-q="14.4">
-          <h3>14.4 · Did the release retain its behavior?</h3>
-          <p>Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p>
-          <p class="rule">Evidence · Matched physics and training regressions on a single release. (rl result)</p>
-          <label>Finding<select><option value="pending">Pending</option><option value="pass">Pass</option><option value="fail">Fail</option><option value="missing">Missing</option></select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
-        </article>
-      </div>
-      <div class="choices"><button class="outline" type="button" id="prev">← Previous</button><button class="cta" type="button" id="next">Next step →</button></div>
+    <section id="formats">
+      <h2>Measurement formats</h2>
+      <p>Append a record or an array of records. Use the metric names above. Include protocol limits and the original denominator. Attach dated expert audits for requirements that involve judgment.</p>
+      <details class="inspection"><summary>Audit</summary><p>A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+        <p><code>planned</code> (positive), <code>tested</code> (positive), <code>violations</code> (count)</p>
+      </details>
+      <details class="inspection"><summary>Range</summary><p>Compare a measured value against inclusive protocol bounds in the same unit.</p>
+        <p><code>samples</code> (positive), <code>unit</code> (text), <code>value</code> (number), <code>min</code> (number), <code>max</code> (number)</p>
+      </details>
+      <details class="inspection"><summary>Speed</summary><p>The candidate must exceed baseline throughput in paired trials under the same workload.</p>
+        <p><code>pairs</code> (positive), <code>baseline_per_s</code> (rate), <code>candidate_per_s</code> (rate)</p>
+      </details>
+      <details class="inspection"><summary>Updates</summary><p>At least one completed learner update and all reported updates verified.</p>
+        <p><code>steps</code> (positive), <code>updates</code> (count), <code>verified_updates</code> (count)</p>
+      </details>
+      <details class="inspection"><summary>Stability</summary><p>Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable.</p>
+        <p><code>attempts</code> (positive), <code>stops</code> (count), <code>steps</code> (positive), <code>recovered</code> (count), <code>invalid_used</code> (count), <code>memory_growth_mib</code> (number)</p>
+      </details>
+      <details class="inspection"><summary>Scale</summary><p>Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization.</p>
+        <p><code>worlds</code> (positive), <code>steps</code> (positive), <code>seeds</code> (positive)</p>
+      </details>
+      <details class="inspection"><summary>Policy</summary><p>Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes.</p>
+        <p><code>scope</code> (full_task), <code>episodes</code> (positive), <code>success</code> (count), <code>invalid</code> (count), <code>baseline_success</code> (count), <code>baseline_invalid</code> (count), <code>min_rate</code> (fraction)</p>
+      </details>
+      <div class="choices"><a href="schema/evaluation.schema.json" download>JSON Schema ↓</a><a href="schema/rubric.json" download>Metric rules ↓</a></div>
     </section>
     <section id="submit">
-      <h2>4. Submit for review</h2>
-      <p>Export the record and add it under <code id="destination">evaluations/</code> in a GitHub pull request. A maintainer reviews the evidence before publication. Public assessments leave engineering acceptance unverified.</p>
-      <div class="choices"><button class="cta" type="submit">Export JSON ↓</button><a href="https://github.com/SamdianJ/real2sim-solver/upload/main/evaluations" target="_blank" rel="noopener">Add file on GitHub ↗</a></div>
-      <div id="issues" role="alert"></div>
+      <h2>Submit for review</h2>
+      <p>Export the bundle and add it under <code id="destination">evaluations/</code> in a GitHub pull request. A maintainer checks the cited sources. For a reproducible submission, follow the <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">engineering archive guide</a>.</p>
+      <div class="choices"><button class="cta" id="export">Export JSON ↓</button><a href="https://github.com/SamdianJ/real2sim-solver/upload/main/evaluations" target="_blank" rel="noopener">Add file on GitHub ↗</a></div>
     </section>
-  </form>
+  </div>
   <aside class="preview">
-    <h3>Live preview</h3>
+    <h3>Step scores</h3>
     <p id="saved" role="status"></p>
     <div id="preview"></div>
     <p id="coverage"></p>
-    <details><summary id="gaps"></summary><div id="gap-list"></div></details>
+    <p id="counts" aria-live="polite"></p>
     <p id="preflight"></p>
-    <a href="#submit">Check and export ↓</a>
+    <a href="#submit">Export and submit ↓</a>
   </aside>
 </div>
 </main>

@@ -2,14 +2,27 @@
 
 [中文](CONTRIBUTING.zh.md) · [Repository guide](README.md) · [Complete C10 example](cases/C10/REPORT.en.md) · [Shared schema](schema/case.en.schema.json)
 
-## Public assessment
+## Submit public evidence
 
-Start with the [online form](https://samdianj.github.io/real2sim-solver/evaluate.html). One language is enough. The form keeps one local draft and can reopen an exported public record. Export the draft before replacing it or clearing browser data. No account is needed until GitHub submission.
+1. Download the [blank bundle](schema/evidence-template.json) or [synthetic example](schema/evidence-example.json). Fill the case metadata once. Use a stable ID starting with an uppercase letter and ending in a digit. Only uppercase letters, digits and hyphens are allowed. Specify one release, scope, assessor, assessment date and project URL. Choose `self` for an author and `third_party` for an external assessor.
+2. [Import the bundle](https://samdianj.github.io/real2sim-solver/evaluate.html). Append as many JSON files as needed, each containing one record or a list. You can also prepare the entire `evidence` array offline. Keep it empty if there is no material. The browser keeps one local draft. Export it before replacing it.
+3. Check the computed results and recognition warnings. Export `<ID>.json` to `evaluations/` and open a PR. Maintainers verify the cited sources, scope and protocol limits before publishing the generated pages. The static evaluator reads submitted JSON and does not fetch URLs or interpret videos, PDFs or code.
 
-1. Choose a stable case ID using uppercase letters, digits and hyphens. Start with a letter and end with a digit. Use one assessed release or revision. Record scope, project URL, task type, mechanisms, solvers, assessor and date. Choose `self` for a project author or `third_party` for an outside assessment. A maintainer checks the submission separately.
-2. Add HTTPS sources with unique IDs. Classify the evidence inside a paper, video or repository. A methods section is `method`, an instrument trace is `measurement` and a training table is `rl_result`. Give a precise locator such as a timestamp, table or commit and file range. Use `Unknown` for an undisclosed solver.
-3. Review all 14 steps against the [rubric](schema/rubric.json). Each of the 56 IDs has one answer. Use `pass` or `fail` only with a reason and traceable evidence of the appropriate type. Use `missing` for insufficient material and `pending` for unreviewed checks. Describe the gap and a concrete next test for each failure or missing result. Unpublished capability stays unknown. The [schema](schema/evaluation.schema.json) excludes scores and acceptance overrides.
-4. Export `<ID>.json` and add it to `evaluations/` on a branch. Open a pull request with the project version and scope. A maintainer can regenerate the site for a browser-only contribution. Before merging, review the evidence and commit the regenerated Gallery index, home and case pages. The build discovers assessments automatically.
+### Evidence records
+
+Give each record a `kind`, matching `version`, precise `configuration`, HTTPS source `url`, source `locator` and HTTPS `protocol` link to the acceptance criteria. `measurements` maps metric names to recorded quantities. The [rubric](schema/rubric.json) lists accepted source kinds and measurement rules by metric. The [submission schema](schema/evaluation.schema.json) specifies their fields.
+
+| Rule | What to provide |
+| --- | --- |
+| Audit | Give the protocol population `planned`, count actually examined `tested` and observed `violations`. A violation is decisive. A partial clean audit stays None. For an `expert_review`, cite the signed report and include `reviewer` and `reviewed_on` (YYYY-MM-DD). |
+| Range | Give `samples`, `value`, `unit` and inclusive protocol limits `min` and `max` in that unit. Never infer acceptance bounds from the candidate result. |
+| Speed | Report matched `pairs`, `baseline_per_s` and `candidate_per_s` under the same workload. |
+| Updates, stability, scale | Report completed counts for one configuration. Public checks use L1 limits. A recorded stop is decisive. Stability otherwise needs recovery and invalid-data counts and memory growth. |
+| Policy | Use matched held-out `full_task` starts. Report the episode denominator, successes and invalid episodes for both arms and the protocol minimum success rate. Keep invalid episodes in the denominator. For release regression include a `physics_url` linking the matching physics run. |
+
+Only verified passes earn points. Measured failures remain in coverage. Missing or unrecognized evidence, unsupported formats, missing limits and inconclusive observations yield **None**. The importer isolates bad records and metrics, reports warnings and continues scoring valid siblings. Repeats cannot add points. A measured failure takes precedence over a pass for the same metric. Keep configurations distinct in the source material.
+
+Case identity, version, valid JSON and archive hashes remain mandatory. For a v1 submission, copy metadata into the new template, omit `answers` and convert sources to measurement records. Old judgments and custom scores are rejected.
 
 For a local review, install the dependencies below. Replace the example ID with yours.
 
@@ -23,9 +36,9 @@ python -m unittest discover -s tests
 
 ## Reproducible assessment
 
-Keep `evaluations/<ID>.json` and `case-<ID>.html` stable on upgrade. Set `mode` to `reproducible` and replace `sources` with `workflow_sha256`, the lowercase SHA-256 of the final `cases/<ID>/workflow.json` bytes. Use the case version and an assessment date at least as recent as the workflow. Remap every evidence ID to the workflow register. The workflow pins both editions and their evidence. Report limits on reproducibility explicitly.
+Keep the ID and page URL. Set `mode` to `reproducible`, omit `evidence` and set `workflow_sha256` to the lowercase SHA-256 of `cases/<ID>/workflow.json`. The case version must match and the assessment date must cover the workflow date. Each registered result JSON supplies `version`, `configuration`, `protocol_id` and `measurements`. The register provides kind, locator and hash. Link a matching simulation record via `physics_id` for release regression.
 
-Checks 13.1–13.3 must agree with the selected training campaign. A result on a component cannot close 13.4. Only approved workflow waivers at 08 and 14 allow alternate evidence. For 08 document the study design, bounds over the prior, parameter-specific sensitivity and independent checks. For 14 document profiling, the unchanged configuration, budget verification and matched physics and policy regression. Each check still needs its own finding and supporting references. Keep every denominator fixed.
+The build verifies the archive and reads the selected campaign for 13.1–13.3. Public summaries cannot override it. Policy counts must match a full-task trial with baseline. Physical identification requires actual samples and estimates where applicable. Approved waivers at 08 and 14 still need measured alternatives. Existing Stone evidence is read directly through its archive adapter.
 
 ### Engineering archive deliverables
 

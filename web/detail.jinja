@@ -5,6 +5,8 @@
   {% for sid in ids %}
   {% set s = item.sources[sid] %}
   <a class="cite" href="{{s.url}}">{{sid}} · {{s.locator}} ↗</a>
+  {% if s.protocol is defined %}<a class="cite" href="{{s.protocol}}">Protocol ↗</a>{% endif %}
+  {% if s.physics_url is defined %}<a class="cite" href="{{s.physics_url}}">Physics regression ↗</a>{% endif %}
   {% endfor %}
 {% endmacro %}
 {% block content %}
@@ -15,9 +17,9 @@
   <p>{{item.task}} · {{item.mechanisms|join(' · ')}} · {{item.solvers|join(', ')}}</p>
   <p><a href="{{item.source}}">Source ↗</a> · {{item.version}} · {{item.as_of}} · {{item.assessor}} ({{'author declaration' if item.attribution=='self' else 'third-party assessment'}})</p>
   <div class="choices">
-    <a class="cta" href="#findings">View 56 checks ↓</a>
+    <a class="cta" href="#findings">View 56 requirements ↓</a>
     {% if extra %}<a href="#exhibit">影片与专项实验 ↓</a>{% endif %}
-    <a href="evaluations/{{item.id}}.json">Assessment JSON</a>
+    <a href="evaluations/{{item.id}}.json">Case manifest</a>
     {% if item.mode=='reproducible' %}
     <a href="cases/{{item.id}}/REVIEW.en.html">Workflow review</a>
     <a href="cases/{{item.id}}/REVIEW.zh.html">中文评审</a>
@@ -30,7 +32,7 @@
 <section class="wrap block compact" id="findings">
   <p class="eyebrow">Review / rubric v{{rubric.version}}</p>
   <h2>Step scores and evidence</h2>
-  <p>Select a row for the findings, sources and open work. Each pass earns 25% of a step.</p>
+  <p>Select a row for the findings, sources and open work. Each verified pass earns 25% of a step. None means no measurable decision could be made from the submitted material.</p>
   {% for group, ids in rubric.phases.items() %}
   <h3 class="group-heading">{{group}} <small>{{item.scores.phases[group].passed}} / {{item.scores.phases[group].total}}</small></h3>
   {% for n in ids %}
@@ -46,14 +48,15 @@
     <p>Accepted workflow waiver · Alternative evidence is assessed per check.</p>
     {% for review in item.waivers[n] if review.verdict=='accept' %}{{citations([review.record])}}{% endfor %}
     {% endif %}
-    {% for q,check in rubric.steps[n].questions.items() %}
-    {% set a = item.answers[q] %}
-    <article class="answer" id="q-{{q}}">
-      <h4><span class="state {{a.status}}">{{a.status|capitalize}}</span> {{q}} · {{check.question}}</h4>
-      <p class="rule">{{check.pass}}</p>
-      <p>{{a.reason or 'Awaiting review.'}}</p>
-      {% if a.action %}<p><b>Next step</b> · {{a.action}}</p>{% endif %}
-      {{citations(a.evidence_ids)}}
+    {% for q,check in rubric.steps[n].requirements.items() %}
+    {% set a = item.findings[q] %}
+    <article class="evidence-row" id="q-{{q}}">
+      <h4><span class="state {{a.status}}">{{rubric.states[a.status].label}}</span> {{q}} · {{check.title}}</h4>
+      <p class="rule"><code>{{check.metric}}</code> · {{check.criterion}}</p>
+      <p class="rule">{{rubric.rules[check.rule].description}}</p>
+      {% if a.reason %}<p>{{a.reason}}</p>{% endif %}
+      {% if a.status != 'pass' %}<p><b>Required evidence</b> · {{check.evidence}}</p>{% endif %}
+      {% if a.evidence_ids %}{{citations(a.evidence_ids)}}{% endif %}
     </article>
     {% endfor %}
   </details>
@@ -89,6 +92,11 @@
       <tbody>{% for row in test.results %}<tr><td>{{row.id}}</td><td>{{row.success}} / {{row.episodes}}</td><td>{{row.invalid}}</td></tr>{% endfor %}</tbody>
     </table>{{citations(test.evidence_ids)}}
   {% endfor %}
+  {% if item.diagnostics %}
+  <details class="sources"><summary>Unrecognized evidence · {{item.diagnostics|length}}</summary>
+    {% for line in item.diagnostics %}<p>{{line}}</p>{% endfor %}
+  </details>
+  {% endif %}
   <details class="sources"><summary>Source register · {{item.sources|length}}</summary>
     {% for sid, s in item.sources.items() %}<div>{{s.kind|replace('_',' ')}} {{citations([sid])}}{% if s.sha256 is defined %}<code>{{s.sha256}}</code>{% endif %}</div>{% endfor %}
   </details>

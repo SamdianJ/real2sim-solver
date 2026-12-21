@@ -15,7 +15,7 @@
 .intro{background:radial-gradient(ellipse 50% 115% at 76% 60%,#512797,transparent),linear-gradient(135deg,#180f2e,#211241);color:white}
 .lead-grid,.columns,.guide,.entry,.editor{display:grid;align-items:start;gap:5%;grid-template-columns:1fr 1fr}
 .lead-grid{padding-block:clamp(64px,6vw,100px);align-items:center;grid-template-columns:1.08fr 1fr}
-.lead-grid>*,.columns>*,.guide>*,.entry>*,.editor>*,.fields>*,.map>*{min-width:0}
+.lead-grid>*,.columns>*,.guide>*,.entry>*,.editor>*,.map>*{min-width:0}
 .eyebrow{font:600 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:15px}
 .intro .eyebrow{color:#ccb0ff}
 .intro .eyebrow span{padding-inline:7px;opacity:.65}
@@ -38,7 +38,7 @@ h1{font-size:clamp(36px,4.2vw,62px);line-height:1.09;letter-spacing:-.048em;over
 .compact{padding-block:54px}
 .pale{background:var(--wash)}
 .block h2{max-width:920px;line-height:1.17;letter-spacing:-.038em;margin-bottom:14px}
-.ladder,.decisions,.phase-stats,.map,.fields,#filters{display:grid;gap:20px}
+.ladder,.decisions,.phase-stats,.map,#filters{display:grid;gap:20px}
 .ladder{grid-template-columns:repeat(4,1fr);margin-top:40px}
 .ladder li{border-top:2px solid var(--line);padding-top:14px}
 .ladder li:last-child{border-color:var(--accent)}
@@ -70,11 +70,11 @@ summary{cursor:pointer;line-height:1.45;font-weight:650}
 .block th{background:#ece7f8}
 .state{display:inline-block;font-size:13px;line-height:1.5;padding:3px 9px;border-radius:6px;background:#efedf4;color:#574a69;font-weight:650;letter-spacing:0}
 .pass,.met{color:#056543;background:#dff6ea}
-.fail,.failed,.problem,#issues{color:#a52835}
+.fail,.failed,#issues{color:#a52835}
 .fail,.failed{background:#ffe8eb}
-.missing,.partial{color:#84510b;background:#fff1d5}
+.none,.partial{color:#84510b;background:#fff1d5}
 #filters{grid-template-columns:repeat(5,minmax(0,1fr)) auto;margin-top:36px;align-items:end;gap:12px}
-#filters button,.outline,.reference button,#clear{color:var(--accent);font-weight:600}
+#filters button,.outline,#demo,#clear{color:var(--accent);font-weight:600}
 #filters button{padding:10px 2px;font-size:14px}
 #count{margin:12px 0;font-size:14px}
 .entry{grid-template-columns:30% 1fr;gap:30px;background:white;padding:28px;border:1px solid var(--line);border-radius:18px;margin-top:14px}
@@ -108,40 +108,49 @@ meter::-moz-meter-bar{background:var(--accent)}
 .finding summary:hover,.finding[open] summary{background:var(--wash)}
 .finding summary b{text-align:right}
 .finding summary small{font:14px var(--mono)}
-.answer{margin:22px 0;padding-left:18px;border-left:2px solid var(--lavender)}
-.answer h4 span{margin-right:5px}
-.answer p,.decisions p,.check p{margin-top:6px;line-height:1.55}
+.evidence-row{margin:22px 0;padding-left:18px;border-left:2px solid var(--lavender)}
+.evidence-row h4 span{margin-right:5px}
+.evidence-row p,.decisions p{margin-top:6px;line-height:1.55}
 .rule{color:var(--muted);font-size:14px}
 .cite{display:inline-block;margin:7px 12px 0 0;font-size:14px;line-height:1.5}
 .decisions article{border:1px solid var(--line);background:white;padding:22px;border-radius:12px}
 .decisions h3{font-size:19px;margin-bottom:9px}
 .sources{margin-top:30px}
 .sources code{display:block;overflow-wrap:anywhere;font-size:12px}
-/* Public assessment form */
+/* Evidence import and report */
 .editor{grid-template-columns:minmax(0,1fr) 340px;padding:48px 0 80px}
 .editor section{margin-bottom:48px}
 .editor h2{font-size:28px;margin-bottom:12px}
-.editor label,#filters label,legend{display:block;font-size:14px;font-weight:600}
-.editor label{margin-top:14px}
-.editor :is(select,textarea,input:not([type=checkbox])),#filters select{display:block;width:100%;background:white;border:1px solid #c9bedc;border-radius:8px;padding:10px;font:400 16px/1.42 var(--text);color:var(--ink);margin-top:5px}
-textarea{resize:vertical}
+.editor label,#filters label{display:block;font-size:14px;font-weight:600}
+.editor label:not(.file-label){margin-top:14px}
+#bundle,#filters select{display:block;width:100%;background:white;border:1px solid #c9bedc;border-radius:8px;padding:10px;font:400 16px/1.42 var(--text);color:var(--ink);margin-top:5px}
+#bundle{resize:vertical;background:#19132f;color:#eee7ff;font:14px/1.5 var(--mono);padding:18px;tab-size:2;white-space:pre;overflow:auto}
+.bundle-tools{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bundle-tools h2{margin-right:auto}
+.inspection{border-bottom:1px solid var(--line)}
+.inspection summary{display:flex;align-items:center;gap:10px;padding:14px 0}
+.inspection summary:before{content:'+';color:var(--accent)}
+.inspection[open] summary:before{content:'−'}
+.inspection b{margin-left:auto;font:600 15px var(--mono)}
+.inspection p{margin-bottom:10px}
+.inspection .state,#warnings{margin:10px 0}
+#warnings{background:#fff5e4;padding:16px;border-radius:10px;overflow-wrap:anywhere}
+#warnings li{margin-top:6px;font-size:14px}
+.readout{font:13px/1.6 var(--mono)}
+.editor code,.criteria code,.evidence-row code{overflow-wrap:anywhere}
+.bundle-tools button{font-size:14px}
+.file-label.outline{font-size:15px}
 .file-label{position:relative;overflow:hidden;cursor:pointer}
 .file-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .file-label:focus-within{outline:2px solid var(--ink)}
-.fields{grid-template-columns:1fr 1fr;row-gap:0}
-.reference,.check,.preview{border:1px solid var(--line);padding:22px;border-radius:14px;margin:20px 0}
-.reference>div{display:flex;justify-content:space-between}
-.check h3{font-size:19px}
-.check fieldset{min-width:0;padding:0;border:0;margin:15px 0}
-.check fieldset label{margin:5px 0;font-weight:400;overflow-wrap:anywhere}
-.check input[type=checkbox]{accent-color:var(--accent);margin-right:8px}
+.preview{border:1px solid var(--line);padding:22px;border-radius:14px}
 .outline{border:1px solid var(--line);background:white}
 button:disabled{opacity:.5;cursor:default}
 .preview{position:sticky;top:calc(var(--bar) + 16px);background:var(--wash);margin:0;max-height:calc(100vh - var(--bar) - 36px);overflow:auto;font-size:14px}
 .preview strong{display:block;margin:12px 0 6px}
 .preview button{font:13px var(--mono);color:var(--accent-deep);border:1px solid var(--line);padding:7px;background:white;border-radius:6px;margin:0 4px 4px 0}
 .preview button:hover{background:var(--lavender)}
-.preview details,#coverage,#preflight,#issues,#notice:not(:empty){margin-top:14px}
+#coverage,#preflight,#issues,#notice:not(:empty){margin-top:14px}
 #issues{overflow-wrap:anywhere}
 @media(max-width:1060px){
   #nav{gap:14px;font-size:13px}
@@ -172,7 +181,6 @@ button:disabled{opacity:.5;cursor:default}
   .thumb{height:210px}
   .thumb img{height:210px;object-fit:contain}
   .finding summary{grid-template-columns:28px 1fr 25% 44px 28px 12px;gap:8px}
-  .fields{grid-template-columns:1fr}
 }
 @media(max-width:740px){
   .editor{grid-template-columns:1fr;gap:12px}
@@ -209,6 +217,6 @@ button:disabled{opacity:.5;cursor:default}
   .bottom .wrap{display:grid;grid-template-columns:1fr 1fr;gap:15px}
   .impact figcaption{font-size:11px}
   .impact p{font-size:13px}
-  .reference,.check,.preview{padding:15px}
+  .preview{padding:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -41,6 +41,14 @@ LANES = [
 ]
 
 
+def public_template():
+    return {
+        "rubric_version": RUBRIC["version"], "mode": "public", "id": "", "title": "",
+        "source": "", "version": "", "task": "", "mechanisms": [], "solvers": [],
+        "scope": "", "assessor": "", "attribution": "self", "as_of": "", "evidence": [],
+    }
+
+
 def site_files(folder=ROOT / "evaluations"):
     env = Environment(loader=FileSystemLoader(ROOT / "web"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
@@ -54,12 +62,28 @@ def site_files(folder=ROOT / "evaluations"):
     def render(name, **context):
         return env.get_template(name).render(**context) + "\n"
 
+    example = dict(public_template(), id="T01", title="Illustrative slider test", task="Sliding",
+                   scope="Synthetic example only", source="https://example.org/slider",
+                   version="demo", as_of="2026-12-21", assessor="Example lab",
+                   mechanisms=["Friction"], solvers=["Unknown"], evidence=[{
+                       "kind": "simulation_result", "configuration": "CPU, 1 ms", "version": "demo",
+                       "url": "https://example.org/log", "locator": "Table 1",
+                       "protocol": "https://example.org/plan#limits",
+                       "measurements": {
+                           "success_replays": {"planned": 10, "tested": 10, "violations": 0},
+                           "failure_replays": {"planned": 10, "tested": 10, "violations": 2},
+                           "interventions": {"planned": 10, "tested": 3, "violations": 0},
+                       },
+                   }])
     records = []
     redirects = {}
     files = {
         "schema/evaluation.schema.json": encode(schema()),
         "assets/workflow.svg": render("flow.svg.jinja", inline=False),
-        "evaluate.html": render("evaluate.jinja", page="evaluate"),
+        "schema/evidence-template.json": encode(public_template()),
+        "schema/evidence-example.json": encode(example),
+        "evaluate.html": render("evaluate.jinja", page="evaluate", template=public_template(),
+                                example=example, contract=schema()),
     }
     for item in assessments(folder):
         cid = item["id"]
@@ -80,7 +104,7 @@ def site_files(folder=ROOT / "evaluations"):
         item["evidence_types"] = sorted({s["kind"] for s in item["sources"].values()})
         files[url] = render("detail.jinja", page="case", item=item, extra=extra,
                             **(extra.exhibit() if extra else {}))
-        records.append({k: v for k, v in item.items() if k not in ("sources", "answers")})
+        records.append({k: v for k, v in item.items() if k not in ("sources", "findings", "diagnostics")})
     files["gallery.json"] = encode({"rubric_version": RUBRIC["version"], "cases": records})
     filters = {}
     for key in ["task", "mechanisms", "solvers", "evidence_types", "tier_label"]:

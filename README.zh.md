@@ -2,7 +2,7 @@
 
 **当交互方式改变，仿真还能否正确预测物理响应与任务成败？**
 
-[English](README.md) · [交互工作流](https://samdianj.github.io/real2sim-solver/#workflow) · [案例库](https://samdianj.github.io/real2sim-solver/#gallery) · [在线初评](https://samdianj.github.io/real2sim-solver/evaluate.html) · [中文贡献指南](CONTRIBUTING.zh.md)
+[English](README.md) · [交互工作流](https://samdianj.github.io/real2sim-solver/#workflow) · [案例库](https://samdianj.github.io/real2sim-solver/#gallery) · [提交证据](https://samdianj.github.io/real2sim-solver/evaluate.html) · [中文贡献指南](CONTRIBUTING.zh.md)
 
 同一视角下的图像相似只能说明外观接近。重建轨迹后可以比较事件顺序和时差。检验物理机理还需要控制初态和其他条件，干预一个输入，再观察力、形变、回弹或成败边界能否按预测变化。
 
@@ -14,19 +14,19 @@
 | 物理与仿真 | 04 求解器能力、05 参数可辨识性、06 先验与不确定性、07 物理原型、08 实验辨识、09 场景与资产、10 任务构建、11 参考轨迹 | 32 |
 | 训练准备 | 12 RL 环境封装、13 Rollout 测试、14 场景优化 | 12 |
 
-[评分细则](schema/rubric.json)为每步列出四项问题、通过条件、证据和常见误判。每通过一项得 25%。已通过和有证据的失败都计入证据覆盖率，分母固定为 56。缺证和待评均不得分。没有 RL 的任务保留训练缺口。分别报告阶段分数，不做总排名。
+[评分细则](schema/rubric.json)为每步定义四项证据要求。只提交证据，不填判定。每项经程序验证通过得 25%。实测失败计零分，仍计入证据覆盖率。未提交、识别失败、没有判据或结论不充分的项目统一显示“无”，计零分且不计覆盖。分母固定为 56，未做 RL 的任务保留训练缺口。分别报告阶段达标率，不做总排名。
 
 任务可行性、物理与动力学、防作弊、标定、成功与失败机理、RL 准备度分别验收。实物确认、项目定义的 L1–L3 训练等级和整任务策略成功也分别展示。详见[工作流说明](docs/WORKFLOW.zh.md)和[流程图](assets/workflow.svg)。
 
 ## 如何接入
 
-- 公开材料初评可以只用论文、项目页、代码或视频。按[评估 Schema](schema/evaluation.schema.json)填写单语记录，浏览器本地预览并导出 JSON，通过 PR 提交，维护者复核后收录。未公开的能力标为缺证。
+- 公开材料初评可从[空白模板](schema/evidence-template.json)或[示例](schema/evidence-example.json)开始，按[评估 Schema](schema/evaluation.schema.json)提交结构化观测、原始材料定位和判据来源。在浏览器批量追加 JSON 文件、预览、导出，再通过 PR 提交。维护者复核后收录。
 - 完整工程评估继续使用相同 ID 和案例地址，增加双语[六章案例](schema/case.zh.schema.json)、[工作流记录](schema/workflow.schema.json)和带哈希的原始证据。步骤评分和独立验收分开计算。
 
 ## 首例 Stone · C10
 
-[逐题评估](https://samdianj.github.io/real2sim-solver/case-C10.html) · [影片与折角对照](https://samdianj.github.io/real2sim-solver/case-C10.html#comparison) · [中文技术报告](cases/C10/REPORT.zh.md) · [验收报告](cases/C10/ACCEPTANCE.zh.md) · [训练复现](runners/stone/README.zh.md)
+[证据与达标率](https://samdianj.github.io/real2sim-solver/case-C10.html) · [影片与折角对照](https://samdianj.github.io/real2sim-solver/case-C10.html#comparison) · [中文技术报告](cases/C10/REPORT.zh.md) · [验收报告](cases/C10/ACCEPTANCE.zh.md) · [训练复现](runners/stone/README.zh.md)
 
-双腕撑托和六盒装填的 CPU 参考轨迹通过 15/15 项检查，局部干预通过 12/12 项检查。可核验的实物台架样本为零，力学标定仍待完成。分组纯 GPU 配置 16 次启动中止 5 次，未通过 L1。冻结策略的 59/64 仅覆盖脚本接近后的撑托子任务，整盘自主策略尚未评估。各版本的证据边界见[归档说明](evidence/stone/workflow/README.md)。
+按 v2 证据规则重算，9 项通过、3 项实测失败、44 项为“无”。后者包含尚无签核记录的文字说明、没有预设允许误差的观测等。双腕撑托和六盒装填的 CPU 参考轨迹通过 15/15 项检查，局部干预通过 12/12 项检查。可核验的实物台架样本为零，力学标定仍待完成。分组纯 GPU 配置 16 次启动中止 5 次，未通过 L1。冻结策略的 59/64 仅覆盖脚本接近后的撑托子任务，整盘自主策略尚未评估。各版本的证据边界见[归档说明](evidence/stone/workflow/README.md)。
 
 本地安装与校验命令见[英文主页](README.md)。网页、评分和归档检查使用 Python 3.11 以上版本，无需 GPU。

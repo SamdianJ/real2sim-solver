@@ -18,7 +18,7 @@
     <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Primary">
       <a href="index.html#workflow">Framework</a><a href="index.html#schema">Evaluation</a>
-      <a href="index.html#gallery">Gallery</a><a href="evaluate.html">Evaluate a Task</a>
+      <a href="index.html#gallery">Gallery</a><a href="evaluate.html">Submit Evidence</a>
       <a href="index.html#docs">Documentation</a><a class="gh" href="https://github.com/SamdianJ/real2sim-solver">GitHub ↗</a>
     </nav>
   </div>
@@ -31,586 +31,420 @@
   <p>Packaging · Folding · Friction · Compliant contact · Grasping · MuJoCo, Newton, MJWarp</p>
   <p><a href="https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10">Source ↗</a> · 1.1.0 · 2026-12-21 · Codex · repository evidence review (third-party assessment)</p>
   <div class="choices">
-    <a class="cta" href="#findings">View 56 checks ↓</a>
-<a href="#exhibit">影片与专项实验 ↓</a>    <a href="evaluations/C10.json">Assessment JSON</a>
+    <a class="cta" href="#findings">View 56 requirements ↓</a>
+<a href="#exhibit">影片与专项实验 ↓</a>    <a href="evaluations/C10.json">Case manifest</a>
     <a href="cases/C10/REVIEW.en.html">Workflow review</a>
     <a href="cases/C10/REVIEW.zh.html">中文评审</a>
     <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/REPORT.en.md">Case report ↗</a>
     <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/ACCEPTANCE.en.md">Acceptance ↗</a>
   </div>
   <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  <div><span>Task Understanding</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Task Understanding"></meter>
   </div>
-  <div><span>Physics &amp; Simulation</span><b>20 / 32</b><small>62.5%</small>
-    <meter min="0" max="32" value="20" aria-label="Physics &amp; Simulation"></meter>
+  <div><span>Physics &amp; Simulation</span><b>5 / 32</b><small>15.6%</small>
+    <meter min="0" max="32" value="5" aria-label="Physics &amp; Simulation"></meter>
   </div>
-  <div><span>Training Readiness</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Training Readiness"></meter>
+  <div><span>Training Readiness</span><b>4 / 12</b><small>33.3%</small>
+    <meter min="0" max="12" value="4" aria-label="Training Readiness"></meter>
   </div>
 </div>
 <div class="outcomes">
-  <span>Evidence <b>41/56 · 73.2%</b></span>
+  <span>Evidence <b>12/56 · 21.4%</b></span>
   <span>Physical validation <b>inconclusive</b></span>
   <span>RL tier <b>L1 not qualified</b></span>
 </div>
 
 </div></section>
 <section class="wrap block compact" id="findings">
-  <p class="eyebrow">Review / rubric v1.0.0</p>
+  <p class="eyebrow">Review / rubric v2.0.0</p>
   <h2>Step scores and evidence</h2>
-  <p>Select a row for the findings, sources and open work. Each pass earns 25% of a step.</p>
-  <h3 class="group-heading">Task Understanding <small>9 / 12</small></h3>
+  <p>Select a row for the findings, sources and open work. Each verified pass earns 25% of a step. None means no measurable decision could be made from the submitted material.</p>
+  <h3 class="group-heading">Task Understanding <small>0 / 12</small></h3>
   <details class="finding" id="score-01">
-    <summary><span>01</span><strong>Domain Expertise</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <summary><span>01</span><strong>Domain Expertise</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-01">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-01">Workflow evidence ↗</a><a href="#stone">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-01.1">
-      <h4><span class="state pass">Pass</span> 01.1 · What must the operator accomplish?</h4>
-      <p class="rule">Specify the initial state, intent, end state and allowed alternatives.</p>
-      <p>The operator draws the top tray, erects it, transfers six cartons and withdraws. Different wrist paths are allowed.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
-    <article class="answer" id="q-01.2">
-      <h4><span class="state pass">Pass</span> 01.2 · Which practices matter?</h4>
-      <p class="rule">Separate observed habits from process requirements and list open decisions.</p>
-      <p>The observed long-wall lead and angled insertion are distinguished from the project rule requiring independent erection.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-01.3">
-      <h4><span class="state missing">Missing</span> 01.3 · Have practitioners resolved the critical decisions?</h4>
-      <p class="rule">Record acceptance of the critical process rules by relevant independent experts.</p>
-      <p>No independent operations or quality sign-off resolves whether the first carton may assist opening.</p>
-<p><b>Next step</b> · Obtain dated operator and quality decisions on the allowed sequence.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
-    <article class="answer" id="q-01.4">
-      <h4><span class="state pass">Pass</span> 01.4 · What counts as success or failure?</h4>
-      <p class="rule">Give observable acceptance and failure conditions, including prohibited shortcuts.</p>
-      <p>The audit checks 160 ms of unsupported erection, each transfer, final pose and withdrawal. Direct object writes are prohibited.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/audit.py">scoring · Contact and support scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/handoffs.json">handoff · Per-carton handoffs ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-01.1">
+      <h4><span class="state none">None · 无</span> 01.1 · Task intent and allowed alternatives</h4>
+      <p class="rule"><code>task_boundaries</code> · Specify the initial state, intent, end state and allowed alternatives.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A task brief and annotated observation.</p>    </article>
+    <article class="evidence-row" id="q-01.2">
+      <h4><span class="state none">None · 无</span> 01.2 · Operating practice</h4>
+      <p class="rule"><code>operating_practice</code> · Separate observed habits from process requirements and list open decisions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A procedure, demonstration or operating standard with context.</p>    </article>
+    <article class="evidence-row" id="q-01.3">
+      <h4><span class="state none">None · 无</span> 01.3 · Independent expert sign-off</h4>
+      <p class="rule"><code>expert_review</code> · Record acceptance of the critical process rules by relevant independent experts.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A dated operator or quality review with the scope and disputed rules.</p>    </article>
+    <article class="evidence-row" id="q-01.4">
+      <h4><span class="state none">None · 无</span> 01.4 · Success and failure limits</h4>
+      <p class="rule"><code>acceptance_boundaries</code> · Give observable acceptance and failure conditions, including prohibited shortcuts.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A protocol with measurable limits and failure examples.</p>    </article>
   </details>
   <details class="finding" id="score-02">
-    <summary><span>02</span><strong>Physical Mechanism Identification</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <summary><span>02</span><strong>Physical Mechanism Identification</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-02">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-02">Workflow evidence ↗</a><a href="#comparison">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-02.1">
-      <h4><span class="state pass">Pass</span> 02.1 · Which material responses matter?</h4>
-      <p class="rule">Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p>
-      <p>The model represents crease storage and loss, flexible walls, friction and carton compression. Damage and creep are excluded.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper.py">rail · Wall discretization and bending energy ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gusset.py">gussets · Passive creases and corner joints ↗</a>
-
-    </article>
-    <article class="answer" id="q-02.2">
-      <h4><span class="state pass">Pass</span> 02.2 · What interactions govern motion?</h4>
-      <p class="rule">List contacts, constraints and transitions that can affect the outcome.</p>
-      <p>Contact moves from the finger pads to the deck. Loss of grip can transfer support to a rim or table.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-02.3">
-      <h4><span class="state pass">Pass</span> 02.3 · How does the applied input propagate?</h4>
-      <p class="rule">Trace the load or other physical input to each critical response.</p>
-      <p>The short ends load the gussets and pull the long walls up. Support transfers are measured per carton.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gusset.py">gussets · Passive creases and corner joints ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/handoffs.json">handoff · Per-carton handoffs ↗</a>
-
-    </article>
-    <article class="answer" id="q-02.4">
-      <h4><span class="state pass">Pass</span> 02.4 · How could the explanation be disproved?</h4>
-      <p class="rule">Give an independent readout and a discriminating test for each critical mechanism.</p>
-      <p>Five response groups link inputs to discriminating observations including unloading and perturbed grasp actions.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/controls.json">controls · CPU paired interventions ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-02.1">
+      <h4><span class="state none">None · 无</span> 02.1 · Material laws</h4>
+      <p class="rule"><code>material_models</code> · Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Material observations or a documented model hypothesis.</p>    </article>
+    <article class="evidence-row" id="q-02.2">
+      <h4><span class="state none">None · 无</span> 02.2 · Contact and constraint coverage</h4>
+      <p class="rule"><code>contact_constraints</code> · List contacts, constraints and transitions that can affect the outcome.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An interaction map or contact specification.</p>    </article>
+    <article class="evidence-row" id="q-02.3">
+      <h4><span class="state none">None · 无</span> 02.3 · Load paths</h4>
+      <p class="rule"><code>load_paths</code> · Trace the load or other physical input to each critical response.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Linked actuators, interfaces and passive states.</p>    </article>
+    <article class="evidence-row" id="q-02.4">
+      <h4><span class="state none">None · 无</span> 02.4 · Response observability</h4>
+      <p class="rule"><code>response_observability</code> · Give an independent readout and a discriminating test for each critical mechanism.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A signal definition and a falsifiable prediction.</p>    </article>
   </details>
   <details class="finding" id="score-03">
-    <summary><span>03</span><strong>Physics Modeling</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <summary><span>03</span><strong>Physics Modeling</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-03">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-03">Workflow evidence ↗</a><a href="#solver">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-03.1">
-      <h4><span class="state pass">Pass</span> 03.1 · Why this representation?</h4>
-      <p class="rule">Relate degrees of freedom and fidelity choices to the target behavior and solver.</p>
-      <p>Passive folds retain the erection mechanism. The rigid deck and intact seams limit damage and bending claims.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-03.2">
-      <h4><span class="state missing">Missing</span> 03.2 · Is the compute budget explicit?</h4>
-      <p class="rule">Set clock, hardware and measurable cost targets for each claimed use.</p>
-      <p>The 25 Hz clock and replay RTF target are documented. Training throughput and memory limits are open.</p>
-<p><b>Next step</b> · Set end-to-end training and memory budgets before testing.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/native.json">native · Native-contact crossover ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/sat.json">sat · Single-world SAT and 25 Hz deadlines ↗</a>
-
-    </article>
-    <article class="answer" id="q-03.3">
-      <h4><span class="state pass">Pass</span> 03.3 · Where does the model stop working?</h4>
-      <p class="rule">Identify simplifications, unresolved quantities and excluded claims.</p>
-      <p>The model excludes bond failure, paper ageing and full-arm servo motion. Dimensions remain assumptions.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/models.json">geometry · Model fingerprint and actuation checks ↗</a>
-
-    </article>
-    <article class="answer" id="q-03.4">
-      <h4><span class="state missing">Missing</span> 03.4 · How will the model be checked?</h4>
-      <p class="rule">Plan numerical verification and independent real-world validation with rejection limits.</p>
-      <p>Step refinement and held-out images exist. Acceptable real force and geometry errors were not fixed in advance.</p>
-<p><b>Next step</b> · Pre-register independent measurements and rejection limits.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-03.1">
+      <h4><span class="state none">None · 无</span> 03.1 · Model selection</h4>
+      <p class="rule"><code>model_scope</code> · Relate degrees of freedom and fidelity choices to the target behavior and solver.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A model specification with tradeoffs.</p>    </article>
+    <article class="evidence-row" id="q-03.2">
+      <h4><span class="state none">None · 无</span> 03.2 · Runtime and memory budget</h4>
+      <p class="rule"><code>compute_budget</code> · Set clock, hardware and measurable cost targets for each claimed use.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · A scoped budget including the training target if claimed.</p>    </article>
+    <article class="evidence-row" id="q-03.3">
+      <h4><span class="state none">None · 无</span> 03.3 · Exclusions and validity limits</h4>
+      <p class="rule"><code>model_limits</code> · Identify simplifications, unresolved quantities and excluded claims.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A limitations statement tied to specific mechanisms.</p>    </article>
+    <article class="evidence-row" id="q-03.4">
+      <h4><span class="state none">None · 无</span> 03.4 · Numerical and physical test plans</h4>
+      <p class="rule"><code>verification_plan</code> · Plan numerical verification and independent real-world validation with rejection limits.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A convergence protocol and held-out measurement plan with tolerances.</p>    </article>
   </details>
-  <h3 class="group-heading">Physics &amp; Simulation <small>20 / 32</small></h3>
+  <h3 class="group-heading">Physics &amp; Simulation <small>5 / 32</small></h3>
   <details class="finding" id="score-04">
-    <summary><span>04</span><strong>Solver Capability</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <summary><span>04</span><strong>Solver Capability</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
     <div class="choices">
       <a href="index.html#step-04">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-04">Workflow evidence ↗</a><a href="#results">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-04.1">
-      <h4><span class="state pass">Pass</span> 04.1 · Which behavior is native?</h4>
-      <p class="rule">Map required mechanisms to versioned solver features and explicit limitations.</p>
-      <p>The 4.1 configuration distinguishes native contacts from model-level folds and custom collision paths.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-
+    <article class="evidence-row" id="q-04.1">
+      <h4><span class="state none">None · 无</span> 04.1 · Native solver coverage</h4>
+      <p class="rule"><code>solver_coverage</code> · Map required mechanisms to versioned solver features and explicit limitations.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An engine and feature inventory.</p>    </article>
+    <article class="evidence-row" id="q-04.2">
+      <h4><span class="state pass">Pass · 通过</span> 04.2 · Targeted solver regression</h4>
+      <p class="rule"><code>solver_extensions</code> · Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>sat_edges_ridge_precise · planned = 3, tested = 3, violations = 0. sat_edges_ridge_precise_grouped · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/precision.json">precision · Local precision checks ↗</a>
     </article>
-    <article class="answer" id="q-04.2">
-      <h4><span class="state pass">Pass</span> 04.2 · How are capability gaps handled?</h4>
-      <p class="rule">Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p>
-      <p>A targeted precision change removed flags on a fixed pose set and was tested on short restarts. This is a local result.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/precision.json">precision · Local precision checks ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/diagnostics.json">diagnostics · Solves, heterogeneous resets and repeats ↗</a>
-
+    <article class="evidence-row" id="q-04.3">
+      <h4><span class="state fail">Measured failure · 实测失败</span> 04.3 · Numerical validity under intervention</h4>
+      <p class="rule"><code>numerical_validity</code> · Test critical states under refinement against tolerances and keep invalid outcomes.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>GPU paired interventions · planned = 80, tested = 80, violations = 6. </p><p><b>Required evidence</b> · Resolution or independent reference results for the assessed configuration.</p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/pairs.json">pairs · 80 GPU action interventions ↗</a>
     </article>
-    <article class="answer" id="q-04.3">
-      <h4><span class="state fail">Fail</span> 04.3 · Is numerical accuracy established?</h4>
-      <p class="rule">Test critical states under refinement against tolerances and keep invalid outcomes.</p>
-      <p>Six of 80 GPU intervention pairs were invalid, including four grouped bridge cases. The fine-step replay alone does not clear them.</p>
-<p><b>Next step</b> · Repeat the failed pairs under refinement on the release build.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/pairs.json">pairs · 80 GPU action interventions ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/drives500.json">drives500 · Crossed edges at 0.5 ms ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/drives250.json">drives250 · Crossed edges at 0.25 ms ↗</a>
-
-    </article>
-    <article class="answer" id="q-04.4">
-      <h4><span class="state missing">Missing</span> 04.4 · Does acceleration preserve behavior?</h4>
-      <p class="rule">Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p>
-      <p>Timing and local precision tests cover different solver paths. Unified acceleration and behavior checks are missing.</p>
-<p><b>Next step</b> · Repeat both measurements on one frozen configuration.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/native.json">native · Native-contact crossover ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/throughput.json">throughput · Fixed-contact solver and scheduling comparisons ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-04.4">
+      <h4><span class="state none">None · 无</span> 04.4 · Performance and accuracy regression</h4>
+      <p class="rule"><code>acceleration_regression</code> · Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Paired performance and physics runs including fallback behavior.</p>    </article>
   </details>
   <details class="finding" id="score-05">
-    <summary><span>05</span><strong>Parameter Identifiability</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <summary><span>05</span><strong>Parameter Identifiability</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-05">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-05">Workflow evidence ↗</a><a href="#schema-example">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-05.1">
-      <h4><span class="state pass">Pass</span> 05.1 · Which parameters change the response?</h4>
-      <p class="rule">List operative parameters, units and the responses they affect.</p>
-      <p>Nine calibration groups separate geometry, contact and actuation from numerical settings. Nominal values have units.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/models.json">geometry · Model fingerprint and actuation checks ↗</a>
-
-    </article>
-    <article class="answer" id="q-05.2">
-      <h4><span class="state missing">Missing</span> 05.2 · What ranges can be resolved?</h4>
-      <p class="rule">Identify feasible ranges and observation resolution for each critical parameter.</p>
-      <p>Video alone does not bound all critical parameters. Per-parameter resolution is undocumented.</p>
-<p><b>Next step</b> · Report feasible ranges and measurement resolution for each group.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-
-    </article>
-    <article class="answer" id="q-05.3">
-      <h4><span class="state pass">Pass</span> 05.3 · What remains confounded?</h4>
-      <p class="rule">Explain interchangeable effects and what the observations cannot distinguish.</p>
-      <p>Motion alone confounds grip force, friction and mass. Crease and seam effects can produce similar angles.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-05.4">
-      <h4><span class="state pass">Pass</span> 05.4 · Which experiment separates them?</h4>
-      <p class="rule">Specify excitation, readout and rejection criterion for the unresolved groups.</p>
-      <p>The design includes separate fold cycles, corner loading, compression and slip tests with rejection criteria.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-05.1">
+      <h4><span class="state none">None · 无</span> 05.1 · Parameter inventory and units</h4>
+      <p class="rule"><code>parameter_units</code> · List operative parameters, units and the responses they affect.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A parameter-to-signal inventory separating material, control and numerical quantities.</p>    </article>
+    <article class="evidence-row" id="q-05.2">
+      <h4><span class="state none">None · 无</span> 05.2 · Identifiable parameter range</h4>
+      <p class="rule"><code>identifiable_range</code> · Identify feasible ranges and observation resolution for each critical parameter.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Bounds supported by sensitivity or identifiability analysis.</p>    </article>
+    <article class="evidence-row" id="q-05.3">
+      <h4><span class="state none">None · 无</span> 05.3 · Parameter ambiguity</h4>
+      <p class="rule"><code>parameter_confounding</code> · Explain interchangeable effects and what the observations cannot distinguish.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An ambiguity analysis or competing explanations.</p>    </article>
+    <article class="evidence-row" id="q-05.4">
+      <h4><span class="state none">None · 无</span> 05.4 · Excitation and measurement design</h4>
+      <p class="rule"><code>excitation_design</code> · Specify excitation, readout and rejection criterion for the unresolved groups.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A discriminating measurement protocol.</p>    </article>
   </details>
   <details class="finding" id="score-06">
-    <summary><span>06</span><strong>Prior &amp; Uncertainty</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <summary><span>06</span><strong>Prior &amp; Uncertainty</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-06">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-06">Workflow evidence ↗</a><a href="#schema-example">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-06.1">
-      <h4><span class="state pass">Pass</span> 06.1 · Where do nominal values come from?</h4>
-      <p class="rule">Record a value, unit and source or explicit assumption for each model input.</p>
-      <p>The record labels 18 model assumptions separately from the dwell rule and inferred loss event.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gusset.py">gussets · Passive creases and corner joints ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper.py">rail · Wall discretization and bending energy ↗</a>
-
-    </article>
-    <article class="answer" id="q-06.2">
-      <h4><span class="state missing">Missing</span> 06.2 · Are uncertainty bounds justified?</h4>
-      <p class="rule">Support critical prior ranges and dependencies with data, drawings or theory.</p>
-      <p>No supported lower and upper bounds for the critical crease or seam values are archived.</p>
-<p><b>Next step</b> · Measure variation across specimens and record dependencies.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
-    <article class="answer" id="q-06.3">
-      <h4><span class="state pass">Pass</span> 06.3 · What changes the outcome?</h4>
-      <p class="rule">Perturb critical inputs and record response or outcome changes, including invalid trials.</p>
-      <p>The 3.17 stress sweep retains 73 matching, two changed and 21 invalid outcomes across 96 trials.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/validation.json">legacy · Earlier step-size, dwell and perturbation study ↗</a>
-
-    </article>
-    <article class="answer" id="q-06.4">
-      <h4><span class="state missing">Missing</span> 06.4 · How does uncertainty affect conclusions?</h4>
-      <p class="rule">Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p>
-      <p>The ±1% and ±8% stress amplitudes have no validated population distribution.</p>
-<p><b>Next step</b> · Propagate supported joint parameter ranges to failure boundaries.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/validation.json">legacy · Earlier step-size, dwell and perturbation study ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-06.1">
+      <h4><span class="state none">None · 无</span> 06.1 · Prior provenance</h4>
+      <p class="rule"><code>prior_sources</code> · Record a value, unit and source or explicit assumption for each model input.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A configuration linked to prior records and known unknowns.</p>    </article>
+    <article class="evidence-row" id="q-06.2">
+      <h4><span class="state none">None · 无</span> 06.2 · Supported parameter bounds</h4>
+      <p class="rule"><code>prior_bounds</code> · Support critical prior ranges and dependencies with data, drawings or theory.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A provenance record for each bound.</p>    </article>
+    <article class="evidence-row" id="q-06.3">
+      <h4><span class="state none">None · 无</span> 06.3 · Sensitivity study</h4>
+      <p class="rule"><code>sensitivity_sweep</code> · Perturb critical inputs and record response or outcome changes, including invalid trials.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A documented sensitivity sweep with denominators.</p>    </article>
+    <article class="evidence-row" id="q-06.4">
+      <h4><span class="state none">None · 无</span> 06.4 · Propagated uncertainty</h4>
+      <p class="rule"><code>uncertainty_propagation</code> · Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · An uncertainty analysis tied to the intended use.</p>    </article>
   </details>
   <details class="finding" id="score-07">
-    <summary><span>07</span><strong>Physical Prototype</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <summary><span>07</span><strong>Physical Prototype</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-07">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-07">Workflow evidence ↗</a><a href="#comparison">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-07.1">
-      <h4><span class="state pass">Pass</span> 07.1 · Does the prototype retain required freedoms?</h4>
-      <p class="rule">Show geometry and states needed for the critical mechanisms, with free responses.</p>
-      <p>The top tray moves freely. Four fold axes, corner wings and flexible walls permit a passive response.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/models.json">geometry · Model fingerprint and actuation checks ↗</a>
-
-    </article>
-    <article class="answer" id="q-07.2">
-      <h4><span class="state pass">Pass</span> 07.2 · Can the prototype be reconstructed?</h4>
-      <p class="rule">Expose the required parameters, units, initial state and solver settings.</p>
-      <p>Geometry, effective parameters and actuator settings are exposed in the runnable prototype.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gusset.py">gussets · Passive creases and corner joints ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper.py">rail · Wall discretization and bending energy ↗</a>
-
-    </article>
-    <article class="answer" id="q-07.3">
-      <h4><span class="state pass">Pass</span> 07.3 · Can the key response be elicited?</h4>
-      <p class="rule">Obtain independent response measurements from a controlled excitation.</p>
-      <p>The long wall leads in both records. At the left wrist, the short-minus-long color-band disappearance lag is 1.76 s in the gusset simulation and 0.90 s on film. Timing remains biased.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
-
-    </article>
-    <article class="answer" id="q-07.4">
-      <h4><span class="state pass">Pass</span> 07.4 · Can a counterexample be reproduced?</h4>
-      <p class="rule">Vary one mechanism or action and check a predicted change under matched conditions.</p>
-      <p>Matched CPU interventions change grip or manipulation inputs. Separately, at a short-end angle near 40°, the long walls reach 34.9° and 65.7°. Different wrist commands and clocks prevent attributing that contrast to the gusset alone.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/controls.json">controls · CPU paired interventions ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-07.1">
+      <h4><span class="state none">None · 无</span> 07.1 · Geometry and free motion</h4>
+      <p class="rule"><code>prototype_geometry</code> · Show geometry and states needed for the critical mechanisms, with free responses.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A runnable minimal model or documented equivalent.</p>    </article>
+    <article class="evidence-row" id="q-07.2">
+      <h4><span class="state none">None · 无</span> 07.2 · Parameter completeness</h4>
+      <p class="rule"><code>prototype_parameters</code> · Expose the required parameters, units, initial state and solver settings.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Versioned model and parameter definitions.</p>    </article>
+    <article class="evidence-row" id="q-07.3">
+      <h4><span class="state none">None · 无</span> 07.3 · Controlled response</h4>
+      <p class="rule"><code>prototype_response</code> · Obtain independent response measurements from a controlled excitation.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Simulation traces with input, readout and conditions.</p>    </article>
+    <article class="evidence-row" id="q-07.4">
+      <h4><span class="state none">None · 无</span> 07.4 · Matched negative controls</h4>
+      <p class="rule"><code>prototype_controls</code> · Vary one mechanism or action and check a predicted change under matched conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A paired intervention with baseline and observed effect.</p>    </article>
   </details>
   <details class="finding" id="score-08">
-    <summary><span>08</span><strong>Experimental Identification</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
+    <summary><span>08</span><strong>Experimental Identification</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-08">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-08">Workflow evidence ↗</a><a href="#comparison">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-08.1">
-      <h4><span class="state pass">Pass</span> 08.1 · Is there a test design?</h4>
-      <p class="rule">Specify signals, excitation, sample split and fitting versus independent checks.</p>
-      <p>The plan separates specimens and speeds, records loading and unloading torque and angle, and reserves independent checks.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-08.2">
-      <h4><span class="state missing">Missing</span> 08.2 · Are real observations available?</h4>
-      <p class="rule">Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p>
-      <p>Zero auditable bench samples. Anonymous optical summaries cannot supply force measurements.</p>
-<p><b>Next step</b> · Collect synchronized specimen IDs, force, angle and rebound traces.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
-    <article class="answer" id="q-08.3">
-      <h4><span class="state missing">Missing</span> 08.3 · Were parameters constrained by evidence?</h4>
-      <p class="rule">Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p>
-      <p>No measured estimates link material parameters to fitted observations.</p>
-<p><b>Next step</b> · Fit crease and seam parameters with units and intervals.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-
-    </article>
-    <article class="answer" id="q-08.4">
-      <h4><span class="state missing">Missing</span> 08.4 · Does the claim survive independent conditions?</h4>
-      <p class="rule">Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p>
-      <p>No mechanical posterior or holdout residuals exist. An optical comparison cannot validate the fit.</p>
-<p><b>Next step</b> · Freeze the fit and measure errors on independent trays.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/cases/C10/observations.csv">form · Blank observation template, zero samples ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-08.1">
+      <h4><span class="state none">None · 无</span> 08.1 · Experiment and split design</h4>
+      <p class="rule"><code>experiment_design</code> · Specify signals, excitation, sample split and fitting versus independent checks.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A planned protocol or a scoped uncertainty study justifying a waiver.</p>    </article>
+    <article class="evidence-row" id="q-08.2">
+      <h4><span class="state none">None · 无</span> 08.2 · Physical specimens and instrument channels</h4>
+      <p class="rule"><code>bench_samples</code> · Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Instrument records or a reviewed range-sweep result.</p>    </article>
+    <article class="evidence-row" id="q-08.3">
+      <h4><span class="state none">None · 无</span> 08.3 · Fit error on measured samples</h4>
+      <p class="rule"><code>posterior_error</code> · Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Fitted intervals and residuals or a reviewed parameter-wise bound.</p>    </article>
+    <article class="evidence-row" id="q-08.4">
+      <h4><span class="state none">None · 无</span> 08.4 · Independent holdout error</h4>
+      <p class="rule"><code>holdout_error</code> · Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Disjoint test IDs with errors or independent evidence for the bound.</p>    </article>
   </details>
   <details class="finding" id="score-09">
-    <summary><span>09</span><strong>Scene &amp; Asset Modeling</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
+    <summary><span>09</span><strong>Scene &amp; Asset Modeling</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-09">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-09">Workflow evidence ↗</a><a href="#versions">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-09.1">
-      <h4><span class="state fail">Fail</span> 09.1 · Are scale and frames grounded?</h4>
-      <p class="rule">Verify dimensions and coordinate registration against traceable references.</p>
-      <p>The simulated top-to-rim span ratio of 1.025 is outside the 1.119–1.276 range of 12 held-out recordings. The nominal scale is unresolved.</p>
-<p><b>Next step</b> · Measure carton thickness, deck width and camera registration.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/models.json">geometry · Model fingerprint and actuation checks ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
+    <article class="evidence-row" id="q-09.1">
+      <h4><span class="state fail">Measured failure · 实测失败</span> 09.1 · Scale and spatial alignment</h4>
+      <p class="rule"><code>geometry_alignment</code> · Verify dimensions and coordinate registration against traceable references.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p>Held-out top-to-rim span, optical diagnostic only · samples = 12, unit = ratio, value = 1.0246671370061433, min = 1.1193047536855147, max = 1.2763146198448292. </p><p><b>Required evidence</b> · Measured dimensions, drawings or calibrated transforms.</p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
     </article>
-    <article class="answer" id="q-09.2">
-      <h4><span class="state pass">Pass</span> 09.2 · Is visual geometry accounted for?</h4>
-      <p class="rule">Document visual assets, provenance and their relation to simulation geometry.</p>
-      <p>Candidate 2F-85 assets have provenance. The visual arm proxy is distinct from the contact model.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/assets/robotiq_2f85/provenance.json">body · Candidate gripper mesh provenance ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-
-    </article>
-    <article class="answer" id="q-09.3">
-      <h4><span class="state missing">Missing</span> 09.3 · Are collision and inertia grounded?</h4>
-      <p class="rule">Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p>
-      <p>Mass, crush stiffness and wall thickness remain assumed rather than independently measured.</p>
-<p><b>Next step</b> · Measure loaded mass, inertia and effective compression surfaces.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/models.json">geometry · Model fingerprint and actuation checks ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/config.py">config · Task configuration and presets ↗</a>
-
-    </article>
-    <article class="answer" id="q-09.4">
-      <h4><span class="state missing">Missing</span> 09.4 · Do refined assets preserve responses?</h4>
-      <p class="rule">Compare key responses and negative controls before and after substitution.</p>
-      <p>No matched before-and-after substitution test on surveyed assets is available.</p>
-<p><b>Next step</b> · Compare timing, final span and insertion force across asset versions.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/image-priors.json">optical · Anonymized video statistics and occlusion ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-09.2">
+      <h4><span class="state none">None · 无</span> 09.2 · Rendering geometry and provenance</h4>
+      <p class="rule"><code>visual_assets</code> · Document visual assets, provenance and their relation to simulation geometry.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Render meshes, source files or calibrated scene views.</p>    </article>
+    <article class="evidence-row" id="q-09.3">
+      <h4><span class="state none">None · 无</span> 09.3 · Collision and inertial properties</h4>
+      <p class="rule"><code>collision_inertia</code> · Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Measured or otherwise supported mass and contact models.</p>    </article>
+    <article class="evidence-row" id="q-09.4">
+      <h4><span class="state none">None · 无</span> 09.4 · Asset substitution regression</h4>
+      <p class="rule"><code>asset_regression</code> · Compare key responses and negative controls before and after substitution.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Matched prototype and final asset tests with limits.</p>    </article>
   </details>
   <details class="finding" id="score-10">
-    <summary><span>10</span><strong>Task Construction</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <summary><span>10</span><strong>Task Construction</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
     <div class="choices">
       <a href="index.html#step-10">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-10">Workflow evidence ↗</a><a href="#trajectories">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-10.1">
-      <h4><span class="state missing">Missing</span> 10.1 · Can the selected robot execute the task?</h4>
-      <p class="rule">Check reach, actuation limits and collisions for the claimed embodiment.</p>
-      <p>The wrist proxy does not establish full-arm reach, actuator limits or collision clearance.</p>
-<p><b>Next step</b> · Validate the selected robot in the workcell.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/assets/robotiq_2f85/provenance.json">body · Candidate gripper mesh provenance ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-
-    </article>
-    <article class="answer" id="q-10.2">
-      <h4><span class="state pass">Pass</span> 10.2 · What can the robot control and observe?</h4>
-      <p class="rule">Define actions, sensors, frames, units, limits and update timing.</p>
-      <p>Two six-axis wrist commands and two apertures are applied at 25 Hz with documented observation channels and control bounds.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper_gym.py">motion · Action replay and episode semantics ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gpu/tensor.py">tensor · Repository tensor interface ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/scenes/gusset/full.xml">model · Archived geometry and creases ↗</a>
-
-    </article>
-    <article class="answer" id="q-10.3">
-      <h4><span class="state pass">Pass</span> 10.3 · Can outcomes be scored independently?</h4>
-      <p class="rule">Use measurable success and failure predicates across the task sequence.</p>
-      <p>A successful transfer requires grip, lift, carry and overlapping deck support. Final stability is checked over consecutive steps.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/audit.py">scoring · Contact and support scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/handoffs.json">handoff · Per-carton handoffs ↗</a>
-
-    </article>
-    <article class="answer" id="q-10.4">
-      <h4><span class="state pass">Pass</span> 10.4 · Are shortcuts and faults separated?</h4>
-      <p class="rule">Detect invalid actions, numerical faults and physical failures independently.</p>
-      <p>Independent support tests reject shortcuts. Invalid bridge trials are retained separately from intended task failures.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/audit.py">scoring · Contact and support scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/controls.json">controls · CPU paired interventions ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/pairs.json">pairs · 80 GPU action interventions ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-10.1">
+      <h4><span class="state none">None · 无</span> 10.1 · Robot reach and actuator limits</h4>
+      <p class="rule"><code>robot_feasibility</code> · Check reach, actuation limits and collisions for the claimed embodiment.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Robot specifications and feasibility checks.</p>    </article>
+    <article class="evidence-row" id="q-10.2">
+      <h4><span class="state none">None · 无</span> 10.2 · Controller and observations</h4>
+      <p class="rule"><code>control_interface</code> · Define actions, sensors, frames, units, limits and update timing.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An interface specification tied to implementation.</p>    </article>
+    <article class="evidence-row" id="q-10.3">
+      <h4><span class="state none">None · 无</span> 10.3 · Task event detection</h4>
+      <p class="rule"><code>task_predicates</code> · Use measurable success and failure predicates across the task sequence.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An executable scorer or explicit event protocol.</p>    </article>
+    <article class="evidence-row" id="q-10.4">
+      <h4><span class="state none">None · 无</span> 10.4 · Shortcut rejection</h4>
+      <p class="rule"><code>shortcut_controls</code> · Detect invalid actions, numerical faults and physical failures independently.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Negative controls and examples of rejected episodes.</p>    </article>
   </details>
   <details class="finding" id="score-11">
     <summary><span>11</span><strong>Reference Trajectories</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
     <div class="choices">
       <a href="index.html#step-11">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-11">Workflow evidence ↗</a><a href="#trajectories">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-11.1">
-      <h4><span class="state pass">Pass</span> 11.1 · Can the reference be replayed from reset?</h4>
-      <p class="rule">Specify initial state, permitted drives and synchronized clocks without object state injection.</p>
-      <p>Reference inputs act on wrists and grippers from a common reset. Object poses are computed by integration.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper_gym.py">motion · Action replay and episode semantics ↗</a>
-
+    <article class="evidence-row" id="q-11.1">
+      <h4><span class="state pass">Pass · 通过</span> 11.1 · Initial state and input replay</h4>
+      <p class="rule"><code>reset_drive</code> · Specify initial state, permitted drives and synchronized clocks without object state injection.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>MuJoCo 4.1 CPU · three time steps · planned = 15, tested = 15, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
+  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
     </article>
-    <article class="answer" id="q-11.2">
-      <h4><span class="state pass">Pass</span> 11.2 · Does successful behavior reproduce?</h4>
-      <p class="rule">Reproduce the complete reference and verify required intermediate events and final conditions.</p>
-      <p>On CPU 4.1 both related success drives satisfy the six transfers and withdrawal at each of three step sizes.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/handoffs.json">handoff · Per-carton handoffs ↗</a>
-
+    <article class="evidence-row" id="q-11.2">
+      <h4><span class="state pass">Pass · 通过</span> 11.2 · Successful reference trajectories</h4>
+      <p class="rule"><code>success_replays</code> · Reproduce the complete reference and verify required intermediate events and final conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>MuJoCo 4.1 CPU · three time steps · planned = 6, tested = 6, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
+  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
     </article>
-    <article class="answer" id="q-11.3">
-      <h4><span class="state pass">Pass</span> 11.3 · Do target failures reproduce?</h4>
-      <p class="rule">Reproduce named failure modes and locate their first failure events.</p>
-      <p>CPU replay reproduced tipping, bridging and dropping. The five drives passed 15/15 CPU checks across resolutions.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/drives500.json">drives500 · Crossed edges at 0.5 ms ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/drives250.json">drives250 · Crossed edges at 0.25 ms ↗</a>
-
+    <article class="evidence-row" id="q-11.3">
+      <h4><span class="state pass">Pass · 通过</span> 11.3 · Failure reference trajectories</h4>
+      <p class="rule"><code>failure_replays</code> · Reproduce named failure modes and locate their first failure events.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>MuJoCo 4.1 CPU · three time steps · planned = 9, tested = 9, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/cpu.json">cpu · CPU drives at three step sizes ↗</a>
+  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
     </article>
-    <article class="answer" id="q-11.4">
-      <h4><span class="state pass">Pass</span> 11.4 · Do matched interventions test the cause?</h4>
-      <p class="rule">Change one relevant factor and verify the predicted effect on the target failure.</p>
-      <p>All 12 CPU interventions passed. The 74/80 valid GPU comparisons have a separate scope.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/controls.json">controls · CPU paired interventions ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/pairs.json">pairs · 80 GPU action interventions ↗</a>
-
+    <article class="evidence-row" id="q-11.4">
+      <h4><span class="state pass">Pass · 通过</span> 11.4 · Counterfactual interventions</h4>
+      <p class="rule"><code>interventions</code> · Change one relevant factor and verify the predicted effect on the target failure.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>CPU matched action edits · planned = 12, tested = 12, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/controls.json">controls · CPU paired interventions ↗</a>
+  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
     </article>
   </details>
-  <h3 class="group-heading">Training Readiness <small>9 / 12</small></h3>
+  <h3 class="group-heading">Training Readiness <small>4 / 12</small></h3>
   <details class="finding" id="score-12">
-    <summary><span>12</span><strong>RL Environment</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <summary><span>12</span><strong>RL Environment</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
     <div class="choices">
       <a href="index.html#step-12">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-12">Workflow evidence ↗</a><a href="#campaign">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-12.1">
-      <h4><span class="state pass">Pass</span> 12.1 · Does the interface run?</h4>
-      <p class="rule">Exercise reset, observation, action and stepping with documented shapes and timing.</p>
-      <p>The CPU and tensor environments exercised reset and step with 54 observations and 14 actions.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper_gym.py">motion · Action replay and episode semantics ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gpu/tensor.py">tensor · Repository tensor interface ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/reports/gusset41/verified.json">starts · 4.1 start checks ↗</a>
-
+    <article class="evidence-row" id="q-12.1">
+      <h4><span class="state none">None · 无</span> 12.1 · Reset and step interface</h4>
+      <p class="rule"><code>environment_api</code> · Exercise reset, observation, action and stepping with documented shapes and timing.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Interface code and an executed smoke test.</p>    </article>
+    <article class="evidence-row" id="q-12.2">
+      <h4><span class="state none">None · 无</span> 12.2 · Reward and termination checks</h4>
+      <p class="rule"><code>reward_termination</code> · Check progression, independent success, failure and truncation signals.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Reward and termination definitions with tests.</p>    </article>
+    <article class="evidence-row" id="q-12.3">
+      <h4><span class="state pass">Pass · 通过</span> 12.3 · Reset and fault isolation</h4>
+      <p class="rule"><code>fault_isolation</code> · Test asynchronous resets, terminal observations and rejected invalid transitions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>sat_edges_ridge · planned = 2, tested = 2, violations = 0. sat_edges_ridge_grouped · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/diagnostics.json">diagnostics · Solves, heterogeneous resets and repeats ↗</a>
     </article>
-    <article class="answer" id="q-12.2">
-      <h4><span class="state pass">Pass</span> 12.2 · Do reward and termination reflect the task?</h4>
-      <p class="rule">Check progression, independent success, failure and truncation signals.</p>
-      <p>The CPU audit compares rewards, terminations, truncations and successful packing events against the reference.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/paper_gym.py">motion · Action replay and episode semantics ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/audit.py">scoring · Contact and support scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/reports/gusset41/verified.json">starts · 4.1 start checks ↗</a>
-
-    </article>
-    <article class="answer" id="q-12.3">
-      <h4><span class="state pass">Pass</span> 12.3 · Are resets and faults isolated?</h4>
-      <p class="rule">Test asynchronous resets, terminal observations and rejected invalid transitions.</p>
-      <p>Mixed resets preserve terminal observations. Rejected transitions and hybrid recomputation are tested as separate paths.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gpu/tensor.py">tensor · Repository tensor interface ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/diagnostics.json">diagnostics · Solves, heterogeneous resets and repeats ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/hybrid.json">hybrid · 8 hybrid training launches ↗</a>
-
-    </article>
-    <article class="answer" id="q-12.4">
-      <h4><span class="state pass">Pass</span> 12.4 · Are permissions and tier tests specified?</h4>
-      <p class="rule">Separate policy inputs from audit state and define the intended tier test.</p>
-      <p>Proprioception is separate from audit state. The target L1 campaign names a specific backend and launch configuration.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/gpu/tensor.py">tensor · Repository tensor interface ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/launches.json">launches · Launch dimensions and original summary hashes ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-12.4">
+      <h4><span class="state none">None · 无</span> 12.4 · Observation permissions and tier plan</h4>
+      <p class="rule"><code>observation_access</code> · Separate policy inputs from audit state and define the intended tier test.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An observation contract and launch plan tied to one configuration.</p>    </article>
   </details>
   <details class="finding" id="score-13">
     <summary><span>13</span><strong>Rollout Evaluation</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
     <div class="choices">
       <a href="index.html#step-13">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-13">Workflow evidence ↗</a><a href="#results">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-13.1">
-      <h4><span class="state pass">Pass</span> 13.1 · Does learning actually run?</h4>
-      <p class="rule">Demonstrate completed environment steps and verified learner updates.</p>
-      <p>The selected grouped GPU path completed 11 runs with 275 learner updates.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
+    <article class="evidence-row" id="q-13.1">
+      <h4><span class="state pass">Pass · 通过</span> 13.1 · Verified training updates</h4>
+      <p class="rule"><code>learner_updates</code> · Demonstrate completed environment steps and verified learner updates.</p>
+      <p class="rule">At least one completed learner update and all reported updates verified.</p>
+<p>gpu-grouped · L1 · 275 updates in 11 completed runs.</p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/launches.json">launches · Launch dimensions and original summary hashes ↗</a>
-
     </article>
-    <article class="answer" id="q-13.2">
-      <h4><span class="state fail">Fail</span> 13.2 · Is training stable?</h4>
-      <p class="rule">Meet the target stop, recovery, invalid-data and memory conditions on one build.</p>
-      <p>Five of 16 launches stopped unexpectedly. Memory trend and invalid-data audits remain incomplete.</p>
-<p><b>Next step</b> · Resolve the contact failures and rerun all seeds on the same release with memory and integrity logs.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
+    <article class="evidence-row" id="q-13.2">
+      <h4><span class="state fail">Measured failure · 实测失败</span> 13.2 · Launch and transition stability</h4>
+      <p class="rule"><code>launch_stability</code> · Meet the target stop, recovery, invalid-data and memory conditions on one build.</p>
+      <p class="rule">Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable.</p>
+<p>gpu-grouped · L1 · 5 unexpected stops in 16 launches.</p><p><b>Required evidence</b> · Complete launch accounting, including aborts, and memory and integrity audits.</p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/launches.json">launches · Launch dimensions and original summary hashes ↗</a>
-
     </article>
-    <article class="answer" id="q-13.3">
-      <h4><span class="state pass">Pass</span> 13.3 · Does training reach the target scale?</h4>
-      <p class="rule">Meet parallelism, completed-step, distinct seed and randomization requirements together.</p>
-      <p>The selected build reached 32 environments, 140,800 complete steps and 11 distinct completed seeds. This covers the L1 scale requirement only.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
+    <article class="evidence-row" id="q-13.3">
+      <h4><span class="state pass">Pass · 通过</span> 13.3 · Training scale</h4>
+      <p class="rule"><code>training_scale</code> · Meet parallelism, completed-step, distinct seed and randomization requirements together.</p>
+      <p class="rule">Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization.</p>
+<p>gpu-grouped · L1 · 32 worlds, 140,800 completed steps, 11 seeds.</p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/launches.json">launches · Launch dimensions and original summary hashes ↗</a>
-
     </article>
-    <article class="answer" id="q-13.4">
-      <h4><span class="state missing">Missing</span> 13.4 · Does the policy solve the full task?</h4>
-      <p class="rule">Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p>
-      <p>The CPU opening policy succeeded on 59/64 starts including five invalid attempts in the denominator. Whole-task learning is untested.</p>
-<p><b>Next step</b> · Test the frozen six-carton policy against fixed and random baselines on held-out layouts.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/stone/reports/gusset41/opening/metrics.json">subtask · 4.1 frozen opening-policy holdout ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-13.4">
+      <h4><span class="state none">None · 无</span> 13.4 · Whole-task learning</h4>
+      <p class="rule"><code>held_out_policy</code> · Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p>
+      <p class="rule">Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes.</p>
+<p><b>Required evidence</b> · Held-out full-task policy and baseline results for the assessed setup.</p>    </article>
   </details>
   <details class="finding" id="score-14">
-    <summary><span>14</span><strong>Scene Optimization</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <summary><span>14</span><strong>Scene Optimization</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
     <div class="choices">
       <a href="index.html#step-14">Scoring guide ↗</a>
 <a href="cases/C10/REVIEW.en.html#step-14">Workflow evidence ↗</a><a href="#results">Related exhibit ↓</a>    </div>
-    <article class="answer" id="q-14.1">
-      <h4><span class="state pass">Pass</span> 14.1 · Where is the bottleneck?</h4>
-      <p class="rule">Profile relevant costs and compare them with the stated budget.</p>
-      <p>Separate timing windows identify solver and contact costs. The final insertion exceeds its single-world budget.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/sat.json">sat · Single-world SAT and 25 Hz deadlines ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/throughput.json">throughput · Fixed-contact solver and scheduling comparisons ↗</a>
-
+    <article class="evidence-row" id="q-14.1">
+      <h4><span class="state none">None · 无</span> 14.1 · Bottleneck measurements</h4>
+      <p class="rule"><code>cost_profile</code> · Profile relevant costs and compare them with the stated budget.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Scoped timing by stage or subsystem.</p>    </article>
+    <article class="evidence-row" id="q-14.2">
+      <h4><span class="state none">None · 无</span> 14.2 · Optimization limits and cache invalidation</h4>
+      <p class="rule"><code>baking_limits</code> · Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An optimization boundary or accepted no-change rationale.</p>    </article>
+    <article class="evidence-row" id="q-14.3">
+      <h4><span class="state pass">Pass · 通过</span> 14.3 · Paired throughput</h4>
+      <p class="rule"><code>paired_throughput</code> · Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p>
+      <p class="rule">The candidate must exceed baseline throughput in paired trials under the same workload.</p>
+<p>64-world replay · steps/s · pairs = 2, baseline per s = 199.96353136147417, candidate per s = 411.89194087851706. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/throughput.json">throughput · Fixed-contact solver and scheduling comparisons ↗</a>
     </article>
-    <article class="answer" id="q-14.2">
-      <h4><span class="state pass">Pass</span> 14.2 · What may be optimized?</h4>
-      <p class="rule">Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p>
-      <p>Geometry, topology, contact rules and engine changes invalidate caches. Baking target motion is excluded.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/native.json">native · Native-contact crossover ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/sat.json">sat · Single-world SAT and 25 Hz deadlines ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/protocol-4.1.json">protocol · Repository 4.1 actions and scoring ↗</a>
-
-    </article>
-    <article class="answer" id="q-14.3">
-      <h4><span class="state pass">Pass</span> 14.3 · Was the speed claim retested?</h4>
-      <p class="rule">Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p>
-      <p>The paired 64-environment scheduling benchmark measured 199.96 and 411.89 replay steps per second. These are replay timings only.</p>
-        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/throughput.json">throughput · Fixed-contact solver and scheduling comparisons ↗</a>
-
-    </article>
-    <article class="answer" id="q-14.4">
-      <h4><span class="state missing">Missing</span> 14.4 · Did the release retain its behavior?</h4>
-      <p class="rule">Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p>
-      <p>No single optimized release combines passing physics, failure controls and full-task policy regression.</p>
-<p><b>Next step</b> · Retest controls, failures, rollout and policy behavior on one frozen build.</p>        <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/strict.json">strict · 32 GPU-only training launches including stops ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/throughput.json">throughput · Fixed-contact solver and scheduling comparisons ↗</a>
-  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/stone/workflow/pairs.json">pairs · 80 GPU action interventions ↗</a>
-
-    </article>
+    <article class="evidence-row" id="q-14.4">
+      <h4><span class="state none">None · 无</span> 14.4 · Matched physics and policy regression</h4>
+      <p class="rule"><code>release_regression</code> · Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Matched physics and training regressions on a single release.</p>    </article>
   </details>
 </section>
 <section class="pale"><div class="wrap block" id="decisions">

@@ -105,6 +105,64 @@ CLIPS = {
 }
 
 
+def observations(sources):
+    """Normalize the legacy archive after workflow validation pinned every source."""
+    def load(key):
+        return parse(sources[key]["path"])
+
+    def audit(planned, outcomes):
+        return dict(planned=planned, tested=len(outcomes), violations=outcomes.count(False))
+
+    for name, run in load("precision")["summary"].items():
+        if run["poses"] and run["before"] and run["restarts"] and run["controls"]:
+            checks = [run["after"] == run["new_guards"] == 0,
+                      run["controls_passed"] == run["controls"], run["restarted"] == run["restarts"]]
+            yield ["precision"], name, {"solver_extensions": audit(3, checks)}
+
+    gpu = [s for mode in load("pairs")["modes"].values() for s in mode["schedules"].values()]
+    yield ["pairs"], "GPU paired interventions", {
+        "numerical_validity": dict(planned=80, tested=sum(s["attempts"] for s in gpu),
+                                   violations=sum(s["invalid"] for s in gpu)),
+    }
+    span = load("optical")["held_out_terminal_span"]
+    yield ["optical"], "Held-out top-to-rim span, optical diagnostic only", {
+        "geometry_alignment": dict(samples=span["samples"], unit="ratio", value=span["sim_ratio"],
+                                   min=span["range"][0], max=span["range"][1]),
+    }
+    cpu = load("cpu")
+    commands = {r["mode"]: r["commands_sha256"] for r in load("protocol")["references"]
+                if r["engine"] == "mujoco-41"}
+    reset = cpu["trials"][0]["initial_qpos_sha256"]
+    checks = [t["initial_qpos_sha256"] == reset and commands.get(t["mode"]) == t["actions_sha256"]
+              and not t["external_force"] and t["executed"] == t["planned"] for t in cpu["trials"]]
+    yield ["cpu", "protocol"], "MuJoCo 4.1 CPU · three time steps", {
+        "reset_drive": audit(15, checks),
+        "success_replays": audit(6, [r["valid"] and r["mechanism"] and r["outcome"] == "success"
+                                     for r in cpu["results"] if r["mode"] in ("paced","success")]),
+        "failure_replays": audit(9, [r["valid"] and r["mechanism"]
+                                     for r in cpu["results"] if r["mode"] in ("tip","bridge","drop")]),
+    }
+    controls = load("controls")["pairs"]
+    yield ["controls", "protocol"], "CPU matched action edits", {
+        "interventions": audit(12, [p["valid"] and p["observed"] == [True, False] for p in controls]),
+    }
+    for name, run in load("diagnostics")["schedules"].items():
+        m = run["mixed"]
+        if m["worlds"] > 1 and m["reset_counts"].get("invalid_contact"):
+            yield ["diagnostics"], name, {
+                "fault_isolation": audit(2, [m["matched_reset"], m["matched_termination"]]),
+            }
+    speed = load("throughput")["parallel"]
+    a, b = speed["counts"]
+    if (not speed["rejected_by"] and a["worlds"] == b["worlds"]
+            and a["completed"] == a["attempts"] == b["completed"] == b["attempts"]
+            and len(a["per_s"]) == len(b["per_s"])):
+        yield ["throughput"], "64-world replay · steps/s", {
+            "paired_throughput": dict(pairs=len(a["per_s"]), baseline_per_s=speed["baseline_per_s"],
+                                      candidate_per_s=speed["candidate_per_s"]),
+        }
+
+
 def exhibit():
     record = parse("cases/C10/workflow.json")
     case = workflow.validate(record)["zh"]

@@ -1,12 +1,13 @@
 """Optional end-to-end checks. Run with Playwright and a local Chrome installation."""
 import json
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
-from test_evaluation import ROOT, cable, ev
+from test_evaluation import CLEAN, ROOT, cable, ev, material
 from build_site import site_files
 
 
@@ -15,6 +16,24 @@ class Pages(SimpleHTTPRequestHandler):
         if not self.path.startswith("/real2sim-solver/"):
             return self.send_error(404)
         self.path = self.path[len("/real2sim-solver"):]
+        # Chrome seeks in MP4s with range requests, as served by Pages.
+        request = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        if request and self.path.endswith(".mp4"):
+            path = Path(self.translate_path(self.path))
+            size = path.stat().st_size
+            start, end = int(request[1]), min(size - 1, int(request[2] or size - 1))
+            if not 0 <= start <= end:
+                return self.send_error(416)
+            self.send_response(206)
+            self.send_header("Content-Type", "video/mp4")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.send_header("Content-Length", str(end - start + 1))
+            self.end_headers()
+            with path.open("rb") as film:
+                film.seek(start)
+                self.wfile.write(film.read(end - start + 1))
+            return
         super().do_GET()
 
     def log_message(self, *args):
@@ -47,45 +66,71 @@ def check(browser, url, width):
     p.wait_for_function("Array.from(document.querySelectorAll('#filters select')).every(e => !e.value)")
     p.click('.mini a[href$="#score-13"]')
     p.wait_for_selector("#score-13[open]")
-    assert p.locator("#score-13 .answer").count() == 4
+    assert p.locator("#score-13 .evidence-row").count() == 4
     assert p.locator(".finding").count() == 14
     layout()
     p.goto(url + "#comparison")
     p.wait_for_url("**/case-C10.html#comparison")
     p.locator("#angle").fill("55")
     p.click("#match")
-    assert p.inner_text("#old-angle") == "34.9°" and p.inner_text("#new-angle") == "65.7°"
+    p.wait_for_function("""document.querySelector('#joint-film').currentTime > 0 &&
+                         !document.querySelector('#joint-film').seeking &&
+                         document.querySelector('#old-angle').textContent === '34.9°' &&
+                         document.querySelector('#new-angle').textContent === '65.7°'""")
     p.locator("[data-clip]").nth(1).click()
     assert p.locator("video[data-movie]:visible").count() == 1
     p.locator("video[data-movie]:visible").evaluate("v => {v.muted = true; return v.play()}")
     p.wait_for_function("Array.from(document.querySelectorAll('video')).some(v => !v.paused && v.currentTime > 0)")
     p.goto(url + "evaluate.html")
     layout()
-    p.click("#submit button")
-    assert "Case ID" in p.inner_text("#issues")
+    assert p.locator("#export").is_disabled()
+    assert not p.locator("[data-q],select").count()
+    p.on("dialog", lambda dialog: dialog.accept())
+    p.click("#demo")
+    assert "2/56" in p.inner_text("#coverage")
+    assert p.locator("#result-11\\.4 .state").text_content() == "None · 无"
     doc = cable()
-    doc["answers"]["01.1"].update(status="pass", reason="Explicit task", evidence_ids=["paper"])
-    doc["answers"]["13.1"].update(status="missing", reason="Undisclosed", action="Release logs")
+
     def upload(data):
         p.set_input_files("#import", {"name":"RJ45.json","mimeType":"application/json",
                                       "buffer":json.dumps(data).encode()})
+
+    upload(dict(doc, score=100))
+    p.wait_for_selector("#notice:text('could not')")
+    assert p.locator("#export").is_disabled()
     upload(doc)
     p.wait_for_selector("#notice:text('Imported')")
-    upload(dict(doc, score=100))
-    p.wait_for_selector("#notice:text('Import failed')")
-    p.select_option('[data-q="01.2"] select', "fail")
-    p.locator('[data-q="01.2"] textarea').first.fill("Counterexample")
-    p.locator('[data-q="01.2"] textarea').last.fill("Revise")
-    assert "1/56" in p.inner_text("#coverage")
-    p.locator('[data-q="01.2"] input').check()
-    doc["answers"]["01.2"].update(status="fail", reason="Counterexample", action="Revise", evidence_ids=["paper"])
+    assert "0/56" in p.inner_text("#coverage")
+    doc["evidence"] = [
+        material(success_replays=CLEAN, failure_replays=dict(CLEAN, violations=1),
+                 prototype_response={"samples":3,"value":2,"unit":"mm"}),
+        dict(material(launch_stability={"attempts":16,"stops":5},
+                      learner_updates={"steps":100,"updates":3,"verified_updates":3},
+                      training_scale={"worlds":32,"steps":100000,"seeds":3}), kind="rl_result"),
+        dict(material(paired_throughput={"pairs":2,"baseline_per_s":12,"candidate_per_s":15}),kind="benchmark"),
+        dict(material(held_out_policy=dict(scope="full_task", episodes=10, success=6, invalid=2,
+                                          baseline_success=4,baseline_invalid=1,min_rate=0.7)),kind="rl_result"),
+        dict(material(task_boundaries=CLEAN),kind="expert_review",reviewer="Site engineer",reviewed_on="2026-12-20"),
+        material(geometry_alignment={"samples":10,"unit":"mm","value":5,"min":0,"max":8}),
+        dict(material(geometry_alignment={"samples":10,"unit":"mm","value":5,"min":0,"max":8}),kind="measurement"),
+    ]
+    p.set_input_files("#append", [{"name":f"log{i}.json", "mimeType":"application/json",
+                                  "buffer":json.dumps(r).encode()} for i,r in enumerate(doc["evidence"])] +
+                                  [{"name":"bad.json","mimeType":"application/json","buffer":b"["}])
+    p.wait_for_selector("#notice:text('bad.json')")
+    assert "9/56" in p.inner_text("#coverage")
+    p.click("#preview button")
+    assert p.locator("#inspection-01[open]").count() == 1
     p.reload()
     layout()
     with p.expect_download() as download:
-        p.click("#submit button")
+        p.click("#export")
     saved = json.loads(Path(download.value.path()).read_text())
     assert saved == doc
-    scores = ev.assess(saved)["scores"]
+    result = ev.assess(saved)
+    labels = p.locator("#results .state").all_text_contents()
+    assert labels == [ev.STATES[r["status"]]["label"] for r in result["findings"].values()]
+    scores = result["scores"]
     assert f"{scores['covered']}/56" in p.inner_text("#coverage")
     for n, values in scores["steps"].items():
         assert f"{n} · {values['percent']:g}%" in p.inner_text("#preview")
@@ -100,7 +145,8 @@ def check(browser, url, width):
 def mixed_gallery(browser, url):
     """Exercise all filters with two in-memory cases. Never write to the published site."""
     with TemporaryDirectory() as folder:
-        for item in [cable(), ev.parse("evaluations/C10.json")]:
+        for item in [dict(cable(), evidence=[dict(material(bench_samples=CLEAN),kind="measurement")]),
+                     ev.parse("evaluations/C10.json")]:
             (Path(folder) / (item["id"] + ".json")).write_text(json.dumps(item))
         page = site_files(Path(folder))["index.html"]
     p = browser.new_page(reduced_motion="reduce")
@@ -108,7 +154,7 @@ def mixed_gallery(browser, url):
     p.goto(url)
     assert p.locator(".entry:visible").count() == 2
     for key, value in [("task","Assembly"), ("mechanisms","Latch"), ("solvers","Unknown"),
-                       ("evidence_types","method"), ("tier_label","Unverified")]:
+                       ("evidence_types","measurement"), ("tier_label","Unverified")]:
         p.select_option(f'#filters [name="{key}"]', value)
         assert "RJ45" in p.inner_text(".entry:visible")
         p.click("#filters button")

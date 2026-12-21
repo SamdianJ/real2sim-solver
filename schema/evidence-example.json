@@ -1,0 +1,46 @@
+{
+  "rubric_version": "2.0.0",
+  "mode": "public",
+  "id": "T01",
+  "title": "Illustrative slider test",
+  "source": "https://example.org/slider",
+  "version": "demo",
+  "task": "Sliding",
+  "mechanisms": [
+    "Friction"
+  ],
+  "solvers": [
+    "Unknown"
+  ],
+  "scope": "Synthetic example only",
+  "assessor": "Example lab",
+  "attribution": "self",
+  "as_of": "2026-12-21",
+  "evidence": [
+    {
+      "kind": "simulation_result",
+      "configuration": "CPU, 1 ms",
+      "version": "demo",
+      "url": "https://example.org/log",
+      "locator": "Table 1",
+      "protocol": "https://example.org/plan#limits",
+      "measurements": {
+        "success_replays": {
+          "planned": 10,
+          "tested": 10,
+          "violations": 0
+        },
+        "failure_replays": {
+          "planned": 10,
+          "tested": 10,
+          "violations": 2
+        },
+        "interventions": {
+          "planned": 10,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    }
+  ]
+}

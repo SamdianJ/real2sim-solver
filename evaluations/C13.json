@@ -3,7 +3,7 @@
   "mode": "public",
   "id": "C13",
   "title": "Ethernet plug insertion and release with a short flexible tail",
-  "source": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/README.md",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/README.md",
   "version": "1.1.0",
   "task": "Cable insertion",
   "mechanisms": [
@@ -40,9 +40,9 @@
       "kind": "case",
       "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
       "version": "1.1.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#design",
       "locator": "Design · task and mechanics · audit.md 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 03.4, 04.1, 05.1, 05.3, 05.4, 09.2",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#design",
       "measurements": {
         "task_boundaries": {
           "planned": 4,
@@ -125,9 +125,9 @@
       "kind": "protocol",
       "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
       "version": "1.1.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#design",
       "locator": "Design · action, events and access · audit.md 10.2, 10.3, 12.4",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#design",
       "measurements": {
         "control_interface": {
           "planned": 4,
@@ -150,9 +150,9 @@
       "kind": "simulation_result",
       "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics (2400 Hz for paired refinements)",
       "version": "1.1.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/trials.csv",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/trials.csv",
       "locator": "Original ledger · conditions, refinement and intervention outcomes · audit.md 04.2, 04.3, 06.3, 07.4, 11.4, 07.3 (minimum CEM depth)",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#simulation",
       "measurements": {
         "solver_extensions": {
           "planned": 32,
@@ -192,9 +192,9 @@
       "kind": "simulation_result",
       "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
       "version": "1.1.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/inputs.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/inputs.json",
       "locator": "Replay · assembly and contact model · audit.md 07.1, 07.2",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#simulation",
       "measurements": {
         "prototype_geometry": {
           "planned": 3,
@@ -212,9 +212,9 @@
       "kind": "simulation_result",
       "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics (2400 Hz for paired refinements)",
       "version": "1.1.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/replay.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/replay.json",
       "locator": "Replay · logged commands, events and Gymnasium probes · audit.md 10.4, 11.1, 11.2, 11.3, 12.1, 12.2, 12.3",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/audit.md#simulation",
       "measurements": {
         "shortcut_controls": {
           "planned": 5,

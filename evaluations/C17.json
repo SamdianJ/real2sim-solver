@@ -3,7 +3,7 @@
   "mode": "public",
   "id": "C17",
   "title": "Pinch and relocate two clear cups in sequence",
-  "source": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/README.md",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/README.md",
   "version": "1.0.0",
   "task": "Sequential cup transfer",
   "mechanisms": [
@@ -45,9 +45,9 @@
       "kind": "case",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#document-audit",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit",
       "locator": "Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#event-gates",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates",
       "measurements": {
         "task_boundaries": {
           "planned": 4,
@@ -125,9 +125,9 @@
       "kind": "protocol",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#document-audit",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit",
       "locator": "Document audit rows 10.2, 10.3",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#event-gates",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates",
       "measurements": {
         "control_interface": {
           "planned": 3,
@@ -145,9 +145,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/audit.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json",
       "locator": "04.2 · full.objects and full.metrics",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "solver_extensions": {
           "planned": 1,
@@ -160,9 +160,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual arms · 1,200 and 2,400 Hz · same 30 Hz reference",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/audit.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json",
       "locator": "04.3 · full and halfstep, including batched_max_delta",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "numerical_validity": {
           "planned": 2,
@@ -175,9 +175,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · nominal and six paired disturbance groups",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/perturbation.csv",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/perturbation.csv",
       "locator": "06.3 · All cups rows, grouped by condition and seed",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "sensitivity_sweep": {
           "planned": 289,
@@ -190,9 +190,9 @@
       "kind": "asset",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/model.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/model.json",
       "locator": "07.1 · cup_initial_m, wall_count, sample_geoms and cup_inertial",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "prototype_geometry": {
           "planned": 2,
@@ -205,9 +205,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/audit.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json",
       "locator": "07.3 · full.metrics.cup1_end_mm and cup2_end_mm",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "prototype_response": {
           "samples": 2,
@@ -222,9 +222,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/audit.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json",
       "locator": "07.4 · full versus nocontact, objects and object_contact_metrics",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "prototype_controls": {
           "planned": 1,
@@ -237,9 +237,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/replay.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json",
       "locator": "10.1 · full.limit_checks and full.contact_counts, cross-check audit.json full",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "robot_feasibility": {
           "planned": 3,
@@ -252,9 +252,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/gym.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json",
       "locator": "10.4 · results.cups, with replay.json and audit.json nocontact",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "shortcut_controls": {
           "planned": 3,
@@ -267,9 +267,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/replay.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json",
       "locator": "11.1 · full, with model.json start and protocol.json hashes",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "reset_drive": {
           "planned": 1,
@@ -282,9 +282,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/trace.csv",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv",
       "locator": "11.2 · full F4–173 with audit.json full.metrics",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "success_replays": {
           "planned": 1,
@@ -297,9 +297,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · medium seed 812",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/trace.csv",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv",
       "locator": "11.3 · medium_812 F27, F76, F121 and F173, with gym.json failure",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "failure_replays": {
           "planned": 1,
@@ -312,9 +312,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/replay.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json",
       "locator": "11.4 · full versus nocontact control hashes and trace.csv outputs",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "interventions": {
           "planned": 1,
@@ -327,9 +327,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · Gymnasium 1.4.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/gym.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json",
       "locator": "12.1 · results.cups absolute, residual, render_read_only and invalid_action_rejected",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "environment_api": {
           "planned": 4,
@@ -342,9 +342,9 @@
       "kind": "simulation_result",
       "version": "1.0.0",
       "configuration": "Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · Gymnasium 1.4.0",
-      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/gym.json",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json",
       "locator": "12.2 · results.cups absolute, residual and failure",
-      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C17/PROTOCOL.md#execution-audit",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit",
       "measurements": {
         "reward_termination": {
           "planned": 3,

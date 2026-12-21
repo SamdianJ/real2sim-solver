@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pinch and relocate two clear cups in sequence · Real2Sim Solver</title>
+  <meta name="description" content="Trace task requirements to physical responses, experiments and training results. Evaluate a real-to-sim task across 14 steps and 56 evidence checks.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/main.css">
+  <link rel="stylesheet" href="assets/evaluation.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" alt="" width="31" height="31">Real2Sim <span>Solver</span></a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="index.html#workflow">Framework</a><a href="index.html#schema">Evaluation</a>
+      <a href="index.html#gallery">Gallery</a><a href="evaluate.html">Submit Evidence</a>
+      <a href="index.html#docs">Documentation</a><a class="gh" href="https://github.com/SamdianJ/real2sim-solver">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="pale"><div class="wrap block compact case-intro">
+  <p class="eyebrow"><a href="index.html#gallery">← Gallery</a> / Public assessment / C17</p>
+  <h1>Pinch and relocate two clear cups in sequence</h1>
+  <div class="case-film" role="group" aria-label="Pinch and relocate two clear cups in sequence videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C17-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C17-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C17-comparison">
+    <video playsinline controls preload="metadata" src="evidence/video/C17.mp4" aria-label="Pinch and relocate two clear cups in sequence · Real vs Sim" aria-describedby="note-C17-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C17-comparison">OpenGraph Labs F4–173 at 1×, continuous ego views. Watch the right thumb and index lift each cup in turn. The two readings track simulated base-centre height.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>First approach</button>
+        <button type="button" data-seek="1"><span>00:01</span>First transfer</button>
+        <button type="button" data-seek="3"><span>00:03</span>Reach across</button>
+        <button type="button" data-seek="4"><span>00:04</span>Second transfer</button>
+      </div>
+      <a href="evidence/video/C17.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C17-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C17-contact.mp4" aria-label="Pinch and relocate two clear cups in sequence · Key mechanism" aria-describedby="note-C17-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C17-mechanism">Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. Neither cup lifts, even when the fingers touch each other.</p>
+      <a href="evidence/video/C17-contact.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+<p class="deck">EgoCupTransfer-v0 · episode 69 F4–173. Dual UR5e and Shadow Hands. Simulated contact, perturbations and Gymnasium checks on a fitted reference. No trained policy or hardware validation.</p>  <p>Sequential cup transfer · Thin-wall pinch · Frictional lift · Release and settling · MuJoCo 4.1.0</p>
+  <p><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/README.md">Source ↗</a> · 1.0.0 · 2026-12-21 · Real2Sim project team (self-assessment) (author declaration)</p>
+  <div class="choices">
+    <a class="cta" href="#findings">View 56 requirements ↓</a>
+    <a href="evaluations/C17.json">Case manifest</a>
+  </div>
+  <div class="phase-stats">
+  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>19 / 32</b><small>59.4%</small>
+    <meter min="0" max="32" value="19" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>2 / 12</b><small>16.7%</small>
+    <meter min="0" max="12" value="2" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+<div class="outcomes">
+  <span>Evidence <b>30/56 · 53.6%</b></span>
+  <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+</div></section>
+<section class="wrap block compact" id="findings">
+  <p class="eyebrow">Review / rubric v2.1.0</p>
+  <h2>Step scores and evidence</h2>
+  <p>Select a row for the findings, sources and open work. Each verified pass earns 25% of a step. None means no measurable decision could be made from the submitted material.</p>
+  <h3 class="group-heading">Task Understanding <small>9 / 12</small></h3>
+  <details class="finding" id="score-01">
+    <summary><span>01</span><strong>Domain Expertise</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-01">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-01.1">
+      <h4><span class="state pass">Pass · 通过</span> 01.1 · Task intent and allowed alternatives</h4>
+      <p class="rule"><code>task_boundaries</code> · Specify the initial state, intent, end state and allowed alternatives.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 4, tested = 4, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-01.2">
+      <h4><span class="state pass">Pass · 通过</span> 01.2 · Operating practice</h4>
+      <p class="rule"><code>operating_practice</code> · Separate observed habits from process requirements and list open decisions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-01.3">
+      <h4><span class="state none">None · 无</span> 01.3 · Independent expert sign-off</h4>
+      <p class="rule"><code>expert_review</code> · Record acceptance of the critical process rules by relevant independent experts.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A dated operator or quality review with the scope and disputed rules.</p>    </article>
+    <article class="evidence-row" id="q-01.4">
+      <h4><span class="state pass">Pass · 通过</span> 01.4 · Success and failure limits</h4>
+      <p class="rule"><code>acceptance_boundaries</code> · Give observable acceptance and failure conditions, including prohibited shortcuts.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+  </details>
+  <details class="finding" id="score-02">
+    <summary><span>02</span><strong>Physical Mechanism Identification</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-02">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-02.1">
+      <h4><span class="state pass">Pass · 通过</span> 02.1 · Material laws</h4>
+      <p class="rule"><code>material_models</code> · Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-02.2">
+      <h4><span class="state pass">Pass · 通过</span> 02.2 · Contact and constraint coverage</h4>
+      <p class="rule"><code>contact_constraints</code> · List contacts, constraints and transitions that can affect the outcome.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-02.3">
+      <h4><span class="state pass">Pass · 通过</span> 02.3 · Load paths</h4>
+      <p class="rule"><code>load_paths</code> · Trace the load or other physical input to each critical response.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-02.4">
+      <h4><span class="state pass">Pass · 通过</span> 02.4 · Response observability</h4>
+      <p class="rule"><code>response_observability</code> · Give an independent readout and a discriminating test for each critical mechanism.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+  </details>
+  <details class="finding" id="score-03">
+    <summary><span>03</span><strong>Physics Modeling</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-03">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-03.1">
+      <h4><span class="state pass">Pass · 通过</span> 03.1 · Model selection</h4>
+      <p class="rule"><code>model_scope</code> · Relate degrees of freedom and fidelity choices to the target behavior and solver.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-03.2">
+      <h4><span class="state none">None · 无</span> 03.2 · Runtime and memory budget</h4>
+      <p class="rule"><code>compute_budget</code> · Set clock, hardware and measurable cost targets for each claimed use.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · A scoped budget including the training target if claimed.</p>    </article>
+    <article class="evidence-row" id="q-03.3">
+      <h4><span class="state pass">Pass · 通过</span> 03.3 · Exclusions and validity limits</h4>
+      <p class="rule"><code>model_limits</code> · Identify simplifications, unresolved quantities and excluded claims.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-03.4">
+      <h4><span class="state none">None · 无</span> 03.4 · Numerical and physical test plans</h4>
+      <p class="rule"><code>verification_plan</code> · Plan numerical verification and independent real-world validation with rejection limits.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A convergence protocol and held-out measurement plan with tolerances.</p>    </article>
+  </details>
+  <h3 class="group-heading">Physics &amp; Simulation <small>19 / 32</small></h3>
+  <details class="finding" id="score-04">
+    <summary><span>04</span><strong>Solver Capability</strong><i style="--value:75.0%"></i><b>75%</b><small>3/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-04">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-04.1">
+      <h4><span class="state pass">Pass · 通过</span> 04.1 · Native solver coverage</h4>
+      <p class="rule"><code>solver_coverage</code> · Map required mechanisms to versioned solver features and explicit limitations.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-04.2">
+      <h4><span class="state pass">Pass · 通过</span> 04.2 · Targeted solver regression</h4>
+      <p class="rule"><code>solver_extensions</code> · Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E3 · 04.2 · full.objects and full.metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-04.3">
+      <h4><span class="state pass">Pass · 通过</span> 04.3 · Numerical validity under intervention</h4>
+      <p class="rule"><code>numerical_validity</code> · Test critical states under refinement against tolerances and keep invalid outcomes.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual arms · 1,200 and 2,400 Hz · same 30 Hz reference · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E4 · 04.3 · full and halfstep, including batched_max_delta ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-04.4">
+      <h4><span class="state none">None · 无</span> 04.4 · Performance and accuracy regression</h4>
+      <p class="rule"><code>acceleration_regression</code> · Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Paired performance and physics runs including fallback behavior.</p>    </article>
+  </details>
+  <details class="finding" id="score-05">
+    <summary><span>05</span><strong>Parameter Identifiability</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-05">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-05.1">
+      <h4><span class="state pass">Pass · 通过</span> 05.1 · Parameter inventory and units</h4>
+      <p class="rule"><code>parameter_units</code> · List operative parameters, units and the responses they affect.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 4, tested = 4, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-05.2">
+      <h4><span class="state none">None · 无</span> 05.2 · Identifiable parameter range</h4>
+      <p class="rule"><code>identifiable_range</code> · Identify feasible ranges and observation resolution for each critical parameter.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Bounds supported by sensitivity or identifiability analysis.</p>    </article>
+    <article class="evidence-row" id="q-05.3">
+      <h4><span class="state pass">Pass · 通过</span> 05.3 · Parameter ambiguity</h4>
+      <p class="rule"><code>parameter_confounding</code> · Explain interchangeable effects and what the observations cannot distinguish.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-05.4">
+      <h4><span class="state none">None · 无</span> 05.4 · Excitation and measurement design</h4>
+      <p class="rule"><code>excitation_design</code> · Specify excitation, readout and rejection criterion for the unresolved groups.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A discriminating measurement protocol.</p>    </article>
+  </details>
+  <details class="finding" id="score-06">
+    <summary><span>06</span><strong>Prior &amp; Uncertainty</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-06">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-06.1">
+      <h4><span class="state none">None · 无</span> 06.1 · Prior provenance</h4>
+      <p class="rule"><code>prior_sources</code> · Record a value, unit and source or explicit assumption for each model input.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A configuration linked to prior records and known unknowns.</p>    </article>
+    <article class="evidence-row" id="q-06.2">
+      <h4><span class="state none">None · 无</span> 06.2 · Supported parameter bounds</h4>
+      <p class="rule"><code>prior_bounds</code> · Support critical prior ranges and dependencies with data, drawings or theory.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A provenance record for each bound.</p>    </article>
+    <article class="evidence-row" id="q-06.3">
+      <h4><span class="state pass">Pass · 通过</span> 06.3 · Sensitivity study</h4>
+      <p class="rule"><code>sensitivity_sweep</code> · Perturb critical inputs and record response or outcome changes, including invalid trials.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · nominal and six paired disturbance groups · planned = 289, tested = 289, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/perturbation.csv">E5 · 06.3 · All cups rows, grouped by condition and seed ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-06.4">
+      <h4><span class="state none">None · 无</span> 06.4 · Propagated uncertainty</h4>
+      <p class="rule"><code>uncertainty_propagation</code> · Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · An uncertainty analysis tied to the intended use.</p>    </article>
+  </details>
+  <details class="finding" id="score-07">
+    <summary><span>07</span><strong>Physical Prototype</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-07">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-07.1">
+      <h4><span class="state pass">Pass · 通过</span> 07.1 · Geometry and free motion</h4>
+      <p class="rule"><code>prototype_geometry</code> · Show geometry and states needed for the critical mechanisms, with free responses.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/model.json">E6 · 07.1 · cup_initial_m, wall_count, sample_geoms and cup_inertial ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-07.2">
+      <h4><span class="state pass">Pass · 通过</span> 07.2 · Parameter completeness</h4>
+      <p class="rule"><code>prototype_parameters</code> · Expose the required parameters, units, initial state and solver settings.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 2, tested = 2, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-07.3">
+      <h4><span class="state pass">Pass · 通过</span> 07.3 · Controlled response</h4>
+      <p class="rule"><code>prototype_response</code> · Obtain independent response measurements from a controlled excitation.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · samples = 2, value = 0.2755796172897168, unit = mm, min = 0, max = 10. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E7 · 07.3 · full.metrics.cup1_end_mm and cup2_end_mm ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-07.4">
+      <h4><span class="state pass">Pass · 通过</span> 07.4 · Matched negative controls</h4>
+      <p class="rule"><code>prototype_controls</code> · Vary one mechanism or action and check a predicted change under matched conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E8 · 07.4 · full versus nocontact, objects and object_contact_metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+  </details>
+  <details class="finding" id="score-08">
+    <summary><span>08</span><strong>Experimental Identification</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-08">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-08.1">
+      <h4><span class="state none">None · 无</span> 08.1 · Experiment and split design</h4>
+      <p class="rule"><code>experiment_design</code> · Specify signals, excitation, sample split and fitting versus independent checks.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · A planned protocol or a scoped uncertainty study justifying a waiver.</p>    </article>
+    <article class="evidence-row" id="q-08.2">
+      <h4><span class="state none">None · 无</span> 08.2 · Physical specimens and instrument channels</h4>
+      <p class="rule"><code>bench_samples</code> · Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Instrument records or a reviewed range-sweep result.</p>    </article>
+    <article class="evidence-row" id="q-08.3">
+      <h4><span class="state none">None · 无</span> 08.3 · Fit error on measured samples</h4>
+      <p class="rule"><code>posterior_error</code> · Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Fitted intervals and residuals or a reviewed parameter-wise bound.</p>    </article>
+    <article class="evidence-row" id="q-08.4">
+      <h4><span class="state none">None · 无</span> 08.4 · Independent holdout error</h4>
+      <p class="rule"><code>holdout_error</code> · Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Disjoint test IDs with errors or independent evidence for the bound.</p>    </article>
+  </details>
+  <details class="finding" id="score-09">
+    <summary><span>09</span><strong>Scene &amp; Asset Modeling</strong><i style="--value:25.0%"></i><b>25%</b><small>1/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-09">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-09.1">
+      <h4><span class="state none">None · 无</span> 09.1 · Scale and spatial alignment</h4>
+      <p class="rule"><code>geometry_alignment</code> · Verify dimensions and coordinate registration against traceable references.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Measured dimensions, drawings or calibrated transforms.</p>    </article>
+    <article class="evidence-row" id="q-09.2">
+      <h4><span class="state pass">Pass · 通过</span> 09.2 · Rendering geometry and provenance</h4>
+      <p class="rule"><code>visual_assets</code> · Document visual assets, provenance and their relation to simulation geometry.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-09.3">
+      <h4><span class="state none">None · 无</span> 09.3 · Collision and inertial properties</h4>
+      <p class="rule"><code>collision_inertia</code> · Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p>
+      <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
+<p><b>Required evidence</b> · Measured or otherwise supported mass and contact models.</p>    </article>
+    <article class="evidence-row" id="q-09.4">
+      <h4><span class="state none">None · 无</span> 09.4 · Asset substitution regression</h4>
+      <p class="rule"><code>asset_regression</code> · Compare key responses and negative controls before and after substitution.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Matched prototype and final asset tests with limits.</p>    </article>
+  </details>
+  <details class="finding" id="score-10">
+    <summary><span>10</span><strong>Task Construction</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-10">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-10.1">
+      <h4><span class="state pass">Pass · 通过</span> 10.1 · Robot reach and actuator limits</h4>
+      <p class="rule"><code>robot_feasibility</code> · Check reach, actuation limits and collisions for the claimed embodiment.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E9 · 10.1 · full.limit_checks and full.contact_counts, cross-check audit.json full ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-10.2">
+      <h4><span class="state pass">Pass · 通过</span> 10.2 · Controller and observations</h4>
+      <p class="rule"><code>control_interface</code> · Define actions, sensors, frames, units, limits and update timing.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E2 · Document audit rows 10.2, 10.3 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-10.3">
+      <h4><span class="state pass">Pass · 通过</span> 10.3 · Task event detection</h4>
+      <p class="rule"><code>task_predicates</code> · Use measurable success and failure predicates across the task sequence.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E2 · Document audit rows 10.2, 10.3 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-10.4">
+      <h4><span class="state pass">Pass · 通过</span> 10.4 · Shortcut rejection</h4>
+      <p class="rule"><code>shortcut_controls</code> · Detect invalid actions, numerical faults and physical failures independently.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E10 · 10.4 · results.cups, with replay.json and audit.json nocontact ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+  </details>
+  <details class="finding" id="score-11">
+    <summary><span>11</span><strong>Reference Trajectories</strong><i style="--value:100.0%"></i><b>100%</b><small>4/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-11">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-11.1">
+      <h4><span class="state pass">Pass · 通过</span> 11.1 · Initial state and input replay</h4>
+      <p class="rule"><code>reset_drive</code> · Specify initial state, permitted drives and synchronized clocks without object state injection.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E11 · 11.1 · full, with model.json start and protocol.json hashes ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-11.2">
+      <h4><span class="state pass">Pass · 通过</span> 11.2 · Successful reference trajectories</h4>
+      <p class="rule"><code>success_replays</code> · Reproduce the complete reference and verify required intermediate events and final conditions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv">E12 · 11.2 · full F4–173 with audit.json full.metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-11.3">
+      <h4><span class="state pass">Pass · 通过</span> 11.3 · Failure reference trajectories</h4>
+      <p class="rule"><code>failure_replays</code> · Reproduce named failure modes and locate their first failure events.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · medium seed 812 · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv">E13 · 11.3 · medium_812 F27, F76, F121 and F173, with gym.json failure ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-11.4">
+      <h4><span class="state pass">Pass · 通过</span> 11.4 · Counterfactual interventions</h4>
+      <p class="rule"><code>interventions</code> · Change one relevant factor and verify the predicted effect on the target failure.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · planned = 1, tested = 1, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E14 · 11.4 · full versus nocontact control hashes and trace.csv outputs ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+  </details>
+  <h3 class="group-heading">Training Readiness <small>2 / 12</small></h3>
+  <details class="finding" id="score-12">
+    <summary><span>12</span><strong>RL Environment</strong><i style="--value:50.0%"></i><b>50%</b><small>2/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-12">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-12.1">
+      <h4><span class="state pass">Pass · 通过</span> 12.1 · Reset and step interface</h4>
+      <p class="rule"><code>environment_api</code> · Exercise reset, observation, action and stepping with documented shapes and timing.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · Gymnasium 1.4.0 · planned = 4, tested = 4, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E15 · 12.1 · results.cups absolute, residual, render_read_only and invalid_action_rejected ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-12.2">
+      <h4><span class="state pass">Pass · 通过</span> 12.2 · Reward and termination checks</h4>
+      <p class="rule"><code>reward_termination</code> · Check progression, independent success, failure and truncation signals.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p>Dual UR5e and Shadow Hand · 1,200 Hz · 30 Hz targets · Gymnasium 1.4.0 · planned = 3, tested = 3, violations = 0. </p>  <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E16 · 12.2 · results.cups absolute, residual and failure ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a>    </article>
+    <article class="evidence-row" id="q-12.3">
+      <h4><span class="state none">None · 无</span> 12.3 · Reset and fault isolation</h4>
+      <p class="rule"><code>fault_isolation</code> · Test asynchronous resets, terminal observations and rejected invalid transitions.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Multi-environment tests with deliberately mixed conditions.</p>    </article>
+    <article class="evidence-row" id="q-12.4">
+      <h4><span class="state none">None · 无</span> 12.4 · Observation permissions and tier plan</h4>
+      <p class="rule"><code>observation_access</code> · Separate policy inputs from audit state and define the intended tier test.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An observation contract and launch plan tied to one configuration.</p>    </article>
+  </details>
+  <details class="finding" id="score-13">
+    <summary><span>13</span><strong>Rollout Evaluation</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-13">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-13.1">
+      <h4><span class="state none">None · 无</span> 13.1 · Verified training updates</h4>
+      <p class="rule"><code>learner_updates</code> · Demonstrate completed environment steps and verified learner updates.</p>
+      <p class="rule">At least one completed learner update and all reported updates verified.</p>
+<p><b>Required evidence</b> · Execution records with completed updates on the chosen configuration.</p>    </article>
+    <article class="evidence-row" id="q-13.2">
+      <h4><span class="state none">None · 无</span> 13.2 · Launch and transition stability</h4>
+      <p class="rule"><code>launch_stability</code> · Meet the target stop, recovery, invalid-data and memory conditions on one build.</p>
+      <p class="rule">Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable.</p>
+<p><b>Required evidence</b> · Complete launch accounting, including aborts, and memory and integrity audits.</p>    </article>
+    <article class="evidence-row" id="q-13.3">
+      <h4><span class="state none">None · 无</span> 13.3 · Training scale</h4>
+      <p class="rule"><code>training_scale</code> · Meet parallelism, completed-step, distinct seed and randomization requirements together.</p>
+      <p class="rule">Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization.</p>
+<p><b>Required evidence</b> · Training counts from the selected configuration.</p>    </article>
+    <article class="evidence-row" id="q-13.4">
+      <h4><span class="state none">None · 无</span> 13.4 · Whole-task learning</h4>
+      <p class="rule"><code>held_out_policy</code> · Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p>
+      <p class="rule">Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes.</p>
+<p><b>Required evidence</b> · Held-out full-task policy and baseline results for the assessed setup.</p>    </article>
+  </details>
+  <details class="finding" id="score-14">
+    <summary><span>14</span><strong>Scene Optimization</strong><i style="--value:0.0%"></i><b>0%</b><small>0/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-14">Scoring guide ↗</a>
+    </div>
+    <article class="evidence-row" id="q-14.1">
+      <h4><span class="state none">None · 无</span> 14.1 · Bottleneck measurements</h4>
+      <p class="rule"><code>cost_profile</code> · Profile relevant costs and compare them with the stated budget.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Scoped timing by stage or subsystem.</p>    </article>
+    <article class="evidence-row" id="q-14.2">
+      <h4><span class="state none">None · 无</span> 14.2 · Optimization limits and cache invalidation</h4>
+      <p class="rule"><code>baking_limits</code> · Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · An optimization boundary or accepted no-change rationale.</p>    </article>
+    <article class="evidence-row" id="q-14.3">
+      <h4><span class="state none">None · 无</span> 14.3 · Paired throughput</h4>
+      <p class="rule"><code>paired_throughput</code> · Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p>
+      <p class="rule">The candidate must exceed baseline throughput in paired trials under the same workload.</p>
+<p><b>Required evidence</b> · Paired benchmarks or a budget check for the waived path.</p>    </article>
+    <article class="evidence-row" id="q-14.4">
+      <h4><span class="state none">None · 无</span> 14.4 · Matched physics and policy regression</h4>
+      <p class="rule"><code>release_regression</code> · Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p>
+      <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
+<p><b>Required evidence</b> · Matched physics and training regressions on a single release.</p>    </article>
+  </details>
+</section>
+<section class="pale"><div class="wrap block" id="decisions">
+  <p class="eyebrow">Acceptance / independent of scores</p>
+  <h2>Technical conclusions</h2>
+<p>This review uses public sources. Engineering acceptance requires a versioned case and workflow archive.</p>  <div class="decisions">
+    <article>
+      <h3>Task feasibility</h3>
+<span class="state">Unverified</span>    </article>
+    <article>
+      <h3>Physics and dynamics</h3>
+<span class="state">Unverified</span>    </article>
+    <article>
+      <h3>Anti-cheating</h3>
+<span class="state">Unverified</span>    </article>
+    <article>
+      <h3>Calibration</h3>
+<span class="state">Unverified</span>    </article>
+    <article>
+      <h3>Success and failure mechanisms</h3>
+<span class="state">Unverified</span>    </article>
+    <article>
+      <h3>RL readiness</h3>
+<span class="state">Unverified</span>    </article>
+  </div>
+  <details class="sources"><summary>Source register · 16</summary>
+<div>case   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E1 · Document audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a></div><div>protocol   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#document-audit">E2 · Document audit rows 10.2, 10.3 ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#event-gates">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E3 · 04.2 · full.objects and full.metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E4 · 04.3 · full and halfstep, including batched_max_delta ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/perturbation.csv">E5 · 06.3 · All cups rows, grouped by condition and seed ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>asset   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/model.json">E6 · 07.1 · cup_initial_m, wall_count, sample_geoms and cup_inertial ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E7 · 07.3 · full.metrics.cup1_end_mm and cup2_end_mm ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/audit.json">E8 · 07.4 · full versus nocontact, objects and object_contact_metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E9 · 10.1 · full.limit_checks and full.contact_counts, cross-check audit.json full ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E10 · 10.4 · results.cups, with replay.json and audit.json nocontact ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E11 · 11.1 · full, with model.json start and protocol.json hashes ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv">E12 · 11.2 · full F4–173 with audit.json full.metrics ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/trace.csv">E13 · 11.3 · medium_812 F27, F76, F121 and F173, with gym.json failure ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/replay.json">E14 · 11.4 · full versus nocontact control hashes and trace.csv outputs ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E15 · 12.1 · results.cups absolute, residual, render_read_only and invalid_action_rejected ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div><div>simulation result   <a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/gym.json">E16 · 12.2 · results.cups absolute, residual and failure ↗</a>
+<a class="cite" href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/PROTOCOL.md#execution-audit">Protocol ↗</a></div>  </details>
+</div></section>
+</main>
+<footer class="bottom"><div class="wrap">
+  <strong>Real2Sim Solver</strong> <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/README.zh.md">中文文档</a>
+  <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">Contribute</a><a href="gallery.json">Gallery JSON</a><a href="#top">Back to top ↑</a>
+</div></footer>
+</body>
+</html>

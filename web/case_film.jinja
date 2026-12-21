@@ -1,0 +1,33 @@
+{% macro case_film(item) %}
+{% set tracks = [('comparison', 'Real vs Sim')] %}
+{% if item.mechanism_video is defined %}{% set tracks = tracks + [('mechanism', 'Key mechanism')] %}{% endif %}
+<div class="case-film" role="group" aria-label="{{item.title}} videos">
+  <div class="film-switch">
+    {% for key, title in tracks %}
+    {% if tracks|length > 1 %}
+    <button type="button" data-film-mode="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}" aria-controls="film-{{item.id}}-{{key}}">{{title}}</button>
+    {% else %}
+    <strong>{{title}}</strong>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% for key, title in tracks %}
+  {% set src = item[key + '_video'] %}
+  <figure data-film-panel="{{key}}" id="film-{{item.id}}-{{key}}"{% if not loop.first %} hidden{% endif %}>
+    <video playsinline controls preload="{{'metadata' if loop.first else 'none'}}" src="{{src}}" aria-label="{{item.title}} · {{title}}" aria-describedby="note-{{item.id}}-{{key}}"></video>
+    <figcaption>
+      <p class="eyebrow">{{'What to watch' if loop.first else 'How it works'}}</p>
+      <p id="note-{{item.id}}-{{key}}">{{item[key + '_caption']|default(item.scope if loop.first else item.mechanisms|join(' · '))}}</p>
+      {% if loop.first and item.comparison_chapters is defined %}
+      <div class="film-chapters">
+        {% for chapter in item.comparison_chapters %}
+        <button type="button" data-seek="{{chapter.start_s}}"><span>{{'%02d:%02d'|format(chapter.start_s // 60, chapter.start_s % 60)}}</span>{{chapter.label}}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <a href="{{src}}" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endmacro %}

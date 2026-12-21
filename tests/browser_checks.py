@@ -59,15 +59,43 @@ def check(browser, url, width):
     p.wait_for_selector("#step-08")
     assert p.is_visible("#step-08") and not p.is_visible("#step-01")
     assert p.locator("#step-08 details").count() == 4
+    if width < 600:
+        p.click("#menu")
+    p.click('#nav a[href="#gallery"]')
+    assert not p.is_visible(".mini")
+    def watch_comparison():
+        film = p.locator('.case-film')
+        movie = film.locator('[data-film-panel="comparison"] video')
+        assert movie.is_visible()
+        p.wait_for_function("v => v.readyState >= 1",arg=movie.element_handle())
+        assert movie.evaluate('v=>[v.videoWidth,v.videoHeight,v.duration]') == [908,508,24]
+        for start in [14, 6, 0]:
+            film.locator(f'[data-seek="{start}"]').click()
+            p.wait_for_function("""([v,t]) => !v.seeking && !v.paused && v.currentTime >= t && v.currentTime < t+2""",
+                                arg=[movie.element_handle(),start])
+        film.locator('[data-film-mode="mechanism"]').click()
+        assert movie.evaluate("v=>v.paused") and not movie.is_visible()
+        mechanism = film.locator('[data-film-panel="mechanism"] video')
+        p.wait_for_function("v=>v.readyState>=2",arg=mechanism.element_handle(),timeout=2500)
+        mechanism.evaluate("v=>{v.muted=true;return v.play()}")
+        p.wait_for_function("v=>v.currentTime > 0",arg=mechanism.element_handle())
+        layout()
+        film.locator('[data-film-mode="comparison"]').click()
+        assert mechanism.evaluate("v=>v.paused") and movie.is_visible()
+    watch_comparison()
+    p.click(".filter-panel summary")
     for select in p.locator("#filters select").all():
         select.select_option(index=1)
     assert p.is_visible(".entry")
     p.click("#filters button")
     p.wait_for_function("Array.from(document.querySelectorAll('#filters select')).every(e => !e.value)")
+    p.click(".score-drawer summary")
+    assert p.locator(".mini a:visible").count() == 14
     p.click('.mini a[href$="#score-13"]')
     p.wait_for_selector("#score-13[open]")
     assert p.locator("#score-13 .evidence-row").count() == 4
     assert p.locator(".finding").count() == 14
+    watch_comparison()
     layout()
     p.goto(url + "#comparison")
     p.wait_for_url("**/case-C10.html#comparison")
@@ -100,8 +128,29 @@ def check(browser, url, width):
     upload(dict(doc, score=100))
     p.wait_for_selector("#notice:text('could not')")
     assert p.locator("#export").is_disabled()
+    no_film = dict(doc)
+    no_film.pop("comparison_video")
+    no_film["evidence"] = [material(success_replays=CLEAN)]
+    upload(no_film)
+    p.wait_for_selector("#issues:text('comparison_video')")
+    assert p.locator("#export").is_disabled()
+    assert "1/56" in p.inner_text("#coverage")
+    p.fill("#comparison_video","javascript:bad")
+    assert p.locator("#export").is_disabled()
+    p.fill("#comparison_video","evidence/video/packing.mp4")
+    assert p.locator("#export").is_enabled()
+    p.click('[data-preview="comparison_video"]')
+    p.wait_for_function("document.querySelector('#film-preview').duration===24")
+    p.fill("#mechanism_video","evidence/video/packing.mp4")
+    assert p.locator("#export").is_disabled()
+    p.fill("#mechanism_video","evidence/stone/corner.mp4")
+    assert p.locator("#export").is_enabled()
+    assert json.loads(p.input_value("#bundle"))["mechanism_video"] == "evidence/stone/corner.mp4"
+    p.fill("#mechanism_video","")
+    assert "mechanism_video" not in json.loads(p.input_value("#bundle"))
     upload(doc)
     p.wait_for_selector("#notice:text('Imported')")
+    assert p.input_value("#comparison_video") == doc["comparison_video"]
     assert "0/56" in p.inner_text("#coverage")
     doc["evidence"] = [
         material(success_replays=CLEAN, failure_replays=dict(CLEAN, violations=1),
@@ -154,8 +203,11 @@ def mixed_gallery(browser, url):
         page = site_files(Path(folder))["index.html"]
     p = browser.new_page(reduced_motion="reduce")
     p.route(url, lambda route: route.fulfill(content_type="text/html", body=page))
+    p.route("https://example.org/videos/insertion.mp4",lambda route: route.fulfill(
+        path=str(ROOT / "evidence/video/packing.mp4"), content_type="video/mp4"))
     p.goto(url)
     assert p.locator(".entry:visible").count() == 2
+    p.click(".filter-panel summary")
     for key, value in [("task","Assembly"), ("mechanisms","Latch"), ("solvers","Unknown"),
                        ("evidence_types","measurement"), ("tier_label","Unverified")]:
         p.select_option(f'#filters [name="{key}"]', value)

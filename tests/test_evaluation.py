@@ -22,7 +22,7 @@ def cable():
         "mechanisms": ["Latch", "Friction"], "solvers": ["Unknown"],
         "scope": "Illustrative insertion fixture", "source": "https://example.org/cable",
         "assessor": "Fixture", "as_of": "2026-12-21", "attribution": "third_party",
-        "evidence": [],
+        "comparison_video": "https://example.org/videos/insertion.mp4", "evidence": [],
     }
 
 
@@ -160,6 +160,50 @@ class EvaluationTests(unittest.TestCase):
             with self.assertRaises((ValueError, ValidationError)):
                 ev.assess(cable() | extra)
 
+    def test_comparison_required_for_new_cases(self):
+        validator = Draft202012Validator(ev.schema())
+        doc = cable()
+        doc.pop("comparison_video")
+        self.assertFalse(validator.is_valid(doc))
+        with self.assertRaises(ValidationError):
+            ev.assess(dict(doc, mechanism_video="https://example.org/mechanism.mp4"))
+        archived = parse("evaluations/C10.json")
+        self.assertTrue(validator.is_valid(archived))
+        archived.pop("comparison_video")
+        self.assertFalse(validator.is_valid(archived))
+        with self.assertRaises(ValidationError):
+            ev.assess(archived)
+
+    def test_gallery_video_contract(self):
+        doc = cable()
+        for key in ("comparison_video", "mechanism_video"):
+            for value in ("", " ", None, 1, "https://example.org/watch?v=a.mp4", "//bad/file.mp4",
+                          "http://example.org/a.mp4", "https://user@host/demo.mp4", "javascript:alert(1)",
+                          "evidence/../secret.mp4", "evidence/missing.mp4", "assets/mark.svg"):
+                with self.subTest(key=key, value=value), self.assertRaises((ValueError, ValidationError)):
+                    ev.assess(doc | {key: value})
+        with self.assertRaises(ValueError):
+            ev.assess(dict(doc, mechanism_video=doc["comparison_video"]))
+        both = dict(doc, mechanism_video="https://example.org/latch.webm?version=2")
+        self.assertEqual(ev.assess(doc)["scores"], ev.assess(both)["scores"])
+        self.assertEqual(ev.assess(both)["scores"]["covered"], 0)
+        chapters = [{"start_s": 0, "label": "Align plug"}, {"start_s": 5, "label": "Latch"}]
+        self.assertEqual(ev.assess(dict(doc, comparison_chapters=chapters))["scores"], ev.assess(doc)["scores"])
+        for invalid in ([], chapters[::-1], [chapters[0], dict(chapters[1], start_s=0)], [{"start_s": -1, "label": "x"}]):
+            with self.assertRaises((ValueError, ValidationError)):
+                ev.assess(dict(doc, comparison_chapters=invalid))
+        with self.assertRaises(ValidationError):
+            ev.assess(dict(doc, mechanism_caption="Latch clicks"))
+
+    def test_invalid_local_video_payload(self):
+        from unittest.mock import patch
+        with TemporaryDirectory() as folder, patch.object(ev, "ROOT", Path(folder)):
+            film = Path(folder) / "evidence" / "demo.mp4"
+            film.parent.mkdir()
+            film.write_text("renaming a text file should not be sufficient")
+            with self.assertRaises(ValueError):
+                ev.assess(dict(cable(), comparison_video="evidence/demo.mp4"))
+
     def test_public_only_build(self):
         from build_site import site_files
         with TemporaryDirectory() as folder:
@@ -171,6 +215,18 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(len(json.loads(files["gallery.json"])["cases"]), 1)
             self.assertEqual(files["case-RJ45.html"].count("None · 无"), 56)
             self.assertNotIn("data-q=", files["evaluate.html"])
+            for name in ("index.html", "case-RJ45.html"):
+                page = BeautifulSoup(files[name], "html.parser")
+                self.assertEqual(page.select_one(".case-film video")["src"], cable()["comparison_video"])
+                self.assertFalse(page.select("[data-film-mode=mechanism]"))
+                self.assertLess(files[name].index('class="case-film'), files[name].index('class="phase-stats'))
+            item = dict(cable(), mechanism_video="https://example.org/latch.mp4")
+            path.write_text(json.dumps(item))
+            files = site_files(Path(folder))
+            for name in ("index.html", "case-RJ45.html"):
+                page = BeautifulSoup(files[name], "html.parser")
+                self.assertEqual(page.select_one('[data-film-panel="mechanism"] video')["src"], item["mechanism_video"])
+            self.assertEqual(json.loads(files["gallery.json"])["cases"][0]["comparison_video"], item["comparison_video"])
             path.rename(path.with_name("WRONG.json"))
             with self.assertRaises(ValueError):
                 site_files(Path(folder))
@@ -240,6 +296,11 @@ class EvaluationTests(unittest.TestCase):
         report = BeautifulSoup(files[item["url"]], "html.parser")
         expected = ev.assess(parse("evaluations/C10.json"))
         self.assertEqual(item["scores"], expected["scores"])
+        for page in (report, BeautifulSoup(files["index.html"], "html.parser")):
+            clips = page.select(".case-film video")
+            self.assertEqual([v["src"] for v in clips], ["evidence/video/packing.mp4", "evidence/stone/corner.mp4"])
+            self.assertEqual([int(b["data-seek"]) for b in page.select(".case-film [data-seek]")], [0, 6, 14])
+            self.assertTrue(page.select_one('[data-film-panel="mechanism"]').has_attr("hidden"))
         self.assertEqual(len(report.select(".evidence-row")), 56)
         for q, row in expected["findings"].items():
             evidence = report.find(id="q-" + q)

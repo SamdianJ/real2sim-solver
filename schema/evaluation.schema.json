@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:real2sim:evaluation:2.1.0",
+  "$id": "urn:real2sim:evaluation:2.2.0",
   "$defs": {
     "artifact": {
       "type": "object",
@@ -599,6 +599,49 @@
     "rubric_version": {
       "const": "2.1.0"
     },
+    "comparison_video": {
+      "type": "string",
+      "pattern": "^(?:https://[^\\s/@?#\\\\]+/[^\\s?#\\\\]+\\.(?:[mM][pP]4|[wW][eE][bB][mM])(?:\\?[^\\s#\\\\]+)?|evidence/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:mp4|webm))$"
+    },
+    "mechanism_video": {
+      "type": "string",
+      "pattern": "^(?:https://[^\\s/@?#\\\\]+/[^\\s?#\\\\]+\\.(?:[mM][pP]4|[wW][eE][bB][mM])(?:\\?[^\\s#\\\\]+)?|evidence/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:mp4|webm))$"
+    },
+    "comparison_caption": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "mechanism_caption": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "comparison_chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "start_s",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
     "evidence": {
       "type": "array",
       "items": {
@@ -623,9 +666,15 @@
     "as_of",
     "attribution",
     "mode",
-    "rubric_version"
+    "rubric_version",
+    "comparison_video"
   ],
   "additionalProperties": false,
+  "dependentRequired": {
+    "mechanism_caption": [
+      "mechanism_video"
+    ]
+  },
   "if": {
     "properties": {
       "mode": {

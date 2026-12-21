@@ -24,6 +24,12 @@ The [rubric](schema/rubric.json) specifies four checks per step. Read the [workf
 - A step shows passes out of four. A stage shows passes over its fixed denominator. Evidence coverage is the number of passes and measured failures divided by 56. RL checks always count. There is no overall score or ranking.
 - Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness have separate conclusions. The project defines L1–L3 engineering targets independently of real-world confirmation and whole-task policy success.
 
+## Gallery videos
+
+Start with [Stone's 24-second comparison](evidence/video/packing.mp4). Real footage is on the left and simulation on the right. Jump to tray opening at 0 s, the first carton at 6 s or the last carton at 14 s. **Key mechanism** shows [two simulated corner models](evidence/stone/corner.mp4). Expand **Scores and evidence** to inspect the 14 steps.
+
+Both entry paths require a `comparison_video`. A separate `mechanism_video` is optional. See the [video submission guide](CONTRIBUTING.md#gallery-videos). These videos provide visual context. The 56 checks still use the submitted engineering evidence and the independent process review.
+
 ## Two entry paths
 
 1. For a **public assessment**, import a [case bundle](schema/evidence-template.json) and append JSON logs in the [browser](https://samdianj.github.io/real2sim-solver/evaluate.html). See the [synthetic example](schema/evidence-example.json). Export the bundle and propose it via pull request. Maintainers verify the cited material before publication.

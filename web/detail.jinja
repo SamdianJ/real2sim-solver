@@ -1,4 +1,5 @@
 {% extends "base.jinja" %}
+{% from "case_film.jinja" import case_film %}
 {% from "metrics.jinja" import phases as phase_scores, badges, mode %}
 {% block title %}{{item.title}} · Real2Sim Solver{% endblock %}
 {% macro citations(ids) %}
@@ -10,10 +11,11 @@
   {% endfor %}
 {% endmacro %}
 {% block content %}
-<section class="pale"><div class="wrap block compact">
+<section class="pale"><div class="wrap block compact case-intro">
   <p class="eyebrow"><a href="index.html#gallery">← Gallery</a> / {{mode(item)}} / {{item.id}}</p>
   <h1>{{item.title}}</h1>
-  <p class="deck">{{item.scope}}</p>
+  {{case_film(item)}}
+  {% if item.comparison_caption is defined %}<p class="deck">{{item.scope}}</p>{% endif %}
   <p>{{item.task}} · {{item.mechanisms|join(' · ')}} · {{item.solvers|join(', ')}}</p>
   <p><a href="{{item.source}}">Source ↗</a> · {{item.version}} · {{item.as_of}} · {{item.assessor}} ({{'author declaration' if item.attribution=='self' else 'third-party assessment'}})</p>
   <div class="choices">

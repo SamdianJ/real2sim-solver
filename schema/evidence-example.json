@@ -12,6 +12,7 @@
   "solvers": [
     "Unknown"
   ],
+  "comparison_video": "https://example.org/slider/real-vs-sim.mp4",
   "scope": "Synthetic example only",
   "assessor": "Example lab",
   "attribution": "self",

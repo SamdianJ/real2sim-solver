@@ -6,7 +6,22 @@
 
 1. Download the [blank bundle](schema/evidence-template.json) or [synthetic example](schema/evidence-example.json). Fill the case metadata once. Use a stable ID starting with an uppercase letter and ending in a digit. Only uppercase letters, digits and hyphens are allowed. Specify one release, scope, assessor, assessment date and project URL. Choose `self` for an author and `third_party` for an external assessor.
 2. [Import the bundle](https://samdianj.github.io/real2sim-solver/evaluate.html). Append as many JSON files as needed, each containing one record or a list. You can also prepare the entire `evidence` array offline. Keep it empty if there is no material. The browser keeps one local draft. Export it before replacing it.
-3. Check the computed results and recognition warnings. Export `<ID>.json` to `evaluations/` and open a PR. Maintainers verify the cited sources, scope and protocol limits before publishing the generated pages. The static evaluator reads submitted JSON and does not fetch URLs or interpret videos, PDFs or code.
+3. Check the computed results and recognition warnings. Export `<ID>.json` to `evaluations/` and open a PR. Maintainers verify the cited sources, scope and protocol limits before publishing the generated pages. Scoring reads the submitted JSON offline. Only a requested preview or a published player loads external video links.
+
+### Gallery videos
+
+The v2.2 submission schema keeps rubric v2.1.0. Both public and reproducible submissions need a comparison video, including older drafts. [Stone's manifest](evaluations/C10.json) shows all video fields.
+
+| JSON field | Use |
+| --- | --- |
+| `comparison_video` **required** | One video showing real and simulated views of the same action. Label each view, show the interaction clearly and disclose cuts, time shifts or speed changes. |
+| `mechanism_video` optional | A separate explanation of the key physical mechanism. Show what changes under a controlled intervention. Label simulation-only comparisons and any confounding changes. |
+| `comparison_caption`, `mechanism_caption` optional | Short cues describing what to watch. A mechanism caption requires its video. |
+| `comparison_chapters` optional | A list of objects such as `{"start_s": 6, "label": "Place the first carton"}`. Use increasing, nonnegative whole seconds on the edited video clock. |
+
+Use a direct public HTTPS URL ending in `.mp4` or `.webm` (a query string is allowed), or a repository path such as `evidence/video/packing.mp4`. For local files, include the video in the same PR. Use simple filenames without spaces. The editor saves the references in JSON. Preview requests the selected URL, so a new local file can be previewed from a local build before deployment. Replace any placeholder URL in the synthetic example.
+
+The build checks the paths and basic container signatures of repository videos. Maintainers verify publication permission, playback, chapter times, labels and correspondence to the case before merging. Check that external links work without an account and remain available. The videos do not award points or establish physical validation.
 
 ### Evidence records
 

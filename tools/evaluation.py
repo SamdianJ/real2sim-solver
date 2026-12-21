@@ -22,6 +22,11 @@ require(list(CHECKS) == [f"{s}.{j}" for s in STEPS for j in range(1, 5)] and len
 require([s for phase in RUBRIC["phases"].values() for s in phase] == list(STEPS), "phase order")
 
 URL = {"type": "string", "pattern": r"^https://[^\s/@?#\\]+(?:[/?#][^\s\\]*)?$"}
+VIDEO = {
+    "type": "string",
+    "pattern": (r"^(?:https://[^\s/@?#\\]+/[^\s?#\\]+\.(?:[mM][pP]4|[wW][eE][bB][mM])(?:\?[^\s#\\]+)?"
+                r"|evidence/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:mp4|webm))$"),
+}
 DATE = {"type": "string", "format": "date"}
 LIMIT = 2**53 - 1
 TYPES = {
@@ -62,17 +67,20 @@ def schema():
         id=CASE_ID, title=TEXT, source=URL, version=TEXT, task=TEXT, mechanisms=array(TEXT, 1),
         solvers=array(TEXT, 1), scope=TEXT, assessor=TEXT, as_of=DATE,
         attribution=enum("self", "third_party"), mode=enum("public", "reproducible"),
-        rubric_version={"const": RUBRIC["version"]},
+        rubric_version={"const": RUBRIC["version"]}, comparison_video=VIDEO,
     )
     record["properties"].update(
+        mechanism_video=VIDEO, comparison_caption=TEXT, mechanism_caption=TEXT,
+        comparison_chapters=array(obj(start_s=TYPES["count"], label=TEXT), 1),
         evidence={"type": "array", "items": ref("artifact")},
         workflow_sha256={"type": "string", "pattern": "^[0-9a-f]{64}$"},
     )
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "urn:real2sim:evaluation:" + RUBRIC["version"],
+        "$id": "urn:real2sim:evaluation:2.2.0",
         "$defs": {"artifact": artifact, **{r: measurement_schema(r) for r in RUBRIC["rules"]}},
         **record,
+        "dependentRequired": {"mechanism_caption": ["mechanism_video"]},
         "if": {"properties": {"mode": {"const": "public"}}},
         "then": {"not": {"required": ["workflow_sha256"]}},
         "else": {"required": ["workflow_sha256"], "not": {"required": ["evidence"]}},
@@ -380,6 +388,23 @@ def assess(doc):
         meta.pop("evidence", None)
     Draft202012Validator(schema(), format_checker=FormatChecker()).validate(meta)
     require(https(meta["source"]), "invalid project URL")
+    for key in ("comparison_video", "mechanism_video"):
+        if key not in meta:
+            continue
+        video = meta[key]
+        if video.startswith("https://"):
+            require(https(video), f"invalid {key} URL")
+        else:
+            path = (ROOT / video).resolve()
+            require(path.is_relative_to(ROOT / "evidence") and path.is_file(), f"missing {key} file: {video}")
+            with path.open("rb") as stream:
+                header = stream.read(12)
+            valid = header[4:8] == b"ftyp" if video.endswith(".mp4") else header.startswith(b"\x1aE\xdf\xa3")
+            require(valid, f"invalid {key} container: {video}")
+    if "mechanism_video" in meta:
+        require(meta.get("comparison_video") != meta["mechanism_video"], "use a separate mechanism video")
+    starts = [c["start_s"] for c in meta.get("comparison_chapters", [])]
+    require(starts == sorted(set(starts)), "chapter starts must increase")
     sources, warnings = {}, []
     findings = {q: {"status": "none", "reason": "", "evidence_ids": []} for q in CHECKS}
     result = dict(meta, physical="unverified", tier=None, dimensions={}, training=None, thumbnail=None,

@@ -24,6 +24,54 @@
     const day = new Date(v);
     return Number.isFinite(day.getTime()) && day.toISOString().slice(0,10) === v;
   }
+  const videoFields = document.querySelectorAll('[data-film-field]');
+  const videoPattern = new RegExp(contract.properties.comparison_video.pattern);
+  const videoOK = v => text(v) && videoPattern.test(v) && (v.startsWith('evidence/') || https(v));
+  const player = el('film-preview');
+  function syncVideos(d) {
+    for (const input of videoFields) {
+      const value = d?.[input.id];
+      input.disabled = !object(d);
+      if (document.activeElement !== input) input.value = typeof value === 'string' ? value : '';
+      document.querySelector('[data-preview="' + input.id + '"]').disabled = !videoOK(value);
+    }
+    if (player.dataset.field && player.getAttribute('src') !== d?.[player.dataset.field]) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.hidden = true;
+      delete player.dataset.field;
+      el('film-notice').textContent = '';
+    }
+  }
+  for (const input of videoFields) {
+    input.oninput = () => {
+      const doc = JSON.parse(bundle.value);
+      const value = input.value.trim();
+      if (value || input.required) doc[input.id] = value;
+      else delete doc[input.id];
+      show(doc);
+      update();
+    };
+  }
+  for (const button of document.querySelectorAll('[data-preview]')) {
+    button.onclick = () => {
+      const id = button.dataset.preview, value = el(id).value.trim();
+      if (!videoOK(value)) return;
+      player.dataset.field = id;
+      player.src = value;
+      player.hidden = false;
+      el('film-notice').textContent = 'Loading preview…';
+    };
+  }
+  player.onloadedmetadata = () => {
+    el('film-notice').textContent = (player.dataset.field === 'comparison_video' ? 'Real vs Sim' : 'Key mechanism') +
+      ' · ' + player.duration.toFixed(1) + ' s';
+  };
+  player.onerror = () => {
+    el('film-notice').textContent = 'Could not load the video. Check the direct link or include the local file in the PR.';
+  };
+
   function issues(d) {
     if (!object(d)) return ['Expected a JSON object.'];
     const errors = Object.keys(d).filter(k => !field(contract.properties,k) || k === 'workflow_sha256');
@@ -35,10 +83,22 @@
       if (k === 'mode') valid = v === 'public';
       if (k === 'rubric_version') valid = v === rubric.version;
       if (k === 'source') valid = https(v);
+      if (k === 'comparison_video') valid = videoOK(v);
       if (k === 'id') valid = text(v) && new RegExp(spec.pattern).test(v);
       if (k === 'as_of') valid = date(v);
       if (!valid) errors.push(k);
     }
+    if (field(d,'mechanism_video') && (!videoOK(d.mechanism_video) || d.mechanism_video === d.comparison_video))
+      errors.push('mechanism_video');
+    for (const k of ['comparison_caption','mechanism_caption']) {
+      if (field(d,k) && !text(d[k])) errors.push(k);
+    }
+    if (field(d,'mechanism_caption') && !field(d,'mechanism_video')) errors.push('mechanism_video');
+    const chapters = d.comparison_chapters;
+    if (field(d,'comparison_chapters') && (!Array.isArray(chapters) || !chapters.length ||
+        chapters.some((c,i) => !object(c) || Object.keys(c).length !== 2 || !text(c.label) ||
+          !Number.isSafeInteger(c.start_s) || c.start_s < 0 || (i && c.start_s <= chapters[i-1].start_s))))
+      errors.push('comparison_chapters');
     return errors;
   }
   function sourceOK(s,d) {
@@ -154,8 +214,11 @@
     let doc, problems;
     try { doc = JSON.parse(bundle.value); problems = issues(doc); }
     catch { problems = ['JSON syntax']; }
+    syncVideos(doc);
     const valid = !problems.length, warnings = [];
-    render(evaluate(valid ? doc : null,warnings));
+    const media = ['comparison_video','mechanism_video','comparison_caption','mechanism_caption','comparison_chapters'];
+    const canScore = problems.every(k => media.includes(k));
+    render(evaluate(canScore ? doc : null,warnings));
     el('issues').textContent = valid ? '' : 'Check ' + problems.join(', ') + '.';
     el('destination').textContent = 'evaluations/' + (valid ? doc.id : 'ID') + '.json';
     el('warnings').hidden = !warnings.length;
@@ -165,7 +228,7 @@
       li.textContent = w;
       return li;
     }));
-    el('preflight').textContent = !valid ? 'Complete the case information' :
+    el('preflight').textContent = !valid ? (canScore ? 'Check the Gallery videos before export' : 'Complete the case information') :
       warnings.length ? 'Unrecognized evidence contributes zero' : 'Ready to export';
     el('export').disabled = !valid;
     try {
@@ -183,7 +246,7 @@
     return bundle.value === JSON.stringify(read('template'),null,2) || confirm('Replace this local draft? Export any evidence you want to keep first.');
   }
   el('demo').onclick = () => {
-    if (canReplace()) replace(read('example'),'Synthetic example. Only 3 of 10 interventions were tested, so this metric stays None.');
+    if (canReplace()) replace(read('example'),'Synthetic example. Replace the example video URL with your own comparison before submitting.');
   };
   el('clear').onclick = () => {
     if (confirm('Clear the draft on this device?')) replace(read('template'),'New draft.');
@@ -195,7 +258,7 @@
     if (!canReplace()) {event.target.value = ''; return;}
     bundle.value = await file.text();
     const valid = update();
-    el('notice').textContent = valid ? 'Imported ' + valid.id : 'Bundle could not be scored. Check the v2 public format.';
+    el('notice').textContent = valid ? 'Imported ' + valid.id : 'Bundle could not pass submission checks. Review the fields below.';
     event.target.value = '';
   };
   el('append').onchange = async event => {

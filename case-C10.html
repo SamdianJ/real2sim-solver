@@ -24,11 +24,38 @@
   </div>
 </header>
 <main id="main">
-<section class="pale"><div class="wrap block compact">
+<section class="pale"><div class="wrap block compact case-intro">
   <p class="eyebrow"><a href="index.html#gallery">← Gallery</a> / Reproducible assessment / C10</p>
   <h1>Stone · Tray opening and six-carton packing</h1>
-  <p class="deck">Dual-wrist mechanism study and monitored training. CPU references, archived films and the GPU candidate are separate configurations. Counts are auditable. The full experimental branch, weights and source recordings are unavailable.</p>
-  <p>Packaging · Folding · Friction · Compliant contact · Grasping · MuJoCo, Newton, MJWarp</p>
+  <div class="case-film" role="group" aria-label="Stone · Tray opening and six-carton packing videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C10-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C10-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C10-comparison">
+    <video playsinline controls preload="metadata" src="evidence/video/packing.mp4" aria-label="Stone · Tray opening and six-carton packing · Real vs Sim" aria-describedby="note-C10-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C10-comparison">Real footage on the left, simulation on the right. Watch the tray walls rise, then compare the angle of the last carton as it enters the gap. These are three edited excerpts.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>Open the tray</button>
+        <button type="button" data-seek="6"><span>00:06</span>Place the first carton</button>
+        <button type="button" data-seek="14"><span>00:14</span>Insert the last carton</button>
+      </div>
+      <a href="evidence/video/packing.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C10-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/stone/corner.mp4" aria-label="Stone · Tray opening and six-carton packing · Key mechanism" aria-describedby="note-C10-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C10-mechanism">Two simulated trays reach the same 40° short-wall angle. Their long walls rise to 34.9° and 65.7°. Watch how the corner transfers motion between walls. The wrist commands also differ.</p>
+      <a href="evidence/stone/corner.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+<p class="deck">Dual-wrist mechanism study and monitored training. CPU references, archived films and the GPU candidate are separate configurations. Counts are auditable. The full experimental branch, weights and unedited source recordings are unavailable.</p>  <p>Packaging · Folding · Friction · Compliant contact · Grasping · MuJoCo, Newton, MJWarp</p>
   <p><a href="https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10">Source ↗</a> · 1.1.0 · 2026-12-21 · Codex · repository evidence review (third-party assessment)</p>
   <div class="choices">
     <a class="cta" href="#findings">View 56 requirements ↓</a>
@@ -1238,7 +1265,7 @@
       <li><a href="cases/C10/REVIEW.zh.html#step-13"><span class="mono">13</span><span><b>Rollout · 在同一配置重验训练</b><span>补齐无效转移审计和显存趋势。完成连续训练后，再单独评估整盘策略与基线。</span></span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" class="ico"><use href="#i-away"/></svg></a></li>
     </ol>
   </section>
-    <p class="wrap">Stone v1.1.0 · 归档影片均为仿真，标定数据仅有实拍汇总。<a href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/README.zh.md">训练与复现</a> · <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/GPU.zh.md">GPU 报告</a></p>
+    <p class="wrap">Stone v1.1.0 · 页首对比片含实拍与仿真节选，专项回放均为仿真。标定数据仅有实拍汇总。<a href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/README.zh.md">训练与复现</a> · <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/runners/stone/GPU.zh.md">GPU 报告</a></p>
 </div>
 <script src="assets/main.js" defer></script></main>
 <footer class="bottom"><div class="wrap">

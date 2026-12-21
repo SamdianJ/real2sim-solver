@@ -1,4 +1,5 @@
 {% extends "base.jinja" %}
+{% from "case_film.jinja" import case_film %}
 {% from "metrics.jinja" import phases, badges, mode %}
 {% block head %}
 <script>
@@ -106,8 +107,12 @@ window.addEventListener('hashchange', openLegacy);
   <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="{{blob}}docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
 </section>
 <section class="pale" id="gallery"><div class="wrap block">
-  <p class="eyebrow">Gallery / published reviews</p><h2>Case gallery</h2>
-  <p class="deck">Explore the task, the model and the tests that support each conclusion.</p>
+  <div class="gallery-title">
+    <h2>Case gallery</h2>
+    <a href="evaluate.html">Submit a case →</a>
+  </div>
+  <p>Watch the same task in reality and simulation, then explore the mechanism and its evidence.</p>
+  <details class="filter-panel"><summary>Filter cases</summary>
   <form id="filters">
     {% for k, choices in filters.items() %}
     <label>{{{'task':'Task type','mechanisms':'Mechanism','solvers':'Solver','evidence_types':'Evidence type','tier_label':'RL tier'}[k]}}
@@ -116,16 +121,21 @@ window.addEventListener('hashchange', openLegacy);
     {% endfor %}
     <button type="reset">Clear filters</button>
   </form>
+  </details>
   <p id="count" role="status"></p>
   {% for item in records %}
   <article class="entry" data-filters="{{[item.task,item.mechanisms,item.solvers,item.evidence_types,item.tier_label]|tojson|forceescape}}">
-    <a href="{{item.url}}" class="thumb" aria-label="View {{item.title}}">
-      {% if item.thumbnail %}<img src="{{item.thumbnail}}" alt="" loading="lazy">{% else %}<strong>{{item.id}}</strong>{% endif %}
-    </a>
-    <div>
-      <p class="eyebrow">{{mode(item)}} · {{item.id}} / {{item.version}}</p>
-      <h3><a href="{{item.url}}">{{item.title}} →</a></h3>
-      <p><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">{{item.task}} · {{item.id}} / {{item.version}} · {{mode(item)}}</p>
+        <h3><a href="{{item.url}}">{{item.title}}</a></h3>
+      </div>
+      <a class="outline" href="{{item.url}}">Open case →</a>
+    </div>
+    {{case_film(item)}}
+    <p class="entry-meta"><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
       {{phases(item.scores)}}
       <div class="mini" aria-label="Step scores">
         {% for n,row in item.scores.steps.items() %}
@@ -133,14 +143,14 @@ window.addEventListener('hashchange', openLegacy);
         {% endfor %}
       </div>
       {{badges(item)}}
-    </div>
+    </details>
   </article>
   {% endfor %}
 </div></section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>
   <h2>Submit evidence</h2>
-  <p class="deck">Import the evidence bundle for one version. Preview the computed results and export the JSON for review.</p>
+  <p class="deck">Include a Real vs Sim video with each case. Add a mechanism video if available, then preview the evidence and export the JSON for review.</p>
   <div class="choices"><a class="cta" href="evaluate.html">Submit evidence →</a><a href="{{blob}}CONTRIBUTING.md">Submission guide ↗</a><a href="{{blob}}docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
   <div class="choices"><a href="schema/case.en.schema.json">Case Schema</a><a href="schema/workflow.schema.json">Workflow Schema</a><a href="schema/evaluation.schema.json" download>Download Evaluation Schema</a><a href="assets/workflow.svg">中文流程图</a></div>
 </section>

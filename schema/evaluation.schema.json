@@ -1,57 +1,277 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:real2sim:evaluation:1.0.0",
+  "$id": "urn:real2sim:evaluation:2.1.0",
   "$defs": {
-    "answer": {
+    "artifact": {
       "type": "object",
       "properties": {
-        "status": {
+        "kind": {
           "enum": [
-            "pass",
-            "fail",
-            "missing",
-            "pending"
+            "asset",
+            "benchmark",
+            "case",
+            "code",
+            "expert_review",
+            "measurement",
+            "method",
+            "optical_summary",
+            "protocol",
+            "rl_result",
+            "simulation_result"
           ]
         },
-        "reason": {
-          "type": "string"
+        "configuration": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
-        "action": {
-          "type": "string"
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
-        "evidence_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
-          },
-          "minItems": 0,
-          "uniqueItems": true
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "protocol": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"
+        },
+        "measurements": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "task_boundaries": {
+              "$ref": "#/$defs/audit"
+            },
+            "operating_practice": {
+              "$ref": "#/$defs/audit"
+            },
+            "expert_review": {
+              "$ref": "#/$defs/audit"
+            },
+            "acceptance_boundaries": {
+              "$ref": "#/$defs/audit"
+            },
+            "material_models": {
+              "$ref": "#/$defs/audit"
+            },
+            "contact_constraints": {
+              "$ref": "#/$defs/audit"
+            },
+            "load_paths": {
+              "$ref": "#/$defs/audit"
+            },
+            "response_observability": {
+              "$ref": "#/$defs/audit"
+            },
+            "model_scope": {
+              "$ref": "#/$defs/audit"
+            },
+            "compute_budget": {
+              "$ref": "#/$defs/range"
+            },
+            "model_limits": {
+              "$ref": "#/$defs/audit"
+            },
+            "verification_plan": {
+              "$ref": "#/$defs/audit"
+            },
+            "solver_coverage": {
+              "$ref": "#/$defs/audit"
+            },
+            "solver_extensions": {
+              "$ref": "#/$defs/audit"
+            },
+            "numerical_validity": {
+              "$ref": "#/$defs/audit"
+            },
+            "acceleration_regression": {
+              "$ref": "#/$defs/audit"
+            },
+            "parameter_units": {
+              "$ref": "#/$defs/audit"
+            },
+            "identifiable_range": {
+              "$ref": "#/$defs/range"
+            },
+            "parameter_confounding": {
+              "$ref": "#/$defs/audit"
+            },
+            "excitation_design": {
+              "$ref": "#/$defs/audit"
+            },
+            "prior_sources": {
+              "$ref": "#/$defs/audit"
+            },
+            "prior_bounds": {
+              "$ref": "#/$defs/audit"
+            },
+            "sensitivity_sweep": {
+              "$ref": "#/$defs/audit"
+            },
+            "uncertainty_propagation": {
+              "$ref": "#/$defs/range"
+            },
+            "prototype_geometry": {
+              "$ref": "#/$defs/audit"
+            },
+            "prototype_parameters": {
+              "$ref": "#/$defs/audit"
+            },
+            "prototype_response": {
+              "$ref": "#/$defs/range"
+            },
+            "prototype_controls": {
+              "$ref": "#/$defs/audit"
+            },
+            "experiment_design": {
+              "$ref": "#/$defs/audit"
+            },
+            "bench_samples": {
+              "$ref": "#/$defs/audit"
+            },
+            "posterior_error": {
+              "$ref": "#/$defs/range"
+            },
+            "holdout_error": {
+              "$ref": "#/$defs/range"
+            },
+            "geometry_alignment": {
+              "$ref": "#/$defs/range"
+            },
+            "visual_assets": {
+              "$ref": "#/$defs/audit"
+            },
+            "collision_inertia": {
+              "$ref": "#/$defs/range"
+            },
+            "asset_regression": {
+              "$ref": "#/$defs/audit"
+            },
+            "robot_feasibility": {
+              "$ref": "#/$defs/audit"
+            },
+            "control_interface": {
+              "$ref": "#/$defs/audit"
+            },
+            "task_predicates": {
+              "$ref": "#/$defs/audit"
+            },
+            "shortcut_controls": {
+              "$ref": "#/$defs/audit"
+            },
+            "reset_drive": {
+              "$ref": "#/$defs/audit"
+            },
+            "success_replays": {
+              "$ref": "#/$defs/audit"
+            },
+            "failure_replays": {
+              "$ref": "#/$defs/audit"
+            },
+            "interventions": {
+              "$ref": "#/$defs/audit"
+            },
+            "environment_api": {
+              "$ref": "#/$defs/audit"
+            },
+            "reward_termination": {
+              "$ref": "#/$defs/audit"
+            },
+            "fault_isolation": {
+              "$ref": "#/$defs/audit"
+            },
+            "observation_access": {
+              "$ref": "#/$defs/audit"
+            },
+            "learner_updates": {
+              "$ref": "#/$defs/updates"
+            },
+            "launch_stability": {
+              "$ref": "#/$defs/stability"
+            },
+            "training_scale": {
+              "$ref": "#/$defs/scale"
+            },
+            "held_out_policy": {
+              "$ref": "#/$defs/policy"
+            },
+            "cost_profile": {
+              "$ref": "#/$defs/audit"
+            },
+            "baking_limits": {
+              "$ref": "#/$defs/audit"
+            },
+            "paired_throughput": {
+              "$ref": "#/$defs/speed"
+            },
+            "release_regression": {
+              "$ref": "#/$defs/audit"
+            }
+          }
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reviewed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "physics_url": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"
         }
       },
       "required": [
-        "status",
-        "reason",
-        "action",
-        "evidence_ids"
+        "kind",
+        "configuration",
+        "version",
+        "url",
+        "locator",
+        "protocol",
+        "measurements"
       ],
       "additionalProperties": false,
       "allOf": [
         {
           "if": {
             "properties": {
-              "status": {
-                "enum": [
-                  "pass",
-                  "fail"
+              "kind": {
+                "const": "expert_review"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reviewer",
+              "reviewed_on"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurements": {
+                "required": [
+                  "expert_review"
                 ]
               }
             }
           },
           "then": {
             "properties": {
-              "evidence_ids": {
-                "minItems": 1
+              "kind": {
+                "const": "expert_review"
               }
             }
           }
@@ -59,47 +279,250 @@
         {
           "if": {
             "properties": {
-              "status": {
-                "enum": [
-                  "pass",
-                  "fail",
-                  "missing"
+              "measurements": {
+                "required": [
+                  "release_regression"
                 ]
               }
             }
           },
           "then": {
-            "properties": {
-              "reason": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "\\S"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "status": {
-                "enum": [
-                  "fail",
-                  "missing"
-                ]
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "action": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "\\S"
-              }
-            }
+            "required": [
+              "physics_url"
+            ]
           }
         }
       ]
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "planned": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "tested": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "violations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "planned",
+        "tested",
+        "violations"
+      ],
+      "additionalProperties": false
+    },
+    "range": {
+      "type": "object",
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "number",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "min": {
+          "type": "number",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "max": {
+          "type": "number",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "samples",
+        "unit",
+        "value",
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "speed": {
+      "type": "object",
+      "properties": {
+        "pairs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "baseline_per_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "candidate_per_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "pairs",
+        "baseline_per_s",
+        "candidate_per_s"
+      ],
+      "additionalProperties": false
+    },
+    "updates": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "updates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "verified_updates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "steps",
+        "updates",
+        "verified_updates"
+      ],
+      "additionalProperties": false
+    },
+    "stability": {
+      "type": "object",
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "stops": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "recovered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "invalid_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "memory_growth_mib": {
+          "type": "number",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "attempts",
+        "stops"
+      ],
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "object",
+      "properties": {
+        "worlds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "seeds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "worlds",
+        "steps",
+        "seeds"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "full_task"
+        },
+        "episodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "success": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "invalid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "baseline_success": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "baseline_invalid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "min_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "scope",
+        "episodes",
+        "success",
+        "invalid",
+        "baseline_success",
+        "baseline_invalid",
+        "min_rate"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -115,8 +538,7 @@
     },
     "source": {
       "type": "string",
-      "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$",
-      "format": "uri"
+      "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$"
     },
     "version": {
       "type": "string",
@@ -175,285 +597,13 @@
       ]
     },
     "rubric_version": {
-      "const": "1.0.0"
+      "const": "2.1.0"
     },
-    "answers": {
-      "type": "object",
-      "properties": {
-        "01.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "01.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "01.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "01.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "02.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "02.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "02.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "02.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "03.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "03.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "03.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "03.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "04.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "04.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "04.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "04.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "05.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "05.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "05.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "05.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "06.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "06.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "06.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "06.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "07.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "07.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "07.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "07.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "08.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "08.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "08.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "08.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "09.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "09.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "09.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "09.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "10.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "10.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "10.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "10.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "11.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "11.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "11.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "11.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "12.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "12.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "12.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "12.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "13.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "13.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "13.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "13.4": {
-          "$ref": "#/$defs/answer"
-        },
-        "14.1": {
-          "$ref": "#/$defs/answer"
-        },
-        "14.2": {
-          "$ref": "#/$defs/answer"
-        },
-        "14.3": {
-          "$ref": "#/$defs/answer"
-        },
-        "14.4": {
-          "$ref": "#/$defs/answer"
-        }
-      },
-      "required": [
-        "01.1",
-        "01.2",
-        "01.3",
-        "01.4",
-        "02.1",
-        "02.2",
-        "02.3",
-        "02.4",
-        "03.1",
-        "03.2",
-        "03.3",
-        "03.4",
-        "04.1",
-        "04.2",
-        "04.3",
-        "04.4",
-        "05.1",
-        "05.2",
-        "05.3",
-        "05.4",
-        "06.1",
-        "06.2",
-        "06.3",
-        "06.4",
-        "07.1",
-        "07.2",
-        "07.3",
-        "07.4",
-        "08.1",
-        "08.2",
-        "08.3",
-        "08.4",
-        "09.1",
-        "09.2",
-        "09.3",
-        "09.4",
-        "10.1",
-        "10.2",
-        "10.3",
-        "10.4",
-        "11.1",
-        "11.2",
-        "11.3",
-        "11.4",
-        "12.1",
-        "12.2",
-        "12.3",
-        "12.4",
-        "13.1",
-        "13.2",
-        "13.3",
-        "13.4",
-        "14.1",
-        "14.2",
-        "14.3",
-        "14.4"
-      ],
-      "additionalProperties": false
-    },
-    "sources": {
+    "evidence": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
-          },
-          "kind": {
-            "enum": [
-              "case",
-              "optical_summary",
-              "protocol",
-              "asset",
-              "code",
-              "simulation_result",
-              "rl_result",
-              "measurement",
-              "expert_review",
-              "method",
-              "benchmark"
-            ]
-          },
-          "url": {
-            "type": "string",
-            "pattern": "^https://[^\\s/@?#\\\\]+(?:[/?#][^\\s\\\\]*)?$",
-            "format": "uri"
-          },
-          "locator": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "url",
-          "locator"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 1,
-      "uniqueItems": true
+        "$ref": "#/$defs/artifact"
+      }
     },
     "workflow_sha256": {
       "type": "string",
@@ -473,40 +623,31 @@
     "as_of",
     "attribution",
     "mode",
-    "rubric_version",
-    "answers"
+    "rubric_version"
   ],
   "additionalProperties": false,
-  "oneOf": [
-    {
-      "properties": {
-        "mode": {
-          "const": "public"
-        }
-      },
-      "required": [
-        "sources"
-      ],
-      "not": {
-        "required": [
-          "workflow_sha256"
-        ]
-      }
-    },
-    {
-      "properties": {
-        "mode": {
-          "const": "reproducible"
-        }
-      },
-      "required": [
-        "workflow_sha256"
-      ],
-      "not": {
-        "required": [
-          "sources"
-        ]
+  "if": {
+    "properties": {
+      "mode": {
+        "const": "public"
       }
     }
-  ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "workflow_sha256"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "workflow_sha256"
+    ],
+    "not": {
+      "required": [
+        "evidence"
+      ]
+    }
+  }
 }

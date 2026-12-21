@@ -134,6 +134,8 @@ Maintain shared rules in [workflow_model.py](../tools/workflow_model.py). After 
 
 Numbers denote keys under `steps`. Omitted intermediate levels are `outputs`. Stone uses scene configuration keys as IDs for 18 model assumptions and a dwell-time rule. Store nominal values and units in `value` and `unit`. Leave both `lower` and `upper` null without support for an interval. One additional event is inferred from contact history. Read the [scope of the evidence](../evidence/stone/workflow/README.md) before carrying results between builds.
 
+Only Gallery check 01.3 requires expert sign-off. The other 55 checks use engineering evidence. For an 08 or 14 waiver, the receiving team can record its acceptance in a protocol listed under that step. The individual checks still require alternative evidence.
+
 **Expert review record.** Include scene and version, step and disputed claim, source time or protocol, hypothesis, alternative explanation, evidence for and against, scope, verdict, next owner and reopening conditions. In `reviews` record team, reviewer, date, `accept / revise / reject` and the ID of the archived `expert_review`. Ego identifies operating experts and their roles. A method reference or approval of a template cannot sign a scene review.
 
 **Per-scene report.** Start with intended use, scope, six dimensions, priorities and closure tests. Follow with the 14 handoffs, per-configuration grades and unknowns, response and parameter mappings, individual assessments and evidence index. Identify uses supported for research, pending evidence or rejected. See the [Stone example](../cases/C10/ACCEPTANCE.en.md).

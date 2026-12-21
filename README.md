@@ -4,7 +4,7 @@
 
 Can the simulation predict what happens when the interaction changes?
 
-[Framework](https://samdianj.github.io/real2sim-solver/#workflow) · [Evaluation](https://samdianj.github.io/real2sim-solver/#schema) · [Gallery](https://samdianj.github.io/real2sim-solver/#gallery) · [Evaluate a task](https://samdianj.github.io/real2sim-solver/evaluate.html) · [中文](README.zh.md)
+[Framework](https://samdianj.github.io/real2sim-solver/#workflow) · [Evaluation](https://samdianj.github.io/real2sim-solver/#schema) · [Gallery](https://samdianj.github.io/real2sim-solver/#gallery) · [Submit evidence](https://samdianj.github.io/real2sim-solver/evaluate.html) · [中文](README.zh.md)
 
 A matching image establishes appearance in one view. A trajectory adds motion and timing. To test a physical mechanism, hold the setup fixed, intervene on one input and predict an observable change in force, deformation, recovery or task outcome. Record failed and invalid trials alongside successes.
 
@@ -18,27 +18,30 @@ A matching image establishes appearance in one view. A trajectory adds motion an
 
 The [rubric](schema/rubric.json) specifies four checks per step. Read the [workflow guide](docs/WORKFLOW.en.md) for inputs, owners, handoffs and release conditions. Use the [submission guide](CONTRIBUTING.md) to add a case.
 
-- **Pass** earns one point. **Fail** earns zero. Each requires a decisive source and counts toward evidence coverage.
-- **Missing** indicates insufficient evidence. **Pending** means unreviewed. Both earn zero and leave coverage open.
+- Only **01.3 Independent expert sign-off** requires a dated expert review. The other 55 checks use engineering evidence, including protocols, design records, assets, code and measured results.
+- Submit versioned measurement records. One log can supply multiple metrics. The evaluator calculates each finding from its source type, scope and test criteria.
+- **Pass** earns one point. **Measured failure** earns zero. Both contribute to evidence coverage. **None** covers missing, unreadable, unsupported or inconclusive evidence, including a measurement without required limits. It earns zero and contributes no coverage.
 - A step shows passes out of four. A stage shows passes over its fixed denominator. Evidence coverage is the number of passes and measured failures divided by 56. RL checks always count. There is no overall score or ranking.
 - Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness have separate conclusions. The project defines L1–L3 engineering targets independently of real-world confirmation and whole-task policy success.
 
 ## Two entry paths
 
-1. For a **public assessment**, use [the browser form](https://samdianj.github.io/real2sim-solver/evaluate.html) with a paper, project site, code or video. Work in one language, save a local draft, import or export JSON and propose it via pull request. A maintainer reviews the evidence before publication.
+1. For a **public assessment**, import a [case bundle](schema/evidence-template.json) and append JSON logs in the [browser](https://samdianj.github.io/real2sim-solver/evaluate.html). See the [synthetic example](schema/evidence-example.json). Export the bundle and propose it via pull request. Maintainers verify the cited material before publication.
 2. For a **reproducible assessment**, bind the same evaluation ID to a versioned engineering archive. Publish the applicable inputs, hashes, trajectories, tests and limits on what others can reproduce. The URL stays stable at `case-<ID>.html`.
 
 | Contract | Purpose |
 | --- | --- |
-| [Evaluation Schema](schema/evaluation.schema.json) | All Gallery assessments. Records contain reasons, evidence IDs and proposed improvements. Scores are computed during the build. |
+| [Evaluation Schema](schema/evaluation.schema.json) | All Gallery assessments. Public submissions carry measurements and protocol references. Engineering submissions pin an archive. The build computes all scores. |
 | [Case Schema](schema/case.en.schema.json) | Bilingual engineering facts across six chapters. See the [catalog](schema/catalog.json). |
 | [Workflow Schema](schema/workflow.schema.json) | Versioned handoffs, reviews, configurations, measurements and conclusions. |
 
 ## First case · Stone
 
-[Inspect the 56 checks](https://samdianj.github.io/real2sim-solver/case-C10.html) · [Ledger](evaluations/C10.json) · [Technical report](cases/C10/REPORT.en.md) · [Acceptance](cases/C10/ACCEPTANCE.en.md) · [Run instructions](runners/stone/README.md)
+[Inspect the 56 checks](https://samdianj.github.io/real2sim-solver/case-C10.html) · [Case manifest](evaluations/C10.json) · [Technical report](cases/C10/REPORT.en.md) · [Acceptance](cases/C10/ACCEPTANCE.en.md) · [Run instructions](runners/stone/README.md)
 
-The dual-wrist packing study tests tray opening, six transfers and withdrawal. CPU references passed 15/15 checks and 12/12 local interventions. The archived videos use a separate configuration. Zero auditable mechanical bench samples leave physical validation inconclusive. The grouped GPU candidate stopped on 5 of 16 launches and missed L1. The 59/64 policy result covers opening after a scripted approach. Autonomous six-carton packing remains untested. The [archive notes](evidence/stone/workflow/README.md) identify which runs can be recounted and which implementations and weights are unavailable.
+Under v2.1, Stone passes 9/12 checks for task understanding, 20/32 for physics and simulation, and 9/12 for training readiness. The archive supports 41/56 decisions (73.2%). Of these, 38 pass and three fail. The remaining 15 stay **None**. The task definition, observed practices and acceptance boundaries are documented. Independent process sign-off is still open.
+
+The three failures concern six invalid GPU interventions out of 80, a held-out optical span ratio of 1.025 outside 1.119–1.276 and five unexpected training stops. The dual-wrist packing study tests tray opening, six transfers and withdrawal. CPU references passed 15/15 checks and 12/12 local interventions. The archived videos use a separate configuration. Zero auditable mechanical bench samples leave physical validation inconclusive. The grouped GPU candidate stopped on 5 of 16 launches and missed L1. The 59/64 policy result covers opening after a scripted approach. Autonomous six-carton packing remains untested. The [archive notes](evidence/stone/workflow/README.md) identify which runs can be recounted and which implementations and weights are unavailable.
 
 ## Build and verify
 

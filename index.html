@@ -27,7 +27,7 @@ window.addEventListener('hashchange', openLegacy);
     <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Primary">
       <a href="#workflow">Framework</a><a href="#schema">Evaluation</a>
-      <a href="#gallery">Gallery</a><a href="evaluate.html">Evaluate a Task</a>
+      <a href="#gallery">Gallery</a><a href="evaluate.html">Submit Evidence</a>
       <a href="#docs">Documentation</a><a class="gh" href="https://github.com/SamdianJ/real2sim-solver">GitHub ↗</a>
     </nav>
   </div>
@@ -36,7 +36,7 @@ window.addEventListener('hashchange', openLegacy);
 <section class="intro">
   <div class="wrap lead-grid">
     <div>
-      <p class="eyebrow">Real2Sim Solver <span> / </span> Framework v1.0.0</p>
+      <p class="eyebrow">Real2Sim Solver <span> / </span> Framework v2.1.0</p>
       <h1>Evaluating <em>Physical Fidelity</em> in Real-to-Sim Tasks</h1>
       <p class="deck">From domain expertise and physical modeling to experimental validation and training readiness.</p>
       <div class="choices"><a class="cta" href="#workflow">Explore the 14 steps ↓</a><a class="quiet" href="#gallery">Browse gallery →</a></div>
@@ -128,20 +128,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>01.1</span> What must the operator accomplish?</summary>
-        <p><b>Pass</b> Specify the initial state, intent, end state and allowed alternatives.</p><p><b>Evidence</b> A task brief and annotated observation.</p><p><b>Watch for</b> Treating one demonstration as the only legal path.</p>
+        <summary><span>01.1</span> Task intent and allowed alternatives</summary>
+        <p><b>Metric</b> <code>task_boundaries</code> · protocol / case / method</p>
+        <p><b>Criterion</b> Specify the initial state, intent, end state and allowed alternatives.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A task brief and annotated observation.</p><p><b>Watch for</b> Treating one demonstration as the only legal path.</p>
       </details>
       <details>
-        <summary><span>01.2</span> Which practices matter?</summary>
-        <p><b>Pass</b> Separate observed habits from process requirements and list open decisions.</p><p><b>Evidence</b> A procedure, demonstration or operating standard with context.</p><p><b>Watch for</b> Assuming every visible motion is required.</p>
+        <summary><span>01.2</span> Operating practice</summary>
+        <p><b>Metric</b> <code>operating_practice</code> · protocol / case / optical_summary / method / measurement</p>
+        <p><b>Criterion</b> Separate observed habits from process requirements and list open decisions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A procedure, demonstration or operating standard with context.</p><p><b>Watch for</b> Assuming every visible motion is required.</p>
       </details>
       <details>
-        <summary><span>01.3</span> Have practitioners resolved the critical decisions?</summary>
-        <p><b>Pass</b> Record acceptance of the critical process rules by relevant independent experts.</p><p><b>Evidence</b> A dated operator or quality review with the scope and disputed rules.</p><p><b>Watch for</b> Counting the model author as an external reviewer.</p>
+        <summary><span>01.3</span> Independent expert sign-off</summary>
+        <p><b>Metric</b> <code>expert_review</code> · expert_review</p>
+        <p><b>Criterion</b> Record acceptance of the critical process rules by relevant independent experts.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A dated operator or quality review with the scope and disputed rules.</p><p><b>Watch for</b> Counting the model author as an external reviewer.</p>
       </details>
       <details>
-        <summary><span>01.4</span> What counts as success or failure?</summary>
-        <p><b>Pass</b> Give observable acceptance and failure conditions, including prohibited shortcuts.</p><p><b>Evidence</b> A protocol with measurable limits and failure examples.</p><p><b>Watch for</b> Checking only the final appearance.</p>
+        <summary><span>01.4</span> Success and failure limits</summary>
+        <p><b>Metric</b> <code>acceptance_boundaries</code> · protocol / case / code / simulation_result</p>
+        <p><b>Criterion</b> Give observable acceptance and failure conditions, including prohibited shortcuts.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A protocol with measurable limits and failure examples.</p><p><b>Watch for</b> Checking only the final appearance.</p>
       </details>
     </div>
   </article>
@@ -157,20 +165,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>02.1</span> Which material responses matter?</summary>
-        <p><b>Pass</b> Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p><p><b>Evidence</b> Material observations or a documented model hypothesis.</p><p><b>Watch for</b> Naming materials without describing their response.</p>
+        <summary><span>02.1</span> Material laws</summary>
+        <p><b>Metric</b> <code>material_models</code> · asset / method / case / code / measurement</p>
+        <p><b>Criterion</b> Identify dominant constitutive behavior and relevant couplings or justify exclusions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Material observations or a documented model hypothesis.</p><p><b>Watch for</b> Naming materials without describing their response.</p>
       </details>
       <details>
-        <summary><span>02.2</span> What interactions govern motion?</summary>
-        <p><b>Pass</b> List contacts, constraints and transitions that can affect the outcome.</p><p><b>Evidence</b> An interaction map or contact specification.</p><p><b>Watch for</b> Using a render mesh as the contact specification.</p>
+        <summary><span>02.2</span> Contact and constraint coverage</summary>
+        <p><b>Metric</b> <code>contact_constraints</code> · asset / method / case / code / simulation_result</p>
+        <p><b>Criterion</b> List contacts, constraints and transitions that can affect the outcome.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An interaction map or contact specification.</p><p><b>Watch for</b> Using a render mesh as the contact specification.</p>
       </details>
       <details>
-        <summary><span>02.3</span> How does the applied input propagate?</summary>
-        <p><b>Pass</b> Trace the load or other physical input to each critical response.</p><p><b>Evidence</b> Linked actuators, interfaces and passive states.</p><p><b>Watch for</b> Prescribing motion of a passive object.</p>
+        <summary><span>02.3</span> Load paths</summary>
+        <p><b>Metric</b> <code>load_paths</code> · asset / method / case / protocol / simulation_result / measurement</p>
+        <p><b>Criterion</b> Trace the load or other physical input to each critical response.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Linked actuators, interfaces and passive states.</p><p><b>Watch for</b> Prescribing motion of a passive object.</p>
       </details>
       <details>
-        <summary><span>02.4</span> How could the explanation be disproved?</summary>
-        <p><b>Pass</b> Give an independent readout and a discriminating test for each critical mechanism.</p><p><b>Evidence</b> A signal definition and a falsifiable prediction.</p><p><b>Watch for</b> Reading the imposed command as the response.</p>
+        <summary><span>02.4</span> Response observability</summary>
+        <p><b>Metric</b> <code>response_observability</code> · protocol / method / case / measurement / simulation_result</p>
+        <p><b>Criterion</b> Give an independent readout and a discriminating test for each critical mechanism.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A signal definition and a falsifiable prediction.</p><p><b>Watch for</b> Reading the imposed command as the response.</p>
       </details>
     </div>
   </article>
@@ -186,20 +202,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>03.1</span> Why this representation?</summary>
-        <p><b>Pass</b> Relate degrees of freedom and fidelity choices to the target behavior and solver.</p><p><b>Evidence</b> A model specification with tradeoffs.</p><p><b>Watch for</b> Choosing by rendering quality alone.</p>
+        <summary><span>03.1</span> Model selection</summary>
+        <p><b>Metric</b> <code>model_scope</code> · method / protocol / case / asset / code</p>
+        <p><b>Criterion</b> Relate degrees of freedom and fidelity choices to the target behavior and solver.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A model specification with tradeoffs.</p><p><b>Watch for</b> Choosing by rendering quality alone.</p>
       </details>
       <details>
-        <summary><span>03.2</span> Is the compute budget explicit?</summary>
-        <p><b>Pass</b> Set clock, hardware and measurable cost targets for each claimed use.</p><p><b>Evidence</b> A scoped budget including the training target if claimed.</p><p><b>Watch for</b> Substituting a replay rate for a training budget.</p>
+        <summary><span>03.2</span> Runtime and memory budget</summary>
+        <p><b>Metric</b> <code>compute_budget</code> · benchmark</p>
+        <p><b>Criterion</b> Set clock, hardware and measurable cost targets for each claimed use.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> A scoped budget including the training target if claimed.</p><p><b>Watch for</b> Substituting a replay rate for a training budget.</p>
       </details>
       <details>
-        <summary><span>03.3</span> Where does the model stop working?</summary>
-        <p><b>Pass</b> Identify simplifications, unresolved quantities and excluded claims.</p><p><b>Evidence</b> A limitations statement tied to specific mechanisms.</p><p><b>Watch for</b> Extrapolating outside tested conditions.</p>
+        <summary><span>03.3</span> Exclusions and validity limits</summary>
+        <p><b>Metric</b> <code>model_limits</code> · method / case / protocol / asset</p>
+        <p><b>Criterion</b> Identify simplifications, unresolved quantities and excluded claims.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A limitations statement tied to specific mechanisms.</p><p><b>Watch for</b> Extrapolating outside tested conditions.</p>
       </details>
       <details>
-        <summary><span>03.4</span> How will the model be checked?</summary>
-        <p><b>Pass</b> Plan numerical verification and independent real-world validation with rejection limits.</p><p><b>Evidence</b> A convergence protocol and held-out measurement plan with tolerances.</p><p><b>Watch for</b> Using agreement between solvers as physical confirmation.</p>
+        <summary><span>03.4</span> Numerical and physical test plans</summary>
+        <p><b>Metric</b> <code>verification_plan</code> · protocol / method / case</p>
+        <p><b>Criterion</b> Plan numerical verification and independent real-world validation with rejection limits.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A convergence protocol and held-out measurement plan with tolerances.</p><p><b>Watch for</b> Using agreement between solvers as physical confirmation.</p>
       </details>
     </div>
   </article>
@@ -215,20 +239,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>04.1</span> Which behavior is native?</summary>
-        <p><b>Pass</b> Map required mechanisms to versioned solver features and explicit limitations.</p><p><b>Evidence</b> An engine and feature inventory.</p><p><b>Watch for</b> Citing only the engine name.</p>
+        <summary><span>04.1</span> Native solver coverage</summary>
+        <p><b>Metric</b> <code>solver_coverage</code> · code / method / benchmark / simulation_result / protocol / case</p>
+        <p><b>Criterion</b> Map required mechanisms to versioned solver features and explicit limitations.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An engine and feature inventory.</p><p><b>Watch for</b> Citing only the engine name.</p>
       </details>
       <details>
-        <summary><span>04.2</span> How are capability gaps handled?</summary>
-        <p><b>Pass</b> Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p><p><b>Evidence</b> A minimal reproducer or an implementation with observed results.</p><p><b>Watch for</b> Attributing an asset hack to a solver feature.</p>
+        <summary><span>04.2</span> Targeted solver regression</summary>
+        <p><b>Metric</b> <code>solver_extensions</code> · simulation_result</p>
+        <p><b>Criterion</b> Demonstrate extensions, approximations or the adequacy of the native path on a relevant test.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A minimal reproducer or an implementation with observed results.</p><p><b>Watch for</b> Attributing an asset hack to a solver feature.</p>
       </details>
       <details>
-        <summary><span>04.3</span> Is numerical accuracy established?</summary>
-        <p><b>Pass</b> Test critical states under refinement against tolerances and keep invalid outcomes.</p><p><b>Evidence</b> Resolution or independent reference results for the assessed configuration.</p><p><b>Watch for</b> Discarding divergent contact states.</p>
+        <summary><span>04.3</span> Numerical validity under intervention</summary>
+        <p><b>Metric</b> <code>numerical_validity</code> · simulation_result</p>
+        <p><b>Criterion</b> Test critical states under refinement against tolerances and keep invalid outcomes.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Resolution or independent reference results for the assessed configuration.</p><p><b>Watch for</b> Discarding divergent contact states.</p>
       </details>
       <details>
-        <summary><span>04.4</span> Does acceleration preserve behavior?</summary>
-        <p><b>Pass</b> Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p><p><b>Evidence</b> Paired performance and physics runs including fallback behavior.</p><p><b>Watch for</b> Combining unrelated speedups.</p>
+        <summary><span>04.4</span> Performance and accuracy regression</summary>
+        <p><b>Metric</b> <code>acceleration_regression</code> · benchmark</p>
+        <p><b>Criterion</b> Compare the chosen solver path to its baseline on cost and mechanism outcomes under matching conditions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Paired performance and physics runs including fallback behavior.</p><p><b>Watch for</b> Combining unrelated speedups.</p>
       </details>
     </div>
   </article>
@@ -244,20 +276,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>05.1</span> Which parameters change the response?</summary>
-        <p><b>Pass</b> List operative parameters, units and the responses they affect.</p><p><b>Evidence</b> A parameter-to-signal inventory separating material, control and numerical quantities.</p><p><b>Watch for</b> Reporting engine defaults without units.</p>
+        <summary><span>05.1</span> Parameter inventory and units</summary>
+        <p><b>Metric</b> <code>parameter_units</code> · case / method / protocol / asset / code / measurement</p>
+        <p><b>Criterion</b> List operative parameters, units and the responses they affect.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A parameter-to-signal inventory separating material, control and numerical quantities.</p><p><b>Watch for</b> Reporting engine defaults without units.</p>
       </details>
       <details>
-        <summary><span>05.2</span> What ranges can be resolved?</summary>
-        <p><b>Pass</b> Identify feasible ranges and observation resolution for each critical parameter.</p><p><b>Evidence</b> Bounds supported by sensitivity or identifiability analysis.</p><p><b>Watch for</b> Declaring arbitrary search limits identifiable.</p>
+        <summary><span>05.2</span> Identifiable parameter range</summary>
+        <p><b>Metric</b> <code>identifiable_range</code> · measurement / simulation_result</p>
+        <p><b>Criterion</b> Identify feasible ranges and observation resolution for each critical parameter.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Bounds supported by sensitivity or identifiability analysis.</p><p><b>Watch for</b> Declaring arbitrary search limits identifiable.</p>
       </details>
       <details>
-        <summary><span>05.3</span> What remains confounded?</summary>
-        <p><b>Pass</b> Explain interchangeable effects and what the observations cannot distinguish.</p><p><b>Evidence</b> An ambiguity analysis or competing explanations.</p><p><b>Watch for</b> Inferring friction uniquely from a single motion.</p>
+        <summary><span>05.3</span> Parameter ambiguity</summary>
+        <p><b>Metric</b> <code>parameter_confounding</code> · method / case / protocol / measurement / simulation_result / optical_summary</p>
+        <p><b>Criterion</b> Explain interchangeable effects and what the observations cannot distinguish.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An ambiguity analysis or competing explanations.</p><p><b>Watch for</b> Inferring friction uniquely from a single motion.</p>
       </details>
       <details>
-        <summary><span>05.4</span> Which experiment separates them?</summary>
-        <p><b>Pass</b> Specify excitation, readout and rejection criterion for the unresolved groups.</p><p><b>Evidence</b> A discriminating measurement protocol.</p><p><b>Watch for</b> Collecting more identical demonstrations.</p>
+        <summary><span>05.4</span> Excitation and measurement design</summary>
+        <p><b>Metric</b> <code>excitation_design</code> · protocol / case / method / measurement</p>
+        <p><b>Criterion</b> Specify excitation, readout and rejection criterion for the unresolved groups.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A discriminating measurement protocol.</p><p><b>Watch for</b> Collecting more identical demonstrations.</p>
       </details>
     </div>
   </article>
@@ -273,20 +313,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>06.1</span> Where do nominal values come from?</summary>
-        <p><b>Pass</b> Record a value, unit and source or explicit assumption for each model input.</p><p><b>Evidence</b> A configuration linked to prior records and known unknowns.</p><p><b>Watch for</b> Calling an assumption a measurement.</p>
+        <summary><span>06.1</span> Prior provenance</summary>
+        <p><b>Metric</b> <code>prior_sources</code> · asset / code / protocol / case / method / measurement</p>
+        <p><b>Criterion</b> Record a value, unit and source or explicit assumption for each model input.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A configuration linked to prior records and known unknowns.</p><p><b>Watch for</b> Calling an assumption a measurement.</p>
       </details>
       <details>
-        <summary><span>06.2</span> Are uncertainty bounds justified?</summary>
-        <p><b>Pass</b> Support critical prior ranges and dependencies with data, drawings or theory.</p><p><b>Evidence</b> A provenance record for each bound.</p><p><b>Watch for</b> Calling stress-test amplitudes a confidence interval.</p>
+        <summary><span>06.2</span> Supported parameter bounds</summary>
+        <p><b>Metric</b> <code>prior_bounds</code> · asset / method / case / measurement / protocol</p>
+        <p><b>Criterion</b> Support critical prior ranges and dependencies with data, drawings or theory.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A provenance record for each bound.</p><p><b>Watch for</b> Calling stress-test amplitudes a confidence interval.</p>
       </details>
       <details>
-        <summary><span>06.3</span> What changes the outcome?</summary>
-        <p><b>Pass</b> Perturb critical inputs and record response or outcome changes, including invalid trials.</p><p><b>Evidence</b> A documented sensitivity sweep with denominators.</p><p><b>Watch for</b> Reporting only stable samples.</p>
+        <summary><span>06.3</span> Sensitivity study</summary>
+        <p><b>Metric</b> <code>sensitivity_sweep</code> · simulation_result / measurement</p>
+        <p><b>Criterion</b> Perturb critical inputs and record response or outcome changes, including invalid trials.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A documented sensitivity sweep with denominators.</p><p><b>Watch for</b> Reporting only stable samples.</p>
       </details>
       <details>
-        <summary><span>06.4</span> How does uncertainty affect conclusions?</summary>
-        <p><b>Pass</b> Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p><p><b>Evidence</b> An uncertainty analysis tied to the intended use.</p><p><b>Watch for</b> Extrapolating real failure frequency from arbitrary perturbations.</p>
+        <summary><span>06.4</span> Propagated uncertainty</summary>
+        <p><b>Metric</b> <code>uncertainty_propagation</code> · simulation_result</p>
+        <p><b>Criterion</b> Propagate supported joint ranges to outcome uncertainty or bound decision changes.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> An uncertainty analysis tied to the intended use.</p><p><b>Watch for</b> Extrapolating real failure frequency from arbitrary perturbations.</p>
       </details>
     </div>
   </article>
@@ -302,20 +350,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>07.1</span> Does the prototype retain required freedoms?</summary>
-        <p><b>Pass</b> Show geometry and states needed for the critical mechanisms, with free responses.</p><p><b>Evidence</b> A runnable minimal model or documented equivalent.</p><p><b>Watch for</b> Pinning a state to guarantee success.</p>
+        <summary><span>07.1</span> Geometry and free motion</summary>
+        <p><b>Metric</b> <code>prototype_geometry</code> · simulation_result / asset</p>
+        <p><b>Criterion</b> Show geometry and states needed for the critical mechanisms, with free responses.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A runnable minimal model or documented equivalent.</p><p><b>Watch for</b> Pinning a state to guarantee success.</p>
       </details>
       <details>
-        <summary><span>07.2</span> Can the prototype be reconstructed?</summary>
-        <p><b>Pass</b> Expose the required parameters, units, initial state and solver settings.</p><p><b>Evidence</b> Versioned model and parameter definitions.</p><p><b>Watch for</b> Hiding a tuned constant in a trajectory.</p>
+        <summary><span>07.2</span> Parameter completeness</summary>
+        <p><b>Metric</b> <code>prototype_parameters</code> · asset / code / protocol / case / simulation_result</p>
+        <p><b>Criterion</b> Expose the required parameters, units, initial state and solver settings.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Versioned model and parameter definitions.</p><p><b>Watch for</b> Hiding a tuned constant in a trajectory.</p>
       </details>
       <details>
-        <summary><span>07.3</span> Can the key response be elicited?</summary>
-        <p><b>Pass</b> Obtain independent response measurements from a controlled excitation.</p><p><b>Evidence</b> Simulation traces with input, readout and conditions.</p><p><b>Watch for</b> Showing a plausible movie alone.</p>
+        <summary><span>07.3</span> Controlled response</summary>
+        <p><b>Metric</b> <code>prototype_response</code> · simulation_result</p>
+        <p><b>Criterion</b> Obtain independent response measurements from a controlled excitation.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Simulation traces with input, readout and conditions.</p><p><b>Watch for</b> Showing a plausible movie alone.</p>
       </details>
       <details>
-        <summary><span>07.4</span> Can a counterexample be reproduced?</summary>
-        <p><b>Pass</b> Vary one mechanism or action and check a predicted change under matched conditions.</p><p><b>Evidence</b> A paired intervention with baseline and observed effect.</p><p><b>Watch for</b> Changing the clock, actuator and mechanism together.</p>
+        <summary><span>07.4</span> Matched negative controls</summary>
+        <p><b>Metric</b> <code>prototype_controls</code> · simulation_result</p>
+        <p><b>Criterion</b> Vary one mechanism or action and check a predicted change under matched conditions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A paired intervention with baseline and observed effect.</p><p><b>Watch for</b> Changing the clock, actuator and mechanism together.</p>
       </details>
     </div>
   </article>
@@ -331,20 +387,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>08.1</span> Is there a test design?</summary>
-        <p><b>Pass</b> Specify signals, excitation, sample split and fitting versus independent checks.</p><p><b>Evidence</b> A planned protocol or a scoped uncertainty study justifying a waiver.</p><p><b>Watch for</b> Choosing the test set after fitting.</p>
+        <summary><span>08.1</span> Experiment and split design</summary>
+        <p><b>Metric</b> <code>experiment_design</code> · protocol / method / case / measurement</p>
+        <p><b>Criterion</b> Specify signals, excitation, sample split and fitting versus independent checks.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A planned protocol or a scoped uncertainty study justifying a waiver.</p><p><b>Watch for</b> Choosing the test set after fitting.</p>
       </details>
       <details>
-        <summary><span>08.2</span> Are real observations available?</summary>
-        <p><b>Pass</b> Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p><p><b>Evidence</b> Instrument records or a reviewed range-sweep result.</p><p><b>Watch for</b> Counting an empty capture sheet as data.</p>
+        <summary><span>08.2</span> Physical specimens and instrument channels</summary>
+        <p><b>Metric</b> <code>bench_samples</code> · measurement</p>
+        <p><b>Criterion</b> Provide measurements with units and specimen identities, or independently bound the effect over the full prior range.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Instrument records or a reviewed range-sweep result.</p><p><b>Watch for</b> Counting an empty capture sheet as data.</p>
       </details>
       <details>
-        <summary><span>08.3</span> Were parameters constrained by evidence?</summary>
-        <p><b>Pass</b> Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p><p><b>Evidence</b> Fitted intervals and residuals or a reviewed parameter-wise bound.</p><p><b>Watch for</b> Rebranding nominal inputs as a posterior.</p>
+        <summary><span>08.3</span> Fit error on measured samples</summary>
+        <p><b>Metric</b> <code>posterior_error</code> · measurement</p>
+        <p><b>Criterion</b> Link estimates and uncertainties to measured channels, or demonstrate insensitivity to each unresolved parameter.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Fitted intervals and residuals or a reviewed parameter-wise bound.</p><p><b>Watch for</b> Rebranding nominal inputs as a posterior.</p>
       </details>
       <details>
-        <summary><span>08.4</span> Does the claim survive independent conditions?</summary>
-        <p><b>Pass</b> Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p><p><b>Evidence</b> Disjoint test IDs with errors or independent evidence for the bound.</p><p><b>Watch for</b> Using a fitted demonstration as a holdout.</p>
+        <summary><span>08.4</span> Independent holdout error</summary>
+        <p><b>Metric</b> <code>holdout_error</code> · measurement</p>
+        <p><b>Criterion</b> Meet predefined tolerances on held-out samples, or check the waiver bound on independent conditions.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Disjoint test IDs with errors or independent evidence for the bound.</p><p><b>Watch for</b> Using a fitted demonstration as a holdout.</p>
       </details>
     </div>
   </article>
@@ -360,20 +424,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>09.1</span> Are scale and frames grounded?</summary>
-        <p><b>Pass</b> Verify dimensions and coordinate registration against traceable references.</p><p><b>Evidence</b> Measured dimensions, drawings or calibrated transforms.</p><p><b>Watch for</b> Treating nominal dimensions as surveyed values.</p>
+        <summary><span>09.1</span> Scale and spatial alignment</summary>
+        <p><b>Metric</b> <code>geometry_alignment</code> · optical_summary / measurement</p>
+        <p><b>Criterion</b> Verify dimensions and coordinate registration against traceable references.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Measured dimensions, drawings or calibrated transforms.</p><p><b>Watch for</b> Treating nominal dimensions as surveyed values.</p>
       </details>
       <details>
-        <summary><span>09.2</span> Is visual geometry accounted for?</summary>
-        <p><b>Pass</b> Document visual assets, provenance and their relation to simulation geometry.</p><p><b>Evidence</b> Render meshes, source files or calibrated scene views.</p><p><b>Watch for</b> Equating photorealism with mechanical accuracy.</p>
+        <summary><span>09.2</span> Rendering geometry and provenance</summary>
+        <p><b>Metric</b> <code>visual_assets</code> · asset / case / code</p>
+        <p><b>Criterion</b> Document visual assets, provenance and their relation to simulation geometry.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Render meshes, source files or calibrated scene views.</p><p><b>Watch for</b> Equating photorealism with mechanical accuracy.</p>
       </details>
       <details>
-        <summary><span>09.3</span> Are collision and inertia grounded?</summary>
-        <p><b>Pass</b> Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p><p><b>Evidence</b> Measured or otherwise supported mass and contact models.</p><p><b>Watch for</b> Using one unverified mesh for every purpose.</p>
+        <summary><span>09.3</span> Collision and inertial properties</summary>
+        <p><b>Metric</b> <code>collision_inertia</code> · measurement / asset / simulation_result</p>
+        <p><b>Criterion</b> Justify collision geometry, mass properties and interaction surfaces independently of appearance.</p>
+        <p><b>Decision rule</b> Compare a measured value against inclusive protocol bounds in the same unit.</p><p><b>Evidence</b> Measured or otherwise supported mass and contact models.</p><p><b>Watch for</b> Using one unverified mesh for every purpose.</p>
       </details>
       <details>
-        <summary><span>09.4</span> Do refined assets preserve responses?</summary>
-        <p><b>Pass</b> Compare key responses and negative controls before and after substitution.</p><p><b>Evidence</b> Matched prototype and final asset tests with limits.</p><p><b>Watch for</b> Checking the final asset visually only.</p>
+        <summary><span>09.4</span> Asset substitution regression</summary>
+        <p><b>Metric</b> <code>asset_regression</code> · simulation_result</p>
+        <p><b>Criterion</b> Compare key responses and negative controls before and after substitution.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Matched prototype and final asset tests with limits.</p><p><b>Watch for</b> Checking the final asset visually only.</p>
       </details>
     </div>
   </article>
@@ -389,20 +461,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>10.1</span> Can the selected robot execute the task?</summary>
-        <p><b>Pass</b> Check reach, actuation limits and collisions for the claimed embodiment.</p><p><b>Evidence</b> Robot specifications and feasibility checks.</p><p><b>Watch for</b> Treating a free wrist proxy as full-arm evidence.</p>
+        <summary><span>10.1</span> Robot reach and actuator limits</summary>
+        <p><b>Metric</b> <code>robot_feasibility</code> · simulation_result</p>
+        <p><b>Criterion</b> Check reach, actuation limits and collisions for the claimed embodiment.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Robot specifications and feasibility checks.</p><p><b>Watch for</b> Treating a free wrist proxy as full-arm evidence.</p>
       </details>
       <details>
-        <summary><span>10.2</span> What can the robot control and observe?</summary>
-        <p><b>Pass</b> Define actions, sensors, frames, units, limits and update timing.</p><p><b>Evidence</b> An interface specification tied to implementation.</p><p><b>Watch for</b> Exposing privileged state as a real sensor.</p>
+        <summary><span>10.2</span> Controller and observations</summary>
+        <p><b>Metric</b> <code>control_interface</code> · simulation_result / protocol / code</p>
+        <p><b>Criterion</b> Define actions, sensors, frames, units, limits and update timing.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An interface specification tied to implementation.</p><p><b>Watch for</b> Exposing privileged state as a real sensor.</p>
       </details>
       <details>
-        <summary><span>10.3</span> Can outcomes be scored independently?</summary>
-        <p><b>Pass</b> Use measurable success and failure predicates across the task sequence.</p><p><b>Evidence</b> An executable scorer or explicit event protocol.</p><p><b>Watch for</b> Using reward alone as success.</p>
+        <summary><span>10.3</span> Task event detection</summary>
+        <p><b>Metric</b> <code>task_predicates</code> · simulation_result / protocol / code</p>
+        <p><b>Criterion</b> Use measurable success and failure predicates across the task sequence.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An executable scorer or explicit event protocol.</p><p><b>Watch for</b> Using reward alone as success.</p>
       </details>
       <details>
-        <summary><span>10.4</span> Are shortcuts and faults separated?</summary>
-        <p><b>Pass</b> Detect invalid actions, numerical faults and physical failures independently.</p><p><b>Evidence</b> Negative controls and examples of rejected episodes.</p><p><b>Watch for</b> Counting a solver failure as a physical failure.</p>
+        <summary><span>10.4</span> Shortcut rejection</summary>
+        <p><b>Metric</b> <code>shortcut_controls</code> · simulation_result / rl_result</p>
+        <p><b>Criterion</b> Detect invalid actions, numerical faults and physical failures independently.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Negative controls and examples of rejected episodes.</p><p><b>Watch for</b> Counting a solver failure as a physical failure.</p>
       </details>
     </div>
   </article>
@@ -418,20 +498,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>11.1</span> Can the reference be replayed from reset?</summary>
-        <p><b>Pass</b> Specify initial state, permitted drives and synchronized clocks without object state injection.</p><p><b>Evidence</b> A replay protocol with initial conditions and action history.</p><p><b>Watch for</b> Playing back object poses.</p>
+        <summary><span>11.1</span> Initial state and input replay</summary>
+        <p><b>Metric</b> <code>reset_drive</code> · simulation_result</p>
+        <p><b>Criterion</b> Specify initial state, permitted drives and synchronized clocks without object state injection.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> A replay protocol with initial conditions and action history.</p><p><b>Watch for</b> Playing back object poses.</p>
       </details>
       <details>
-        <summary><span>11.2</span> Does successful behavior reproduce?</summary>
-        <p><b>Pass</b> Reproduce the complete reference and verify required intermediate events and final conditions.</p><p><b>Evidence</b> Simulation logs for full successful executions.</p><p><b>Watch for</b> Passing only the last frame.</p>
+        <summary><span>11.2</span> Successful reference trajectories</summary>
+        <p><b>Metric</b> <code>success_replays</code> · simulation_result</p>
+        <p><b>Criterion</b> Reproduce the complete reference and verify required intermediate events and final conditions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Simulation logs for full successful executions.</p><p><b>Watch for</b> Passing only the last frame.</p>
       </details>
       <details>
-        <summary><span>11.3</span> Do target failures reproduce?</summary>
-        <p><b>Pass</b> Reproduce named failure modes and locate their first failure events.</p><p><b>Evidence</b> Failure traces distinguishing physical events from invalid runs.</p><p><b>Watch for</b> Aggregating all failures into a single count.</p>
+        <summary><span>11.3</span> Failure reference trajectories</summary>
+        <p><b>Metric</b> <code>failure_replays</code> · simulation_result</p>
+        <p><b>Criterion</b> Reproduce named failure modes and locate their first failure events.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Failure traces distinguishing physical events from invalid runs.</p><p><b>Watch for</b> Aggregating all failures into a single count.</p>
       </details>
       <details>
-        <summary><span>11.4</span> Do matched interventions test the cause?</summary>
-        <p><b>Pass</b> Change one relevant factor and verify the predicted effect on the target failure.</p><p><b>Evidence</b> Paired controls with outcomes and invalid trials retained.</p><p><b>Watch for</b> Using a different initial scene as control.</p>
+        <summary><span>11.4</span> Counterfactual interventions</summary>
+        <p><b>Metric</b> <code>interventions</code> · simulation_result</p>
+        <p><b>Criterion</b> Change one relevant factor and verify the predicted effect on the target failure.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Paired controls with outcomes and invalid trials retained.</p><p><b>Watch for</b> Using a different initial scene as control.</p>
       </details>
     </div>
   </article>
@@ -447,20 +535,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>12.1</span> Does the interface run?</summary>
-        <p><b>Pass</b> Exercise reset, observation, action and stepping with documented shapes and timing.</p><p><b>Evidence</b> Interface code and an executed smoke test.</p><p><b>Watch for</b> Listing an API without an execution.</p>
+        <summary><span>12.1</span> Reset and step interface</summary>
+        <p><b>Metric</b> <code>environment_api</code> · simulation_result / rl_result</p>
+        <p><b>Criterion</b> Exercise reset, observation, action and stepping with documented shapes and timing.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Interface code and an executed smoke test.</p><p><b>Watch for</b> Listing an API without an execution.</p>
       </details>
       <details>
-        <summary><span>12.2</span> Do reward and termination reflect the task?</summary>
-        <p><b>Pass</b> Check progression, independent success, failure and truncation signals.</p><p><b>Evidence</b> Reward and termination definitions with tests.</p><p><b>Watch for</b> Equating a timeout with physical failure.</p>
+        <summary><span>12.2</span> Reward and termination checks</summary>
+        <p><b>Metric</b> <code>reward_termination</code> · simulation_result / rl_result</p>
+        <p><b>Criterion</b> Check progression, independent success, failure and truncation signals.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Reward and termination definitions with tests.</p><p><b>Watch for</b> Equating a timeout with physical failure.</p>
       </details>
       <details>
-        <summary><span>12.3</span> Are resets and faults isolated?</summary>
-        <p><b>Pass</b> Test asynchronous resets, terminal observations and rejected invalid transitions.</p><p><b>Evidence</b> Multi-environment tests with deliberately mixed conditions.</p><p><b>Watch for</b> Overwriting the last observation on reset.</p>
+        <summary><span>12.3</span> Reset and fault isolation</summary>
+        <p><b>Metric</b> <code>fault_isolation</code> · simulation_result / rl_result</p>
+        <p><b>Criterion</b> Test asynchronous resets, terminal observations and rejected invalid transitions.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Multi-environment tests with deliberately mixed conditions.</p><p><b>Watch for</b> Overwriting the last observation on reset.</p>
       </details>
       <details>
-        <summary><span>12.4</span> Are permissions and tier tests specified?</summary>
-        <p><b>Pass</b> Separate policy inputs from audit state and define the intended tier test.</p><p><b>Evidence</b> An observation contract and launch plan tied to one configuration.</p><p><b>Watch for</b> Training with privileged signals omitted from the specification.</p>
+        <summary><span>12.4</span> Observation permissions and tier plan</summary>
+        <p><b>Metric</b> <code>observation_access</code> · code / protocol / case / rl_result / simulation_result</p>
+        <p><b>Criterion</b> Separate policy inputs from audit state and define the intended tier test.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An observation contract and launch plan tied to one configuration.</p><p><b>Watch for</b> Training with privileged signals omitted from the specification.</p>
       </details>
     </div>
   </article>
@@ -476,20 +572,28 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>13.1</span> Does learning actually run?</summary>
-        <p><b>Pass</b> Demonstrate completed environment steps and verified learner updates.</p><p><b>Evidence</b> Execution records with completed updates on the chosen configuration.</p><p><b>Watch for</b> Reporting replay throughput as training.</p>
+        <summary><span>13.1</span> Verified training updates</summary>
+        <p><b>Metric</b> <code>learner_updates</code> · rl_result</p>
+        <p><b>Criterion</b> Demonstrate completed environment steps and verified learner updates.</p>
+        <p><b>Decision rule</b> At least one completed learner update and all reported updates verified.</p><p><b>Evidence</b> Execution records with completed updates on the chosen configuration.</p><p><b>Watch for</b> Reporting replay throughput as training.</p>
       </details>
       <details>
-        <summary><span>13.2</span> Is training stable?</summary>
-        <p><b>Pass</b> Meet the target stop, recovery, invalid-data and memory conditions on one build.</p><p><b>Evidence</b> Complete launch accounting, including aborts, and memory and integrity audits.</p><p><b>Watch for</b> Removing interrupted seeds.</p>
+        <summary><span>13.2</span> Launch and transition stability</summary>
+        <p><b>Metric</b> <code>launch_stability</code> · rl_result</p>
+        <p><b>Criterion</b> Meet the target stop, recovery, invalid-data and memory conditions on one build.</p>
+        <p><b>Decision rule</b> Zero unexpected stops, no invalid training data, stable memory and recovery below the project limit. A recorded stop is decisive even if other audits are unavailable.</p><p><b>Evidence</b> Complete launch accounting, including aborts, and memory and integrity audits.</p><p><b>Watch for</b> Removing interrupted seeds.</p>
       </details>
       <details>
-        <summary><span>13.3</span> Does training reach the target scale?</summary>
-        <p><b>Pass</b> Meet parallelism, completed-step, distinct seed and randomization requirements together.</p><p><b>Evidence</b> Training counts from the selected configuration.</p><p><b>Watch for</b> Pooling different execution paths.</p>
+        <summary><span>13.3</span> Training scale</summary>
+        <p><b>Metric</b> <code>training_scale</code> · rl_result</p>
+        <p><b>Criterion</b> Meet parallelism, completed-step, distinct seed and randomization requirements together.</p>
+        <p><b>Decision rule</b> Public evidence must reach the project L1 scale in one build. Engineering reviews use the selected workflow tier and randomization.</p><p><b>Evidence</b> Training counts from the selected configuration.</p><p><b>Watch for</b> Pooling different execution paths.</p>
       </details>
       <details>
-        <summary><span>13.4</span> Does the policy solve the full task?</summary>
-        <p><b>Pass</b> Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p><p><b>Evidence</b> Held-out full-task policy and baseline results for the assessed setup.</p><p><b>Watch for</b> Presenting subtask results as whole-task learning.</p>
+        <summary><span>13.4</span> Whole-task learning</summary>
+        <p><b>Metric</b> <code>held_out_policy</code> · rl_result</p>
+        <p><b>Criterion</b> Demonstrate full-task success on independent starts against a baseline with invalid episodes retained.</p>
+        <p><b>Decision rule</b> Beat the baseline and meet the declared minimum success rate on the same held-out full-task starts. Include invalid episodes.</p><p><b>Evidence</b> Held-out full-task policy and baseline results for the assessed setup.</p><p><b>Watch for</b> Presenting subtask results as whole-task learning.</p>
       </details>
     </div>
   </article>
@@ -505,38 +609,45 @@ window.addEventListener('hashchange', openLegacy);
     </div>
     <div class="criteria">
       <details open>
-        <summary><span>14.1</span> Where is the bottleneck?</summary>
-        <p><b>Pass</b> Profile relevant costs and compare them with the stated budget.</p><p><b>Evidence</b> Scoped timing by stage or subsystem.</p><p><b>Watch for</b> Measuring only rendering speed.</p>
+        <summary><span>14.1</span> Bottleneck measurements</summary>
+        <p><b>Metric</b> <code>cost_profile</code> · benchmark</p>
+        <p><b>Criterion</b> Profile relevant costs and compare them with the stated budget.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Scoped timing by stage or subsystem.</p><p><b>Watch for</b> Measuring only rendering speed.</p>
       </details>
       <details>
-        <summary><span>14.2</span> What may be optimized?</summary>
-        <p><b>Pass</b> Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p><p><b>Evidence</b> An optimization boundary or accepted no-change rationale.</p><p><b>Watch for</b> Baking future actions or contact outcomes.</p>
+        <summary><span>14.2</span> Optimization limits and cache invalidation</summary>
+        <p><b>Metric</b> <code>baking_limits</code> · code / protocol / method / benchmark / case / asset</p>
+        <p><b>Criterion</b> Define invariants and cache invalidation or specify the unchanged build and why optimization is unnecessary.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> An optimization boundary or accepted no-change rationale.</p><p><b>Watch for</b> Baking future actions or contact outcomes.</p>
       </details>
       <details>
-        <summary><span>14.3</span> Was the speed claim retested?</summary>
-        <p><b>Pass</b> Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p><p><b>Evidence</b> Paired benchmarks or a budget check for the waived path.</p><p><b>Watch for</b> Multiplying speedups from separate experiments.</p>
+        <summary><span>14.3</span> Paired throughput</summary>
+        <p><b>Metric</b> <code>paired_throughput</code> · benchmark</p>
+        <p><b>Criterion</b> Measure before and after under the same conditions, or verify that the unchanged build meets budget.</p>
+        <p><b>Decision rule</b> The candidate must exceed baseline throughput in paired trials under the same workload.</p><p><b>Evidence</b> Paired benchmarks or a budget check for the waived path.</p><p><b>Watch for</b> Multiplying speedups from separate experiments.</p>
       </details>
       <details>
-        <summary><span>14.4</span> Did the release retain its behavior?</summary>
-        <p><b>Pass</b> Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p><p><b>Evidence</b> Matched physics and training regressions on a single release.</p><p><b>Watch for</b> Combining physics and policy results from different builds.</p>
+        <summary><span>14.4</span> Matched physics and policy regression</summary>
+        <p><b>Metric</b> <code>release_regression</code> · rl_result</p>
+        <p><b>Criterion</b> Verify physical responses, failure controls and policy behavior on the final build, including unchanged builds.</p>
+        <p><b>Decision rule</b> A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p><p><b>Evidence</b> Matched physics and training regressions on a single release.</p><p><b>Watch for</b> Combining physics and policy results from different builds.</p>
       </details>
     </div>
   </article>
 </div></section>
 <section class="wrap block" id="schema">
-  <p class="eyebrow">Evaluation / v1.0.0</p>
+  <p class="eyebrow">Evaluation / v2.1.0</p>
   <h2>How we evaluate</h2>
   <div class="columns">
     <div>
-      <h3>56 questions, three stages</h3>
-      <p>Each step has four equally weighted checks. The three stages have 12, 32 and 12 checks. Missing RL work stays in the denominator. Compare stages and read the evidence behind each finding.</p>
+      <h3>56 evidence requirements</h3>
+      <p>Submit source records with a configuration, protocol and measurements. Only 01.3 requires expert sign-off. The other 55 checks use engineering evidence. Each verified pass earns 25% of its step. The three stages keep fixed denominators of 12, 32 and 12.</p>
       <table><thead><tr><th>Finding</th><th>Points</th><th>Covered</th></tr></thead><tbody>
-      <tr><td><span class="state pass">Pass</span></td><td>1</td><td>Yes</td></tr>
-      <tr><td><span class="state fail">Fail</span></td><td>0</td><td>Yes</td></tr>
-      <tr><td><span class="state missing">Missing</span></td><td>0</td><td>No</td></tr>
-      <tr><td><span class="state pending">Pending</span></td><td>0</td><td>No</td></tr>
+      <tr><td><span class="state pass">Pass · 通过</span></td><td>1</td><td>Yes</td></tr>
+      <tr><td><span class="state fail">Measured failure · 实测失败</span></td><td>0</td><td>Yes</td></tr>
+      <tr><td><span class="state none">None · 无</span></td><td>0</td><td>No</td></tr>
       </tbody></table>
-      <p>Coverage counts decisive findings out of 56. A failed test adds evidence. An undemonstrated capability stays missing. A waiver needs alternative proof for each affected check.</p>
+      <p>Coverage counts decisive measurements, including failures. Missing records, unreadable data and absent thresholds all show None. Unscored items stay in the denominator. A waiver still requires alternative evidence.</p>
     </div>
     <div id="training">
       <h3>Engineering gates for training</h3>
@@ -599,10 +710,10 @@ window.addEventListener('hashchange', openLegacy);
         <a href="case-C10.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
         <a href="case-C10.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
         <a href="case-C10.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C10.html#score-04" aria-label="Step 04, 2 of 4" title="Solver Capability · 2/4"><i style="--value:50.0%"></i>04<small>2/4</small></a>
+        <a href="case-C10.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
         <a href="case-C10.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
         <a href="case-C10.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
-        <a href="case-C10.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C10.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
         <a href="case-C10.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
         <a href="case-C10.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
         <a href="case-C10.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
@@ -622,9 +733,9 @@ window.addEventListener('hashchange', openLegacy);
 </div></section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>
-  <h2>Evaluate your task</h2>
-  <p class="deck">Start from a paper, a repository or a video. Attach a bilingual engineering archive when the experiments are ready for audit.</p>
-  <div class="choices"><a class="cta" href="evaluate.html">Start an assessment →</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">Submission guide ↗</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
+  <h2>Submit evidence</h2>
+  <p class="deck">Import the evidence bundle for one version. Preview the computed results and export the JSON for review.</p>
+  <div class="choices"><a class="cta" href="evaluate.html">Submit evidence →</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">Submission guide ↗</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
   <div class="choices"><a href="schema/case.en.schema.json">Case Schema</a><a href="schema/workflow.schema.json">Workflow Schema</a><a href="schema/evaluation.schema.json" download>Download Evaluation Schema</a><a href="assets/workflow.svg">中文流程图</a></div>
 </section>
 </main>

@@ -64,10 +64,12 @@ window.addEventListener('hashchange', openLegacy);
       <ul>{% for value in spec.outputs.values() %}<li>{{value.en}}</li>{% endfor %}</ul>
     </div>
     <div class="criteria">
-    {% for q, check in row.questions.items() %}
+    {% for q, check in row.requirements.items() %}
       <details{% if loop.first %} open{% endif %}>
-        <summary><span>{{q}}</span> {{check.question}}</summary>
-        <p><b>Pass</b> {{check.pass}}</p><p><b>Evidence</b> {{check.evidence}}</p><p><b>Watch for</b> {{check.pitfall}}</p>
+        <summary><span>{{q}}</span> {{check.title}}</summary>
+        <p><b>Metric</b> <code>{{check.metric}}</code> · {{check.kinds|join(' / ')}}</p>
+        <p><b>Criterion</b> {{check.criterion}}</p>
+        <p><b>Decision rule</b> {{rubric.rules[check.rule].description}}</p><p><b>Evidence</b> {{check.evidence}}</p><p><b>Watch for</b> {{check.pitfall}}</p>
       </details>
     {% endfor %}
     </div>
@@ -79,14 +81,14 @@ window.addEventListener('hashchange', openLegacy);
   <h2>How we evaluate</h2>
   <div class="columns">
     <div>
-      <h3>56 questions, three stages</h3>
-      <p>Each step has four equally weighted checks. The three stages have 12, 32 and 12 checks. Missing RL work stays in the denominator. Compare stages and read the evidence behind each finding.</p>
+      <h3>56 evidence requirements</h3>
+      <p>Submit source records with a configuration, protocol and measurements. Only 01.3 requires expert sign-off. The other 55 checks use engineering evidence. Each verified pass earns 25% of its step. The three stages keep fixed denominators of 12, 32 and 12.</p>
       <table><thead><tr><th>Finding</th><th>Points</th><th>Covered</th></tr></thead><tbody>
       {% for k,v in rubric.states.items() %}
-      <tr><td><span class="state {{k}}">{{k|capitalize}}</span></td><td>{{v.points}}</td><td>{{'Yes' if v.covered else 'No'}}</td></tr>
+      <tr><td><span class="state {{k}}">{{v.label}}</span></td><td>{{v.points}}</td><td>{{'Yes' if v.covered else 'No'}}</td></tr>
       {% endfor %}
       </tbody></table>
-      <p>Coverage counts decisive findings out of 56. A failed test adds evidence. An undemonstrated capability stays missing. A waiver needs alternative proof for each affected check.</p>
+      <p>Coverage counts decisive measurements, including failures. Missing records, unreadable data and absent thresholds all show None. Unscored items stay in the denominator. A waiver still requires alternative evidence.</p>
     </div>
     <div id="training">
       <h3>Engineering gates for training</h3>
@@ -137,9 +139,9 @@ window.addEventListener('hashchange', openLegacy);
 </div></section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>
-  <h2>Evaluate your task</h2>
-  <p class="deck">Start from a paper, a repository or a video. Attach a bilingual engineering archive when the experiments are ready for audit.</p>
-  <div class="choices"><a class="cta" href="evaluate.html">Start an assessment →</a><a href="{{blob}}CONTRIBUTING.md">Submission guide ↗</a><a href="{{blob}}docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
+  <h2>Submit evidence</h2>
+  <p class="deck">Import the evidence bundle for one version. Preview the computed results and export the JSON for review.</p>
+  <div class="choices"><a class="cta" href="evaluate.html">Submit evidence →</a><a href="{{blob}}CONTRIBUTING.md">Submission guide ↗</a><a href="{{blob}}docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
   <div class="choices"><a href="schema/case.en.schema.json">Case Schema</a><a href="schema/workflow.schema.json">Workflow Schema</a><a href="schema/evaluation.schema.json" download>Download Evaluation Schema</a><a href="assets/workflow.svg">中文流程图</a></div>
 </section>
 {% endblock %}

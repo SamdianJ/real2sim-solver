@@ -1,97 +1,85 @@
 {% extends 'base.jinja' %}
-{% block title %}Evaluate a task · Real2Sim Solver{% endblock %}
+{% block title %}Submit evidence · Real2Sim Solver{% endblock %}
 {% block head %}
 <script type="application/json" id="rubric">{{rubric|tojson}}</script>
+<script type="application/json" id="contract">{{contract|tojson}}</script>
+<script type="application/json" id="template">{{template|tojson}}</script>
+<script type="application/json" id="example">{{example|tojson}}</script>
+<script type="application/json" id="limits">{{levels.L1|tojson}}</script>
 <script defer src="assets/editor.js"></script>
 {% endblock %}
 {% block content %}
 <section class="pale"><div class="wrap block compact">
-  <p class="eyebrow">Public assessment / v{{rubric.version}}</p>
-  <h1>Evaluate a task</h1>
-  <p class="deck">Review one version of a project using publicly accessible evidence. You can write in one language. Your draft stays in this browser.</p>
+  <p class="eyebrow">Evidence submission / v{{rubric.version}}</p>
+  <h1>Submit evidence</h1>
+  <p class="deck">Import one public case bundle or append measurement logs. The browser calculates all 56 results from the records you provide.</p>
   <div class="choices">
-    <label class="cta file-label">Import JSON<input type="file" id="import" accept=".json,application/json"></label>
-    <button id="clear">New assessment</button>
+    <label class="cta file-label">Import bundle<input type="file" id="import" accept=".json,application/json"></label>
+    <a href="schema/evidence-template.json" download>Blank template ↓</a>
+    <a href="schema/evidence-example.json" download>Example JSON ↓</a>
     <a href="{{blob}}CONTRIBUTING.md">Submission guide ↗</a>
-    <a href="schema/evaluation.schema.json" download>Download schema ↓</a>
+    <a href="{{blob}}CONTRIBUTING.zh.md">中文说明 ↗</a>
   </div>
-  <p id="notice" role="status"></p>
 </div></section>
-<noscript>Enable JavaScript to edit a local assessment.</noscript>
+<noscript>Enable JavaScript to process a bundle locally.</noscript>
 <div class="wrap editor">
-  <form id="editor" autocomplete="off" novalidate>
-    <section id="metadata">
-      <h2>1. Case information</h2>
-      <div class="fields">
-        {% for key,label,hint in [
-          ('id','Case ID','Uppercase, ending in a digit, e.g. T01'),
-          ('title','Task name','Short descriptive title'),
-          ('source','Project URL','https://…'),
-          ('version','Assessed version','Commit, release or paper revision'),
-          ('task','Task type','e.g. Assembly'),
-          ('assessor','Assessor','Name or public handle'),
-          ('mechanisms','Physical mechanisms','Separate with commas'),
-          ('solvers','Solvers','Separate with commas or enter Unknown'),
-          ('as_of','Assessment date','')] %}
-        <label>{{label}}<input data-field="{{key}}" type="{{'date' if key=='as_of' else 'url' if key=='source' else 'text'}}" placeholder="{{hint}}" required></label>
-        {% endfor %}
-        <label>Assessment by<select data-field="attribution"><option value="third_party">Third-party reviewer</option><option value="self">Project author</option></select></label>
+  <div>
+    <section id="input">
+      <div class="bundle-tools"><h2>Case bundle</h2><button id="demo">Try an example</button><button id="clear">Clear</button></div>
+      <p>Use one version per case. Include a source URL, locator, configuration and protocol for each record. Your draft stays in this browser. Links require maintainer review.</p>
+      <label for="bundle">JSON · public assessment</label>
+      <textarea id="bundle" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="choices">
+        <label class="outline file-label">+ Append evidence files<input type="file" id="append" multiple accept=".json,application/json"></label>
+        <a href="#formats">Measurement formats ↓</a>
       </div>
-      <label>Scope<textarea data-field="scope" rows="3" placeholder="Describe the interaction, tested configuration and limits." required></textarea></label>
+      <p id="notice" role="status"></p>
+      <div id="issues" role="alert"></div>
+      <details id="warnings" hidden><summary></summary><ul></ul></details>
     </section>
-    <section id="references">
-      <h2>2. Evidence sources</h2>
-      <p>Give a precise location for each claim. Choose the kind of evidence the material contains. Reuse the same source across checks when appropriate.</p>
-      <div id="source-list"></div>
-      <template id="source-template">
-        <div class="reference">
-          <div><strong></strong><button type="button">Remove</button></div>
-          <label>Evidence type<select>{% for kind in kinds %}<option value="{{kind}}" {{'selected' if kind=='method'}}>{{kind|replace('_',' ')}}</option>{% endfor %}</select></label>
-          <label>Public URL<input type="url" placeholder="https://…" required></label>
-          <label>Evidence location<input type="text" placeholder="Page, table, file and line, or timecode" required></label>
-        </div>
-      </template>
-      <button class="outline" type="button" id="add">+ Add source</button>
-    </section>
-    <section id="checks">
-      <h2>3. Review the checks</h2>
-      <p>Use <b>Missing</b> for undisclosed evidence and <b>Pending</b> for items you have yet to review. Both stay in the denominator.</p>
-      <label>Step<select id="select-step">
-      {% for n,row in rubric.steps.items() %}<option value="{{n}}">{{n}} · {{row.title}}</option>{% endfor %}
-      </select></label>
-      {% for n,row in rubric.steps.items() %}
-      <div data-panel="{{n}}" hidden>
-        {% for q,check in row.questions.items() %}
-        <article class="check" data-q="{{q}}">
-          <h3>{{q}} · {{check.question}}</h3>
-          <p>{{check.pass}}</p>
-          <p class="rule">Evidence · {{check.evidence}}{% if check.kind is defined %} ({{check.kind|replace('_',' ')}}){% endif %}</p>
-          <label>Finding<select>{% for status in ['pending','pass','fail','missing'] %}<option value="{{status}}">{{status|capitalize}}</option>{% endfor %}</select></label>
-          <fieldset><legend>Evidence references</legend><div></div></fieldset>
-          <label>Reason or evidence gap<textarea rows="2"></textarea></label>
-          <label>Suggested improvement<textarea rows="2"></textarea></label>
-          <p class="problem"></p>
+    <section id="results">
+      <h2>Computed results</h2>
+      <p>Missing, unreadable and inconclusive records show <b>None · 无</b>. Measured failures count toward coverage. Only verified passes earn points.</p>
+      {% for n,step in rubric.steps.items() %}
+      <details class="inspection" id="inspection-{{n}}">
+        <summary><span>{{n}} · {{step.title}}</span><b></b></summary>
+        {% for q,spec in step.requirements.items() %}
+        <article class="evidence-row" id="result-{{q}}">
+          <h4>{{q}} · {{spec.title}}</h4>
+          <span class="state"></span>
+          <p class="readout"></p>
+          <p><code>{{spec.metric}}</code> · {{spec.kinds|join(' / ')}}</p>
+          <p class="rule">{{spec.criterion}} {{rubric.rules[spec.rule].description}}</p>
+          <p class="rule">Required fields · {{rubric.rules[spec.rule].fields.keys()|join(', ')}}</p>
         </article>
         {% endfor %}
-      </div>
+      </details>
       {% endfor %}
-      <div class="choices"><button class="outline" type="button" id="prev">← Previous</button><button class="cta" type="button" id="next">Next step →</button></div>
+    </section>
+    <section id="formats">
+      <h2>Measurement formats</h2>
+      <p>Append a record or an array of records. Use the metric names above. Include protocol limits and the original denominator. Only 01.3 requires a signed expert review with a reviewer and date. For the other 55 checks, submit engineering records of the listed types.</p>
+      {% for name, rule in rubric.rules.items() %}
+      <details class="inspection"><summary>{{name|capitalize}}</summary><p>{{rule.description}}</p>
+        <p>{% for field,t in rule.fields.items() %}<code>{{field}}</code> ({{t}}){{', ' if not loop.last}}{% endfor %}</p>
+      </details>
+      {% endfor %}
+      <div class="choices"><a href="schema/evaluation.schema.json" download>JSON Schema ↓</a><a href="schema/rubric.json" download>Metric rules ↓</a></div>
     </section>
     <section id="submit">
-      <h2>4. Submit for review</h2>
-      <p>Export the record and add it under <code id="destination">evaluations/</code> in a GitHub pull request. A maintainer reviews the evidence before publication. Public assessments leave engineering acceptance unverified.</p>
-      <div class="choices"><button class="cta" type="submit">Export JSON ↓</button><a href="{{repo}}/upload/main/evaluations" target="_blank" rel="noopener">Add file on GitHub ↗</a></div>
-      <div id="issues" role="alert"></div>
+      <h2>Submit for review</h2>
+      <p>Export the bundle and add it under <code id="destination">evaluations/</code> in a GitHub pull request. A maintainer checks the cited sources. For a reproducible submission, follow the <a href="{{blob}}CONTRIBUTING.md">engineering archive guide</a>.</p>
+      <div class="choices"><button class="cta" id="export">Export JSON ↓</button><a href="{{repo}}/upload/main/evaluations" target="_blank" rel="noopener">Add file on GitHub ↗</a></div>
     </section>
-  </form>
+  </div>
   <aside class="preview">
-    <h3>Live preview</h3>
+    <h3>Step scores</h3>
     <p id="saved" role="status"></p>
     <div id="preview"></div>
     <p id="coverage"></p>
-    <details><summary id="gaps"></summary><div id="gap-list"></div></details>
+    <p id="counts" aria-live="polite"></p>
     <p id="preflight"></p>
-    <a href="#submit">Check and export ↓</a>
+    <a href="#submit">Export and submit ↓</a>
   </aside>
 </div>
 {% endblock %}

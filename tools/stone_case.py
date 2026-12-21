@@ -1,8 +1,10 @@
 """Stone-only film, clocks, optical comparison and engineering report sections."""
 from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree
 
 import workflow
-from common import parse
+from common import ROOT, parse
 from film import timeline
 from validation import csv_rows, require
 
@@ -103,6 +105,256 @@ CLIPS = {
         "这是运行包的 sat_bidir 对照。下方的分组加速与训练数据来自后续实验。",
     ),
 }
+
+
+def observations(sources, data, case):
+    """Normalize the legacy archive after workflow validation pinned every source."""
+    def load(key):
+        return parse(sources[key]["path"])
+
+    def audit(planned, outcomes):
+        return dict(planned=planned, tested=len(outcomes), violations=outcomes.count(False))
+
+    cpu = load("cpu")
+    files = parse(MANIFEST)["files"]
+
+    def pinned(path):
+        return path in files and workflow.hash_file(ROOT / path) == files[path]
+
+    outputs = {n: row["outputs"] or {} for n, row in data["steps"].items()}
+    protocol = load("protocol")
+    inputs, clock, env = protocol["inputs"], protocol["clock"], protocol["environment"]
+    refs = {r["mode"]: r for r in protocol["references"] if r["engine"] == "mujoco-41"}
+    geometry = load("geometry")["full"]
+    fixture = geometry["check"]
+    scene = inputs["scene"]
+    bound = (protocol["version"] == case["version"] and scene == sources["model"]["path"]
+             and inputs["xml_sha256"] == sources["model"]["sha256"] == geometry["sha256"]
+             and inputs["fingerprint"] == geometry["fingerprint"])
+    if bound:
+        yield ["geometry", "model", "protocol"], "Free trays, free cartons, contact surfaces and hand-only drives", {
+            "prototype_geometry": audit(4, [fixture["free_trays"] == 11, fixture["free_cartons"] == 10,
+                                            fixture["contact_surfaces_checked"] == 150,
+                                            fixture["actuator_targets"] == "hands_only" and geometry["nmocap"] == 0]),
+        }
+        xml = ElementTree.parse(ROOT / scene)
+        meshes = {"assets/" + m.attrib["file"] for m in xml.findall("asset/mesh[@file]")}
+        assets = load("body")
+        folder = Path(sources["body"]["path"]).parent
+        if meshes and meshes == {k for k in assets if k.endswith(".stl")}:
+            checks = [assets[k]["source"].startswith("https://") and bool(assets[k]["git_blob"])
+                      and pinned(str(folder / k)) and files[str(folder / k)] == assets[k]["sha256"] for k in meshes]
+            yield ["body", "model"], "2F-85 mesh files matched to model references and upstream digests", {
+                "visual_assets": audit(len(meshes), checks),
+            }
+        priors = outputs["06"].get("priors", [])
+        # The loss event is an inferred outcome, never a simulation input.
+        parameters = [p for p in priors if p["id"] != "loss_event"]
+        if (pinned(inputs["config"]) and len(parameters) == 19
+                and {p["calibration_id"] for p in priors} == {g["id"] for g in case["calibration"]}
+                and all("config" in p["evidence_ids"] and p["value"] is not None and p["kind"] != "unidentified"
+                        for p in parameters)):
+            config = parse(inputs["config"])
+            if all(config.get(p["id"]) == p["value"] for p in parameters):
+                checks = [bool(p["nominal"]["en"] and p["unit"]) for p in parameters]
+                yield ["config", "model", "protocol"], "Declared numeric inputs matched to the scene configuration, excluding the loss event", {
+                    "prior_sources": audit(19, checks),
+                }
+                opt = xml.find("option").attrib
+                if (all(opt[k] == env[k] for k in ("solver", "integrator", "cone"))
+                        and float(opt["timestep"]) == clock["step_s"] and inputs["initial_qpos_sha256"]
+                        and all(t["initial_qpos_sha256"] == inputs["initial_qpos_sha256"] for t in cpu["trials"])):
+                    yield ["model", "config", "protocol", "cpu"], "Configured inputs, solver settings and common reset", {
+                        "prototype_parameters": audit(19, checks),
+                    }
+
+    sweeps = load("legacy")["perturbations"]
+    runs = [r for group in sweeps.values() for r in group.values()]
+    if (set(sweeps) == {"closed_0.01", "open_0.01", "stress_0.08"}
+            and all(set(g) == {"success", "tip", "bridge", "drop"} for g in sweeps.values())
+            and all(r["n"] == sum(r["outcomes"].values()) == r["matches"] + r["valid_other"] + r["rejected"]
+                    for r in runs)):
+        rejected = sum(r["rejected"] for r in runs)
+        changed = sum(r["valid_other"] for r in runs)
+        yield ["legacy"], f"3.17 sensitivity sweep · {changed} changed, {rejected} rejected. Checks trial accounting only", {
+            "sensitivity_sweep": audit(12, [r["n"] == 8 for r in runs]),
+        }
+
+    form = list(csv_rows(sources["form"]["path"]))
+    if (outputs["08"] and outputs["05"] and "form" in data["steps"]["08"]["evidence_ids"]
+            and all(g["additional_test"] and g["reject_if"] for g in case["calibration"])
+            and form and {"specimen_id", "condition", "split", "instrument_id", "sigma"} <= form[0].keys()
+            and {(r["signal"], r["unit"]) for r in form} == {(c["key"], c["unit"]) for c in case["channels"]}):
+        yield ["form"], outputs["08"]["experiment"]["en"] + " Channel plan only", {
+            "experiment_design": audit(len(case["channels"]), [bool(c["instrument"]) for c in case["channels"]]),
+        }
+
+    native = load("native")
+    benchmark = protocol["benchmark"]
+    baseline = native["baseline"]
+    budget = outputs["03"].get("budget", {})
+    for candidate in native["candidates"]:
+        if (candidate["name"] != native["selected"] or native["selected"] != benchmark["native_preset"]
+                or native["objective"] != benchmark["objective"] or native["gpu"] != budget.get("hardware")
+                or len(baseline) != len(candidate["runs"])):
+            continue
+        paired = ("seed", "scenario", "versions", "action_sha256", "initial_sha256", "scene_sha256", "steps", "gpu")
+        checks = []
+        for a, b in zip(baseline, candidate["runs"]):
+            if not all(a[k] == b[k] for k in paired) or a["scene_sha256"] != inputs["fingerprint"]:
+                break
+            checks.append(b["rtf"] > a["rtf"] and all(
+                r["valid"] and r["event_match"] and r["termination_match"] and r["passed"]
+                and r["reduction"] == "off" and r["dt_ms"] == budget["dt_ms"] for r in (a, b)))
+        else:
+            n = native["repeats"] * len(native["seeds"])
+            yield ["native", "protocol"], "Native contacts · paired speed, events and termination, fixed time step", {
+                "acceleration_regression": audit(n, checks),
+            }
+            if outputs["14"] and benchmark["objective"]["preserve_timestep"] and not benchmark["objective"]["allow_contact_reduction"]:
+                yield ["native", "protocol"], outputs["14"]["invariants"]["en"] + " Native comparison only", {
+                    "baking_limits": audit(n, [r["dt_ms"] == budget["dt_ms"] and r["reduction"] == "off"
+                                               for r in candidate["runs"]]),
+                }
+
+    clocks = [r["deadlines"] for r in load("sat")["clock"] if r["valid"]]
+    if clocks and budget.get("deadline_ms") and all(d["period_ns"] == budget["deadline_ms"] * 1e6 for d in clocks):
+        yield ["sat", "protocol"], "40 ms control budget · phase timing coverage, including late steps", {
+            "cost_profile": audit(2, [all(sum(p[k] for p in d["phases"].values()) == d[k]
+                                          for k in ("steps", "on_time")) for d in clocks]),
+        }
+
+    for name, run in load("precision")["summary"].items():
+        if run["poses"] and run["before"] and run["restarts"] and run["controls"]:
+            checks = [run["after"] == run["new_guards"] == 0,
+                      run["controls_passed"] == run["controls"], run["restarted"] == run["restarts"]]
+            yield ["precision"], name, {"solver_extensions": audit(3, checks)}
+
+    gpu = [s for mode in load("pairs")["modes"].values() for s in mode["schedules"].values()]
+    yield ["pairs"], "GPU paired interventions", {
+        "numerical_validity": dict(planned=80, tested=sum(s["attempts"] for s in gpu),
+                                   violations=sum(s["invalid"] for s in gpu)),
+    }
+    span = load("optical")["held_out_terminal_span"]
+    yield ["optical"], "Held-out top-to-rim span, optical diagnostic only", {
+        "geometry_alignment": dict(samples=span["samples"], unit="ratio", value=span["sim_ratio"],
+                                   min=span["range"][0], max=span["range"][1]),
+    }
+    grid = {(mode, dt) for mode in refs for dt in (0.5, 0.25, 0.125)}
+    if (len(grid) == 15 and all(len(rows) == len(grid) and {(r["mode"], r["dt_ms"]) for r in rows} == grid
+                                for rows in (cpu["trials"], cpu["results"]))):
+        checks = [t["initial_qpos_sha256"] == inputs["initial_qpos_sha256"]
+                  and refs[t["mode"]]["commands_sha256"] == t["actions_sha256"] and not t["external_force"]
+                  and t["executed"] == t["planned"] == refs[t["mode"]]["steps"] for t in cpu["trials"]]
+        positive, negative = [], []
+        for r in cpu["results"]:
+            ref = refs[r["mode"]]
+            valid = (r["valid"] and r["mechanism"] and r["outcome"] == ref["outcome"]
+                     and r["packed"] == ref["packed"] and r["steps"] == ref["steps"])
+            if ref["outcome"] == "success":
+                positive.append(valid)
+            else:
+                negative.append(valid and bool(r["events"]) and all(
+                    r["events"][0][k] == ref["events"][0][k] for k in ("event", "box")))
+        yield ["cpu", "protocol"], "MuJoCo 4.1 CPU · three time steps", {
+            "reset_drive": audit(15, checks),
+            "success_replays": audit(6, positive),
+            "failure_replays": audit(9, negative),
+        }
+        if sources["scoring"]["path"] in protocol["gates"]["source"]:
+            yield ["cpu", "protocol", "scoring"], "Packing, release and distinct failure events", {
+                "task_predicates": audit(15, positive + negative),
+            }
+
+    controls = load("controls")
+    pairs = []
+    seen = set()
+    for pair in controls["pairs"]:
+        mode = pair["mode"]
+        key = (mode, pair["dt_ms"])
+        if key not in grid or key in seen or mode not in protocol["controls"]:
+            continue
+        seen.add(key)
+        trials = [t for t in controls["trials"] if t["mode"] == mode and t["dt_ms"] == pair["dt_ms"]]
+        if len(trials) != 2 or [t["treatment"] for t in trials] != ["original", protocol["controls"][mode]]:
+            continue
+        a, b = trials
+        if (a["initial_sha256"] == b["initial_sha256"] and a["action_sha256"] != b["action_sha256"]
+                and all(not t["external_force"] and t["steps"] == t["planned"] for t in trials)):
+            pairs.append(pair["valid"] and pair["observed"] == [t["observation"]["witnessed"] for t in trials]
+                         == [True, False])
+    yield ["controls", "protocol"], "CPU matched starts with a single action edit", {
+        "prototype_controls": audit(12, pairs), "interventions": audit(12, pairs),
+    }
+
+    api, rewards = [], []
+    for ref in refs.values():
+        if not pinned(ref["gym"]):
+            continue
+        run = parse(ref["gym"])
+        if (run["env"] != env["gym_id"] or run["mujoco"] != env["mujoco"]
+                or run["gymnasium"] != env["gymnasium"] or run["commands_sha256"] != ref["commands_sha256"]):
+            continue
+        api.append(run["mode"] == ref["mode"] and run["steps"] == ref["steps"]
+                   and run["exact_sensor_and_reward_float32"])
+        rewards.append(run["exact_sensor_and_reward_float32"]
+                       and all(run[k] == ref[k] for k in ("terminated", "truncated", "demonstration_cut"))
+                       and all(run["info"][k] == ref[k] for k in ("outcome", "packed")))
+    yield ["cpu", "protocol", "starts"], "MuJoCo 4.1 Gym · sensor, reward and end flags against five references", {
+        "environment_api": audit(5, api), "reward_termination": audit(5, rewards),
+    }
+    if bound and geometry["nu"] == 14 and protocol["units"] and protocol["axes"] and inputs["controls"]:
+        yield ["protocol", "model", "tensor", "cpu"], f"14 actions at {clock['control_hz']} Hz · Gym sensor checks", {
+            "control_interface": audit(5, api),
+        }
+
+    for name, run in load("diagnostics")["schedules"].items():
+        m = run["mixed"]
+        if m["worlds"] > 1 and m["reset_counts"].get("invalid_contact"):
+            yield ["diagnostics"], name, {
+                "fault_isolation": audit(2, [m["matched_reset"], m["matched_termination"]]),
+            }
+            if bound and m["reset_counts"].get("off_table") and m["reset_counts"].get("success"):
+                yield ["diagnostics", "geometry", "cpu", "protocol"], name + " · invalid contact vs off-table loss and success", {
+                    "shortcut_controls": audit(4, [fixture["actuator_targets"] == "hands_only",
+                                                   not fixture["payload_gravity_compensation"],
+                                                   not any(t["external_force"] for t in cpu["trials"]),
+                                                   m["matched_termination"]]),
+                }
+
+    job = workflow.references(outputs["13"].get("campaigns", [])).get(data["candidate"])
+    launches = load("launches")
+    if (job and launches["study_sha256"] == sources["strict"]["sha256"]
+            and outputs["12"] and {"launches", "strict"} <= set(job["evidence_ids"])
+            and job["preset"] in launches["complete_run_settings"] and env["cuda_training"] == "stone.gpu.tensor.TensorEnv"):
+        runs = [r for r in launches["runs"] if r["preset"] == job["preset"]]
+        tensor = sources["tensor"]["path"]
+        gpu_dir = Path(tensor).parent
+        engine, learner = str(gpu_dir / "engine.py"), str(gpu_dir / "learn.py")
+        if (all(pinned(path) for path in (engine, tensor, learner))
+                and {r["id"] for r in runs} == {r["id"] for r in job["runs"]}
+                and all(r["worlds"] == job["worlds"] for r in runs)):
+            # Check the archived interface and policy call, without executing the submitted code.
+            sensors, api, policy = [(ROOT / path).read_text() for path in (engine, tensor, learner)]
+            if ("self.obs = wp.empty((count, 54)" in sensors and "self.qadr, self.vadr, self.obs" in sensors
+                    and "return self.engine.obs, k.reward, k.terminated, k.truncated, self.info" in api
+                    and "obs = wp.empty((updates * horizon, n, 54)" in policy
+                    and "[seed, j, std, obs[j], weights[epoch], noise, actions]" in policy):
+                label = f"{data['target']} · {job['preset']} · 54 policy inputs, diagnostics returned separately"
+                hashes = load("strict")["files"]
+                yield ["tensor", "protocol", "launches", "strict"], label, {
+                    "observation_access": audit(len(job["runs"]), [hashes.get(r["source"]) == r["sha256"] for r in runs]),
+                }
+
+    speed = load("throughput")["parallel"]
+    a, b = speed["counts"]
+    if (not speed["rejected_by"] and a["worlds"] == b["worlds"]
+            and a["completed"] == a["attempts"] == b["completed"] == b["attempts"]
+            and len(a["per_s"]) == len(b["per_s"])):
+        yield ["throughput"], "64-world replay · steps/s", {
+            "paired_throughput": dict(pairs=len(a["per_s"]), baseline_per_s=speed["baseline_per_s"],
+                                      candidate_per_s=speed["candidate_per_s"]),
+        }
 
 
 def exhibit():

@@ -297,10 +297,11 @@ class EvaluationTests(unittest.TestCase):
         expected = ev.assess(parse("evaluations/C10.json"))
         self.assertEqual(item["scores"], expected["scores"])
         for page in (report, BeautifulSoup(files["index.html"], "html.parser")):
-            clips = page.select(".case-film video")
+            film = page.select_one('#film-C10-comparison').find_parent(class_='case-film')
+            clips = film.select("video")
             self.assertEqual([v["src"] for v in clips], ["evidence/video/packing.mp4", "evidence/stone/corner.mp4"])
-            self.assertEqual([int(b["data-seek"]) for b in page.select(".case-film [data-seek]")], [0, 6, 14])
-            self.assertTrue(page.select_one('[data-film-panel="mechanism"]').has_attr("hidden"))
+            self.assertEqual([int(b["data-seek"]) for b in film.select("[data-seek]")], [0, 6, 14])
+            self.assertTrue(film.select_one('[data-film-panel="mechanism"]').has_attr("hidden"))
         self.assertEqual(len(report.select(".evidence-row")), 56)
         for q, row in expected["findings"].items():
             evidence = report.find(id="q-" + q)
@@ -308,6 +309,26 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(len(evidence.select(".cite")), len(row["evidence_ids"]))
         for n, result in item["scores"]["steps"].items():
             self.assertEqual(report.select_one(f"#score-{n} summary small").text, f"{result['passed']}/4")
+
+    def test_gallery_films_stay_with_their_case(self):
+        from build_site import site_files
+        files = site_files()
+        home = BeautifulSoup(files["index.html"], "html.parser")
+        items = json.loads(files["gallery.json"])["cases"]
+        self.assertEqual(len(home.select(".entry .case-film")), len(items))
+        for item in items:
+            cid = item["id"]
+            with self.subTest(case=cid):
+                doc = parse(f"evaluations/{cid}.json")
+                expected = [doc[k] for k in ("comparison_video", "mechanism_video") if k in doc]
+                times = [b["start_s"] for b in doc.get("comparison_chapters", [])]
+                detail = BeautifulSoup(files[item["url"]], "html.parser")
+                for page in (home, detail):
+                    panel = page.find_all(id=f"film-{cid}-comparison")
+                    self.assertEqual(len(panel), 1)
+                    film = panel[0].find_parent(class_="case-film")
+                    self.assertEqual([v["src"] for v in film.select("video")], expected)
+                    self.assertEqual([int(b["data-seek"]) for b in film.select("[data-seek]")], times)
 
     def test_all_requirement_rules_are_reachable(self):
         samples = dict(

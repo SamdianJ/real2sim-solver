@@ -1,6 +1,6 @@
 """Stone-only film, clocks, optical comparison and engineering report sections."""
 from collections import Counter
-from pathlib import Path
+from pathlib import PurePosixPath
 from xml.etree import ElementTree
 
 import workflow
@@ -140,7 +140,8 @@ def observations(sources, data, case):
         xml = ElementTree.parse(ROOT / scene)
         meshes = {"assets/" + m.attrib["file"] for m in xml.findall("asset/mesh[@file]")}
         assets = load("body")
-        folder = Path(sources["body"]["path"]).parent
+        # Archive keys use forward slashes on every host.
+        folder = PurePosixPath(sources["body"]["path"]).parent
         if meshes and meshes == {k for k in assets if k.endswith(".stl")}:
             checks = [assets[k]["source"].startswith("https://") and bool(assets[k]["git_blob"])
                       and pinned(str(folder / k)) and files[str(folder / k)] == assets[k]["sha256"] for k in meshes]
@@ -329,13 +330,13 @@ def observations(sources, data, case):
             and job["preset"] in launches["complete_run_settings"] and env["cuda_training"] == "stone.gpu.tensor.TensorEnv"):
         runs = [r for r in launches["runs"] if r["preset"] == job["preset"]]
         tensor = sources["tensor"]["path"]
-        gpu_dir = Path(tensor).parent
+        gpu_dir = PurePosixPath(tensor).parent
         engine, learner = str(gpu_dir / "engine.py"), str(gpu_dir / "learn.py")
         if (all(pinned(path) for path in (engine, tensor, learner))
                 and {r["id"] for r in runs} == {r["id"] for r in job["runs"]}
                 and all(r["worlds"] == job["worlds"] for r in runs)):
             # Check the archived interface and policy call, without executing the submitted code.
-            sensors, api, policy = [(ROOT / path).read_text() for path in (engine, tensor, learner)]
+            sensors, api, policy = [(ROOT / path).read_text(encoding="utf-8") for path in (engine, tensor, learner)]
             if ("self.obs = wp.empty((count, 54)" in sensors and "self.qadr, self.vadr, self.obs" in sensors
                     and "return self.engine.obs, k.reward, k.terminated, k.truncated, self.info" in api
                     and "obs = wp.empty((updates * horizon, n, 54)" in policy

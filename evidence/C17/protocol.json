@@ -1,0 +1,96 @@
+{
+  "protocol": "C17-ego-1.0",
+  "engine": "MuJoCo 4.1.0",
+  "environment": "EgoCupTransfer-v0",
+  "case": "cups",
+  "reference": {
+    "revision": "90c4e304b8e3a9578d5bb938992206358db1a660",
+    "episode": 69,
+    "first": 4,
+    "last": 173,
+    "fps": 30
+  },
+  "timestep_s": 0.0008333333333333334,
+  "controls": "Only the actuated robot, 56 independent joint targets. Source and object trajectories do not enter forward dynamics.",
+  "samples": "One nominal plus 6 groups of 48 in experiment/perturbation.csv per case. Excludes all development fits, controls, Gym tests and timestep checks.",
+  "state_order": "qpos[0:28] left UR5e and Shadow, [28:56] right, [56:] free objects xyz and wxyz.",
+  "keyframes_in_episode_frames": [
+    4,
+    31,
+    38,
+    48,
+    61,
+    64,
+    79,
+    111,
+    135,
+    152,
+    173
+  ],
+  "stages_in_episode_frames": [
+    [
+      4,
+      37
+    ],
+    [
+      37,
+      62
+    ],
+    [
+      62,
+      79
+    ],
+    [
+      79,
+      110
+    ],
+    [
+      110,
+      152
+    ],
+    [
+      152,
+      173
+    ]
+  ],
+  "stage_boundaries": "Left closed, right open except that the final frame is included.",
+  "sensors": "1200 Hz pre-integration, 40-step averages aligned to end-of-interval frame. Initial frame has no previous interval.",
+  "acceptance": "src/score.py Judge.summary using target-specific forces. src/capture.py adds support and direct-contact audits. Reported trials use src/robust.py.",
+  "seeds": [
+    811,
+    858
+  ],
+  "replay": [
+    "python src/verify_env.py",
+    "python src/capture.py --variant arms",
+    "python src/robust.py"
+  ],
+  "sha256": {
+    "scenes/cups_arms.xml": "6edb30a13ddc074d19058d62e6a70bb5a46177eac5244194f21978bbeaf45726",
+    "inputs/cups/source.json": "afae98cf842653b961f9b3db89904c469f9e46fae2daa338232dd8a933004726",
+    "inputs/cups/camera.json": "b94595f96df52a1746048126fae9e8119324fe8f99b4bc80e4470ae005546274",
+    "inputs/cups/object.npz": "dd26728d3a5c670b3902f2d776b4f2228a374a2183347df38defdbb399c6e0ff",
+    "inputs/cups/sensors.npz": "c7cb61e0b7d46779c3591d7f50bcf4c3ecddad857bb21dd12722d6481224e285",
+    "arm_records/cups/plan.npz": "2e3dd1bafcf2aadb5c9d8d6f919822e6724a0950fcc5f8a284a2325a2c790372",
+    "arm_records/cups/physics.npz": "30fa175c2745c02588cde4c74dd72d3ff0fd5bfb4fe9c878b6aeaade7b374d8d",
+    "src/score.py": "8631aaa6530b988b65a9cd81baf67c089d38888ec4afd39c71af02905f36aed1",
+    "src/capture.py": "295a633c7bc5cb00da8e66208c269ee888d780cd40893dd71deea0318a5b8a0a",
+    "src/robust.py": "d4d8b70a05301025b79cfc46b471d5b0bee58d1d71650e5dfeaf82a985066f64",
+    "src/filtered.py": "6a7104c5076e4fbed3407f1e502c6d0d78b8a741bd1579a1b020ae7cc58cfb78",
+    "src/physics.py": "4f9b5ab6e1bd36fb4a05499c6df90c4954b5c89adf213bfcf9446cda54591660",
+    "src/arm_model.py": "3eb8a5fa7d0f5fb0b6289a289e57e71792f9ed29e231c667165162faa4f090b5",
+    "src/ego_env.py": "d3cbd20e20b42544170326fe27f672e7a633668011dd6536129eb2882cab9c55",
+    "experiment/perturbation.csv": "2574c7105ed7b3f0f5fb4d0426093a6924e6c853fe1853dc8da52125fca561a3",
+    "experiment/early_protocol.json": "80b47b3f8cdbf89032b12873c1811f550e29b3f6292bc980da443ba7b87d3e1e",
+    "experiment/protocol.json": "a561c66e9f006e250dc49ac63779ab522d76a8abb47ec3c9f8784d1a2a385d97",
+    "src/refine.py": "27fc7d1fdb9d77678a615428605fb25b10330afc2dd1483f8e86bf9757fba2c7",
+    "src/optics.py": "9965120fecc89521b9fef2453dc9e9420d2ca6ac861dc5276b0b5128bd5dbe8d",
+    "inputs/cups/hands2d.npz": "bbc59a21830ad46c20ce11bdecb9f03bcf9f34117743cbfdc51bb292425e366e",
+    "arm_records/cups/audit.json": "acc887ef38ca153867e2014d470f5a96dc990e53142844ebcdbca1110cc09488",
+    "arm_records/cups/full.npz": "d617784477983b88b9f875feddd05a48ddc896472bc1e2850ecb5bfe4c977387",
+    "evidence/cups/clock.csv": "dd25d27dbb2e9f1d879c50f5e63d275a5de24aed7d66cfb78e7cc57cea45ca21",
+    "evidence/cups/source.mp4": "a8976e31f982254c355eaf8e687ab667cae81c55097065e8199151983278c532",
+    "evidence/cups/native.mp4": "48aeadaa3969f7e48c9ad2352fb931a538497f1d75ec4e02053fe4a74a66e17a",
+    "evidence/cups/physics.mp4": "f775dd989bb6ae6e5782bf1df73d91e06e604f07e022c006de93f89eefe36fa6"
+  }
+}

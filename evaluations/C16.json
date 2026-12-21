@@ -1,0 +1,281 @@
+{
+  "rubric_version": "2.1.0",
+  "mode": "public",
+  "id": "C16",
+  "title": "Turn a parcel and brace it with the other hand",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/README.md",
+  "version": "1.0.0",
+  "task": "Bimanual parcel turn",
+  "mechanisms": [
+    "Sliding friction",
+    "Opposed grasp",
+    "Load transfer"
+  ],
+  "solvers": [
+    "MuJoCo 4.1.0"
+  ],
+  "scope": "EgoParcelTurn-v0 · episode 29 F0–209. Dual UR5e and Shadow Hands. Contact-driven slide, turn and right-hand support. No tape peeling, trained policy or physical validation.",
+  "assessor": "Real2Sim project team (self-assessment)",
+  "attribution": "self",
+  "as_of": "2026-12-21",
+  "comparison_video": "evidence/video/C16.mp4",
+  "comparison_caption": "OpenGraph Labs F0–209 at 1×, continuous ego views. Follow the left pinch during the turn, then the right fingers as they brace the box. The simulated task stops before tape removal.",
+  "comparison_chapters": [
+    {
+      "start_s": 0,
+      "label": "Reach"
+    },
+    {
+      "start_s": 3,
+      "label": "Slide and turn"
+    },
+    {
+      "start_s": 5,
+      "label": "Brace"
+    }
+  ],
+  "mechanism_video": "evidence/video/C16-contact.mp4",
+  "mechanism_caption": "Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. The box stays put without traction.",
+  "evidence": [
+    {
+      "kind": "case",
+      "version": "1.0.0",
+      "configuration": "Dual UR5e and Shadow Hands · C16 arm scene, sealed rigid carton",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#document-audit",
+      "locator": "PROTOCOL.md document-audit rows 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 04.1, 05.1, 05.3, 07.2, 09.2",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#document-audit",
+      "measurements": {
+        "task_boundaries": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "operating_practice": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "acceptance_boundaries": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "material_models": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "contact_constraints": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "load_paths": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "response_observability": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "model_scope": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "model_limits": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "solver_coverage": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "parameter_units": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "parameter_confounding": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "prototype_parameters": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "visual_assets": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "protocol",
+      "version": "1.0.0",
+      "configuration": "EgoParcelTurn-v0 · 30 Hz controls and observations, 40 substeps",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#interface",
+      "locator": "PROTOCOL.md interface rows 10.2, 10.3",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#interface",
+      "measurements": {
+        "control_interface": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "task_predicates": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Nominal, 1,200 and 2,400 Hz instrumented captures",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/audit.json",
+      "locator": "PROTOCOL.md execution-audit rows 04.2, 04.3, 07.1",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "solver_extensions": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "numerical_validity": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "prototype_geometry": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "1,200 Hz fixed drive · nominal and six perturbation groups, seeds 811–858",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/perturbation.csv",
+      "locator": "PROTOCOL.md execution-audit rows 06.3",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "sensitivity_sweep": {
+          "planned": 289,
+          "tested": 289,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Nominal versus contact cut · 1,200 Hz with identical drive arrays",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/replay.json",
+      "locator": "PROTOCOL.md execution-audit rows 07.4, 11.4",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "prototype_controls": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "interventions": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Nominal · strict joint position, command, effort and contact checks at 1,200 Hz",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/replay.json",
+      "locator": "PROTOCOL.md execution-audit rows 10.1",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "robot_feasibility": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 1
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Direct reference, refinement and contact cut · controls only, 30 Hz frame comparison",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/replay.json",
+      "locator": "PROTOCOL.md execution-audit rows 11.1, 11.2",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "reset_drive": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "success_replays": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Medium disturbance 813 · 1,200 Hz paired loads aggregated to 30 Hz",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/trace.csv",
+      "locator": "PROTOCOL.md execution-audit rows 11.3",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "failure_replays": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "version": "1.0.0",
+      "configuration": "Gymnasium 1.4.0 · stationary, residual and disturbed runs, interleaved instances and injected fault",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/replay.json",
+      "locator": "PROTOCOL.md execution-audit rows 10.4, 12.1, 12.2, 12.3",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#execution-audit",
+      "measurements": {
+        "shortcut_controls": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "environment_api": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "reward_termination": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "fault_isolation": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "engine": "4.1.0",
+  "gymnasium": "1.4.0",
+  "results": {
+    "cups": {
+      "absolute": {
+        "success": false,
+        "steps": 169,
+        "reward": 63.055137704738534,
+        "metrics": {
+          "finite": true,
+          "warnings": 0,
+          "max_N": 0.0,
+          "max_tilt": 0.0012836088555461475,
+          "end_mm": 136.2691058047478,
+          "end_deg": 0.0012085255682702319,
+          "lift_mm": -0.002062867680195032,
+          "drift_mm": 6.246558634663707e-08,
+          "release": true,
+          "center_mm": 84.98907873690865,
+          "cup1_end_mm": 136.2691058047478,
+          "cup1_lift_mm": -0.002062867680195032,
+          "cup1_tilt": 0.0012836088555461475,
+          "cup1_carried": 0,
+          "cup2_end_mm": 133.5990047353916,
+          "cup2_lift_mm": -0.0020459412692117665,
+          "cup2_tilt": 0.0012085255682702319,
+          "cup2_carried": 0,
+          "motion_mm": 1.6432735770057117e-07,
+          "object_px": 99.55587699699916,
+          "object_p90": 176.98792882916044,
+          "pass": false
+        }
+      },
+      "residual": {
+        "success": true,
+        "steps": 169,
+        "reward": 171.00341786950156,
+        "metrics": {
+          "finite": true,
+          "warnings": 0,
+          "max_N": 3.087481364763774,
+          "max_tilt": 22.709350627583266,
+          "end_mm": 0.2755796172897168,
+          "end_deg": 0.0008087075395421971,
+          "lift_mm": 31.36460490339215,
+          "drift_mm": 1.068920020002087e-07,
+          "release": true,
+          "center_mm": 2.000325682721763,
+          "cup1_end_mm": 0.2755796172897168,
+          "cup1_lift_mm": 31.36460490339215,
+          "cup1_tilt": 22.709350627583266,
+          "cup1_carried": 25,
+          "cup2_end_mm": 0.10445708235463828,
+          "cup2_lift_mm": 40.419329285874674,
+          "cup2_tilt": 6.95973550902882,
+          "cup2_carried": 31,
+          "motion_mm": 136.08835214148715,
+          "object_px": 4.17403169986945,
+          "object_p90": 12.147673665683968,
+          "pass": true
+        }
+      },
+      "max_abs_diff": {
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "normal": 4.440892098500626e-16,
+        "peak": 0.0,
+        "time": 0.0
+      },
+      "failure": {
+        "success": false,
+        "steps": 169,
+        "reward": -22.60402240069643,
+        "metrics": {
+          "finite": true,
+          "warnings": 0,
+          "max_N": 28.33061663312927,
+          "max_tilt": 80.90668690053461,
+          "end_mm": 128.9190065248288,
+          "end_deg": 80.80423522371669,
+          "lift_mm": 0.0006352526645575941,
+          "drift_mm": 2.6320930742201973,
+          "release": true,
+          "center_mm": 42.41215013570551,
+          "cup1_end_mm": 128.9190065248288,
+          "cup1_lift_mm": 0.0006352526645575941,
+          "cup1_tilt": 80.90668690053461,
+          "cup1_carried": 0,
+          "cup2_end_mm": 1.589959407050491,
+          "cup2_lift_mm": 41.276742335741794,
+          "cup2_tilt": 6.4415647664938165,
+          "cup2_carried": 31,
+          "motion_mm": 129.88009879968666,
+          "object_px": 38.58667024576781,
+          "object_p90": 143.50034785959735,
+          "pass": false
+        }
+      },
+      "repeated_after_randomization": true,
+      "render_read_only": true,
+      "invalid_action_rejected": true
+    }
+  },
+  "policy": "Untrained hold and residual feedforward playback, no policy learning or hardware evaluation."
+}

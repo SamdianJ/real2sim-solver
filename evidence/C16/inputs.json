@@ -1,0 +1,10 @@
+{
+  "cases/C16/case.en.json": "a4bab5c28f4eb961593c0f36df3f9baafb61eb1ad86d9825b13e3f95cfc6c2cd",
+  "cases/C16/REPORT.en.md": "4219b4622de840fd21a9ff511a8793d21c0e76d9df1c947c2f254f6f7d4a8e72",
+  "src/verify_env.py": "5ac03b78939c313a94d7935dcb6c7dc0abfa4dca7a5f7114e665da9425ce4868",
+  "experiment/box_failure.npz": "2bea3cdf981a76aadcacb95dc339696ce68a66a0dd0561168f2c5b03046f97a0",
+  "arm_records/box/halfstep.npz": "deea485370468c850eb18d0c2eb1f85a840212fa148f4df345d109d069d99cd7",
+  "arm_records/box/nocontact.npz": "cfe335b611c4f07aff2fc13e0c0ee1640213bf9064a89df0b7c92f5421b71aca",
+  "arm_records/box/frames.csv": "e1a5990277090381ab77b7acf3382cd3bd6569048837ce2130a84eb06faa6cc5",
+  "evidence/box/protocol.json": "948844ecb0cfe89520783e52eec39b7a1d936c9883c2d294104758299f4f7cf5"
+}

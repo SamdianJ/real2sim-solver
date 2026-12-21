@@ -39,8 +39,10 @@ window.addEventListener('hashchange', openLegacy);
       <p class="eyebrow">Real2Sim Solver <span> / </span> Framework v2.1.0</p>
       <h1>Evaluating <em>Physical Fidelity</em> in Real-to-Sim Tasks</h1>
       <p class="deck">From domain expertise and physical modeling to experimental validation and training readiness.</p>
-      <div class="choices"><a class="cta" href="#workflow">Explore the 14 steps ↓</a><a class="quiet" href="#gallery">Browse gallery →</a></div>
+      <div class="choices"><a class="cta" href="#gallery">Browse gallery ↓</a><a class="quiet" href="#workflow">Explore the 14 steps →</a></div>
     </div>
+    <details class="rebound-demo" open>
+      <summary>Try the rebound experiment</summary>
 <figure class="impact">
   <svg viewBox="0 0 520 320" role="img" aria-label="Idealized bounce. Identical incoming motion can lead to different rebound heights as restitution changes.">
     <defs>
@@ -74,8 +76,413 @@ window.addEventListener('hashchange', openLegacy);
     <span>Fixed at 0.40</span>
   </figcaption>
   <p>Change the contact response while keeping the same approach.</p>
-</figure>  </div>
+</figure>    </details>
+  </div>
 </section>
+<section class="pale" id="gallery"><div class="wrap block">
+  <div class="gallery-title">
+    <h2>Case gallery</h2>
+    <a href="evaluate.html">Submit a case →</a>
+  </div>
+  <p id="count" role="status"></p>
+  <details class="filter-panel"><summary>Filter cases</summary>
+  <form id="filters">
+    <label>Task type
+      <select name="task"><option value="">All</option><option value="Bimanual parcel turn">Bimanual parcel turn</option><option value="Cable insertion">Cable insertion</option><option value="Packaging">Packaging</option><option value="Sequential cup transfer">Sequential cup transfer</option><option value="Whiteboard wiping">Whiteboard wiping</option></select>
+    </label>
+    <label>Mechanism
+      <select name="mechanisms"><option value="">All</option><option value="Compliant contact">Compliant contact</option><option value="Elastic deformation">Elastic deformation</option><option value="Fingertip feedback">Fingertip feedback</option><option value="Folding">Folding</option><option value="Friction">Friction</option><option value="Frictional grasp">Frictional grasp</option><option value="Frictional lift">Frictional lift</option><option value="Grasping">Grasping</option><option value="Load transfer">Load transfer</option><option value="Loaded sliding">Loaded sliding</option><option value="Opposed grasp">Opposed grasp</option><option value="Passive cable bending">Passive cable bending</option><option value="Post-release seating">Post-release seating</option><option value="Release and settling">Release and settling</option><option value="Rim contact">Rim contact</option><option value="Sliding friction">Sliding friction</option><option value="Thin-wall pinch">Thin-wall pinch</option></select>
+    </label>
+    <label>Solver
+      <select name="solvers"><option value="">All</option><option value="MJWarp">MJWarp</option><option value="MuJoCo">MuJoCo</option><option value="MuJoCo 4.1.0">MuJoCo 4.1.0</option><option value="Newton">Newton</option></select>
+    </label>
+    <label>Evidence type
+      <select name="evidence_types"><option value="">All</option><option value="asset">asset</option><option value="benchmark">benchmark</option><option value="case">case</option><option value="code">code</option><option value="method">method</option><option value="optical_summary">optical summary</option><option value="protocol">protocol</option><option value="rl_result">rl result</option><option value="simulation_result">simulation result</option></select>
+    </label>
+    <label>RL tier
+      <select name="tier_label"><option value="">All</option><option value="L1 not qualified">L1 not qualified</option><option value="Unverified">Unverified</option></select>
+    </label>
+    <button type="reset">Clear filters</button>
+  </form>
+  </details>
+  <div class="case-picker" role="group" aria-label="Choose a real vs sim comparison" hidden>
+    <button type="button" aria-controls="gallery-C10">
+<img src="assets/gallery/C10.webp" alt="">      <span class="pick-label"><small>C10</small>Packaging</span>
+    </button>
+    <button type="button" aria-controls="gallery-C13">
+<img src="assets/gallery/C13.webp" alt="">      <span class="pick-label"><small>C13</small>Cable insertion</span>
+    </button>
+    <button type="button" aria-controls="gallery-C15">
+<img src="assets/gallery/C15.webp" alt="">      <span class="pick-label"><small>C15</small>Whiteboard wiping</span>
+    </button>
+    <button type="button" aria-controls="gallery-C16">
+<img src="assets/gallery/C16.webp" alt="">      <span class="pick-label"><small>C16</small>Bimanual parcel turn</span>
+    </button>
+    <button type="button" aria-controls="gallery-C17">
+<img src="assets/gallery/C17.webp" alt="">      <span class="pick-label"><small>C17</small>Sequential cup transfer</span>
+    </button>
+  </div>
+  <article class="entry" id="gallery-C10" data-filters="[&#34;Packaging&#34;, [&#34;Folding&#34;, &#34;Friction&#34;, &#34;Compliant contact&#34;, &#34;Grasping&#34;], [&#34;MuJoCo&#34;, &#34;Newton&#34;, &#34;MJWarp&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;rl_result&#34;, &#34;simulation_result&#34;], &#34;L1 not qualified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">Packaging · C10 / 1.1.0 · Reproducible assessment</p>
+        <h3><a href="case-C10.html">Stone · Tray opening and six-carton packing</a></h3>
+      </div>
+      <a class="outline" href="case-C10.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Stone · Tray opening and six-carton packing videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C10-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C10-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C10-comparison">
+    <video playsinline controls preload="metadata" src="evidence/video/packing.mp4" poster="assets/gallery/C10.webp" aria-label="Stone · Tray opening and six-carton packing · Real vs Sim" aria-describedby="note-C10-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C10-comparison">Real footage on the left, simulation on the right. Watch the tray walls rise, then compare the angle of the last carton as it enters the gap. These are three edited excerpts.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>Open the tray</button>
+        <button type="button" data-seek="6"><span>00:06</span>Place the first carton</button>
+        <button type="button" data-seek="14"><span>00:14</span>Insert the last carton</button>
+      </div>
+      <a href="evidence/video/packing.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C10-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/stone/corner.mp4" aria-label="Stone · Tray opening and six-carton packing · Key mechanism" aria-describedby="note-C10-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C10-mechanism">Two simulated trays reach the same 40° short-wall angle. Their long walls rise to 34.9° and 65.7°. Watch how the corner transfers motion between walls. The wrist commands also differ.</p>
+      <a href="evidence/stone/corner.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10">Source ↗</a> · MuJoCo, Newton, MJWarp · Folding / Friction / Compliant contact / Grasping</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>20 / 32</b><small>62.5%</small>
+    <meter min="0" max="32" value="20" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C10.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C10.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C10.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
+        <a href="case-C10.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
+        <a href="case-C10.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C10.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C10.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
+        <a href="case-C10.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C10.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
+        <a href="case-C10.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
+        <a href="case-C10.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C10.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
+        <a href="case-C10.html#score-13" aria-label="Step 13, 2 of 4" title="Rollout Evaluation · 2/4"><i style="--value:50.0%"></i>13<small>2/4</small></a>
+        <a href="case-C10.html#score-14" aria-label="Step 14, 3 of 4" title="Scene Optimization · 3/4"><i style="--value:75.0%"></i>14<small>3/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>41/56 · 73.2%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
+  <span>RL tier <b>L1 not qualified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C13" data-filters="[&#34;Cable insertion&#34;, [&#34;Frictional grasp&#34;, &#34;Rim contact&#34;, &#34;Passive cable bending&#34;, &#34;Post-release seating&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">Cable insertion · C13 / 1.1.0 · Public assessment</p>
+        <h3><a href="case-C13.html">Ethernet plug insertion and release with a short flexible tail</a></h3>
+      </div>
+      <a class="outline" href="case-C13.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Ethernet plug insertion and release with a short flexible tail videos">
+  <div class="film-switch">
+    <strong>Real vs Sim</strong>
+  </div>
+  <figure data-film-panel="comparison" id="film-C13-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C13.mp4" poster="assets/gallery/C13.webp" aria-label="Ethernet plug insertion and release with a short flexible tail · Real vs Sim" aria-describedby="note-C13-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C13-comparison">Follow the plug from the head camera to the right wrist at 2 s and back at 6 s. Xense F260–489 drives this unrandomized YAM replay at 1×. The 94 native-camera trials are separate.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>Approach</button>
+        <button type="button" data-seek="2"><span>00:02</span>Wrist view</button>
+        <button type="button" data-seek="6"><span>00:06</span>Release and withdraw</button>
+      </div>
+      <a href="evidence/video/C13.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/README.md">Source ↗</a> · MuJoCo 4.1.0 · Frictional grasp / Rim contact / Passive cable bending / Post-release seating</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>10 / 12</b><small>83.3%</small>
+    <meter min="0" max="12" value="10" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>18 / 32</b><small>56.2%</small>
+    <meter min="0" max="32" value="18" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>4 / 12</b><small>33.3%</small>
+    <meter min="0" max="12" value="4" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C13.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C13.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C13.html#score-03" aria-label="Step 03, 3 of 4" title="Physics Modeling · 3/4"><i style="--value:75.0%"></i>03<small>3/4</small></a>
+        <a href="case-C13.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
+        <a href="case-C13.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C13.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
+        <a href="case-C13.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C13.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
+        <a href="case-C13.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
+        <a href="case-C13.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
+        <a href="case-C13.html#score-11" aria-label="Step 11, 3 of 4" title="Reference Trajectories · 3/4"><i style="--value:75.0%"></i>11<small>3/4</small></a>
+        <a href="case-C13.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
+        <a href="case-C13.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C13.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>33/56 · 58.9%</b></span>
+  <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C15" data-filters="[&#34;Whiteboard wiping&#34;, [&#34;Elastic deformation&#34;, &#34;Frictional grasp&#34;, &#34;Loaded sliding&#34;, &#34;Fingertip feedback&#34;], [&#34;MuJoCo&#34;], [&#34;asset&#34;, &#34;case&#34;, &#34;method&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">Whiteboard wiping · C15 / 1.0.0 · Public assessment</p>
+        <h3><a href="case-C15.html">Pinch a deformable sponge and wipe a whiteboard</a></h3>
+      </div>
+      <a class="outline" href="case-C15.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Pinch a deformable sponge and wipe a whiteboard videos">
+  <div class="film-switch">
+    <strong>Real vs Sim</strong>
+  </div>
+  <figure data-film-panel="comparison" id="film-C15-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C15.mp4" poster="assets/gallery/C15.webp" aria-label="Pinch a deformable sponge and wipe a whiteboard · Real vs Sim" aria-describedby="note-C15-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C15-comparison">OpenGraph Labs F145–1044 at 1×. Watch the fingers compress the sponge, then the board clear. Only the simulation switches to a grip close-up from 3 to 6.5 s. Width and coverage come from the model.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>Approach tray</button>
+        <button type="button" data-seek="4"><span>00:04</span>Grasp</button>
+        <button type="button" data-seek="7"><span>00:07</span>Upper row</button>
+        <button type="button" data-seek="14"><span>00:14</span>Lower row</button>
+        <button type="button" data-seek="29"><span>00:29</span>Withdraw</button>
+      </div>
+      <a href="evidence/video/C15.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C15/README.md">Source ↗</a> · MuJoCo · Elastic deformation / Frictional grasp / Loaded sliding / Fingertip feedback</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>21 / 32</b><small>65.6%</small>
+    <meter min="0" max="32" value="21" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>5 / 12</b><small>41.7%</small>
+    <meter min="0" max="12" value="5" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C15.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C15.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C15.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
+        <a href="case-C15.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
+        <a href="case-C15.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C15.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C15.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
+        <a href="case-C15.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C15.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
+        <a href="case-C15.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C15.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C15.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
+        <a href="case-C15.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C15.html#score-14" aria-label="Step 14, 1 of 4" title="Scene Optimization · 1/4"><i style="--value:25.0%"></i>14<small>1/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C16" data-filters="[&#34;Bimanual parcel turn&#34;, [&#34;Sliding friction&#34;, &#34;Opposed grasp&#34;, &#34;Load transfer&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">Bimanual parcel turn · C16 / 1.0.0 · Public assessment</p>
+        <h3><a href="case-C16.html">Turn a parcel and brace it with the other hand</a></h3>
+      </div>
+      <a class="outline" href="case-C16.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Turn a parcel and brace it with the other hand videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C16-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C16-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C16-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C16.mp4" poster="assets/gallery/C16.webp" aria-label="Turn a parcel and brace it with the other hand · Real vs Sim" aria-describedby="note-C16-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C16-comparison">OpenGraph Labs F0–209 at 1×, continuous ego views. Follow the left pinch during the turn, then the right fingers as they brace the box. The simulated task stops before tape removal.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>Reach</button>
+        <button type="button" data-seek="3"><span>00:03</span>Slide and turn</button>
+        <button type="button" data-seek="5"><span>00:05</span>Brace</button>
+      </div>
+      <a href="evidence/video/C16.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C16-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C16-contact.mp4" aria-label="Turn a parcel and brace it with the other hand · Key mechanism" aria-describedby="note-C16-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C16-mechanism">Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. The box stays put without traction.</p>
+      <a href="evidence/video/C16-contact.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/README.md">Source ↗</a> · MuJoCo 4.1.0 · Sliding friction / Opposed grasp / Load transfer</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>17 / 32</b><small>53.1%</small>
+    <meter min="0" max="32" value="17" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>3 / 12</b><small>25%</small>
+    <meter min="0" max="12" value="3" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C16.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C16.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C16.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
+        <a href="case-C16.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
+        <a href="case-C16.html#score-05" aria-label="Step 05, 2 of 4" title="Parameter Identifiability · 2/4"><i style="--value:50.0%"></i>05<small>2/4</small></a>
+        <a href="case-C16.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
+        <a href="case-C16.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
+        <a href="case-C16.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
+        <a href="case-C16.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
+        <a href="case-C16.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
+        <a href="case-C16.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C16.html#score-12" aria-label="Step 12, 3 of 4" title="RL Environment · 3/4"><i style="--value:75.0%"></i>12<small>3/4</small></a>
+        <a href="case-C16.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C16.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>30/56 · 53.6%</b></span>
+  <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C17" data-filters="[&#34;Sequential cup transfer&#34;, [&#34;Thin-wall pinch&#34;, &#34;Frictional lift&#34;, &#34;Release and settling&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">Sequential cup transfer · C17 / 1.0.0 · Public assessment</p>
+        <h3><a href="case-C17.html">Pinch and relocate two clear cups in sequence</a></h3>
+      </div>
+      <a class="outline" href="case-C17.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Pinch and relocate two clear cups in sequence videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C17-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C17-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C17-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C17.mp4" poster="assets/gallery/C17.webp" aria-label="Pinch and relocate two clear cups in sequence · Real vs Sim" aria-describedby="note-C17-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C17-comparison">OpenGraph Labs F4–173 at 1×, continuous ego views. Watch the right thumb and index lift each cup in turn. The two readings track simulated base-centre height.</p>
+      <div class="film-chapters">
+        <button type="button" data-seek="0"><span>00:00</span>First approach</button>
+        <button type="button" data-seek="1"><span>00:01</span>First transfer</button>
+        <button type="button" data-seek="3"><span>00:03</span>Reach across</button>
+        <button type="button" data-seek="4"><span>00:04</span>Second transfer</button>
+      </div>
+      <a href="evidence/video/C17.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C17-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C17-contact.mp4" aria-label="Pinch and relocate two clear cups in sequence · Key mechanism" aria-describedby="note-C17-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C17-mechanism">Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. Neither cup lifts, even when the fingers touch each other.</p>
+      <a href="evidence/video/C17-contact.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/README.md">Source ↗</a> · MuJoCo 4.1.0 · Thin-wall pinch / Frictional lift / Release and settling</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
+    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>19 / 32</b><small>59.4%</small>
+    <meter min="0" max="32" value="19" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>2 / 12</b><small>16.7%</small>
+    <meter min="0" max="12" value="2" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C17.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C17.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C17.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
+        <a href="case-C17.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
+        <a href="case-C17.html#score-05" aria-label="Step 05, 2 of 4" title="Parameter Identifiability · 2/4"><i style="--value:50.0%"></i>05<small>2/4</small></a>
+        <a href="case-C17.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
+        <a href="case-C17.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C17.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
+        <a href="case-C17.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
+        <a href="case-C17.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C17.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C17.html#score-12" aria-label="Step 12, 2 of 4" title="RL Environment · 2/4"><i style="--value:50.0%"></i>12<small>2/4</small></a>
+        <a href="case-C17.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C17.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>30/56 · 53.6%</b></span>
+  <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+</div></section>
 <section class="wrap block" id="physics">
   <p class="eyebrow">Why physical fidelity matters</p>
   <h2>Can the simulation predict what happens when the interaction changes?</h2>
@@ -665,109 +1072,6 @@ window.addEventListener('hashchange', openLegacy);
   </div>
   <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
 </section>
-<section class="pale" id="gallery"><div class="wrap block">
-  <div class="gallery-title">
-    <h2>Case gallery</h2>
-    <a href="evaluate.html">Submit a case →</a>
-  </div>
-  <p>Watch the same task in reality and simulation, then explore the mechanism and its evidence.</p>
-  <details class="filter-panel"><summary>Filter cases</summary>
-  <form id="filters">
-    <label>Task type
-      <select name="task"><option value="">All</option><option value="Packaging">Packaging</option></select>
-    </label>
-    <label>Mechanism
-      <select name="mechanisms"><option value="">All</option><option value="Compliant contact">Compliant contact</option><option value="Folding">Folding</option><option value="Friction">Friction</option><option value="Grasping">Grasping</option></select>
-    </label>
-    <label>Solver
-      <select name="solvers"><option value="">All</option><option value="MJWarp">MJWarp</option><option value="MuJoCo">MuJoCo</option><option value="Newton">Newton</option></select>
-    </label>
-    <label>Evidence type
-      <select name="evidence_types"><option value="">All</option><option value="asset">asset</option><option value="benchmark">benchmark</option><option value="code">code</option><option value="optical_summary">optical summary</option><option value="protocol">protocol</option><option value="rl_result">rl result</option><option value="simulation_result">simulation result</option></select>
-    </label>
-    <label>RL tier
-      <select name="tier_label"><option value="">All</option><option value="L1 not qualified">L1 not qualified</option></select>
-    </label>
-    <button type="reset">Clear filters</button>
-  </form>
-  </details>
-  <p id="count" role="status"></p>
-  <article class="entry" data-filters="[&#34;Packaging&#34;, [&#34;Folding&#34;, &#34;Friction&#34;, &#34;Compliant contact&#34;, &#34;Grasping&#34;], [&#34;MuJoCo&#34;, &#34;Newton&#34;, &#34;MJWarp&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;rl_result&#34;, &#34;simulation_result&#34;], &#34;L1 not qualified&#34;]">
-    <div class="entry-title">
-      <div>
-        <p class="eyebrow">Packaging · C10 / 1.1.0 · Reproducible assessment</p>
-        <h3><a href="case-C10.html">Stone · Tray opening and six-carton packing</a></h3>
-      </div>
-      <a class="outline" href="case-C10.html">Open case →</a>
-    </div>
-    <div class="case-film" role="group" aria-label="Stone · Tray opening and six-carton packing videos">
-  <div class="film-switch">
-    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C10-comparison">Real vs Sim</button>
-    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C10-mechanism">Key mechanism</button>
-  </div>
-  <figure data-film-panel="comparison" id="film-C10-comparison">
-    <video playsinline controls preload="metadata" src="evidence/video/packing.mp4" aria-label="Stone · Tray opening and six-carton packing · Real vs Sim" aria-describedby="note-C10-comparison"></video>
-    <figcaption>
-      <p class="eyebrow">What to watch</p>
-      <p id="note-C10-comparison">Real footage on the left, simulation on the right. Watch the tray walls rise, then compare the angle of the last carton as it enters the gap. These are three edited excerpts.</p>
-      <div class="film-chapters">
-        <button type="button" data-seek="0"><span>00:00</span>Open the tray</button>
-        <button type="button" data-seek="6"><span>00:06</span>Place the first carton</button>
-        <button type="button" data-seek="14"><span>00:14</span>Insert the last carton</button>
-      </div>
-      <a href="evidence/video/packing.mp4" target="_blank" rel="noopener">Open video ↗</a>
-    </figcaption>
-  </figure>
-  <figure data-film-panel="mechanism" id="film-C10-mechanism" hidden>
-    <video playsinline controls preload="none" src="evidence/stone/corner.mp4" aria-label="Stone · Tray opening and six-carton packing · Key mechanism" aria-describedby="note-C10-mechanism"></video>
-    <figcaption>
-      <p class="eyebrow">How it works</p>
-      <p id="note-C10-mechanism">Two simulated trays reach the same 40° short-wall angle. Their long walls rise to 34.9° and 65.7°. Watch how the corner transfers motion between walls. The wrist commands also differ.</p>
-      <a href="evidence/stone/corner.mp4" target="_blank" rel="noopener">Open video ↗</a>
-    </figcaption>
-  </figure>
-</div>
-
-    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10">Source ↗</a> · MuJoCo, Newton, MJWarp · Folding / Friction / Compliant contact / Grasping</p>
-    <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>20 / 32</b><small>62.5%</small>
-    <meter min="0" max="32" value="20" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C10.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C10.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C10.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C10.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C10.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
-        <a href="case-C10.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
-        <a href="case-C10.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
-        <a href="case-C10.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
-        <a href="case-C10.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C10.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
-        <a href="case-C10.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
-        <a href="case-C10.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
-        <a href="case-C10.html#score-13" aria-label="Step 13, 2 of 4" title="Rollout Evaluation · 2/4"><i style="--value:50.0%"></i>13<small>2/4</small></a>
-        <a href="case-C10.html#score-14" aria-label="Step 14, 3 of 4" title="Scene Optimization · 3/4"><i style="--value:75.0%"></i>14<small>3/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>41/56 · 73.2%</b></span>
-  <span>Physical validation <b>inconclusive</b></span>
-  <span>RL tier <b>L1 not qualified</b></span>
-</div>
-
-    </details>
-  </article>
-</div></section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>
   <h2>Submit evidence</h2>

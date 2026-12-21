@@ -1,0 +1,355 @@
+{
+  "option": {
+    "gravity": "0 0 -9.81",
+    "timestep": "0.0008333333333333334",
+    "integrator": "implicitfast",
+    "solver": "Newton",
+    "iterations": "35",
+    "tolerance": "1e-9",
+    "cone": "elliptic",
+    "impratio": "25"
+  },
+  "parcel": {
+    "name": "parcel",
+    "pos": "-0.020747839071 0.006742652788 0.056324089455",
+    "quat": "0.9954618029 0 0 0.095161961724"
+  },
+  "inertial": {
+    "pos": "0 0 -0.008",
+    "mass": "0.168",
+    "diaginertia": "0.00038 0.00064 0.00067"
+  },
+  "collision": [
+    {
+      "type": "box",
+      "size": "0.085 0.057218969593 0.056284089455",
+      "pos": "0 0 0",
+      "group": "3",
+      "rgba": "0 0 0 0",
+      "name": "box_shell",
+      "contype": "4",
+      "conaffinity": "7",
+      "friction": "0.345 0.0017 0.00014",
+      "solref": "0.003 1",
+      "solimp": "0.92 0.993 0.00045",
+      "condim": "4",
+      "priority": "0"
+    },
+    {
+      "type": "box",
+      "size": "0.636 0.15 0.00125",
+      "pos": "0 0.027 -0.00125",
+      "group": "3",
+      "rgba": "0 0 0 0",
+      "name": "mat",
+      "contype": "2",
+      "conaffinity": "5",
+      "friction": "0.34 0.0015 5e-05",
+      "solref": "0.0033 1",
+      "solimp": "0.92 0.993 0.00045",
+      "condim": "4",
+      "priority": "0"
+    },
+    {
+      "type": "mesh",
+      "mesh": "lh_th_distal_pst",
+      "name": "lh_thdistal_collision_1",
+      "group": "3",
+      "rgba": "0 0 0 0",
+      "contype": "1",
+      "conaffinity": "7",
+      "friction": "1.27 0.004 0.00145",
+      "solref": "0.00245 1",
+      "solimp": "0.92 0.993 0.00045",
+      "condim": "6",
+      "priority": "3"
+    }
+  ],
+  "goal_xy_m_yaw_rad": [
+    -0.021706789678050994,
+    -0.025698710581435996,
+    0.594971736492558
+  ],
+  "actuator_limits_rad_Nm": [
+    {
+      "joint": "lh_shoulder_pan_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "lh_shoulder_lift_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "lh_elbow_joint",
+      "ctrlrange": "-3.1415 3.1415",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "lh_wrist_1_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "lh_wrist_2_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "lh_wrist_3_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "lh_FFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_FFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_FFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_FFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_MFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_MFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_MFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_MFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_RFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_RFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_RFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_RFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_LFJ5",
+      "ctrlrange": "0 0.785398",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_LFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_LFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_LFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_LFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_THJ5",
+      "ctrlrange": "-1.0472 1.0472",
+      "forcerange": "-2 2"
+    },
+    {
+      "joint": "lh_THJ4",
+      "ctrlrange": "0 1.22173",
+      "forcerange": "-2 2"
+    },
+    {
+      "joint": "lh_THJ3",
+      "ctrlrange": "-0.20944 0.20944",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_THJ2",
+      "ctrlrange": "-0.698132 0.698132",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "lh_THJ1",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_shoulder_pan_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "rh_shoulder_lift_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "rh_elbow_joint",
+      "ctrlrange": "-3.1415 3.1415",
+      "forcerange": "-150 150"
+    },
+    {
+      "joint": "rh_wrist_1_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "rh_wrist_2_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "rh_wrist_3_joint",
+      "ctrlrange": "-6.2831 6.2831",
+      "forcerange": "-28 28"
+    },
+    {
+      "joint": "rh_FFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_FFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_FFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_FFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_MFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_MFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_MFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_MFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_RFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_RFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_RFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_RFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_LFJ5",
+      "ctrlrange": "0 0.785398",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_LFJ4",
+      "ctrlrange": "-0.349066 0.349066",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_LFJ3",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_LFJ2",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_LFJ1",
+      "ctrlrange": "0 1.5708",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_THJ5",
+      "ctrlrange": "-1.0472 1.0472",
+      "forcerange": "-2 2"
+    },
+    {
+      "joint": "rh_THJ4",
+      "ctrlrange": "0 1.22173",
+      "forcerange": "-2 2"
+    },
+    {
+      "joint": "rh_THJ3",
+      "ctrlrange": "-0.20944 0.20944",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_THJ2",
+      "ctrlrange": "-0.698132 0.698132",
+      "forcerange": "-1 1"
+    },
+    {
+      "joint": "rh_THJ1",
+      "ctrlrange": "-0.261799 1.5708",
+      "forcerange": "-1 1"
+    }
+  ]
+}

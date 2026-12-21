@@ -1,0 +1,17 @@
+{
+  "mujoco": "4.1.0",
+  "step": 146,
+  "first_stop": "grasp_overload",
+  "prior_peak_N": 19.524560298447565,
+  "terminal_peak_N": 29.986358784053948,
+  "terminated": true,
+  "truncated": false,
+  "reward": -1.9918793775258687,
+  "qpos_f64_sha256": "527ab37d5e24ea389a76df8cc23ed11603e41ab875a830ec9f4c71a24c812e3d",
+  "terminal_retained": true,
+  "stopped_step_rejected": true,
+  "invalid_rejected_at_reset": true,
+  "other_unchanged": true,
+  "other_advanced_to_s": 4.900000000000359,
+  "other_matches_control": true
+}

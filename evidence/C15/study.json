@@ -1,0 +1,591 @@
+{
+  "design": {
+    "parent": "C15",
+    "counting": "Supplement only. Disjoint from 281 C15 evaluations. Same environment, scoring, contact model and video. No training on these randomized starts.",
+    "robots": [
+      "dexumi",
+      "shadow"
+    ],
+    "reference_window": [
+      365,
+      1029
+    ],
+    "contact": "Source peak raw taxel > 0. Simulation interval mean normal force > 0.1 N. No conversion between units.",
+    "protocol_sha256": "709c8252777bcdca99a6fe2852a5532e3a29ad82196dbe403ed734b06614f621",
+    "controller_sha256": "db6c027661b04ce29e1adad7c52d6ce308b316979a19a96040609dc81020f893",
+    "schedule_sha256": "448373ee271ddcf18ce548769f7b02dbce287ca118d7b5f80b9534efa8ee39d3",
+    "first_seed": 414000,
+    "paired": 32,
+    "refined": 8,
+    "selection": "Same-clip trials used to tune the ring and middle finger targets. The two extra controllers differ only by use of the fitted middle finger schedule. In-sample fit, not an independent prediction."
+  },
+  "jobs": [
+    [
+      "dexumi",
+      "glove",
+      -1
+    ],
+    [
+      "dexumi",
+      "glove-release",
+      -1
+    ],
+    [
+      "dexumi",
+      "fixed-four",
+      -1
+    ],
+    [
+      "dexumi",
+      "half-glove",
+      -1
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414000
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414001
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414002
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414003
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414004
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414005
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414006
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414007
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414008
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414009
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414010
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414011
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414012
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414013
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414014
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414015
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414016
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414017
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414018
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414019
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414020
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414021
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414022
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414023
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414024
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414025
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414026
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414027
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414028
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414029
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414030
+    ],
+    [
+      "dexumi",
+      "glove-test",
+      414031
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414000
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414001
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414002
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414003
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414004
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414005
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414006
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414007
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414008
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414009
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414010
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414011
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414012
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414013
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414014
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414015
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414016
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414017
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414018
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414019
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414020
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414021
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414022
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414023
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414024
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414025
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414026
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414027
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414028
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414029
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414030
+    ],
+    [
+      "dexumi",
+      "fixed-four-test",
+      414031
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414000
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414001
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414002
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414003
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414004
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414005
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414006
+    ],
+    [
+      "dexumi",
+      "half-glove-test",
+      414007
+    ]
+  ],
+  "release": {
+    "events": {
+      "supported": 1,
+      "edge_grasp": 151
+    },
+    "rebound": {
+      "relaxed_mm": 39.991375360008405,
+      "held_mm": 33.52902973873246,
+      "recovery_fraction": 0.9986671797824171,
+      "end_N": 0.0,
+      "loaded_final_shelf_N": 0.3433773195937969,
+      "drift_last_second_mm": 0.0005998543274544835
+    }
+  },
+  "source_scope": "Supplemental same-clip retargeting. The human contact trace is used to make the reference, so contact timing is an in-sample fit. This experiment does not convert glove units into force, estimate the force on hardware or claim that the timing signal is necessary.",
+  "contact": "Glove maximum of 16 channels > 0 in raw units versus simulated 30 Hz normal average > 0.1 N in the same frame. Window F365..1029. Exclude pinky from pooled agreement. The holdout changes only simulated initial conditions and friction.",
+  "replay_scope": "Every array and non-timing report field is verified, except for full-frame hashes of live simulated RGB resets. Real input hashes and all extracted registration parameters must match. Pixel counts compare paired replay PNGs of the same reset across modes, not original-vs-replayed pixels. Only original RGB hashes survive for the initial randomized runs. Replay PNG files reside with the optional external raw package.",
+  "calibration": [
+    {
+      "id": "camera",
+      "unit": "px",
+      "parameter": "Ego projection and hand tracking",
+      "prior_source": "Use episode 20 intrinsics, extrinsics and hand tracks.",
+      "response": "Back centre pixel residuals and finger outlines.",
+      "video_constraint": "Same-clip monocular fitting constrains image position but cannot identify depth or grip force uniquely.",
+      "additional_test": "Synchronize a side camera and scale, then hold out another recording.",
+      "reject_if": "Reject missing or inconsistent first-frame landmarks."
+    },
+    {
+      "id": "mass",
+      "unit": "kg",
+      "parameter": "Sponge mass and size",
+      "prior_source": "35 g and 40 × 90 × 24.5 mm are assumed.",
+      "response": "World Z support after lifting and compression.",
+      "video_constraint": "Monocular video constrains aspect ratio.",
+      "additional_test": "Weigh dry and wet samples and measure all three dimensions.",
+      "reject_if": "Refit if the measured ranges exclude the assumptions."
+    },
+    {
+      "id": "elastic",
+      "unit": "Pa",
+      "parameter": "Effective elastic modulus",
+      "prior_source": "118000 Pa with 90000 and 150000 Pa controls.",
+      "response": "Minimum local width, thickness and element volume ratio.",
+      "video_constraint": "Side occlusion prevents separating stiffness from grip force.",
+      "additional_test": "Measure force, displacement and bulging under symmetric compression.",
+      "reject_if": "Fail on element inversion. Reject a material model outside measured repeat ranges."
+    },
+    {
+      "id": "damping",
+      "unit": "s",
+      "parameter": "Damping and recovery",
+      "prior_source": "Assume a 0.003 s damping time.",
+      "response": "Width recovery, tray support and settled drift after opening.",
+      "video_constraint": "The clip lacks the matched release excitation.",
+      "additional_test": "Hold, open the jaws rapidly and record width with a high-speed side view.",
+      "reject_if": "Reject recovery duration or residual compression outside specimen repeatability."
+    },
+    {
+      "id": "friction",
+      "unit": "1",
+      "parameter": "Sliding friction",
+      "prior_source": "Assume 1.25 at fingers, 0.29 at the board and 0.30 at the ledge.",
+      "response": "Lift slip, tangential forces and wiping load.",
+      "video_constraint": "Visible relative motion does not identify friction separately from normal force.",
+      "additional_test": "Drag each interface under known loads and record breakaway and steady forces.",
+      "reject_if": "Fail on post-lift slip over 12 mm. Rerun if measured friction differs."
+    },
+    {
+      "id": "touch",
+      "unit": "N",
+      "parameter": "Fingertip contact signals",
+      "prior_source": "Use native MuJoCo touch and contact.",
+      "response": "Per-digit normal loads, resultants and positions.",
+      "video_constraint": "Physical glove data lacks a conversion to newtons.",
+      "additional_test": "Use identical probe commands for rigid and Flex samples. Check simulation with mj_contactForce and hardware with a load cell.",
+      "reject_if": "Reject spatial reconstruction if slots overflow or independent resultants disagree."
+    },
+    {
+      "id": "ink",
+      "unit": "Pa",
+      "parameter": "Ink removal threshold",
+      "prior_source": "Local 65 Pa and 2.5 mm travel define this task.",
+      "response": "Segment disappearance times and loads.",
+      "video_constraint": "Video reveals residual ink after occlusion clears.",
+      "additional_test": "Perform single passes at known pressures and speeds.",
+      "reject_if": "Reject scoring that erases under stationary, separated or wrong-face contact."
+    }
+  ],
+  "channels": [
+    {
+      "key": "touch",
+      "unit": "N",
+      "proposed_min_hz": 1200,
+      "label": "Normal load by digit",
+      "instrument": "MuJoCo touch and independent load cell",
+      "definition": "Sum positive normal loads within each digit per tick. The peak is the largest tick sum within an action interval."
+    },
+    {
+      "key": "resultant",
+      "unit": "N",
+      "proposed_min_hz": 1200,
+      "label": "Tip resultant",
+      "instrument": "MuJoCo contact, netforce",
+      "definition": "World resultant on the opposite object. Positive Z supports weight."
+    },
+    {
+      "key": "position",
+      "unit": "m",
+      "proposed_min_hz": 1200,
+      "label": "Contact location",
+      "instrument": "MuJoCo contact, maxforce",
+      "definition": "Up to 24 slots per digit with world position and force components along the normal and two tangents."
+    },
+    {
+      "key": "map",
+      "unit": "N",
+      "proposed_min_hz": 30,
+      "label": "Fingertip force distribution",
+      "instrument": "Contact locations and normal loads",
+      "definition": "Bilinear distribution on a 6 × 6 grid over a 36 mm square in the distal frame. Clamp outliers to the edge. Cells report force."
+    },
+    {
+      "key": "width",
+      "unit": "mm",
+      "proposed_min_hz": 30,
+      "label": "Minimum local width",
+      "instrument": "Flex vertices and side view",
+      "definition": "Minimum over opposing material spans plus twice the collision radius."
+    },
+    {
+      "key": "jacobian",
+      "unit": "1",
+      "proposed_min_hz": 1200,
+      "label": "Minimum element signed ratio",
+      "instrument": "Flex vertices and tetrahedral connectivity",
+      "definition": "Ratio of deformed and rest edge determinants. Nonpositive values indicate degeneration or inversion."
+    },
+    {
+      "key": "support",
+      "unit": "N",
+      "proposed_min_hz": 1200,
+      "label": "Vertical finger support",
+      "instrument": "Contact resultants checked with mj_contactForce",
+      "definition": "Sum only finger forces acting on the sponge along world Z, positive upwards."
+    },
+    {
+      "key": "board",
+      "unit": "N",
+      "proposed_min_hz": 1200,
+      "label": "Board normal load",
+      "instrument": "Solver contacts and board load cell",
+      "definition": "Positive in compression. Separate tick peaks from interval means."
+    },
+    {
+      "key": "pressure",
+      "unit": "Pa",
+      "proposed_min_hz": 240,
+      "label": "Local pressure",
+      "instrument": "Material bottom triangles",
+      "definition": "Divide nodal force by reference dual area and interpolate at stroke midpoints."
+    },
+    {
+      "key": "coverage",
+      "unit": "1",
+      "proposed_min_hz": 30,
+      "label": "Erasure fractions",
+      "instrument": "Stroke scorer and aligned video",
+      "definition": "Within each row, fraction of segments with at least 2.5 mm cumulative local sliding."
+    },
+    {
+      "key": "impulse",
+      "unit": "N s",
+      "proposed_min_hz": 30,
+      "label": "Momentum residual",
+      "instrument": "Node mass and velocity, contact integral",
+      "definition": "Change in sponge momentum minus gravity and all contact impulses."
+    },
+    {
+      "key": "projection",
+      "unit": "px",
+      "proposed_min_hz": 30,
+      "label": "Back-centre projection error",
+      "instrument": "Source fit and simulated ego camera",
+      "definition": "Euclidean pixel distance between matched back centres. Occluded frames include fitted and interpolated targets."
+    }
+  ]
+}

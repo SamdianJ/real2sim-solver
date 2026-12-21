@@ -63,8 +63,21 @@ def check(browser, url, width):
         p.click("#menu")
     p.click('#nav a[href="#gallery"]')
     assert not p.is_visible(".mini")
+    picks = p.locator(".case-picker button")
+    assert picks.count() == p.locator(".entry").count()
+    for pick in picks.all():
+        pick.click()
+        card = p.locator(".entry:visible")
+        assert card.get_attribute("id") == pick.get_attribute("aria-controls")
+        assert pick.get_attribute("aria-pressed") == "true"
+        movie = card.locator('[data-film-panel="comparison"] video')
+        movie.evaluate("v=>{v.muted=true;return v.play()}")
+        p.wait_for_function("v=>v.currentTime > 0",arg=movie.element_handle())
+        assert p.evaluate("Array.from(document.querySelectorAll('.entry[hidden] video')).every(v => v.paused)")
+        layout()
+    p.click('.case-picker [aria-controls="gallery-C10"]')
     def watch_comparison():
-        film = p.locator('.case-film')
+        film = p.locator('.case-film:has(#film-C10-comparison)')
         movie = film.locator('[data-film-panel="comparison"] video')
         assert movie.is_visible()
         p.wait_for_function("v => v.readyState >= 1",arg=movie.element_handle())
@@ -84,12 +97,15 @@ def check(browser, url, width):
         assert mechanism.evaluate("v=>v.paused") and movie.is_visible()
     watch_comparison()
     p.click(".filter-panel summary")
-    for select in p.locator("#filters select").all():
-        select.select_option(index=1)
-    assert p.is_visible(".entry")
+    stone = p.locator('.entry:has(#film-C10-comparison)')
+    # Pick a combination that belongs to one actual case, even in a mixed Gallery.
+    fields = json.loads(stone.get_attribute("data-filters"))
+    for select, field in zip(p.locator("#filters select").all(), fields, strict=True):
+        select.select_option(field[0] if isinstance(field, list) else field)
+    assert stone.is_visible()
     p.click("#filters button")
     p.wait_for_function("Array.from(document.querySelectorAll('#filters select')).every(e => !e.value)")
-    p.click(".score-drawer summary")
+    stone.locator(".score-drawer summary").click()
     assert p.locator(".mini a:visible").count() == 14
     p.click('.mini a[href$="#score-13"]')
     p.wait_for_selector("#score-13[open]")
@@ -206,17 +222,23 @@ def mixed_gallery(browser, url):
     p.route("https://example.org/videos/insertion.mp4",lambda route: route.fulfill(
         path=str(ROOT / "evidence/video/packing.mp4"), content_type="video/mp4"))
     p.goto(url)
-    assert p.locator(".entry:visible").count() == 2
+    assert p.locator(".case-picker button:visible").count() == 2
+    assert p.locator(".entry:visible").count() == 1
     p.click(".filter-panel summary")
     for key, value in [("task","Assembly"), ("mechanisms","Latch"), ("solvers","Unknown"),
                        ("evidence_types","measurement"), ("tier_label","Unverified")]:
         p.select_option(f'#filters [name="{key}"]', value)
+        assert p.locator(".case-picker button:visible").count() == 1
         assert "RJ45" in p.inner_text(".entry:visible")
         p.click("#filters button")
         p.wait_for_selector("#count:text('2 cases')")
     p.select_option('#filters [name="task"]', "Assembly")
     p.select_option('#filters [name="mechanisms"]', "Folding")
     assert "No matches" in p.inner_text("#count")
+    assert not p.locator(".case-picker button:visible, .entry:visible").count()
+    p.click("#filters button")
+    p.wait_for_selector("#count:text('2 cases')")
+    assert p.locator(".entry:visible").count() == 1
     p.close()
     print("OK · multi-case filtering and empty state")
 

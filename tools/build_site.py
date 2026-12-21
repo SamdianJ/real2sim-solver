@@ -103,6 +103,9 @@ def site_files(folder=ROOT / "evaluations"):
             for anchor in extra.ANCHORS:
                 require(anchor not in redirects, f"duplicate legacy hash {anchor}")
                 redirects[anchor] = url
+        preview = f"assets/gallery/{cid}.webp"
+        if (ROOT / preview).is_file():
+            item["thumbnail"] = preview
         item["url"] = url
         item["tier_label"] = item["tier"] or (
             item["target"] + " not qualified" if item["training"] else "Unverified"

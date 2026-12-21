@@ -133,7 +133,7 @@
         "recovered": null,
         "rate": null
       },
-      "thumbnail": "assets/insert.webp",
+      "thumbnail": "assets/gallery/C10.webp",
       "waivers": {},
       "candidate": "gpu-grouped",
       "target": "L1",
@@ -279,6 +279,599 @@
         "optical_summary",
         "protocol",
         "rl_result",
+        "simulation_result"
+      ]
+    },
+    {
+      "rubric_version": "2.1.0",
+      "mode": "public",
+      "id": "C13",
+      "title": "Ethernet plug insertion and release with a short flexible tail",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/README.md",
+      "version": "1.1.0",
+      "task": "Cable insertion",
+      "mechanisms": [
+        "Frictional grasp",
+        "Rim contact",
+        "Passive cable bending",
+        "Post-release seating"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "YAM / 4310 pre-positioned grasp, native simulation. The comparison shows a separate recorded-input run. Three open-jaw interventions exceed the penetration limit. No hardware validation or full-task learning claim.",
+      "assessor": "Real2Sim project team (self-assessment)",
+      "attribution": "self",
+      "as_of": "2026-12-21",
+      "comparison_video": "evidence/video/C13.mp4",
+      "comparison_caption": "Follow the plug from the head camera to the right wrist at 2 s and back at 6 s. Xense F260–489 drives this unrandomized YAM replay at 1×. The 94 native-camera trials are separate.",
+      "comparison_chapters": [
+        {
+          "start_s": 0,
+          "label": "Approach"
+        },
+        {
+          "start_s": 2,
+          "label": "Wrist view"
+        },
+        {
+          "start_s": 6,
+          "label": "Release and withdraw"
+        }
+      ],
+      "physical": "unverified",
+      "tier": null,
+      "dimensions": {},
+      "training": null,
+      "thumbnail": "assets/gallery/C13.webp",
+      "waivers": {},
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "04": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "09": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "10": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "11": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "12": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 10,
+            "total": 12,
+            "percent": 83.3
+          },
+          "Physics & Simulation": {
+            "passed": 18,
+            "total": 32,
+            "percent": 56.2
+          },
+          "Training Readiness": {
+            "passed": 4,
+            "total": 12,
+            "percent": 33.3
+          }
+        },
+        "covered": 33,
+        "total": 56
+      },
+      "url": "case-C13.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "case",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "id": "C15",
+      "title": "Pinch a deformable sponge and wipe a whiteboard",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C15/README.md",
+      "version": "1.0.0",
+      "task": "Whiteboard wiping",
+      "mechanisms": [
+        "Elastic deformation",
+        "Frictional grasp",
+        "Loaded sliding",
+        "Fingertip feedback"
+      ],
+      "solvers": [
+        "MuJoCo"
+      ],
+      "scope": "UR5e and RH56, four-digit glove retargeting on episode 20. Pick, wipe both rows and withdraw holding a free 3D Flex. Fixed-action controls use the same glove trajectory. No hardware validation or trained policy claim.",
+      "assessor": "Real2Sim project team (self-assessment)",
+      "attribution": "self",
+      "as_of": "2026-12-21",
+      "mode": "public",
+      "rubric_version": "2.1.0",
+      "comparison_video": "evidence/video/C15.mp4",
+      "comparison_caption": "OpenGraph Labs F145–1044 at 1×. Watch the fingers compress the sponge, then the board clear. Only the simulation switches to a grip close-up from 3 to 6.5 s. Width and coverage come from the model.",
+      "comparison_chapters": [
+        {
+          "start_s": 0,
+          "label": "Approach tray"
+        },
+        {
+          "start_s": 4,
+          "label": "Grasp"
+        },
+        {
+          "start_s": 7,
+          "label": "Upper row"
+        },
+        {
+          "start_s": 14,
+          "label": "Lower row"
+        },
+        {
+          "start_s": 29,
+          "label": "Withdraw"
+        }
+      ],
+      "physical": "unverified",
+      "tier": null,
+      "dimensions": {},
+      "training": null,
+      "thumbnail": "assets/gallery/C15.webp",
+      "waivers": {},
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "04": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 9,
+            "total": 12,
+            "percent": 75.0
+          },
+          "Physics & Simulation": {
+            "passed": 21,
+            "total": 32,
+            "percent": 65.6
+          },
+          "Training Readiness": {
+            "passed": 5,
+            "total": 12,
+            "percent": 41.7
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C15.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "case",
+        "method",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "rubric_version": "2.1.0",
+      "mode": "public",
+      "id": "C16",
+      "title": "Turn a parcel and brace it with the other hand",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/README.md",
+      "version": "1.0.0",
+      "task": "Bimanual parcel turn",
+      "mechanisms": [
+        "Sliding friction",
+        "Opposed grasp",
+        "Load transfer"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoParcelTurn-v0 · episode 29 F0–209. Dual UR5e and Shadow Hands. Contact-driven slide, turn and right-hand support. No tape peeling, trained policy or physical validation.",
+      "assessor": "Real2Sim project team (self-assessment)",
+      "attribution": "self",
+      "as_of": "2026-12-21",
+      "comparison_video": "evidence/video/C16.mp4",
+      "comparison_caption": "OpenGraph Labs F0–209 at 1×, continuous ego views. Follow the left pinch during the turn, then the right fingers as they brace the box. The simulated task stops before tape removal.",
+      "comparison_chapters": [
+        {
+          "start_s": 0,
+          "label": "Reach"
+        },
+        {
+          "start_s": 3,
+          "label": "Slide and turn"
+        },
+        {
+          "start_s": 5,
+          "label": "Brace"
+        }
+      ],
+      "mechanism_video": "evidence/video/C16-contact.mp4",
+      "mechanism_caption": "Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. The box stays put without traction.",
+      "physical": "unverified",
+      "tier": null,
+      "dimensions": {},
+      "training": null,
+      "thumbnail": "assets/gallery/C16.webp",
+      "waivers": {},
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "04": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "05": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "06": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "07": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "08": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "09": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "10": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 9,
+            "total": 12,
+            "percent": 75.0
+          },
+          "Physics & Simulation": {
+            "passed": 17,
+            "total": 32,
+            "percent": 53.1
+          },
+          "Training Readiness": {
+            "passed": 3,
+            "total": 12,
+            "percent": 25.0
+          }
+        },
+        "covered": 30,
+        "total": 56
+      },
+      "url": "case-C16.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "case",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "rubric_version": "2.1.0",
+      "mode": "public",
+      "id": "C17",
+      "title": "Pinch and relocate two clear cups in sequence",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/README.md",
+      "version": "1.0.0",
+      "task": "Sequential cup transfer",
+      "mechanisms": [
+        "Thin-wall pinch",
+        "Frictional lift",
+        "Release and settling"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoCupTransfer-v0 · episode 69 F4–173. Dual UR5e and Shadow Hands. Simulated contact, perturbations and Gymnasium checks on a fitted reference. No trained policy or hardware validation.",
+      "assessor": "Real2Sim project team (self-assessment)",
+      "attribution": "self",
+      "as_of": "2026-12-21",
+      "comparison_video": "evidence/video/C17.mp4",
+      "comparison_caption": "OpenGraph Labs F4–173 at 1×, continuous ego views. Watch the right thumb and index lift each cup in turn. The two readings track simulated base-centre height.",
+      "comparison_chapters": [
+        {
+          "start_s": 0,
+          "label": "First approach"
+        },
+        {
+          "start_s": 1,
+          "label": "First transfer"
+        },
+        {
+          "start_s": 3,
+          "label": "Reach across"
+        },
+        {
+          "start_s": 4,
+          "label": "Second transfer"
+        }
+      ],
+      "mechanism_video": "evidence/video/C17-contact.mp4",
+      "mechanism_caption": "Simulation only, same start and robot commands at 1×. The right view disables robot–object collision. Neither cup lifts, even when the fingers touch each other.",
+      "physical": "unverified",
+      "tier": null,
+      "dimensions": {},
+      "training": null,
+      "thumbnail": "assets/gallery/C17.webp",
+      "waivers": {},
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "04": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "05": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "06": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "09": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 9,
+            "total": 12,
+            "percent": 75.0
+          },
+          "Physics & Simulation": {
+            "passed": 19,
+            "total": 32,
+            "percent": 59.4
+          },
+          "Training Readiness": {
+            "passed": 2,
+            "total": 12,
+            "percent": 16.7
+          }
+        },
+        "covered": 30,
+        "total": 56
+      },
+      "url": "case-C17.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "case",
+        "protocol",
         "simulation_result"
       ]
     }

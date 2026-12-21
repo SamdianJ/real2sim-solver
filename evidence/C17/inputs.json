@@ -1,0 +1,13 @@
+{
+  "evidence/cups/protocol.json": "e37fe99928593698c5c73e408af8bde4ccefa43f51f4b85f09bc8c3950e82d77",
+  "experiment/gym.json": "9cde5ae1f26e3f41e3f380980ae387d5132f032c2fee0ac52f0d192d8b94d163",
+  "experiment/perturbation.json": "983156e800b69af960c13ee29f2462c2679bee38a28e6247f3b91ca8bf14a5da",
+  "experiment/cups_failure.npz": "fda9b69d60a7328945e297bdafa1a678422cb3b2b72b9b049fd6e43eaaff0de9",
+  "cases/C17/case.en.json": "3a9f12915ec1ded6df4b102d3f84ee5f74ef06259c15415bf21ad155b1be8683",
+  "cases/C17/REPORT.en.md": "604457e86ee6f67d48f68338c429e320dca92efb8c6e51e362919636465416e3",
+  "src/verify_env.py": "5ac03b78939c313a94d7935dcb6c7dc0abfa4dca7a5f7114e665da9425ce4868",
+  "src/scene.py": "dfb15e10bdebe71b202d13c23e6ec2b7e5c5c1d925becc7eb4a1b70cc59fc70e",
+  "NOTICE.md": "3554396f930609797ca6a747dcdefb6eeaaa52c66b77660f487ff8367dd7d9e2",
+  "arm_records/cups/halfstep.npz": "1ed9080f60bf8ce30fda306d2fc96d2ae1f1076b6ee5b381bef8639f230b621b",
+  "arm_records/cups/nocontact.npz": "0fdaad94668d0da3b9c1dc9ec1f4b07627d43e1b90d3bf82f953817ef29de000"
+}

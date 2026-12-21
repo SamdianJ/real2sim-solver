@@ -1,0 +1,17 @@
+{% macro phases(scores) %}
+<div class="phase-stats">
+  {% for group, row in scores.phases.items() %}
+  <div><span>{{group}}</span><b>{{row.passed}} / {{row.total}}</b><small>{{'%g'|format(row.percent)}}%</small>
+    <meter min="0" max="{{row.total}}" value="{{row.passed}}" aria-label="{{group}}"></meter>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% macro badges(item) %}
+<div class="outcomes">
+  <span>Evidence <b>{{item.scores.covered}}/56 · {{'%.1f'|format(item.scores.covered*100/56)}}%</b></span>
+  <span>Physical validation <b>{{item.physical}}</b></span>
+  <span>RL tier <b>{{item.tier_label}}</b></span>
+</div>
+{% endmacro %}
+{% macro mode(item) %}{{'Public assessment' if item.mode=='public' else 'Reproducible assessment'}}{% endmacro %}

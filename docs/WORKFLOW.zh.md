@@ -1,6 +1,6 @@
 # Real2Sim 工作流　从第一视角示范到可训练环境
 
-[English](WORKFLOW.en.md) · [按团队查看 Stone](../cases/C10/REVIEW.zh.html) · [流程 Schema](../schema/workflow.schema.json) · [Stone 填写实例](../cases/C10/workflow.json) · [Stone 逐项验收](../cases/C10/ACCEPTANCE.zh.md) · [六章案例规范](../CONTRIBUTING.zh.md)
+[English](WORKFLOW.en.md) · [按团队查看 Stone](../cases/C10/REVIEW.zh.html) · [流程 Schema](../schema/workflow.schema.json) · [Stone 填写实例](../cases/C10/workflow.json) · [Stone 逐项验收](../cases/C10/ACCEPTANCE.zh.md) · [六章案例规范](../CONTRIBUTING.zh.md) · [案例库评分细则](../schema/rubric.json)
 
 **建议保留 14 个交付点，按三次决策组织协作。** 第一次决定真实任务要求什么，第二次决定仿真可以解释什么，第三次决定哪一版环境可以交给训练。工程原型、物理确认、训练稳定性和策略成功率分别下结论。后续团队可以拿未确认的原型做开发，报告要把上游的适用边界一并带过去。
 

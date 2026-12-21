@@ -1,490 +1,145 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#160e30">
-  <title>Real2Sim Solver · 从真机示范到可训练的仿真</title>
-  <meta name="description" content="用 14 步工作流与场景 Schema 连接物理建模、求解器、标定和 RL 验收。通过 Stone 双腕装盒的折痕对照、失败干预与训练记录，逐步检查仿真。">
-  <meta property="og:title" content="Real2Sim Solver · 从真机示范到可训练的仿真">
-  <meta property="og:description" content="纸托为什么能撑开？从一个现场问题看懂物理建模、标定与 RL 环境验收。">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://samdianj.github.io/real2sim-solver/assets/cover.png">
-  <meta property="og:url" content="https://samdianj.github.io/real2sim-solver/">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/main.css">
-  <link rel="preload" as="image" href="assets/lift.webp" fetchpriority="high">
-  <script defer src="assets/main.js"></script>
-</head>
-<body id="top">
-{% macro icon(name, size=20) %}<svg aria-hidden="true" viewBox="0 0 24 24" width="{{size}}" height="{{size}}" class="ico"><use href="#i-{{name}}"/></svg>{% endmacro %}
-<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="i-away" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.7q0-1.4 1.3-.7l13 8q1.5 1 0 2l-13 8q-1.3.7-1.3-.7Z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h12a5 5 0 0 1 5 5v3"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M2 6h6m5 0h9M2 17h10m5 0h5"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
-  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 14h4l3-9 5 15 3-10 2 4h3"/></symbol>
-  <symbol id="i-hex" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m0 0L3 7m9 5 9-5"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 3 2 7-9"/></symbol>
-</svg>
-<a class="skip" href="#main">跳到正文</a>
-<header class="bar">
-  <div class="wrap nav-row">
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="33" height="33" alt="">Real2Sim <span>Solver</span></a>
-    <nav aria-label="主导航" id="navigation">
-      <a href="#workflow">工作流</a><a href="#schema">Schema</a><a href="#physics">物理与标定</a><a href="#training">RL 验收</a><a href="#stone">Stone 案例</a>
-    </nav>
-    <a class="git" href="{{repo}}">GitHub {{icon("away",16)}}</a>
-    <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" aria-label="展开导航">{{icon("menu")}}</button>
-  </div>
-</header>
-<main id="main">
-  <section class="hero night" aria-labelledby="big">
-    <div class="wrap hero-layout">
-      <div class="hero-content">
-        <div class="hero-path mono">EGO {{icon("right",17)}} SIMULATION TASK {{icon("right",17)}} RL ENV</div>
-        <h1 id="big">从真机示范<br><span>到可训练的仿真</span></h1>
-        <p>从第一视角视频提取物理响应，用实验标定参数，再用成功与失败轨迹检验训练环境。</p>
-        <div class="actions">
-          <a class="btn light" href="#workflow">探索 14 步工作流 {{icon('right',18)}}</a>
-          <a class="btn glass" href="#stone">{{icon('hex',17)}} 看 Stone 案例</a>
-        </div>
-      </div>
-      <figure class="studio" aria-label="切换 Stone 参考轨迹的仿真姿态">
-        <div class="scene">
-          <div class="floor-grid"></div>
-          <div class="scene-tags mono"><span><i></i> C10 / STONE</span><span id="pose-time">{{'%.2f'|format(times.lift)}} s</span></div>
-          {% for key,label,note,desc in poses %}
-          <img {% if key!='lift' %}hidden loading="lazy" {% else %}fetchpriority="high" {% endif %}data-frame="{{key}}" class="pose" src="assets/{{key}}.webp" alt="{{desc}}" width="1500" height="1170">
-          {% endfor %}
-          <div class="stamp" aria-live="polite"><span class="mono">03</span> <b>长边先起</b></div>
-        </div>
-        <div class="pose-switch" role="group" aria-label="参考动作关键帧">
-          {% for key,label,note,desc in poses %}
-          <button type="button" aria-pressed="{{'true' if key=='lift' else 'false'}}" data-pose="{{key}}" data-note="{{note}}" data-id="{{['03','03','04','08','09','09'][loop.index0]}}" data-time="{{'%.2f'|format(times[key])}}">{{label}}</button>
-          {% endfor %}
-        </div>
-        <figcaption>Stone 双腕装盒 · 仿真轨迹关键帧 · 材质与底座为示意</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="workflow" class="section wrap">
-    <div class="section-head">
-      <div>
-        <span class="kicker mono">01 <em></em> WORKFLOW</span>
-        <h2>14 个交付点，三次判断</h2>
-        <p>先判断工艺要求是否明确，再判断仿真能否解释成败，最后检查同一版本能否持续训练。</p>
-      </div>
-      <div class="links"><a href="assets/workflow.svg" download>{{icon('down',17)}} 流程图</a><a href="{{blob}}docs/WORKFLOW.zh.md">完整指南 {{icon('away',16)}}</a></div>
-    </div>
-    <div class="flow-board">
-      <div class="board-label"><span><i></i> 选择步骤，查看交付内容与验收条件</span><span>6 个团队 · 同一份场景记录</span></div>
-      {% include "flow.svg.jinja" %}
-      <div class="mobile-steps">
-      {% for letter, stage, english, nums in lanes %}
-        {% if loop.index0 != 2 %}<div class="lane-head">{{stage}} <span>{{english}}</span></div>{% endif %}
-        <div class="mobile-line">
-        {% for n in nums %}
-          <a href="{{review}}#step-{{n}}" data-step="{{n}}"{% if n=="07" %} aria-current="step"{% endif %}><span>{{n}}</span> {{labels[n][0]}}</a>
-        {% endfor %}
-        </div>
-      {% endfor %}
-      <p>08 实验不符时回到机理与原型。14 优化后重验 11–13。</p>
-      </div>
-      <div id="step-detail" aria-live="polite">
-      {% for n, step in steps.items() %}
-        <article data-detail="{{n}}"{% if n!="07" %} hidden{% endif %}>
-          <div class="step-col">
-            <div class="step-title"><span class="mono">{{n}}</span><h3>{{step.title.zh}}</h3></div>
-            <p class="small"><strong>{{teams[step.owner]}}</strong> 主责　→　{% for k in step.to %}{{teams[k]}}{{'、' if not loop.last}}{% endfor %}</p>
-            <p class="small">依据　{{ step.needs|join(' / ') if step.needs else '现场示范与行业实践' }}　·　退回　{{step.return_to|join(' / ')}}</p>
-          </div>
-          <div class="step-col">
-            <h4>交付{{ ' · ' ~ labels[n][1] }}</h4>
-            <p>{{step.gate.zh}}</p>
-          </div>
-          <div class="step-col">
-            <a href="{{review}}#step-{{n}}" class="step-link">Stone · {{states[record.steps[n].status].zh}} {{icon("away",16)}}</a>
-            <p>{{labels[n][2]}}</p>
-          </div>
-        </article>
-      {% endfor %}
-      </div>
-    </div>
-    <noscript><p><a href="{{review}}">打开 Stone 评审记录</a>，按编号查阅各步的完整交接要求。</p></noscript>
-  </section>
-  <section id="schema" class="section tinted">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker mono">02 <em></em> SCHEMA</span>
-          <h2>一个问题，怎样走到验收？</h2>
-          <p>六章案例记录保存物理事实与假设。流程记录按步骤连接责任人、证据、退回条件和签核。</p>
-        </div>
-        <div class="links"><a href="{{blob}}schema/case.zh.schema.json">案例 Schema {{icon("away",16)}}</a><a href="{{blob}}schema/workflow.schema.json">流程 Schema {{icon("away",16)}}</a></div>
-      </div>
-      <div class="schema-layout">
-        <div class="chapters" role="group" aria-label="六章案例内容">
-          {% for title,key,q,a,nums in chapters %}
-          <button data-chapter="{{key}}" type="button" aria-pressed="{{'true' if key=='physics' else 'false'}}"><span class="mono">0{{loop.index}}</span>{{title}}{{icon('right',17)}}</button>
-          {% endfor %}
-        </div>
-        <div class="example" aria-live="polite">
-        {% for title,key,q,a,nums in chapters %}
-          <article data-example="{{key}}"{% if key!='physics' %} hidden{% endif %}>
-            <div class="code-head"><span class="mono">case.zh.json</span> <span>{{icon('right',16)}}</span> <code>{{key}}</code></div>
-            <h3>{{q}}</h3><p>{{a}}</p>
-            <div class="assign"><span>对应交付</span>{% for n in nums.split() %}<a href="{{review}}#step-{{n}}"><b>{{n}}</b> {{labels[n][0]}}</a>{% endfor %}</div>
-          </article>
-        {% endfor %}
-          <div class="schema-rule"><code>x-handoff</code><p>每步约定读哪些字段、由谁接收、哪里需要返工。实例用版本和 SHA-256 绑定中英文记录，再生成双语报告。</p></div>
-        </div>
-      </div>
-      <div class="trace" id="schema-example">
-        <div class="trace-top"><h3>追踪一条 Stone 记录</h3><a href="{{review}}#physical">查看对应字段 {{icon('away',16)}}</a></div>
-        <ol>
-          <li><small>01 · 视频观察</small><code>order</code><strong>长边先起</strong></li>
-          <li><small>02 · 响应假设</small><code>erect</code><strong>角片带动长边</strong></li>
-          <li><small>06 · 折痕先验</small><code>{{prior.id}}</code><strong>{{prior.value}} {{prior.unit}}</strong></li>
-          <li><small>07 · 测量设计</small><code>fold_q / fold_m</code><strong>折角与力矩</strong></li>
-          <li><small>08 · 留出验证</small><code>estimates</code><strong>待实测</strong></li>
-        </ol>
-        <p>{{prior.value}} 是仿真的名义值。摄像机能约束展开顺序，无法单独确定折痕刚度。缺少实物试验时，后验数组留空。</p>
-      </div>
-      <div class="file-chain">
-        <a href="{{blob}}cases/C10/case.zh.json">{{icon('file',16)}} 六章记录</a><span>＋</span>
-        <a href="{{blob}}cases/C10/workflow.json">流程实例</a>{{icon("right",16)}}
-        <a href="{{blob}}cases/C10/REPORT.zh.md">技术报告</a><span>·</span><a href="{{review}}#decision">逐项验收</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="physics">
-    <div class="section-head">
-      <div>
-        <span class="kicker mono">03 <em></em> SOLVER × CALIBRATION</span>
-        <h2>先验证传力路径，再标定参数</h2>
-        <p>不同的折痕刚度、角片几何或腕部动作，都能产生相似的开口角度。怎样区分它们？</p>
-      </div>
-    </div>
-    <div class="loop" id="solver">
-      <article>
-        <div class="loop-icon">{{icon('hex',27)}}</div><strong class="mono">SOLVER</strong>
-        <h3>给出能被推翻的预测</h3>
-        <p>先用原生本构、接触与约束搭原型。列出缺失的自由度、可调参数、观测量、误差容限和计算预算。</p>
-      </article>
-      <div class="exchange" aria-label="双向交接">
-        <span>模型、量纲、激励</span>
-        <svg viewBox="0 0 195 38" aria-hidden="true"><path d="M5 10h183l-10-6M190 28H7l10 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>区间、残差、反例</span>
-      </div>
-      <article>
-        <div class="loop-icon">{{icon('tune',27)}}</div><strong class="mono">CALIBRATION</strong>
-        <h3>设计能区分假设的试验</h3>
-        <p>用图纸、材料资料和影像约束先验。同步测加载与卸载，按样件或工况留出验证集，把误差和不可辨识项交回 Solver。</p>
-      </article>
-    </div>
-    <div class="physics-grid">
-      <div>
-        <h3>模型要过哪些检查？</h3>
-        <ul class="checks">
-          <li><h4>数值验证 <span>Verification</span></h4><p>减小步长、提高求解精度。接触冲量、能量收支和失效次序是否稳定？</p></li>
-          <li><h4>实物确认 <span>Validation</span></h4><p>冻结参数，在独立样件上预测角度、力、回弹与失败边界，公开残差和拒绝条件。</p></li>
-          <li><h4>不确定性 <span>UQ</span></h4><p>把尺寸、材料、测量与数值误差传到任务结果。哪些范围会改变成败判断？</p></li>
-        </ul>
-      </div>
-      <div class="router">
-        <h3>检查未过，改哪里？</h3>
-        <details open><summary>缺少关键响应</summary><p>先检查几何、自由度和载荷路径。若现有求解器无法表达相应本构或接触行为，用最小反例验证扩展，再回到整场。</p></details>
-        <details><summary>同一组参数解释不了留出样件</summary><p>先查尺度、同步与噪声。用不同速度或卸载打破混淆。若多个工况仍有系统偏差，回到模型假设。</p></details>
-        <details><summary>换步长，失败原因就变了</summary><p>保存首次异常前的状态、接触法向和冲量。隔离无效样本，修正几何或求解误差，再做同条件复跑。</p></details>
-        <details><summary>物理通过，训练超预算</summary><p>分开计时碰撞、约束、观测、重置与学习器。可预计算静态拓扑。神经代理还要检查长时漂移、域外检测和回退成本。</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section night grade-section" id="training">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker mono">04 <em></em> RL ENVIRONMENT</span>
-          <h2>回放成功后，还要经得起策略探索</h2>
-          <p>策略会到达示范以外的状态。接口、稳定性、规模与学习效果要各自拿出证据。</p>
-        </div>
-        <a class="inline" href="{{review}}#training">Stone 训练记录 {{icon('away',16)}}</a>
-      </div>
-      <div class="rl-items">
-        {% for name,title,desc in [('hex','可训练性','核对观测、动作、奖励和更新。区分任务终止与外部超时，保存正确的末观测。'),('wave','稳定性','逐环境检查异步重置、接触异常和显存。把无效转移隔离在学习器之外。'),('chart','可扩展性','在目标并行数下测端到端吞吐与尾延迟，把重算、重置和更新计入时间。'),('tune','可学习性','冻结策略，用相同留出起点对比固定和随机基线，报告失败分布与无效数。')] %}
-        <article>{{icon(name,26)}}<h3>{{title}}</h3><p>{{desc}}</p></article>
-        {% endfor %}
-      </div>
-      <div class="grades">
-        <div class="grade-head"><h3>连续训练的项目门槛</h3><span>按同一配置统计 · 各项同时满足</span></div>
-        <table>
-          <thead><tr><th>等级</th><th>并行环境 ≥</th><th>完整环境步 ≥</th><th>完成种子 ≥</th><th>恢复步占比 &lt;</th><th>域随机化</th></tr></thead>
-          <tbody>
-            {% for level,limits in levels.items() %}
-            <tr><th scope="row">{{level}}</th><td data-label="并行环境 ≥">{{"{:,}".format(limits.worlds)}}</td><td data-label="完整环境步 ≥">{{"{:,}".format(limits.steps)}}</td><td data-label="完成种子 ≥">{{limits.seeds}}</td><td data-label="恢复步占比 &lt;">10<sup>−{{('%e'|format(limits.recovery_lt)).split('-')[1]|int}}</sup></td><td data-label="域随机化">{{{'optional':'可选','basic':'基础','full':'完整'}[limits.randomization]}}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-        <p>共同条件为零非预期中止、零无效转移入训、显存无持续增长、参数更新有效。L1–L3 衡量工程运行，策略效果和实物可信度单独验收。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap case" id="stone">
-    <div class="story">
-      <div>
-        <span class="kicker mono">05 <em></em> CASE C10 / STONE</span>
-        <h2>六盒都装进去了，<br>纸托是怎么撑开的？</h2>
-        <p>现场操作从一叠折平的纸托开始。两腕抽出顶托，撑开四壁，再放入五盒，拨开缝隙斜插第六盒。只检查末态盒数，就漏掉了纸托如何展开。</p>
-        <div class="case-meta"><span>{{record.steps['02'].outputs.responses|length}} 类物理响应</span><span>{{case.stages|length}} 个交互阶段</span><span>{{case.calibration|length}} 组标定项</span><span>{{case.channels|length}} 个观测通道</span></div>
-      </div>
-      <div class="case-figure"><img src="assets/insert.webp" loading="lazy" width="1500" height="1170" alt="末盒斜插时的仿真姿态"><span class="mono">{{'%.2f'|format(times.insert)}} s　/　末盒斜插</span></div>
-    </div>
-    <div class="history" id="versions">
-      {% for id,label,title,desc in [('direct','Astra · Agent 直出','看见装盒，漏掉撑托','最早的演示看不到纸托从折平到撑开的过程。只按终局计数，策略可以绕过这一步。'),('panel','中间版 · 四板联动','四壁能动，角部留空','四壁用等效耦合联动，长短边几乎同时翻起。换慢播放速度也解释不了谁先动。'),('gusset','Schema 评审后','补回被动传力路径','短端受推，斜折角片带动长边。弹性接缝和可弯侧壁参与卸载后的自持。')] %}
-      <article>
-        <div class="history-title"><span class="mono">0{{loop.index}}</span>{{label}}</div>
-        <svg viewBox="0 0 304 130" aria-hidden="true" class="mechanism">
-          <g transform="translate(154,{{85 if id=='direct' else 70}}) scale({{0.87 if id=='direct' else 0.92}})">
-            <path d="M-120 6 15-40 120-6-15 40Z" fill="#e9e1ff" stroke="#7653d0" stroke-width="1.5" stroke-linejoin="round"/>
-          {% if id=='direct' %}
-            <path d="M-120 6v-24l135-46v24zM15-64 120-30v24L15-40Z" fill="#bda4fb" stroke="#7653d0" stroke-linejoin="round"/>
-            {% for n in range(5,-1,-1) %}
-            <g transform="translate({{ -19+n*21 }},{{34-n*7.2}})">
-              <path d="M0 0v-45l19-6v45Z" fill="#7850cd"/><path d="M0 0v-45l-90-29V-29Z" fill="#ac86fe"/><path d="M0-45l-90-29 19-6 90 29Z" fill="#e0cfff" stroke="#9574df" stroke-width=".75"/>
-              <path d="M5-36l9-3v10l-9 3Z" fill="#eee7ff"/>
-            </g>
-            {% endfor %}
-            <path d="M-120 6v-21l105 34v21Z" fill="#602bb9" stroke="#6941b7"/><path d="M-15 40V19L120-27v21Z" fill="#9370ea" stroke="#6941b7"/>
-          {% else %}
-            <path d="M-120 6l18-24L33-64 15-40Z" fill="#ad8af8" stroke="#653cb9" stroke-width="1.4"/>
-            <path d="M15-40l-17-21 105 34 17 21Z" fill="#c5b2fc" stroke="#653cb9" stroke-width="1.4"/>
-            <path d="M-120 6l23-16L8 24-15 40Z" fill="#a27df6" stroke="#6746bd" stroke-width="1.4"/>
-            {% if id=='panel' %}
-            <path d="M-15 40-35 22 100-24 120-6Z" fill="#7749d6" stroke="#5835a9" stroke-width="1.4"/>
-            <ellipse cx="-14" cy="26" rx="26" ry="22" fill="#fff" fill-opacity=".32" stroke="#ff805a" stroke-width="2" stroke-dasharray="4 3"/>
-            <path d="M-75-16v-24m-7 7 7-7 7 7M65 12v-24m-7 7 7-7 7 7" fill="none" stroke="#6446ad" stroke-width="2.5"/>
-            {% else %}
-            <path d="M-15 40-20 9 115-37 120-6Z" fill="#7547da" stroke="#5734a9" stroke-width="1.4"/>
-            <path d="M-15 40-20 9 9 23Z M-120 6-97-10-102-18Z M120-6 115-37 99-29Z" fill="#ff9f67" stroke="#c45625" stroke-width="1.5"/>
-            <path d="M-15 40-3 17M120-6l-12-26" fill="none" stroke="#b2401c" stroke-dasharray="4 2"/>
-            <path d="M-66 13-98 23m10 4-10-4 5-9M46 19q32-4 27-40m-6 9 6-9 8 7" fill="none" stroke="#432180" stroke-width="2.5"/>
-            {% endif %}
-          {% endif %}
-          </g>
-        </svg>
-        <h3>{{title}}</h3><p>{{desc}}</p>
-      </article>
-      {% endfor %}
-    </div>
-    <p class="footnote">三幅图均为机理示意。最早版本按项目记录回溯，未保留独立 Schema 原稿。下方影片对比的是第二版与第三版。</p>
-  </section>
-
-  <section class="section tinted evidence" id="comparison">
-    <div class="wrap">
-      <span class="kicker mono">STONE / 01　 MECHANISM</span>
-      <h2>把两次仿真停在同一个短端角度</h2>
-      <p class="lead">当短端都翻到约 40°，四板模型的长边约 {{'%.1f'|format(angles[75][1])}}°，斜折模型已到 {{'%.1f'|format(angles[75][3])}}°。拖动滑块，检查其他角度。</p>
-      <div class="angle-section">
-        <div class="film">
-          <video id="joint-film" playsinline controls preload="none" width="1920" height="1080" src="{{media.corner.source}}" poster="{{media.corner.thumbnail}}" aria-label="四板联动和斜折角片的两次仿真对照" aria-describedby="angle-desc">
-            <a href="{{media.corner.source}}">下载折角对照视频</a>
-          </video>
-        </div>
-        <div class="protractor">
-          <div class="read-top"><label for="angle">短端角度</label><output id="angle-value" for="angle">{{'%.1f'|format(angles[75][0])}}°</output></div>
-          <input type="range" id="angle" min="15" max="85" step="0.5" value="40" aria-describedby="angle-desc">
-          <div class="degree-scale mono"><span>15°</span><button type="button" id="match">回到 40°</button><span>85°</span></div>
-          <div class="readouts">
-            {% for label,key,index in [('四板联动','old',1),('斜折角片','new',3)] %}
-            <div class="angle-row {{key}}">
-              <svg viewBox="0 0 110 96" aria-hidden="true">
-                <path d="M14 84V9 A75 75 0 0 1 89 84H14" stroke="#d1c7ec" stroke-dasharray="3 4" stroke-width="1.5" fill="none"/>
-                <path d="M10 84h88" stroke="#d1c7ec" stroke-width="4" stroke-linecap="round"/>
-                <g id="{{key}}-needle" transform="rotate(-{{angles[75][index]}} 14 84)" fill="currentColor">
-                  <path d="M14 84h71" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="85" cy="84" r="5"/>
-                </g>
-                <circle cx="14" cy="84" r="5" fill="#42325b"/>
-              </svg>
-              <div><small>{{label}} · 长边</small><strong id="{{key}}-angle">{{'%.1f'|format(angles[75][index])}}°</strong></div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      <div class="caption-line"><p id="angle-desc">MuJoCo 3.17.0 · 左为四板联动，右为斜折角片。两版腕部指令和时钟不同，这组对照展示响应差异，无法单独归因于角片。</p><a href="{{blob}}{{media.corner.clock}}">逐帧读数 {{icon('away',16)}}</a></div>
-      <div class="optical">
-        <article>
-          <h3>实拍能验证到哪一步？</h3>
-          <p>在左腕画面，长边蓝带宽度降至初始值的 20% 时，量短端还剩多少。剩得越多，说明两边消退的先后越明显。</p>
-          <p>另有 {{optics.other_recordings.n_episodes}} 段实拍，其中 {{optics.other_recordings.both_visible}} 段双腕都可读，{{optics.other_recordings.both_positive}} 段都呈现长边先收窄。斜折版复现了先后关系，时差仍偏大。遮挡和腕姿也会改变读数。</p>
-          <a class="textlink" href="{{blob}}evidence/stone/image-priors.json">查看匿名影像统计与局限 {{icon('away',16)}}</a>
-        </article>
-        <figure class="bars">
-          <div class="chart-row chart-label"><span>左腕</span><span>短端色带剩余比例</span><span>消退时差</span></div>
-          {% for k,label in [('expert','实拍示范'),('previous_four_panels','四板联动'),('gusset','斜折角片')] %}
-          {% set measure = optics.template_events[k].left %}
-          {% set pct = measure.remaining_short_fraction*100 %}
-          <div class="chart-row {{k}}">
-            <span>{{label}}</span><span class="track"><i><b style="width: {{pct}}%"></b></i><strong>{{'%.1f'|format(pct)}}%</strong></span>
-            <span>{{'%.2f'|format(measure.lag_s)}} s</span>
-          </div>
-          {% endfor %}
-          <figcaption>用首段实拍作模板，时差为短端减长边。色带宽度只提供图像约束。</figcaption>
-        </figure>
-      </div>
-      <script type="application/json" id="angle-clock">{{ angles|tojson }}</script>
-    </div>
-  </section>
-
-  <section class="section wrap" id="trajectories">
-    <div class="section-head">
-      <div>
-        <span class="kicker mono">STONE / 02　 ROLLOUTS</span>
-        <h2>换一个动作，失败还会发生吗？</h2>
-        <p>从同一初态出发，改变一个动作分量。先看目标失效有没有消失，再判断整段任务是否成功。</p>
-      </div>
-      <a class="textlink" href="{{review}}#step-11">参考轨迹评审 {{icon('away',16)}}</a>
-    </div>
-    <div class="player" id="replays">
-      <div class="playlist" role="group" aria-label="仿真视频列表">
-        {% for key,clip in clips.items() %}
-        <button class="clip-link" data-clip="{{key}}" type="button" aria-pressed="{{'true' if loop.first else 'false'}}">
-          <span class="play-circle">{{icon('play',12)}}</span><span>{{clip.label}}</span><time>{{clip.duration}}</time>
-        </button>
-        {% endfor %}
-      </div>
-      <div class="playbody">
-        <div class="film">
-        {% for key,clip in clips.items() %}
-          <video data-movie="{{key}}" aria-label="{{clip.title}}" {% if not loop.first %}hidden {% endif %}controls playsinline preload="none" width="960" height="540" poster="{{clip.poster}}" src="{{clip.src}}">
-            {% if key=='success' %}
-            <track kind="captions" srclang="zh" label="中文阶段" src="evidence/video/C10.zh.vtt">
-            <track kind="captions" srclang="en" label="English stages" src="evidence/video/C10.en.vtt">
-            {% endif %}
-            <a href="{{clip.src}}">下载{{clip.label}}视频</a>
-          </video>
-        {% endfor %}
-        </div>
-        <div class="play-notes" aria-live="polite">
-        {% for key,clip in clips.items() %}
-          <article data-note-clip="{{key}}"{% if not loop.first %} hidden{% endif %}>
-            <span class="clip-label mono">{{'4.1.0　CPU / GPU' if key=='gpu' else ('3.17.0　参考控制器' if key=='success' else '3.17.0　左原动作 / 右干预')}}</span>
-            <h3>{{clip.title}}</h3>
-            <p>{{clip.action}}</p>
-            <div class="observation"><strong>{{ '核验方式' if key in ['gpu','success'] else '对照动作' }}</strong> {{clip.control}}</div>
-            {% if key=='success' %}
-            <div class="jump" role="group" aria-label="跳到参考视频关键阶段">
-              {% for phase in phases if phase.id in ('erect','insert') %}
-                <button type="button" data-jump="{{phase.time}}">{{icon('play',12)}} {{'%02d:%02d'|format((phase.time//60)|int,(phase.time%60)|int)}} {{phase.label}}</button>
-              {% endfor %}
-            </div>
-            {% endif %}
-            <div class="links"><a href="{{blob}}{{clip.clock}}">帧时钟 {{icon('away',14)}}</a><a href="{{clip.src}}" download>下载影片 {{icon('down',15)}}</a></div>
-          </article>
-        {% endfor %}
-        </div>
-      </div>
-    </div>
-    <noscript><p>{% for key,clip in clips.items() %}<a href="{{clip.src}}">{{clip.label}}</a>　{% endfor %}</p></noscript>
-    <div class="metrics">
-      <article><span>CPU · 全程复跑</span><strong>{{cpu_good}}<small> / {{cpu_total}}</small></strong><p>两条同源成功参考和三条失败，分别用 0.5、0.25、0.125 ms 步长检查。</p><a href="{{blob}}evidence/stone/workflow/cpu.json">复跑记录 {{icon("away",15)}}</a></article>
-      <article><span>CPU · 局部干预</span><strong>{{pairs_good}}<small> / {{pairs_total}}</small></strong><p>四组动作干预、三档步长。结果支持仿真中的因果解释，真实失败频率仍未知。</p><a href="{{blob}}evidence/stone/workflow/controls.json">干预数据 {{icon("away",15)}}</a></article>
-      <article><span>GPU · 配对试验</span><strong>{{gpu_totals.passed}}<small> / {{gpu_totals.attempts}}</small></strong><p>{{gpu_totals.invalid}} 对横搭试验数值超限，单列无效。不能把这些异常当作真实操作失败。</p><a href="{{blob}}evidence/stone/workflow/pairs.json">逐对记录 {{icon("away",15)}}</a></article>
-    </div>
-    <div class="caption-line"><p>上面三项是 MuJoCo 4.1.0 复核。GPU 另用 Newton / MJWarp。归档视频和后续实验分开记录。</p><a href="{{blob}}evidence/stone/workflow/README.md">版本边界 {{icon("away",16)}}</a></div>
-  </section>
-
-  <section class="section tinted verdict" id="results">
-    <div class="wrap">
-      <span class="kicker mono">STONE / 03　 EVALUATION</span>
-      <h2>回放快了，训练仍会中止</h2>
-      <p class="lead">在 {{speeds.counts[0].worlds}} 个并行环境、同一参考动作下，分组调度把仿真吞吐提高到原来的 {{'%.2f'|format(speeds.speedup)}} 倍。连续训练还要单独测。</p>
-      <div class="two-tests">
-        <article>
-          <div class="test-head"><h3>求解性能</h3><span>环境步 / 秒</span></div>
-          {% for name,value in [('常规调度',speeds.baseline_per_s),('分组调度',speeds.candidate_per_s)] %}
-          <div class="perf"><span>{{name}}</span><span class="track"><i><b style="width: {{value*100/speeds.candidate_per_s}}%"></b></i><strong>{{'%.2f'|format(value)}}</strong></span></div>
-          {% endfor %}
-          <p>改变碰撞分组与求解调度。这是同轨回放吞吐，端到端训练还包括重置和网络更新。</p>
-          <a href="{{blob}}evidence/stone/workflow/throughput.json">计时范围 {{icon("away",15)}}</a>
-        </article>
-        <article>
-          <div class="test-head"><h3>策略留出评估</h3><span>CPU · 仅撑托</span></div>
-          {% for r in opening %}
-          <div class="perf"><span>{{{'policy':'冻结策略','blind':'固定动作','random':'随机动作'}[r.id]}}</span><span class="track"><i><b style="width: {{r.success*100/r.episodes}}%"></b></i><strong>{{r.success}} / {{r.episodes}}</strong></span></div>
-          {% endfor %}
-          <p>脚本接近后学习撑托。策略的 {{opening[0].invalid}} 次无效保留在分母。六盒整盘自主策略尚未评估。</p>
-          <a href="{{review}}#training">训练与测试划分 {{icon("away",15)}}</a>
-        </article>
-      </div>
-      <div class="campaign" id="campaign">
-        <div class="campaign-header"><h3>同一配置能否通过 {{record.target}}？</h3><span>{{selected.worlds}} 个并行环境 · {{record.as_of}}</span></div>
-        <div class="variants" role="group" aria-label="切换训练配置">
-          {% for key,r in candidates.items() %}
-          <button type="button" data-config="{{key}}" aria-pressed="{{'true' if key==record.candidate else 'false'}}">{{'纯 GPU' if key.startswith('gpu') else '含 CPU 恢复'}} · {{'常规' if key.endswith('regular') else '分组'}}</button>
-          {% endfor %}
-        </div>
-        <div aria-live="polite">
-        {% for key,r in candidates.items() %}
-          <article data-result="{{key}}"{% if key!=record.candidate %} hidden{% endif %}>
-            <div class="run-numbers">
-              <div><strong>{{r.finished}} <small>/ {{r.attempts}}</small></strong><span>完成 / 启动</span></div>
-              <div><strong class="{{'stop' if r.stops}}">{{r.stops}}</strong><span>非预期中止</span></div>
-              <div><strong>{{"{:,}".format(r.steps)}}</strong><span>完整场次环境步</span></div>
-              <div><strong>{{r.updates}}</strong><span>完成更新</span></div>
-            </div>
-            <div class="run-status"><b>{{record.target}} {{'通过' if r.qualified else '未通过'}}</b>
-              <p> {% if r.stops %}出现接触异常，未达到零中止要求。{% else %}本配置重算 {{r.recovered}} 步，累计步数未达 {{"{:,}".format(levels[record.target].steps)}}。{% endif %}{{r.unverified|join('、')}}待核实。</p>
-              <a href="{{review}}#training">核对记录 {{icon('away',16)}}</a>
-            </div>
-          </article>
-        {% endfor %}
-        </div>
-        <p class="footnote">各配置独立计数。运行包默认用 <code>sat_bidir</code>。此处展示后续 <code>sat_edges_ridge</code> 及其分组版本，公开摘要支持核对计数。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap close" id="gaps">
+{% extends "base.jinja" %}
+{% from "metrics.jinja" import phases, badges, mode %}
+{% block head %}
+<script>
+const legacy = {{redirects|tojson}};
+function openLegacy() {
+  const key = location.hash.slice(1);
+  if (Object.hasOwn(legacy, key)) location.replace(legacy[key] + location.hash);
+}
+openLegacy();
+window.addEventListener('hashchange', openLegacy);
+</script>
+{% endblock %}
+{% block content %}
+<section class="intro">
+  <div class="wrap lead-grid">
     <div>
-      <span class="kicker mono">STONE / 04　 NEXT TESTS</span>
-      <h2>下一轮要补哪些证据？</h2>
-      <p>目前适合研究撑托与装盒机理，并在异常监控下做训练实验。实物确认和整盘自主操作仍待验证。</p>
-      <div class="summary-flags">
-        {% for k in ['met','partial','missing','failed'] %}
-        <span class="{{k}}"><b>{{counts[k]}}</b> {{states[k].zh}}</span>
+      <p class="eyebrow">Real2Sim Solver <span> / </span> Framework v{{rubric.version}}</p>
+      <h1>Evaluating <em>Physical Fidelity</em> in Real-to-Sim Tasks</h1>
+      <p class="deck">From domain expertise and physical modeling to experimental validation and training readiness.</p>
+      <div class="choices"><a class="cta" href="#workflow">Explore the 14 steps ↓</a><a class="quiet" href="#gallery">Browse gallery →</a></div>
+    </div>
+    {% include "rebound.jinja" %}
+  </div>
+</section>
+<section class="wrap block" id="physics">
+  <p class="eyebrow">Why physical fidelity matters</p>
+  <h2>Can the simulation predict what happens when the interaction changes?</h2>
+  <ol class="ladder">
+    {% for name,question in [
+      ('Appearance','Do camera pose, geometry and texture agree in the observed view?'),
+      ('Motion','Do event order, timing and trajectories match the demonstration?'),
+      ('Physical response','Under the same inputs, do forces, deformation and recovery match measurements?'),
+      ('Counterfactuals','If one input changes, does the model predict when the task will fail?')] %}
+      <li><span>0{{loop.index}}</span><h3>{{name}}</h3><p>{{question}}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+<section id="workflow" class="pale"><div class="wrap block">
+  <p class="eyebrow">Framework / 01–14</p>
+  <h2>The 14-step framework</h2>
+  <p class="deck">Select a step to inspect its inputs, outputs and four evidence checks.</p>
+  <div class="map">
+    {% for phase, ids in rubric.phases.items() %}
+    <div class="lane">
+      <h3>{{phase}}</h3>
+      {% for n in ids %}
+      <a data-stage="{{n}}" href="#step-{{n}}" aria-controls="step-{{n}}"><span>{{n}}</span>{{rubric.steps[n].title}}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="return-path"><span>08 → 02 / 05 / 07 · Revisit the model after a failed experiment.</span><span>14 → 11–13 · Repeat controls and training after optimization.</span></div>
+  {% for n, row in rubric.steps.items() %}
+  {% set spec = steps[n] %}
+  <article id="step-{{n}}" class="guide" data-guide="{{n}}">
+    <div>
+      <p class="eyebrow">Step {{n}} · {{spec.owner|replace('_',' ')}}</p>
+      <h3>{{row.title}}</h3>
+      <p>{{spec.gate.en}}</p>
+      <h4>Inputs</h4>
+      <p>{% for prior in spec.needs %}<a href="#step-{{prior}}" data-target="{{prior}}">{{prior}} {{rubric.steps[prior].title}}</a>{{', ' if not loop.last}}{% else %}First-person demonstrations and operating practice{% endfor %}</p>
+      <h4>Outputs</h4>
+      <ul>{% for value in spec.outputs.values() %}<li>{{value.en}}</li>{% endfor %}</ul>
+    </div>
+    <div class="criteria">
+    {% for q, check in row.questions.items() %}
+      <details{% if loop.first %} open{% endif %}>
+        <summary><span>{{q}}</span> {{check.question}}</summary>
+        <p><b>Pass</b> {{check.pass}}</p><p><b>Evidence</b> {{check.evidence}}</p><p><b>Watch for</b> {{check.pitfall}}</p>
+      </details>
+    {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</div></section>
+<section class="wrap block" id="schema">
+  <p class="eyebrow">Evaluation / v{{rubric.version}}</p>
+  <h2>How we evaluate</h2>
+  <div class="columns">
+    <div>
+      <h3>56 questions, three stages</h3>
+      <p>Each step has four equally weighted checks. The three stages have 12, 32 and 12 checks. Missing RL work stays in the denominator. Compare stages and read the evidence behind each finding.</p>
+      <table><thead><tr><th>Finding</th><th>Points</th><th>Covered</th></tr></thead><tbody>
+      {% for k,v in rubric.states.items() %}
+      <tr><td><span class="state {{k}}">{{k|capitalize}}</span></td><td>{{v.points}}</td><td>{{'Yes' if v.covered else 'No'}}</td></tr>
+      {% endfor %}
+      </tbody></table>
+      <p>Coverage counts decisive findings out of 56. A failed test adds evidence. An undemonstrated capability stays missing. A waiver needs alternative proof for each affected check.</p>
+    </div>
+    <div id="training">
+      <h3>Engineering gates for training</h3>
+      <p>These project targets apply to one configuration at a time. Each requires zero unexpected stops, zero invalid transitions used, stable memory and verified updates.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Tier</th><th>Worlds</th><th>Steps</th><th>Seeds</th><th>Recovery</th><th>Randomization</th></tr></thead>
+        <tbody>{% for key,v in levels.items() %}
+        <tr><td>{{key}}</td><td>{{v.worlds}}</td><td>{{"{:,}".format(v.steps)}}</td><td>{{v.seeds}}</td><td>&lt; {{v.recovery_lt}}</td><td>{{v.randomization}}</td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+      <h3>Six independent decisions</h3>
+      <p>Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness each require their own evidence. A tier alone cannot establish real-world validity or full-task learning.</p>
+    </div>
+  </div>
+  <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="{{blob}}docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
+</section>
+<section class="pale" id="gallery"><div class="wrap block">
+  <p class="eyebrow">Gallery / published reviews</p><h2>Case gallery</h2>
+  <p class="deck">Explore the task, the model and the tests that support each conclusion.</p>
+  <form id="filters">
+    {% for k, choices in filters.items() %}
+    <label>{{{'task':'Task type','mechanisms':'Mechanism','solvers':'Solver','evidence_types':'Evidence type','tier_label':'RL tier'}[k]}}
+      <select name="{{k}}"><option value="">All</option>{% for v in choices|sort %}<option value="{{v}}">{{v|replace('_',' ')}}</option>{% endfor %}</select>
+    </label>
+    {% endfor %}
+    <button type="reset">Clear filters</button>
+  </form>
+  <p id="count" role="status"></p>
+  {% for item in records %}
+  <article class="entry" data-filters="{{[item.task,item.mechanisms,item.solvers,item.evidence_types,item.tier_label]|tojson|forceescape}}">
+    <a href="{{item.url}}" class="thumb" aria-label="View {{item.title}}">
+      {% if item.thumbnail %}<img src="{{item.thumbnail}}" alt="" loading="lazy">{% else %}<strong>{{item.id}}</strong>{% endif %}
+    </a>
+    <div>
+      <p class="eyebrow">{{mode(item)}} · {{item.id}} / {{item.version}}</p>
+      <h3><a href="{{item.url}}">{{item.title}} →</a></h3>
+      <p><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
+      {{phases(item.scores)}}
+      <div class="mini" aria-label="Step scores">
+        {% for n,row in item.scores.steps.items() %}
+        <a href="{{item.url}}#score-{{n}}" aria-label="Step {{n}}, {{row.passed}} of 4" title="{{rubric.steps[n].title}} · {{row.passed}}/4"><i style="--value:{{row.percent}}%"></i>{{n}}<small>{{row.passed}}/4</small></a>
         {% endfor %}
       </div>
-      <a class="btn purple" href="{{review}}#decision">查看完整验收报告 {{icon('right',18)}}</a>
+      {{badges(item)}}
     </div>
-    <ol class="next">
-      {% set span = optics.held_out_terminal_span %}
-      {% for key,title,body in [
-       ('01','确认允许的操作','请工艺与质检确认首盒能否辅助开托、可接受外倾和整臂约束。'),
-       ('08','测折角、折矩与末态跨度','留出 '+span.samples|string+' 段影像的末态跨度比为 '+('%.3f'|format(span.range[0]))+'–'+('%.3f'|format(span.range[1]))+'，仿真为 '+('%.3f'|format(span.sim_ratio))+'。复核刀模与胶线，换独立样件验证。'),
-       ('04','定位横搭超限与训练中止','保存首次异常前的状态，核对接触方向、冲量和接缝，再复测五条参考与配对干预。'),
-       ('13','在同一配置重验训练','补齐无效转移审计和显存趋势。完成连续训练后，再单独评估整盘策略与基线。')] %}
-      <li><a href="{{review}}#step-{{key}}"><span class="mono">{{key}}</span><span><b>{{teams[steps[key].owner]}} · {{title}}</b><span>{{body}}</span></span>{{icon('away',17)}}</a></li>
-      {% endfor %}
-    </ol>
-  </section>
-</main>
-<footer class="night">
-  <div class="wrap foot">
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="29" height="29" alt="">Real2Sim <span>Solver</span></a>
-    <div class="links"><a href="{{blob}}CONTRIBUTING.zh.md">新增案例</a><a href="{{blob}}runners/stone/README.zh.md">训练与复现</a><a href="{{review}}#sources">证据索引</a><a href="cases/C10/REVIEW.en.html">English review</a><a href="{{repo}}">GitHub {{icon('away',14)}}</a></div>
-    <p>Stone v{{case.version}} · 工作流 v{{record.workflow_version}}　 所有视频均为仿真。主图依据 <a href="{{blob}}tools/figures/README.md">归档姿态</a> 重渲染。实拍仅发布汇总统计。</p>
-    <a class="to-top" href="#top">返回顶部 ↑</a>
-  </div>
-</footer>
-</body>
-</html>
+  </article>
+  {% endfor %}
+</div></section>
+<section class="wrap block" id="docs">
+  <p class="eyebrow">Contribute / Documentation</p>
+  <h2>Evaluate your task</h2>
+  <p class="deck">Start from a paper, a repository or a video. Attach a bilingual engineering archive when the experiments are ready for audit.</p>
+  <div class="choices"><a class="cta" href="evaluate.html">Start an assessment →</a><a href="{{blob}}CONTRIBUTING.md">Submission guide ↗</a><a href="{{blob}}docs/WORKFLOW.zh.md">中文工作流 ↗</a></div>
+  <div class="choices"><a href="schema/case.en.schema.json">Case Schema</a><a href="schema/workflow.schema.json">Workflow Schema</a><a href="schema/evaluation.schema.json" download>Download Evaluation Schema</a><a href="assets/workflow.svg">中文流程图</a></div>
+</section>
+{% endblock %}

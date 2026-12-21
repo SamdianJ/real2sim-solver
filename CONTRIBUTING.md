@@ -2,9 +2,34 @@
 
 [中文](CONTRIBUTING.zh.md) · [Repository guide](README.md) · [Complete C10 example](cases/C10/REPORT.en.md) · [Shared schema](schema/case.en.schema.json)
 
-## Required deliverables
+## Public assessment
 
-**Every case requires a technical report, JSON Schema and validated record in both English and Chinese.** Each edition must be independently readable. A translated title, a video alone or a list of engine names cannot satisfy this requirement.
+Start with the [online form](https://samdianj.github.io/real2sim-solver/evaluate.html). One language is enough. The form keeps one local draft and can reopen an exported public record. Export the draft before replacing it or clearing browser data. No account is needed until GitHub submission.
+
+1. Choose a stable case ID using uppercase letters, digits and hyphens. Start with a letter and end with a digit. Use one assessed release or revision. Record scope, project URL, task type, mechanisms, solvers, assessor and date. Choose `self` for a project author or `third_party` for an outside assessment. A maintainer checks the submission separately.
+2. Add HTTPS sources with unique IDs. Classify the evidence inside a paper, video or repository. A methods section is `method`, an instrument trace is `measurement` and a training table is `rl_result`. Give a precise locator such as a timestamp, table or commit and file range. Use `Unknown` for an undisclosed solver.
+3. Review all 14 steps against the [rubric](schema/rubric.json). Each of the 56 IDs has one answer. Use `pass` or `fail` only with a reason and traceable evidence of the appropriate type. Use `missing` for insufficient material and `pending` for unreviewed checks. Describe the gap and a concrete next test for each failure or missing result. Unpublished capability stays unknown. The [schema](schema/evaluation.schema.json) excludes scores and acceptance overrides.
+4. Export `<ID>.json` and add it to `evaluations/` on a branch. Open a pull request with the project version and scope. A maintainer can regenerate the site for a browser-only contribution. Before merging, review the evidence and commit the regenerated Gallery index, home and case pages. The build discovers assessments automatically.
+
+For a local review, install the dependencies below. Replace the example ID with yours.
+
+```sh
+python -m pip install -r requirements.txt
+python tools/evaluation.py evaluations/T01.json
+python tools/build_site.py
+python tools/check.py
+python -m unittest discover -s tests
+```
+
+## Reproducible assessment
+
+Keep `evaluations/<ID>.json` and `case-<ID>.html` stable on upgrade. Set `mode` to `reproducible` and replace `sources` with `workflow_sha256`, the lowercase SHA-256 of the final `cases/<ID>/workflow.json` bytes. Use the case version and an assessment date at least as recent as the workflow. Remap every evidence ID to the workflow register. The workflow pins both editions and their evidence. Report limits on reproducibility explicitly.
+
+Checks 13.1–13.3 must agree with the selected training campaign. A result on a component cannot close 13.4. Only approved workflow waivers at 08 and 14 allow alternate evidence. For 08 document the study design, bounds over the prior, parameter-specific sensitivity and independent checks. For 14 document profiling, the unchanged configuration, budget verification and matched physics and policy regression. Each check still needs its own finding and supporting references. Keep every denominator fixed.
+
+### Engineering archive deliverables
+
+**Each engineering archive requires a technical report, JSON Schema and validated record in both English and Chinese.** Each edition must be independently readable. A translated title, a video alone or a list of engine names cannot satisfy this requirement.
 
 | Per-case files | Purpose | Maintenance |
 | --- | --- | --- |
@@ -62,11 +87,13 @@ python tools/build.py
 python tools/workflow.py init C11
 # Edit cases/C11/workflow.json before rendering
 python tools/workflow.py render C11
+# Review the evidence, then bind evaluations/C11.json to the resulting workflow
+python tools/build_site.py
 python tools/check.py
 python -m unittest discover -s tests
 ```
 
-Initialize once. On subsequent changes, review the impact of updated case records and evidence, reopen affected conclusions or approvals and render the same case again. The [workflow guide](docs/WORKFLOW.en.md) describes handoffs and reports. See [Stone](cases/C10/workflow.json) for a populated record. The catalog updates at build time. Stone is the featured case.
+Initialize once. On subsequent changes, review the impact of updated case records and evidence, reopen affected conclusions or approvals and render the same case again. The [workflow guide](docs/WORKFLOW.en.md) describes handoffs and reports. See [Stone](cases/C10/workflow.json) for a populated record. The catalog updates at build time. The Gallery uses the separately reviewed evaluation record.
 
 ## Before merging
 

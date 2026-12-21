@@ -23,6 +23,8 @@
 
 构建会检查仓库内文件的路径和基本容器标识。维护者合并前核对发布权限、播放效果、片段起点、画面标注和案例对应关系。外链应能长期免登录访问。视频本身不计分，也不能直接得出实物验证结论。
 
+可选取对比视频中的一帧，保存为 `assets/gallery/<ID>.webp`。构建时会将它用作首页案例预览和对比视频封面。没有预览图时，仍可按编号和任务名称选择案例。
+
 ### 单份证据格式
 
 每条记录包含证据类型 `kind`、与案例一致的 `version`、配置 `configuration`、原始证据 HTTPS 地址 `url`、页码或文件位置 `locator` 及验收协议 HTTPS 地址 `protocol`。`measurements` 可同时提供多项指标。[细则](schema/rubric.json)定义每个指标接受的证据类型及规则，[提交 Schema](schema/evaluation.schema.json)定义字段。

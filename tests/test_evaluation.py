@@ -315,10 +315,18 @@ class EvaluationTests(unittest.TestCase):
         files = site_files()
         home = BeautifulSoup(files["index.html"], "html.parser")
         items = json.loads(files["gallery.json"])["cases"]
+        self.assertEqual(home.select_one(".intro + section")["id"], "gallery")
+        picks = home.select("#gallery .case-picker button")
+        self.assertEqual(len(picks), len(items))
         self.assertEqual(len(home.select(".entry .case-film")), len(items))
-        for item in items:
+        for pick, item in zip(picks, items, strict=True):
             cid = item["id"]
             with self.subTest(case=cid):
+                card = home.find(id=pick["aria-controls"])
+                self.assertEqual(card.select_one(".outline")["href"], item["url"])
+                self.assertIn(item["task"], pick.get_text())
+                if item["thumbnail"]:
+                    self.assertEqual(pick.img["src"], item["thumbnail"])
                 doc = parse(f"evaluations/{cid}.json")
                 expected = [doc[k] for k in ("comparison_video", "mechanism_video") if k in doc]
                 times = [b["start_s"] for b in doc.get("comparison_chapters", [])]

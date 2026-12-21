@@ -19,11 +19,62 @@ window.addEventListener('hashchange', openLegacy);
       <p class="eyebrow">Real2Sim Solver <span> / </span> Framework v{{rubric.version}}</p>
       <h1>Evaluating <em>Physical Fidelity</em> in Real-to-Sim Tasks</h1>
       <p class="deck">From domain expertise and physical modeling to experimental validation and training readiness.</p>
-      <div class="choices"><a class="cta" href="#workflow">Explore the 14 steps ↓</a><a class="quiet" href="#gallery">Browse gallery →</a></div>
+      <div class="choices"><a class="cta" href="#gallery">Browse gallery ↓</a><a class="quiet" href="#workflow">Explore the 14 steps →</a></div>
     </div>
-    {% include "rebound.jinja" %}
+    <details class="rebound-demo" open>
+      <summary>Try the rebound experiment</summary>
+      {% include "rebound.jinja" %}
+    </details>
   </div>
 </section>
+<section class="pale" id="gallery"><div class="wrap block">
+  <div class="gallery-title">
+    <h2>Case gallery</h2>
+    <a href="evaluate.html">Submit a case →</a>
+  </div>
+  <p id="count" role="status"></p>
+  <details class="filter-panel"><summary>Filter cases</summary>
+  <form id="filters">
+    {% for k, choices in filters.items() %}
+    <label>{{{'task':'Task type','mechanisms':'Mechanism','solvers':'Solver','evidence_types':'Evidence type','tier_label':'RL tier'}[k]}}
+      <select name="{{k}}"><option value="">All</option>{% for v in choices|sort %}<option value="{{v}}">{{v|replace('_',' ')}}</option>{% endfor %}</select>
+    </label>
+    {% endfor %}
+    <button type="reset">Clear filters</button>
+  </form>
+  </details>
+  <div class="case-picker" role="group" aria-label="Choose a real vs sim comparison" hidden>
+    {% for item in records %}
+    <button type="button" aria-controls="gallery-{{item.id}}">
+      {% if item.thumbnail %}<img src="{{item.thumbnail}}" alt="">{% else %}<span class="no-still">Real vs Sim</span>{% endif %}
+      <span class="pick-label"><small>{{item.id}}</small>{{item.task}}</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for item in records %}
+  <article class="entry" id="gallery-{{item.id}}" data-filters="{{[item.task,item.mechanisms,item.solvers,item.evidence_types,item.tier_label]|tojson|forceescape}}">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">{{item.task}} · {{item.id}} / {{item.version}} · {{mode(item)}}</p>
+        <h3><a href="{{item.url}}">{{item.title}}</a></h3>
+      </div>
+      <a class="outline" href="{{item.url}}">Open case →</a>
+    </div>
+    {{case_film(item, preload=loop.first)}}
+    <p class="entry-meta"><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      {{phases(item.scores)}}
+      <div class="mini" aria-label="Step scores">
+        {% for n,row in item.scores.steps.items() %}
+        <a href="{{item.url}}#score-{{n}}" aria-label="Step {{n}}, {{row.passed}} of 4" title="{{rubric.steps[n].title}} · {{row.passed}}/4"><i style="--value:{{row.percent}}%"></i>{{n}}<small>{{row.passed}}/4</small></a>
+        {% endfor %}
+      </div>
+      {{badges(item)}}
+    </details>
+  </article>
+  {% endfor %}
+</div></section>
 <section class="wrap block" id="physics">
   <p class="eyebrow">Why physical fidelity matters</p>
   <h2>Can the simulation predict what happens when the interaction changes?</h2>
@@ -106,47 +157,6 @@ window.addEventListener('hashchange', openLegacy);
   </div>
   <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="{{blob}}docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
 </section>
-<section class="pale" id="gallery"><div class="wrap block">
-  <div class="gallery-title">
-    <h2>Case gallery</h2>
-    <a href="evaluate.html">Submit a case →</a>
-  </div>
-  <p>Watch the same task in reality and simulation, then explore the mechanism and its evidence.</p>
-  <details class="filter-panel"><summary>Filter cases</summary>
-  <form id="filters">
-    {% for k, choices in filters.items() %}
-    <label>{{{'task':'Task type','mechanisms':'Mechanism','solvers':'Solver','evidence_types':'Evidence type','tier_label':'RL tier'}[k]}}
-      <select name="{{k}}"><option value="">All</option>{% for v in choices|sort %}<option value="{{v}}">{{v|replace('_',' ')}}</option>{% endfor %}</select>
-    </label>
-    {% endfor %}
-    <button type="reset">Clear filters</button>
-  </form>
-  </details>
-  <p id="count" role="status"></p>
-  {% for item in records %}
-  <article class="entry" data-filters="{{[item.task,item.mechanisms,item.solvers,item.evidence_types,item.tier_label]|tojson|forceescape}}">
-    <div class="entry-title">
-      <div>
-        <p class="eyebrow">{{item.task}} · {{item.id}} / {{item.version}} · {{mode(item)}}</p>
-        <h3><a href="{{item.url}}">{{item.title}}</a></h3>
-      </div>
-      <a class="outline" href="{{item.url}}">Open case →</a>
-    </div>
-    {{case_film(item)}}
-    <p class="entry-meta"><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
-    <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      {{phases(item.scores)}}
-      <div class="mini" aria-label="Step scores">
-        {% for n,row in item.scores.steps.items() %}
-        <a href="{{item.url}}#score-{{n}}" aria-label="Step {{n}}, {{row.passed}} of 4" title="{{rubric.steps[n].title}} · {{row.passed}}/4"><i style="--value:{{row.percent}}%"></i>{{n}}<small>{{row.passed}}/4</small></a>
-        {% endfor %}
-      </div>
-      {{badges(item)}}
-    </details>
-  </article>
-  {% endfor %}
-</div></section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>
   <h2>Submit evidence</h2>

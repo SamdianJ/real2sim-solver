@@ -23,6 +23,8 @@ Use a direct public HTTPS URL ending in `.mp4` or `.webm` (a query string is all
 
 The build checks the paths and basic container signatures of repository videos. Maintainers verify publication permission, playback, chapter times, labels and correspondence to the case before merging. Check that external links work without an account and remain available. The videos do not award points or establish physical validation.
 
+For a homepage preview, optionally include a WebP frame from the comparison video at `assets/gallery/<ID>.webp`. The build uses it for the case selector and video poster. Cases without a preview remain selectable by ID and task.
+
 ### Evidence records
 
 Give each record a `kind`, matching `version`, precise `configuration`, HTTPS source `url`, source `locator` and HTTPS `protocol` link to the acceptance criteria. `measurements` maps metric names to recorded quantities. The [rubric](schema/rubric.json) lists accepted source kinds and measurement rules by metric. The [submission schema](schema/evaluation.schema.json) specifies their fields.

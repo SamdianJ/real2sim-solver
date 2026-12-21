@@ -63,6 +63,19 @@ def check(browser, url, width):
         p.click("#menu")
     p.click('#nav a[href="#gallery"]')
     assert not p.is_visible(".mini")
+    picks = p.locator(".case-picker button")
+    assert picks.count() == p.locator(".entry").count()
+    for pick in picks.all():
+        pick.click()
+        card = p.locator(".entry:visible")
+        assert card.get_attribute("id") == pick.get_attribute("aria-controls")
+        assert pick.get_attribute("aria-pressed") == "true"
+        movie = card.locator('[data-film-panel="comparison"] video')
+        movie.evaluate("v=>{v.muted=true;return v.play()}")
+        p.wait_for_function("v=>v.currentTime > 0",arg=movie.element_handle())
+        assert p.evaluate("Array.from(document.querySelectorAll('.entry[hidden] video')).every(v => v.paused)")
+        layout()
+    p.click('.case-picker [aria-controls="gallery-C10"]')
     def watch_comparison():
         film = p.locator('.case-film:has(#film-C10-comparison)')
         movie = film.locator('[data-film-panel="comparison"] video')
@@ -209,17 +222,23 @@ def mixed_gallery(browser, url):
     p.route("https://example.org/videos/insertion.mp4",lambda route: route.fulfill(
         path=str(ROOT / "evidence/video/packing.mp4"), content_type="video/mp4"))
     p.goto(url)
-    assert p.locator(".entry:visible").count() == 2
+    assert p.locator(".case-picker button:visible").count() == 2
+    assert p.locator(".entry:visible").count() == 1
     p.click(".filter-panel summary")
     for key, value in [("task","Assembly"), ("mechanisms","Latch"), ("solvers","Unknown"),
                        ("evidence_types","measurement"), ("tier_label","Unverified")]:
         p.select_option(f'#filters [name="{key}"]', value)
+        assert p.locator(".case-picker button:visible").count() == 1
         assert "RJ45" in p.inner_text(".entry:visible")
         p.click("#filters button")
         p.wait_for_selector("#count:text('2 cases')")
     p.select_option('#filters [name="task"]', "Assembly")
     p.select_option('#filters [name="mechanisms"]', "Folding")
     assert "No matches" in p.inner_text("#count")
+    assert not p.locator(".case-picker button:visible, .entry:visible").count()
+    p.click("#filters button")
+    p.wait_for_selector("#count:text('2 cases')")
+    assert p.locator(".entry:visible").count() == 1
     p.close()
     print("OK · multi-case filtering and empty state")
 

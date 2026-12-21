@@ -21,6 +21,8 @@
     {% if extra %}<a href="#exhibit">影片与专项实验 ↓</a>{% endif %}
     <a href="evaluations/{{item.id}}.json">Case manifest</a>
     {% if item.mode=='reproducible' %}
+    <a href="cases/{{item.id}}/case.en.json">Case data</a>
+    <a href="cases/{{item.id}}/workflow.json">Workflow data</a>
     <a href="cases/{{item.id}}/REVIEW.en.html">Workflow review</a>
     <a href="cases/{{item.id}}/REVIEW.zh.html">中文评审</a>
     <a href="{{blob}}cases/{{item.id}}/REPORT.en.md">Case report ↗</a>

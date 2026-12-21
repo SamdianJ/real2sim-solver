@@ -66,6 +66,11 @@ def site_files(folder=ROOT / "evaluations"):
                    scope="Synthetic example only", source="https://example.org/slider",
                    version="demo", as_of="2026-12-21", assessor="Example lab",
                    mechanisms=["Friction"], solvers=["Unknown"], evidence=[{
+                       "kind": "protocol", "configuration": "Slider fixture", "version": "demo",
+                       "url": "https://example.org/slider/spec", "locator": "Table 1, rows A–D",
+                       "protocol": "https://example.org/plan#task-scope",
+                       "measurements": {"task_boundaries": {"planned": 4, "tested": 4, "violations": 0}},
+                   }, {
                        "kind": "simulation_result", "configuration": "CPU, 1 ms", "version": "demo",
                        "url": "https://example.org/log", "locator": "Table 1",
                        "protocol": "https://example.org/plan#limits",

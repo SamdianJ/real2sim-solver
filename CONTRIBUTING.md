@@ -12,6 +12,8 @@
 
 Give each record a `kind`, matching `version`, precise `configuration`, HTTPS source `url`, source `locator` and HTTPS `protocol` link to the acceptance criteria. `measurements` maps metric names to recorded quantities. The [rubric](schema/rubric.json) lists accepted source kinds and measurement rules by metric. The [submission schema](schema/evaluation.schema.json) specifies their fields.
 
+Only **01.3 Independent expert sign-off** accepts `expert_review`. Cite the signed record. A signed opinion cannot fill in for engineering evidence elsewhere. For the other 55 metrics use one of the source kinds listed for that metric. For instance, the [example](schema/evidence-example.json) covers 01.1 with four protocol checks for the initial state, intent, end state and allowed alternatives. It leaves 01.3 empty. Keep the protocol population and test details traceable to the cited document.
+
 | Rule | What to provide |
 | --- | --- |
 | Audit | Give the protocol population `planned`, count actually examined `tested` and observed `violations`. A violation is decisive. A partial clean audit stays None. For an `expert_review`, cite the signed report and include `reviewer` and `reviewed_on` (YYYY-MM-DD). |
@@ -22,7 +24,7 @@ Give each record a `kind`, matching `version`, precise `configuration`, HTTPS so
 
 Only verified passes earn points. Measured failures remain in coverage. Missing or unrecognized evidence, unsupported formats, missing limits and inconclusive observations yield **None**. The importer isolates bad records and metrics, reports warnings and continues scoring valid siblings. Repeats cannot add points. A measured failure takes precedence over a pass for the same metric. Keep configurations distinct in the source material.
 
-Case identity, version, valid JSON and archive hashes remain mandatory. For a v1 submission, copy metadata into the new template, omit `answers` and convert sources to measurement records. Old judgments and custom scores are rejected.
+Case identity, version, valid JSON and archive hashes remain mandatory. For a v2.0 draft, update `rubric_version` to `2.1.0` and check each record against the current source kinds. For a v1 submission, copy metadata into the new template, omit `answers` and convert sources to measurement records. Old judgments and custom scores are rejected.
 
 For a local review, install the dependencies below. Replace the example ID with yours.
 
@@ -37,6 +39,8 @@ python -m unittest discover -s tests
 ## Reproducible assessment
 
 Keep the ID and page URL. Set `mode` to `reproducible`, omit `evidence` and set `workflow_sha256` to the lowercase SHA-256 of `cases/<ID>/workflow.json`. The case version must match and the assessment date must cover the workflow date. Each registered result JSON supplies `version`, `configuration`, `protocol_id` and `measurements`. The register provides kind, locator and hash. Link a matching simulation record via `physics_id` for release regression.
+
+The evaluator also cross-checks the pinned case and workflow directly. It joins operating criteria, response IDs, stages, entities, instruments, calibration groups and priors. A missing link leaves the affected check open. An accepted review linked to each critical rule can support 01.3. An open operating decision blocks that sign-off. For 08 and 14, receiving teams may document waiver acceptance in a registered protocol attached to the step. Acceptance alone earns no points.
 
 The build verifies the archive and reads the selected campaign for 13.1–13.3. Public summaries cannot override it. Policy counts must match a full-task trial with baseline. Physical identification requires actual samples and estimates where applicable. Approved waivers at 08 and 14 still need measured alternatives. Existing Stone evidence is read directly through its archive adapter.
 

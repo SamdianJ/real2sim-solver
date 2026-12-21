@@ -2,7 +2,7 @@
   "id": "C10",
   "title": "Stone · Tray opening and six-carton packing",
   "version": "1.1.0",
-  "rubric_version": "2.0.0",
+  "rubric_version": "2.1.0",
   "mode": "reproducible",
   "source": "https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10",
   "task": "Packaging",

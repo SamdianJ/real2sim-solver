@@ -82,7 +82,7 @@ window.addEventListener('hashchange', openLegacy);
   <div class="columns">
     <div>
       <h3>56 evidence requirements</h3>
-      <p>Submit source records with a configuration, protocol and measurements. One record can supply several metrics. Each verified pass earns 25% of its step. The three stages keep fixed denominators of 12, 32 and 12.</p>
+      <p>Submit source records with a configuration, protocol and measurements. Only 01.3 requires expert sign-off. The other 55 checks use engineering evidence. Each verified pass earns 25% of its step. The three stages keep fixed denominators of 12, 32 and 12.</p>
       <table><thead><tr><th>Finding</th><th>Points</th><th>Covered</th></tr></thead><tbody>
       {% for k,v in rubric.states.items() %}
       <tr><td><span class="state {{k}}">{{v.label}}</span></td><td>{{v.points}}</td><td>{{'Yes' if v.covered else 'No'}}</td></tr>

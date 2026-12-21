@@ -53,6 +53,8 @@ def schema():
     artifact["allOf"] = [
         {"if": {"properties": {"kind": {"const": "expert_review"}}},
          "then": {"required": ["reviewer", "reviewed_on"]}},
+        {"if": {"properties": {"measurements": {"required": ["expert_review"]}}},
+         "then": {"properties": {"kind": {"const": "expert_review"}}}},
         {"if": {"properties": {"measurements": {"required": ["release_regression"]}}},
          "then": {"required": ["physics_url"]}},
     ]
@@ -162,7 +164,104 @@ def public_records(doc, sources, warnings):
         yield [sid], item["configuration"], item["measurements"]
 
 
+def engineering_records(data, case, sources):
+    """Audit links across the pinned case, workflow and evidence register."""
+    steps = data["steps"]
+    out = {n: step["outputs"] or {} for n, step in steps.items()}
+
+    def audit(q, label, population, linked=()):
+        # Broken joins leave a gap. They do not constitute a measured failure.
+        n, spec = q[:2], CHECKS[q]
+        ids = [k for k in steps[n]["evidence_ids"] if sources[k]["kind"] in spec["kinds"]]
+        if not ids or not out[n] or not population or steps[n]["status"] == "waived":
+            return
+        for row in linked:
+            proof = [k for k in row["evidence_ids"] if sources[k]["kind"] != "expert_review"]
+            if not proof:
+                return
+            ids.extend(proof)
+        yield list(dict.fromkeys(ids)), label, {
+            spec["metric"]: dict(planned=len(population), tested=len(population), violations=0),
+        }
+
+    criteria = out["01"].get("criteria", [])
+    drives = out["11"].get("drives", [])
+    roles = {r["kind"] for r in criteria}
+    task = case["task"]
+    acceptance = case["acceptance"]
+    if criteria and all(task.values()) and acceptance["task"]:
+        rules = [r for r in criteria if r["kind"] != "observed"]
+        if roles & {"project_rule", "expert_confirmed"}:
+            yield from audit("01.1", out["01"]["intent"]["en"], rules, rules)
+            if "observed" in roles:
+                unresolved = sum(r["kind"] == "open" for r in criteria)
+                yield from audit("01.2", f"Observed and required practices separated, {unresolved} open decisions",
+                                 criteria, criteria)
+        if rules and roles <= {"observed", "expert_confirmed"}:
+            signed = [r for r in steps["01"]["reviews"] if r["verdict"] == "accept"]
+            ids = [r["record"] for r in signed]
+            if all(set(rule["evidence_ids"]).intersection(ids) for rule in rules):
+                yield ids, "Signed operating rules", {
+                    "expert_review": dict(planned=len(rules), tested=len(rules), violations=0),
+                }
+        if ({d["target"] for d in drives} == {"success", "failure"}
+                and all(r["path"] and r["check"] for r in acceptance["anti_cheat"])):
+            yield from audit("01.4", f"{len(drives)} references cover success and failure. Shortcut checks",
+                             acceptance["anti_cheat"], drives)
+
+    responses = out["02"].get("responses", [])
+    entities, stages = workflow.references(case["entities"]), workflow.references(case["stages"])
+    groups = workflow.references(case["calibration"])
+    channels = {c["key"]: c for c in case["channels"]}
+
+    def covers(key, index):
+        return bool(index) and all(r[key] for r in responses) and {
+            k for r in responses for k in r[key]
+        } == set(index)
+
+    mechanisms = covers("entities", entities) and covers("stages", stages)
+    observable = covers("channels", channels) and all(
+        c["proposed_min_hz"] > 0 and c["unit"] and c["instrument"] for c in channels.values()
+    )
+    if covers("entities", entities) and all(e["material_hypothesis"] for e in entities.values()):
+        yield from audit("02.1", out["02"]["materials"]["en"], entities, responses)
+    if mechanisms and all(s["interaction_force"] and s["expected_response"] for s in stages.values()):
+        yield from audit("02.2", f"Interaction models cover {len(entities)} entities across all stages", stages, responses)
+        if covers("criterion_ids", workflow.references(criteria)):
+            yield from audit("02.3", "Force paths from task criteria through modeled interactions", responses, responses)
+    if observable and all(r["discriminator"]["en"] != r["model"]["en"] for r in responses):
+        yield from audit("02.4", f"Discriminating tests linked to {len(channels)} instrumented channels (design only)",
+                         responses, responses)
+
+    if mechanisms and out["03"]:
+        if case["solver_plan"] and all(p["target"] != p["change"] for p in case["solver_plan"]):
+            yield from audit("03.1", out["03"]["fidelity"]["en"], responses, responses)
+        if case["physics"]["omissions"] and all(e["unresolved"] for e in entities.values()):
+            yield from audit("03.3", case["physics"]["omissions"], entities, responses)
+
+    engines = [r for r in case["engines"] if r["status"] in ("tested_task", "tested_subtask")]
+    runs = {e["id"] for e in case["evidence"] if e["kind"] == "simulation_result"}
+    if (mechanisms and out["04"] and engines
+            and all(e["version"] and e["components"] and runs.intersection(e["evidence_ids"]) for e in engines)):
+        yield from audit("04.1", out["04"]["mechanism"]["en"], engines)
+
+    priors = out["06"].get("priors", [])
+    grouped = {p["calibration_id"] for p in priors} == set(groups)
+    if covers("calibration", groups) and out["05"]:
+        if all(g["parameter"] and g["unit"] and g["response"] for g in groups.values()):
+            yield from audit("05.1", "Parameter and unit inventory mapped to target responses", groups, responses)
+        if observable and all(g["additional_test"] and g["reject_if"] for g in groups.values()):
+            yield from audit("05.4", out["05"]["design"]["en"], groups, responses)
+        if grouped and all(p["confounded_with"]["en"] != p["nominal"]["en"] for p in priors):
+            yield from audit("05.3", out["05"]["identifiability"]["en"], priors, priors)
+    if grouped and all(p["kind"] != "unidentified" and p["value"] is not None for p in priors):
+        yield from audit("06.1", "Nominal inputs traced to assumptions or source records", priors, priors)
+        if all(p["range_basis"] and p["lower"] is not None and p["upper"] is not None for p in priors):
+            yield from audit("06.2", "Bounded inputs with range bases and confounding factors", priors, priors)
+
+
 def archived_records(data, case, sources, warnings):
+    yield from engineering_records(data, case, sources)
     # A generic archive can supply measurement JSON directly in the hashed register.
     for sid, src in sources.items():
         if not src["path"].endswith(".json") or src["kind"] not in KINDS:
@@ -195,7 +294,7 @@ def archived_records(data, case, sources, warnings):
         yield evidence_ids, record["configuration"], record["measurements"]
     extra = supplement(case["id"], case["batch"])
     if extra:
-        yield from extra.observations(sources)
+        yield from extra.observations(sources, data, case)
 
 
 def candidate_findings(data, result):
@@ -254,7 +353,9 @@ def archive_decision(data, case, sources, ids, q, measurement):
         return None
     if kind == "expert_review":
         reviews = [r for r in step["reviews"] if r["record"] == source]
-        if not reviews or (value and any(r["verdict"] != "accept" for r in reviews)):
+        if not reviews or (value and any(r["verdict"] != "accept" for r in step["reviews"])):
+            return None
+        if value and any(c["kind"] == "open" for c in outputs.get("criteria", [])):
             return None
     if q in ("08.2", "08.3", "08.4"):
         if not case["status"]["real_samples"]:
@@ -329,6 +430,11 @@ def assess(doc):
             row["reason"] += f"{config} · {reason}. "
             row["evidence_ids"] = list(dict.fromkeys(row["evidence_ids"] + ids))
             row["status"] = "fail" if not value or row["status"] == "fail" else "pass"
+    if data:
+        for q, row in findings.items():
+            gap = data["steps"][q[:2]]["gap"]
+            if row["status"] == "none" and gap:
+                row["reason"] = "Workflow gap · " + gap["en"]
     result["scores"] = score(findings)
     return result
 

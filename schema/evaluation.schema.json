@@ -1,16 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:real2sim:evaluation:2.0.0",
+  "$id": "urn:real2sim:evaluation:2.1.0",
   "$defs": {
     "artifact": {
       "type": "object",
       "properties": {
         "kind": {
           "enum": [
+            "asset",
             "benchmark",
+            "case",
+            "code",
             "expert_review",
             "measurement",
+            "method",
             "optical_summary",
+            "protocol",
             "rl_result",
             "simulation_result"
           ]
@@ -251,6 +256,24 @@
               "reviewer",
               "reviewed_on"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "measurements": {
+                "required": [
+                  "expert_review"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "expert_review"
+              }
+            }
           }
         },
         {
@@ -574,7 +597,7 @@
       ]
     },
     "rubric_version": {
-      "const": "2.0.0"
+      "const": "2.1.0"
     },
     "evidence": {
       "type": "array",

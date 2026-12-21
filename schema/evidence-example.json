@@ -1,5 +1,5 @@
 {
-  "rubric_version": "2.0.0",
+  "rubric_version": "2.1.0",
   "mode": "public",
   "id": "T01",
   "title": "Illustrative slider test",
@@ -17,6 +17,21 @@
   "attribution": "self",
   "as_of": "2026-12-21",
   "evidence": [
+    {
+      "kind": "protocol",
+      "configuration": "Slider fixture",
+      "version": "demo",
+      "url": "https://example.org/slider/spec",
+      "locator": "Table 1, rows A–D",
+      "protocol": "https://example.org/plan#task-scope",
+      "measurements": {
+        "task_boundaries": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        }
+      }
+    },
     {
       "kind": "simulation_result",
       "configuration": "CPU, 1 ms",

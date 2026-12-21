@@ -87,7 +87,9 @@ def check(browser, url, width):
     assert not p.locator("[data-q],select").count()
     p.on("dialog", lambda dialog: dialog.accept())
     p.click("#demo")
-    assert "2/56" in p.inner_text("#coverage")
+    assert "3/56" in p.inner_text("#coverage")
+    assert p.locator('[id="result-01.1"] .state').text_content() == "Pass · 通过"
+    assert p.locator('[id="result-01.3"] .state').text_content() == "None · 无"
     assert p.locator("#result-11\\.4 .state").text_content() == "None · 无"
     doc = cable()
 
@@ -110,7 +112,8 @@ def check(browser, url, width):
         dict(material(paired_throughput={"pairs":2,"baseline_per_s":12,"candidate_per_s":15}),kind="benchmark"),
         dict(material(held_out_policy=dict(scope="full_task", episodes=10, success=6, invalid=2,
                                           baseline_success=4,baseline_invalid=1,min_rate=0.7)),kind="rl_result"),
-        dict(material(task_boundaries=CLEAN),kind="expert_review",reviewer="Site engineer",reviewed_on="2026-12-20"),
+        dict(material(task_boundaries=CLEAN,expert_review=CLEAN),kind="protocol"),
+        dict(material(operating_practice=CLEAN,expert_review=CLEAN),kind="expert_review",reviewer="Site engineer",reviewed_on="2026-12-20"),
         material(geometry_alignment={"samples":10,"unit":"mm","value":5,"min":0,"max":8}),
         dict(material(geometry_alignment={"samples":10,"unit":"mm","value":5,"min":0,"max":8}),kind="measurement"),
     ]
@@ -118,7 +121,7 @@ def check(browser, url, width):
                                   "buffer":json.dumps(r).encode()} for i,r in enumerate(doc["evidence"])] +
                                   [{"name":"bad.json","mimeType":"application/json","buffer":b"["}])
     p.wait_for_selector("#notice:text('bad.json')")
-    assert "9/56" in p.inner_text("#coverage")
+    assert "10/56" in p.inner_text("#coverage")
     p.click("#preview button")
     assert p.locator("#inspection-01[open]").count() == 1
     p.reload()

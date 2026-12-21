@@ -58,7 +58,7 @@
     </section>
     <section id="formats">
       <h2>Measurement formats</h2>
-      <p>Append a record or an array of records. Use the metric names above. Include protocol limits and the original denominator. Attach dated expert audits for requirements that involve judgment.</p>
+      <p>Append a record or an array of records. Use the metric names above. Include protocol limits and the original denominator. Only 01.3 requires a signed expert review with a reviewer and date. For the other 55 checks, submit engineering records of the listed types.</p>
       {% for name, rule in rubric.rules.items() %}
       <details class="inspection"><summary>{{name|capitalize}}</summary><p>{{rule.description}}</p>
         <p>{% for field,t in rule.fields.items() %}<code>{{field}}</code> ({{t}}){{', ' if not loop.last}}{% endfor %}</p>

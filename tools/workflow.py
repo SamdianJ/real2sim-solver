@@ -246,10 +246,13 @@ def validate(data, root=ROOT):
                     require(key in loc, f"{n} unknown {lang} case field {link}")
                     loc = loc[key]
         for decision in row["reviews"]:
-            require(
-                sources.get(decision["record"], {}).get("kind") == "expert_review",
-                "a method or simulation cannot sign a review",
+            kind = sources.get(decision["record"], {}).get("kind")
+            receiver_protocol = (
+                row["status"] == "waived" and kind == "protocol"
+                and decision["record"] in row["evidence_ids"]
+                and decision["team"] in row["handoff_to"]
             )
+            require(kind == "expert_review" or receiver_protocol, "a method or simulation cannot sign a review")
             require(decision["date"] <= data["as_of"], "future signoff")
         if row["status"] == "waived":
             require(

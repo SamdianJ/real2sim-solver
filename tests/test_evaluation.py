@@ -74,6 +74,71 @@ class EvaluationTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertEqual(ev.assess(dict(cable(), evidence=[bad]))["scores"]["covered"], 0)
 
+    def test_only_independent_review_requires_signoff(self):
+        self.assertEqual([q for q,s in ev.CHECKS.items() if "expert_review" in s["kinds"]], ["01.3"])
+        self.assertEqual(ev.CHECKS["01.3"]["kinds"], ["expert_review"])
+        records = [
+            dict(material(task_boundaries=CLEAN, expert_review=CLEAN,
+                          operating_practice=dict(CLEAN, tested=2)), kind="protocol"),
+            dict(material(parameter_units=CLEAN, response_observability=dict(CLEAN, violations=1)), kind="method"),
+            dict(material(model_scope=CLEAN), kind="expert_review", reviewer="Operator", reviewed_on=cable()["as_of"]),
+            dict(material(expert_review=CLEAN), kind="expert_review"),
+        ]
+        r = ev.assess(dict(cable(), evidence=records))
+        self.assertEqual({q for q,f in r["findings"].items() if f["status"] == "pass"}, {"01.1","05.1"})
+        self.assertEqual(r["findings"]["02.4"]["status"], "fail")
+        self.assertEqual(r["scores"]["covered"], 3)
+
+    def test_engineering_requires_linked_inputs(self):
+        data = parse("cases/C10/workflow.json")
+        case = ev.workflow.validate(data)["en"]
+        sources = ev.workflow.references(data["evidence"])
+        def recognized():
+            return {metric for _, _, values in ev.engineering_records(data, case, sources) for metric in values}
+        expected = {"task_boundaries", "operating_practice", "acceptance_boundaries", "load_paths",
+                    "response_observability", "parameter_units", "parameter_confounding"}
+        self.assertLessEqual(expected, recognized())
+        data["steps"]["02"]["outputs"]["responses"][0]["channels"] = []
+        self.assertNotIn("response_observability", recognized())
+        data["steps"]["06"]["outputs"]["priors"][0]["evidence_ids"] = []
+        self.assertNotIn("parameter_confounding", recognized())
+        data["steps"]["01"]["evidence_ids"] = []
+        self.assertNotIn("task_boundaries", recognized())
+        data["steps"]["01"]["outputs"] = None
+        self.assertFalse({"task_boundaries","operating_practice","acceptance_boundaries"} & recognized())
+
+    def test_early_scope_does_not_require_an_implemented_rollout(self):
+        data = parse("cases/C10/workflow.json")
+        case = ev.workflow.validate(data)["en"]
+        sources = ev.workflow.references(data["evidence"])
+        data["steps"]["11"]["outputs"] = None
+        metrics = {m for _, _, values in ev.engineering_records(data, case, sources) for m in values}
+        self.assertLessEqual({"task_boundaries","operating_practice"}, metrics)
+        self.assertNotIn("expert_review", metrics)
+        for engine in case["engines"]:
+            engine["status"] = "planned"
+        metrics = {m for _, _, values in ev.engineering_records(data, case, sources) for m in values}
+        self.assertLessEqual({"model_scope", "model_limits"}, metrics)
+        self.assertNotIn("solver_coverage", metrics)
+
+    def test_signed_record_requires_critical_rule_coverage(self):
+        data = parse("cases/C10/workflow.json")
+        first = data["steps"]["01"]
+        first["reviews"] = [dict(team="ego", reviewer="Operator", record="signed",
+                                 date=data["as_of"], verdict="accept")]
+        data["evidence"].append(dict(data["evidence"][0], id="signed", kind="expert_review"))
+        first["evidence_ids"].append("signed")
+        sources = ev.workflow.references(data["evidence"])
+        def claims():
+            case = ev.workflow.validate(data)["en"]
+            return [v for _, _, v in ev.engineering_records(data,case,sources) if "expert_review" in v]
+        self.assertFalse(claims())
+        for criterion in first["outputs"]["criteria"]:
+            if criterion["kind"] != "observed":
+                criterion["kind"] = "expert_confirmed"
+                criterion["evidence_ids"].append("signed")
+        self.assertIs(ev.judge("audit",claims()[0]["expert_review"]),True)
+
     def test_conflict_cannot_hide_failure(self):
         a, b = material(success_replays=CLEAN), material(success_replays=dict(CLEAN, violations=1))
         for rows in [[a,b], [b,a]]:
@@ -122,6 +187,9 @@ class EvaluationTests(unittest.TestCase):
         self.assertNotIn("answers", doc)
         r = ev.assess(doc)
         self.assertEqual(len(r["sources"]), 29)
+        self.assertEqual(r["diagnostics"], [])
+        self.assertEqual(r["scores"]["covered"], 41)
+        self.assertEqual([x["passed"] for x in r["scores"]["phases"].values()], [9,20,9])
         self.assertEqual(r["physical"], "inconclusive")
         self.assertIsNone(r["tier"])
         self.assertEqual(r["training"]["stops"], 5)
@@ -130,11 +198,40 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(r["findings"][q]["status"], "fail")
         for q in ("01.3","07.3","08.2","08.3","08.4","13.4","14.4"):
             self.assertEqual(r["findings"][q]["status"], "none")
-        for q in ("11.2","11.3","11.4","13.1","13.3"):
-            self.assertEqual(r["findings"][q]["status"], "pass")
+        for q in ("01.1","01.2","01.4","02.1","02.2","02.3","02.4","03.1","03.3",
+                  "04.1","04.4","05.1","05.3","05.4","06.1","06.3","07.1","07.2","07.4",
+                  "08.1","09.2","10.2","10.3","10.4","11.2","11.3","11.4",
+                  "12.1","12.2","12.3","12.4","13.1","13.3","14.1","14.2"):
+            self.assertEqual(r["findings"][q]["status"], "pass", q)
         for extra in [dict(version="9"), dict(workflow_sha256="0"*64), dict(evidence=[])]:
             with self.assertRaises((ValueError, ValidationError)):
                 ev.assess(doc | extra)
+
+    def test_stone_missing_parameter_or_broken_binding(self):
+        from stone_case import observations
+        data = parse("cases/C10/workflow.json")
+        case = ev.workflow.validate(data)["en"]
+        sources = ev.workflow.references(data["evidence"])
+        def metrics():
+            return {metric for _, _, values in observations(sources, data, case) for metric in values}
+        data["steps"]["06"]["outputs"]["priors"][0]["value"] = 10
+        self.assertFalse({"prototype_parameters", "prior_sources"} & metrics())
+        sources["model"]["sha256"] = "0" * 64
+        self.assertFalse({"prototype_geometry", "visual_assets"} & metrics())
+        self.assertIn("interventions", metrics())
+
+    def test_observation_access_tracks_the_campaign_not_reset_drift(self):
+        from stone_case import observations
+        data = parse("cases/C10/workflow.json")
+        case = ev.workflow.validate(data)["en"]
+        sources = ev.workflow.references(data["evidence"])
+        job = ev.workflow.references(data["steps"]["13"]["outputs"]["campaigns"])[data["candidate"]]
+        def access():
+            return [v["observation_access"] for _, _, v in observations(sources, data, case)
+                    if "observation_access" in v]
+        self.assertIs(ev.judge("audit", access()[0]), True)
+        job["preset"] = "another-build"
+        self.assertEqual(access(), [])
 
     def test_stone_report(self):
         from build_site import site_files
@@ -203,7 +300,21 @@ class EvaluationTests(unittest.TestCase):
         actual = ev.assess(sample)
         self.assertEqual([actual["findings"][q]["status"] for q in
                          ["11.2","11.3","11.4"]], ["pass","fail","none"])
-        self.assertEqual(actual["scores"]["covered"],2)
+        self.assertEqual(actual["scores"]["covered"],3)
+        self.assertEqual(actual["findings"]["01.1"]["status"], "pass")
+        self.assertEqual(actual["findings"]["01.3"]["status"], "none")
+
+    def test_waiver_acceptance_can_use_a_receiving_team_protocol(self):
+        data = parse("cases/C10/workflow.json")
+        step = data["steps"]["08"]
+        step.update(status="waived", evidence_ids=["cpu","protocol"], reviews=[
+            dict(team=step["handoff_to"][0], reviewer="Receiver", date=data["as_of"],
+                 verdict="accept", record="protocol")
+        ])
+        ev.workflow.validate(data)
+        step["reviews"][0]["record"] = "form"
+        with self.assertRaises(ValueError):
+            ev.workflow.validate(data)
 
     def test_waivers_preserve_denominators_and_require_linked_observations(self):
         data = parse("cases/C10/workflow.json")

@@ -18,6 +18,7 @@ A matching image establishes appearance in one view. A trajectory adds motion an
 
 The [rubric](schema/rubric.json) specifies four checks per step. Read the [workflow guide](docs/WORKFLOW.en.md) for inputs, owners, handoffs and release conditions. Use the [submission guide](CONTRIBUTING.md) to add a case.
 
+- Only **01.3 Independent expert sign-off** requires a dated expert review. The other 55 checks use engineering evidence, including protocols, design records, assets, code and measured results.
 - Submit versioned measurement records. One log can supply multiple metrics. The evaluator calculates each finding from its source type, scope and test criteria.
 - **Pass** earns one point. **Measured failure** earns zero. Both contribute to evidence coverage. **None** covers missing, unreadable, unsupported or inconclusive evidence, including a measurement without required limits. It earns zero and contributes no coverage.
 - A step shows passes out of four. A stage shows passes over its fixed denominator. Evidence coverage is the number of passes and measured failures divided by 56. RL checks always count. There is no overall score or ranking.
@@ -38,7 +39,9 @@ The [rubric](schema/rubric.json) specifies four checks per step. Read the [workf
 
 [Inspect the 56 checks](https://samdianj.github.io/real2sim-solver/case-C10.html) · [Case manifest](evaluations/C10.json) · [Technical report](cases/C10/REPORT.en.md) · [Acceptance](cases/C10/ACCEPTANCE.en.md) · [Run instructions](runners/stone/README.md)
 
-The v2 evidence review yields 9 passes, 3 measured failures and 44 items without a decisive record. Those 44 include qualitative descriptions without a dated audit and numerical observations without a specified acceptance interval. The dual-wrist packing study tests tray opening, six transfers and withdrawal. CPU references passed 15/15 checks and 12/12 local interventions. The archived videos use a separate configuration. Zero auditable mechanical bench samples leave physical validation inconclusive. The grouped GPU candidate stopped on 5 of 16 launches and missed L1. The 59/64 policy result covers opening after a scripted approach. Autonomous six-carton packing remains untested. The [archive notes](evidence/stone/workflow/README.md) identify which runs can be recounted and which implementations and weights are unavailable.
+Under v2.1, Stone passes 9/12 checks for task understanding, 20/32 for physics and simulation, and 9/12 for training readiness. The archive supports 41/56 decisions (73.2%). Of these, 38 pass and three fail. The remaining 15 stay **None**. The task definition, observed practices and acceptance boundaries are documented. Independent process sign-off is still open.
+
+The three failures concern six invalid GPU interventions out of 80, a held-out optical span ratio of 1.025 outside 1.119–1.276 and five unexpected training stops. The dual-wrist packing study tests tray opening, six transfers and withdrawal. CPU references passed 15/15 checks and 12/12 local interventions. The archived videos use a separate configuration. Zero auditable mechanical bench samples leave physical validation inconclusive. The grouped GPU candidate stopped on 5 of 16 launches and missed L1. The 59/64 policy result covers opening after a scripted approach. Autonomous six-carton packing remains untested. The [archive notes](evidence/stone/workflow/README.md) identify which runs can be recounted and which implementations and weights are unavailable.
 
 ## Build and verify
 

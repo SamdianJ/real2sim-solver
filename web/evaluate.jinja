@@ -10,9 +10,9 @@
 {% endblock %}
 {% block content %}
 <section class="pale"><div class="wrap block compact">
-  <p class="eyebrow">Evidence submission / v{{rubric.version}}</p>
+  <p class="eyebrow">Evidence submission / Rubric v{{rubric.version}}</p>
   <h1>Submit evidence</h1>
-  <p class="deck">Import one public case bundle or append measurement logs. The browser calculates all 56 results from the records you provide.</p>
+  <p class="deck">Add your comparison video and attach the evidence for one version of the task. The browser calculates all 56 results from the records you provide.</p>
   <div class="choices">
     <label class="cta file-label">Import bundle<input type="file" id="import" accept=".json,application/json"></label>
     <a href="schema/evidence-template.json" download>Blank template ↓</a>
@@ -27,6 +27,20 @@
     <section id="input">
       <div class="bundle-tools"><h2>Case bundle</h2><button id="demo">Try an example</button><button id="clear">Clear</button></div>
       <p>Use one version per case. Include a source URL, locator, configuration and protocol for each record. Your draft stays in this browser. Links require maintainer review.</p>
+      <div class="video-fields">
+        <h3>Gallery videos</h3>
+        <p>Show real footage and simulation of the same action side by side. Label both views and disclose edits or speed changes. Use a direct HTTPS MP4 or WebM link, or a file path under <code>evidence/</code> included in your PR.</p>
+        {% for key, title in [('comparison','Real vs Sim'),('mechanism','Key mechanism')] %}
+        <label for="{{key}}_video">{{title}} video · {{'Required' if loop.first else 'Optional'}}</label>
+        <div class="video-input">
+          <input id="{{key}}_video" data-film-field type="text" {% if loop.first %}required {% endif %}placeholder="https://…/{{key}}.mp4" autocomplete="off" spellcheck="false">
+          <button type="button" class="outline" data-preview="{{key}}_video" disabled>Preview</button>
+        </div>
+        {% endfor %}
+        <video id="film-preview" hidden playsinline controls preload="metadata" aria-label="Submission video preview"></video>
+        <p id="film-notice" role="status"></p>
+        <p class="rule">Preview loads the selected link. Export saves references only. Maintainers check playback and publishing rights. Videos add no points.</p>
+      </div>
       <label for="bundle">JSON · public assessment</label>
       <textarea id="bundle" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <div class="choices">

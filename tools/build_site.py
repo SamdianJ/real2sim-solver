@@ -45,7 +45,7 @@ def public_template():
     return {
         "rubric_version": RUBRIC["version"], "mode": "public", "id": "", "title": "",
         "source": "", "version": "", "task": "", "mechanisms": [], "solvers": [],
-        "scope": "", "assessor": "", "attribution": "self", "as_of": "", "evidence": [],
+        "comparison_video": "", "scope": "", "assessor": "", "attribution": "self", "as_of": "", "evidence": [],
     }
 
 
@@ -64,6 +64,7 @@ def site_files(folder=ROOT / "evaluations"):
 
     example = dict(public_template(), id="T01", title="Illustrative slider test", task="Sliding",
                    scope="Synthetic example only", source="https://example.org/slider",
+                   comparison_video="https://example.org/slider/real-vs-sim.mp4",
                    version="demo", as_of="2026-12-21", assessor="Example lab",
                    mechanisms=["Friction"], solvers=["Unknown"], evidence=[{
                        "kind": "protocol", "configuration": "Slider fixture", "version": "demo",

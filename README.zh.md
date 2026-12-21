@@ -18,6 +18,12 @@
 
 任务可行性、物理与动力学、防作弊、标定、成功与失败机理、RL 准备度分别验收。实物确认、项目定义的 L1–L3 训练等级和整任务策略成功也分别展示。详见[工作流说明](docs/WORKFLOW.zh.md)和[流程图](assets/workflow.svg)。
 
+## Gallery 视频
+
+先看 [Stone 的 24 秒对比视频](evidence/video/packing.mp4)，左侧实拍、右侧仿真。可直接跳到撑开纸托（0 秒）、放入首盒（6 秒）和放入末盒（14 秒）。切换到 **Key mechanism** 查看[两种仿真折角模型的差异](evidence/stone/corner.mp4)，展开 **Scores and evidence** 查看 14 步评分。
+
+两类案例都必须提交 `comparison_video`，可另附 `mechanism_video`。视频用于展示，上传本身不计分，也不改变证据覆盖率。详见[视频提交说明](CONTRIBUTING.zh.md#gallery-视频)。
+
 ## 如何接入
 
 - 公开材料初评可从[空白模板](schema/evidence-template.json)或[示例](schema/evidence-example.json)开始，按[评估 Schema](schema/evaluation.schema.json)提交结构化观测、原始材料定位和判据来源。在浏览器批量追加 JSON 文件、预览、导出，再通过 PR 提交。维护者复核后收录。

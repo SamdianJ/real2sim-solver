@@ -23,6 +23,34 @@ function showSection() {
 window.addEventListener('hashchange', showSection);
 showSection();
 
+for (const film of document.querySelectorAll('.case-film')) {
+  const panels = film.querySelectorAll('[data-film-panel]');
+  const modes = film.querySelectorAll('[data-film-mode]');
+  for (const button of modes) {
+    button.onclick = () => {
+      for (const b of modes) b.setAttribute('aria-pressed', String(b === button));
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.filmPanel !== button.dataset.filmMode;
+        const movie = panel.querySelector('video');
+        if (panel.hidden) movie.pause();
+        else if (movie.preload === 'none') movie.preload = 'metadata';
+      }
+    };
+  }
+  const video = film.querySelector('video');
+  const chapters = [...film.querySelectorAll('[data-seek]')];
+  for (const button of chapters) {
+    button.onclick = () => {
+      video.currentTime = Number(button.dataset.seek);
+      video.play().catch(() => {});
+    };
+  }
+  if (chapters.length) video.ontimeupdate = () => {
+    const active = chapters.filter(b => Number(b.dataset.seek) <= video.currentTime).pop();
+    for (const b of chapters) b.setAttribute('aria-current', String(b === active));
+  };
+}
+
 const filters = document.querySelector('#filters');
 if (filters) {
   const cards = [...document.querySelectorAll('[data-filters]')];
@@ -32,8 +60,17 @@ if (filters) {
       const fields = JSON.parse(card.dataset.filters);
       card.hidden = choices.some((choice,i) => choice && ![fields[i]].flat().includes(choice));
     }
+    for (const v of document.querySelectorAll('.entry[hidden] video')) v.pause();
     const count = cards.filter(card => !card.hidden).length;
     document.querySelector('#count').textContent = count ? count + (count === 1 ? ' case' : ' cases') : 'No matches. Clear filters to see all cases.';
+  }
+  for (const video of filters.closest('section').querySelectorAll('video')) {
+    video.onplay = () => {
+      for (const other of document.querySelectorAll('.entry video')) if (other !== video) other.pause();
+    };
+    video.onerror = () => {
+      video.parentElement.querySelector('figcaption a').textContent = 'Playback unavailable · Open original ↗';
+    };
   }
   filters.onchange = filter;
   filters.onreset = () => requestAnimationFrame(filter);

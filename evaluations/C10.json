@@ -17,7 +17,16 @@
     "Newton",
     "MJWarp"
   ],
-  "scope": "Dual-wrist mechanism study and monitored training. CPU references, archived films and the GPU candidate are separate configurations. Counts are auditable. The full experimental branch, weights and source recordings are unavailable.",
+  "scope": "Dual-wrist mechanism study and monitored training. CPU references, archived films and the GPU candidate are separate configurations. Counts are auditable. The full experimental branch, weights and unedited source recordings are unavailable.",
+  "comparison_video": "evidence/video/packing.mp4",
+  "comparison_caption": "Real footage on the left, simulation on the right. Watch the tray walls rise, then compare the angle of the last carton as it enters the gap. These are three edited excerpts.",
+  "comparison_chapters": [
+    {"start_s": 0, "label": "Open the tray"},
+    {"start_s": 6, "label": "Place the first carton"},
+    {"start_s": 14, "label": "Insert the last carton"}
+  ],
+  "mechanism_video": "evidence/stone/corner.mp4",
+  "mechanism_caption": "Two simulated trays reach the same 40° short-wall angle. Their long walls rise to 34.9° and 65.7°. Watch how the corner transfers motion between walls. The wrist commands also differ.",
   "assessor": "Codex · repository evidence review",
   "as_of": "2026-12-21",
   "attribution": "third_party",

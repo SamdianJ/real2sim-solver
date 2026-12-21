@@ -1,0 +1,257 @@
+{
+  "rubric_version": "2.1.0",
+  "mode": "public",
+  "id": "C13",
+  "title": "Ethernet plug insertion and release with a short flexible tail",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/README.md",
+  "version": "1.1.0",
+  "task": "Cable insertion",
+  "mechanisms": [
+    "Frictional grasp",
+    "Rim contact",
+    "Passive cable bending",
+    "Post-release seating"
+  ],
+  "solvers": [
+    "MuJoCo 4.1.0"
+  ],
+  "scope": "YAM / 4310 pre-positioned grasp, native simulation. The comparison shows a separate recorded-input run. Three open-jaw interventions exceed the penetration limit. No hardware validation or full-task learning claim.",
+  "assessor": "Real2Sim project team (self-assessment)",
+  "attribution": "self",
+  "as_of": "2026-12-21",
+  "comparison_video": "evidence/video/C13.mp4",
+  "comparison_caption": "Follow the plug from the head camera to the right wrist at 2 s and back at 6 s. Xense F260–489 drives this unrandomized YAM replay at 1×. The 94 native-camera trials are separate.",
+  "comparison_chapters": [
+    {
+      "start_s": 0,
+      "label": "Approach"
+    },
+    {
+      "start_s": 2,
+      "label": "Wrist view"
+    },
+    {
+      "start_s": 6,
+      "label": "Release and withdraw"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "case",
+      "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
+      "version": "1.1.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "locator": "Design · task and mechanics · audit.md 01.1, 01.2, 01.4, 02.1, 02.2, 02.3, 02.4, 03.1, 03.3, 03.4, 04.1, 05.1, 05.3, 05.4, 09.2",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "measurements": {
+        "task_boundaries": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "operating_practice": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "acceptance_boundaries": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "material_models": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "contact_constraints": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "load_paths": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "response_observability": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "model_scope": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "model_limits": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "verification_plan": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "solver_coverage": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "parameter_units": {
+          "planned": 5,
+          "tested": 5,
+          "violations": 0
+        },
+        "parameter_confounding": {
+          "planned": 5,
+          "tested": 5,
+          "violations": 0
+        },
+        "excitation_design": {
+          "planned": 5,
+          "tested": 5,
+          "violations": 0
+        },
+        "visual_assets": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "protocol",
+      "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
+      "version": "1.1.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "locator": "Design · action, events and access · audit.md 10.2, 10.3, 12.4",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#design",
+      "measurements": {
+        "control_interface": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "task_predicates": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "observation_access": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics (2400 Hz for paired refinements)",
+      "version": "1.1.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/trials.csv",
+      "locator": "Original ledger · conditions, refinement and intervention outcomes · audit.md 04.2, 04.3, 06.3, 07.4, 11.4, 07.3 (minimum CEM depth)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "measurements": {
+        "solver_extensions": {
+          "planned": 32,
+          "tested": 32,
+          "violations": 0
+        },
+        "numerical_validity": {
+          "planned": 8,
+          "tested": 8,
+          "violations": 0
+        },
+        "sensitivity_sweep": {
+          "planned": 32,
+          "tested": 32,
+          "violations": 0
+        },
+        "prototype_controls": {
+          "planned": 6,
+          "tested": 6,
+          "violations": 0
+        },
+        "interventions": {
+          "planned": 18,
+          "tested": 18,
+          "violations": 3
+        },
+        "prototype_response": {
+          "samples": 32,
+          "value": 16.000980577975824,
+          "unit": "mm",
+          "min": 15.4,
+          "max": 16.6
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics",
+      "version": "1.1.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/inputs.json",
+      "locator": "Replay · assembly and contact model · audit.md 07.1, 07.2",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "measurements": {
+        "prototype_geometry": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "prototype_parameters": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "CableInsert-v1 · YAM / 4310 · CPU MuJoCo 4.1.0 · 30 Hz, 1200 Hz physics (2400 Hz for paired refinements)",
+      "version": "1.1.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/replay.json",
+      "locator": "Replay · logged commands, events and Gymnasium probes · audit.md 10.4, 11.1, 11.2, 11.3, 12.1, 12.2, 12.3",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C13/audit.md#simulation",
+      "measurements": {
+        "shortcut_controls": {
+          "planned": 5,
+          "tested": 5,
+          "violations": 0
+        },
+        "reset_drive": {
+          "planned": 94,
+          "tested": 94,
+          "violations": 0
+        },
+        "success_replays": {
+          "planned": 32,
+          "tested": 32,
+          "violations": 0
+        },
+        "failure_replays": {
+          "planned": 22,
+          "tested": 22,
+          "violations": 0
+        },
+        "environment_api": {
+          "planned": 94,
+          "tested": 94,
+          "violations": 0
+        },
+        "reward_termination": {
+          "planned": 78,
+          "tested": 78,
+          "violations": 0
+        },
+        "fault_isolation": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    }
+  ]
+}

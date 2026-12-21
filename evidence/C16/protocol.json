@@ -1,0 +1,95 @@
+{
+  "protocol": "C16-ego-1.0",
+  "engine": "MuJoCo 4.1.0",
+  "environment": "EgoParcelTurn-v0",
+  "case": "box",
+  "reference": {
+    "revision": "90c4e304b8e3a9578d5bb938992206358db1a660",
+    "episode": 29,
+    "first": 0,
+    "last": 209,
+    "fps": 30
+  },
+  "timestep_s": 0.0008333333333333334,
+  "controls": "Only the actuated robot, 56 independent joint targets. Source and object trajectories do not enter forward dynamics.",
+  "samples": "One nominal plus 6 groups of 48 in experiment/perturbation.csv per case. Excludes all development fits, controls, Gym tests and timestep checks.",
+  "state_order": "qpos[0:28] left UR5e and Shadow, [28:56] right, [56:] free objects xyz and wxyz.",
+  "keyframes_in_episode_frames": [
+    0,
+    69,
+    92,
+    104,
+    117,
+    132,
+    162,
+    187,
+    194,
+    209
+  ],
+  "stages_in_episode_frames": [
+    [
+      0,
+      69
+    ],
+    [
+      69,
+      103
+    ],
+    [
+      103,
+      140
+    ],
+    [
+      140,
+      162
+    ],
+    [
+      162,
+      190
+    ],
+    [
+      190,
+      209
+    ]
+  ],
+  "stage_boundaries": "Left closed, right open except that the final frame is included.",
+  "sensors": "1200 Hz pre-integration, 40-step averages aligned to end-of-interval frame. Initial frame has no previous interval.",
+  "acceptance": "src/score.py Judge.summary using target-specific forces. src/capture.py adds support and direct-contact audits. Reported trials use src/robust.py.",
+  "seeds": [
+    811,
+    858
+  ],
+  "replay": [
+    "python src/verify_env.py",
+    "python src/capture.py --variant arms",
+    "python src/robust.py"
+  ],
+  "sha256": {
+    "scenes/box_arms.xml": "00b5797b55180d9f4068f06fad8c6244fc4a4a9bc7ec8aa298585bc4d341887c",
+    "inputs/box/source.json": "ba1d27eae68b93cbd508d38a529b942cf10c0590fec9324a870d7fde79866acf",
+    "inputs/box/camera.json": "ca542cd9646feac426ce6b4b8fc15c2cd163acda2d498fbd59ff13bc75e89092",
+    "inputs/box/object.npz": "75ed71b552a521bed1bc6f0f81970480751af7552bebb007b6e68fd50de285e7",
+    "inputs/box/sensors.npz": "518cb2c42c1dcdd82ae46843b81baa11fc212049e54d07c98a9f62824090b0a0",
+    "arm_records/box/plan.npz": "ec90c31865f5eaa99c85d9043a161efad79f5efe7355f3bb46a40f86bbb410ad",
+    "arm_records/box/physics.npz": "9455d5c1324fa7e1c8a6f6203c645ab1519af91d7eb8db9cb1a05ec7bfae5105",
+    "src/score.py": "8631aaa6530b988b65a9cd81baf67c089d38888ec4afd39c71af02905f36aed1",
+    "src/capture.py": "295a633c7bc5cb00da8e66208c269ee888d780cd40893dd71deea0318a5b8a0a",
+    "src/robust.py": "d4d8b70a05301025b79cfc46b471d5b0bee58d1d71650e5dfeaf82a985066f64",
+    "src/filtered.py": "6a7104c5076e4fbed3407f1e502c6d0d78b8a741bd1579a1b020ae7cc58cfb78",
+    "src/physics.py": "4f9b5ab6e1bd36fb4a05499c6df90c4954b5c89adf213bfcf9446cda54591660",
+    "src/arm_model.py": "3eb8a5fa7d0f5fb0b6289a289e57e71792f9ed29e231c667165162faa4f090b5",
+    "src/ego_env.py": "d3cbd20e20b42544170326fe27f672e7a633668011dd6536129eb2882cab9c55",
+    "experiment/perturbation.csv": "2574c7105ed7b3f0f5fb4d0426093a6924e6c853fe1853dc8da52125fca561a3",
+    "experiment/early_protocol.json": "80b47b3f8cdbf89032b12873c1811f550e29b3f6292bc980da443ba7b87d3e1e",
+    "experiment/protocol.json": "a561c66e9f006e250dc49ac63779ab522d76a8abb47ec3c9f8784d1a2a385d97",
+    "src/refine.py": "27fc7d1fdb9d77678a615428605fb25b10330afc2dd1483f8e86bf9757fba2c7",
+    "src/optics.py": "9965120fecc89521b9fef2453dc9e9420d2ca6ac861dc5276b0b5128bd5dbe8d",
+    "inputs/box/hands2d.npz": "98d566e840939260e736cf684d9001354415af487e33b306f0331bc466250e82",
+    "arm_records/box/audit.json": "b762737ef5316db6224e7a4a3986e12b4b4dc66d60cedc506f07badf2f2fd054",
+    "arm_records/box/full.npz": "7285a7557e35c782f7c7371bce1798c121f42d1c094073c716a451a4f0633f40",
+    "evidence/box/clock.csv": "b82cd51f18bd9fd742cf26917ad44c1600a96172975435887945e892d4fb7c22",
+    "evidence/box/source.mp4": "77c70dd9f2dc40c52b28916ed15d9d34d120ddfc8a4c5c2cffe4787a96a25772",
+    "evidence/box/native.mp4": "c991cbc3980dcaefb4aa9f3045b99146a60ddf71cd6aa384b943733d65621c65",
+    "evidence/box/physics.mp4": "654790b0a44582c0f3df9866d80a0da5800695527191545eb39d02e1fbcf5f6f"
+  }
+}

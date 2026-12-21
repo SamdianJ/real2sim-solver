@@ -1,0 +1,99 @@
+{
+  "first": 145,
+  "last": 1070,
+  "fps": 30,
+  "right_raw_order": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb"
+  ],
+  "source": "OpenGraph Labs ego-tactile-manipulation, episode 20, CC BY 4.0",
+  "credit": "https://huggingface.co/datasets/OpenGraphLabs-Research/ego-tactile-manipulation",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "transformation": "Per-frame maximum of 16 right middle-finger channels > 0, compressed to inclusive active intervals.",
+  "track_sha256": "a400c331d138e15c39a77ac152f7850a4e988e3bed48ddb760664632e734415a",
+  "middle_intervals_inclusive": [
+    [
+      288,
+      293
+    ],
+    [
+      296,
+      300
+    ],
+    [
+      308,
+      315
+    ],
+    [
+      322,
+      324
+    ],
+    [
+      437,
+      442
+    ],
+    [
+      450,
+      499
+    ],
+    [
+      512,
+      530
+    ],
+    [
+      562,
+      590
+    ],
+    [
+      602,
+      623
+    ],
+    [
+      626,
+      629
+    ],
+    [
+      649,
+      649
+    ],
+    [
+      664,
+      670
+    ],
+    [
+      703,
+      721
+    ],
+    [
+      739,
+      768
+    ],
+    [
+      794,
+      814
+    ],
+    [
+      839,
+      872
+    ],
+    [
+      882,
+      912
+    ],
+    [
+      924,
+      926
+    ],
+    [
+      940,
+      946
+    ],
+    [
+      1021,
+      1070
+    ]
+  ]
+}

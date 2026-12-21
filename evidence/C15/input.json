@@ -1,0 +1,18 @@
+{
+  "source_metadata": "evidence/sponge41/tracking/source.json",
+  "source": "https://huggingface.co/datasets/OpenGraphLabs-Research/ego-tactile-manipulation",
+  "revision": "90c4e304b8e3a9578d5bb938992206358db1a660",
+  "episode": 20,
+  "source_frame": 145,
+  "pts_s": 4.833333333333333,
+  "fps": 30,
+  "credit": "OpenGraph Labs",
+  "license": "CC BY 4.0",
+  "license_link": "https://creativecommons.org/licenses/by/4.0/",
+  "prefix_bytes": 33000000,
+  "prefix_sha256": "f36d064589c858e2f893979c8d73b5cada60b207c13b1d2d29b2227d783ce952",
+  "file_sha256": "00bb8a730737c281d2c8494f862f4cb77065b941403017194b63de024b9bec89",
+  "rgb_sha256": "9a00a6effc1d06d6ebd9fe1b472dc02aa343275e78436f312d6c1f8e16ed999c",
+  "track_sha256": "a400c331d138e15c39a77ac152f7850a4e988e3bed48ddb760664632e734415a",
+  "changes": "Frame 145 decoded to lossless RGB PNG. Reference video and trajectories are same-clip inputs."
+}

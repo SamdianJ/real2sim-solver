@@ -1,0 +1,51 @@
+{
+  "creator": "OpenGraph Labs",
+  "dataset": "OpenGraphLabs-Research/ego-tactile-manipulation",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "revision": "90c4e304b8e3a9578d5bb938992206358db1a660",
+  "episode": 69,
+  "first": 4,
+  "last": 173,
+  "episode_length": 2541,
+  "fps": 30,
+  "src": "videos/observation.images.ego/chunk-000/file-021.mp4",
+  "url": "https://huggingface.co/datasets/OpenGraphLabs-Research/ego-tactile-manipulation/resolve/90c4e304b8e3a9578d5bb938992206358db1a660/videos/observation.images.ego/chunk-000/file-021.mp4",
+  "file_start": 2270,
+  "source_sha256": "79f6816b7d4a128e8b21fc7a0889c56030771fb3264ea815dca76fa398a364af",
+  "input_sha256": {
+    "original-ep.parquet": "0b97f2d80d1b586035096cabbce485730b3a67c5e0a1b9583b3316573a7517f5",
+    "original-sensor.parquet": "292765bbc2537e3a66785ba57aeb12aa04f48d2ae1afce81818a13f0929e4dc9",
+    "original-meta.json": "2e647bc7223008e3911b54773eedb70def1aa00d8050bf54bb7379790bd4844c",
+    "original-69.json": "46a57584121352cfb39106b40833af3016e6e5699a6e6ec9620ecf8c71bab6b9"
+  },
+  "camera": {
+    "calibration_method": "fov_estimate",
+    "cx": 960,
+    "cy": 540,
+    "device": {
+      "lens": "ultrawide",
+      "model": "iPhone15,2",
+      "platform": "ios"
+    },
+    "fov_horizontal_deg": 106.20069885253906,
+    "fx": 720.7792333846969,
+    "fy": 720.7792333846969,
+    "height": 1080,
+    "is_fisheye_raw": false,
+    "schema_version": "2.0",
+    "width": 1920
+  },
+  "fingers": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "little"
+  ],
+  "hands": [
+    "left",
+    "right"
+  ],
+  "changes": "Trim, decode at native PTS, reindex glove arrays, derive tracks and comparisons. No endorsement implied."
+}

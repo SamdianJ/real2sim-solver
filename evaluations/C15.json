@@ -1,0 +1,303 @@
+{
+  "id": "C15",
+  "title": "Pinch a deformable sponge and wipe a whiteboard",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/README.md",
+  "version": "1.0.0",
+  "task": "Whiteboard wiping",
+  "mechanisms": [
+    "Elastic deformation",
+    "Frictional grasp",
+    "Loaded sliding",
+    "Fingertip feedback"
+  ],
+  "solvers": [
+    "MuJoCo"
+  ],
+  "scope": "UR5e and RH56, four-digit glove retargeting on episode 20. Pick, wipe both rows and withdraw holding a free 3D Flex. Fixed-action controls use the same glove trajectory. No hardware validation or trained policy claim.",
+  "assessor": "Real2Sim project team (self-assessment)",
+  "attribution": "self",
+  "as_of": "2026-12-21",
+  "mode": "public",
+  "rubric_version": "2.1.0",
+  "comparison_video": "evidence/video/C15.mp4",
+  "comparison_caption": "OpenGraph Labs F145–1044 at 1×. Watch the fingers compress the sponge, then the board clear. Only the simulation switches to a grip close-up from 3 to 6.5 s. Width and coverage come from the model.",
+  "comparison_chapters": [
+    {
+      "start_s": 0,
+      "label": "Approach tray"
+    },
+    {
+      "start_s": 4,
+      "label": "Grasp"
+    },
+    {
+      "start_s": 7,
+      "label": "Upper row"
+    },
+    {
+      "start_s": 14,
+      "label": "Lower row"
+    },
+    {
+      "start_s": 29,
+      "label": "Withdraw"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "case",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/AUDIT.md",
+      "locator": "AUDIT.md, Task and mechanisms (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/AUDIT.md#task-and-mechanisms",
+      "measurements": {
+        "task_boundaries": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "operating_practice": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "material_models": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "contact_constraints": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "load_paths": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "response_observability": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "model_scope": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "model_limits": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "solver_coverage": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "method",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/study.json",
+      "locator": "AUDIT.md, Parameters and experiments (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/AUDIT.md#parameters-and-experiments",
+      "measurements": {
+        "parameter_units": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "parameter_confounding": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "excitation_design": {
+          "planned": 7,
+          "tested": 7,
+          "violations": 0
+        },
+        "prior_sources": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "experiment_design": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "baking_limits": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "asset",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/README.md",
+      "locator": "AUDIT.md, Visual provenance (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/AUDIT.md#visual-provenance",
+      "measurements": {
+        "visual_assets": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "protocol",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/protocol.json",
+      "locator": "AUDIT.md, Control contract (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/AUDIT.md#control-contract",
+      "measurements": {
+        "acceptance_boundaries": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "prototype_parameters": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "control_interface": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "task_predicates": {
+          "planned": 4,
+          "tested": 4,
+          "violations": 0
+        },
+        "observation_access": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0, real F145",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/nominal.json",
+      "locator": "AUDIT.md, Nominal diagnostics (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/protocol.json",
+      "measurements": {
+        "solver_extensions": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "prototype_geometry": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0, nominal 900 states at 30 Hz",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/instrumentation.json",
+      "locator": "AUDIT.md, Robot limits (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/protocol.json",
+      "measurements": {
+        "robot_feasibility": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0, R1 frozen commands, nominal reset, 1200 Hz unless refined",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/replay.json",
+      "locator": "AUDIT.md, Controlled replays (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/REPLAY.md",
+      "measurements": {
+        "numerical_validity": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "sensitivity_sweep": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "prototype_controls": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "shortcut_controls": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        },
+        "reset_drive": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "success_replays": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "interventions": {
+          "planned": 2,
+          "tested": 2,
+          "violations": 0
+        },
+        "environment_api": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "reward_termination": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    },
+    {
+      "kind": "simulation_result",
+      "configuration": "UR5e + RH56, four-digit glove schedule, 3D Flex, 30 Hz control, MuJoCo 4.1.0, R1 frozen commands, nominal reset, 1200 Hz unless refined, interleaved independent CPU environments",
+      "version": "1.0.0",
+      "url": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/mixed.json",
+      "locator": "AUDIT.md, Failure reproduction and isolation (metric IDs and source fields)",
+      "protocol": "https://github.com/SamdianJ/real2sim-solver/blob/main/evidence/C15/REPLAY.md",
+      "measurements": {
+        "failure_replays": {
+          "planned": 1,
+          "tested": 1,
+          "violations": 0
+        },
+        "fault_isolation": {
+          "planned": 3,
+          "tested": 3,
+          "violations": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "protocol_id": "C13-native-camera-1.0",
+  "case_id": "C13",
+  "version": "1.0.0",
+  "environment": "CableInsert-v1",
+  "runner": "mujoco41.aligned",
+  "task": "insert",
+  "python_module": "mujoco==4.1.0",
+  "native_engine": "mujoco-core==4.1.0",
+  "source": {
+    "source": "Xense/insert-ethernet-0911",
+    "revision": "7e063cafe3d855b1cd4ad0e20c2abc781b686804",
+    "episode": 0,
+    "fps": 30,
+    "source_frame_at_reset": 260,
+    "mapping": "source frame = reset frame + k, sim t = k/30 s, k=0 at reset. No resampling of reference time.",
+    "alignment": "pose estimates from monocular RGB and task priors, no surveyed extrinsics",
+    "inputs": {
+      "observation.images.head": {
+        "size_wh": [
+          640,
+          480
+        ],
+        "fps": 30
+      },
+      "observation.images.left_wrist": {
+        "size_wh": [
+          640,
+          480
+        ],
+        "fps": 30
+      },
+      "observation.images.right_wrist": {
+        "size_wh": [
+          640,
+          480
+        ],
+        "fps": 30
+      },
+      "observation.images.left_tactile_left": {
+        "size_wh": [
+          700,
+          400
+        ],
+        "fps": 30
+      },
+      "observation.images.left_tactile_right": {
+        "size_wh": [
+          700,
+          400
+        ],
+        "fps": 30
+      },
+      "observation.images.right_tactile_left": {
+        "size_wh": [
+          700,
+          400
+        ],
+        "fps": 30
+      },
+      "observation.images.right_tactile_right": {
+        "size_wh": [
+          700,
+          400
+        ],
+        "fps": 30
+      }
+    }
+  },
+  "embodiments": {
+    "yam": "I2RT YAM / linear 4310",
+    "shadow": "UR5e / Shadow right",
+    "dexumi": "UR5e / Inspire RH56 right with DexUMI action mapping"
+  },
+  "carrier": "arm",
+  "control_hz": 30,
+  "physics_hz": 1200,
+  "integrator": "implicitfast",
+  "solver": "Newton",
+  "cone": "elliptic",
+  "iterations": 35,
+  "tolerance": 1e-10,
+  "horizon_steps": 278,
+  "initial": {
+    "mode": "free joint between already positioned fingers, no hidden settling",
+    "position_m": [
+      0.516,
+      0.006999999999999992,
+      0.094
+    ],
+    "start_jitter_pm_mm": [
+      3,
+      4,
+      3
+    ],
+    "fixture_jitter_pm_mm": [
+      4.5,
+      4.5,
+      0
+    ],
+    "nominal_pad_friction": 1.45,
+    "friction_jitter_pm_fraction": 0.1,
+    "rng": "NumPy default_rng(seed), independent uniform, fixture XYZ then start XYZ then pad multiplier"
+  },
+  "observations": {
+    "actors": [
+      "tcp",
+      "command",
+      "pad_force",
+      "observation.images.right_wrist",
+      "observation.images.head"
+    ],
+    "actor_rule": "Read native RGB until acquisition, on insertion also through k=9. Read robot TCP, command and world-frame forces at control rate. Pose calibration, motor map and a fixed motion prior are available.",
+    "record": "native mode includes all source-shaped observation channels, separate 60 Hz 1280x800 OAK on DexUMI, plus diagnostic overview/detail. Test loops omit unused frames.",
+    "excluded": [
+      "world pose of the workpiece",
+      "fixture perturbation",
+      "ink state",
+      "seat force",
+      "score",
+      "source video pixels at runtime"
+    ]
+  },
+  "action": {
+    "dimensions": {
+      "yam": 7,
+      "shadow": 26,
+      "dexumi": 12
+    },
+    "dtype": "float32",
+    "range": [
+      -1,
+      1
+    ],
+    "translation_scale_m": 0.008,
+    "rotation_scale_rad": 0.035,
+    "last": "absolute target motors left-to-right in model order, YAM scalar broadcasts to both jaws"
+  },
+  "contact_channels": [
+    "thumb_N",
+    "index_N",
+    "felt0_N",
+    "felt1_N",
+    "felt2_N",
+    "felt3_N",
+    "felt4_N",
+    "felt5_N",
+    "seat_N",
+    "rim_N",
+    "unintended_N",
+    "penetration_m",
+    "pad0_x_N",
+    "pad0_y_N",
+    "pad0_z_N",
+    "pad1_x_N",
+    "pad1_y_N",
+    "pad1_z_N",
+    "panel_N",
+    "panel_y_N",
+    "panel_z_N",
+    "tail_N",
+    "external_x_N",
+    "external_y_N",
+    "external_z_N",
+    "pad0_x_Nm",
+    "pad0_y_Nm",
+    "pad0_z_Nm",
+    "pad1_x_Nm",
+    "pad1_y_Nm",
+    "pad1_z_Nm",
+    "hand_object_N",
+    "object_other_N"
+  ],
+  "common_gates": {
+    "max_penetration_m": 0.0019,
+    "max_unintended_N": 3,
+    "grip_mean_each_strict_min_N": 1,
+    "max_missed_control_steps_before_drop": 3,
+    "warnings": "abort on any MuJoCo warning, non-finite state or time regression",
+    "peak_sampling_hz": 1200,
+    "origin": "Engineering gates set for this simulated workpiece, no physical certification."
+  },
+  "task_gates": {
+    "nose_xy_max_m": 0.00165,
+    "abs_yaw_strict_max_rad": 0.095,
+    "tilt_strict_max_rad": 0.055,
+    "depth_range_m": [
+      0.0154,
+      0.0166
+    ],
+    "seat_mean_strict_min_N": 0.1,
+    "must_seat_while_held": true,
+    "free_mean_strict_max_N": 0.05,
+    "free_peak_strict_max_N": 0.12,
+    "opening_min_m": 0.027,
+    "withdrawal_min_m": 0.035,
+    "speed_strict_max_mps": 0.009,
+    "spin_strict_max_radps": 0.16,
+    "streak_steps": 15,
+    "slip_preseat_max_m": 0.007,
+    "seat_peak_max_N": 16,
+    "rim_peak_max_N": 10,
+    "loss_depth_m": 0.01
+  },
+  "reward": "Potential difference with task-specific overload costs, 0.001 per control step and 0.0002 times squared motion actions, +10 terminal success or -5 terminal failure. See scoring.py for exact piecewise terms.",
+  "training": {
+    "method": "cross_entropy_method",
+    "train_seed": 31021,
+    "seeds": "train_seed + 10 * generation + embodiment_index",
+    "generations": 5,
+    "population": 12,
+    "elite": 4,
+    "training_episodes": 180,
+    "settings": {
+      "keys": [
+        "dx_mm",
+        "dy_mm",
+        "pinch_scale",
+        "seat_mm"
+      ],
+      "initial": [
+        0.12,
+        -0.15,
+        0.96,
+        0.33
+      ],
+      "std": [
+        0.71,
+        0.71,
+        0.19,
+        0.16
+      ],
+      "floor": [
+        0.023,
+        0.023,
+        0.015,
+        0.015
+      ],
+      "low": [
+        -1.86,
+        -1.86,
+        0.71,
+        0.14
+      ],
+      "high": [
+        1.86,
+        1.86,
+        1.32,
+        0.68
+      ]
+    },
+    "target": "maximize mean episode return over all three arms; one final mean per task. RGB decoder and source motion template fixed."
+  },
+  "evaluation": {
+    "showcase_seed": 730100,
+    "reference_video_is_training_prior": true,
+    "holdout": "New random condition seeds, same task and camera family. No held-out recording or robot claim.",
+    "conditions": {
+      "cem": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105,
+          730106,
+          730107,
+          730108,
+          730109,
+          730110,
+          730111,
+          730112,
+          730113,
+          730114,
+          730115,
+          730116,
+          730117,
+          730118,
+          730119,
+          730120,
+          730121,
+          730122,
+          730123,
+          730124,
+          730125,
+          730126,
+          730127,
+          730128,
+          730129,
+          730130,
+          730131
+        ],
+        "intervention": "learned four-parameter sensor policy"
+      },
+      "reference": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105,
+          730106,
+          730107,
+          730108,
+          730109,
+          730110,
+          730111
+        ],
+        "intervention": "fixed hand-set servo"
+      },
+      "no_touch": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105,
+          730106,
+          730107,
+          730108,
+          730109,
+          730110,
+          730111
+        ],
+        "intervention": "zero both 3-axis fingertip loads delivered to policy"
+      },
+      "blank_rgb": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103
+        ],
+        "intervention": "deliver black native frames for every requested visual input"
+      },
+      "open": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105
+        ],
+        "intervention": "copy CEM action tape with gripper opened from reset"
+      },
+      "low_friction": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105
+        ],
+        "intervention": "replay same CEM commands with pad friction scaled to 0.01"
+      },
+      "offset": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105
+        ],
+        "intervention": "add 6 mm to socket x estimate"
+      },
+      "paired_dt": {
+        "seeds": [
+          730100,
+          730101,
+          730102,
+          730103,
+          730104,
+          730105,
+          730106,
+          730107
+        ],
+        "intervention": "replay CEM commands from identical initial condition at 1200 and 2400 Hz until T plus 15 stationary hold commands. Continue past success only in this verification harness. Report any early failure or horizon mismatch and first success step separately."
+      }
+    }
+  },
+  "real_validation": {
+    "physical_samples": 0,
+    "status": "inconclusive",
+    "expert_review": "none",
+    "policy_deployment": "simulation_only"
+  }
+}

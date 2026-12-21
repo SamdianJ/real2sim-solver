@@ -1,0 +1,87 @@
+{
+  "protocol_id": "C12-C13-real-stream-3",
+  "version": "1.2.0",
+  "role": "Supplementary continuous recorded-input diagnostics. Keep the formal ledgers, frozen weights, score, original acquisition runs and held-out seed cohorts unchanged.",
+  "extends": [
+    "C12-native-camera-1.0",
+    "C13-native-camera-1.0"
+  ],
+  "physics": "Original 1200 Hz step, full robot and score with seed 0 and randomize=false. Pre-positioned grasp.",
+  "rate_hz": 30,
+  "reading": "Source index equals reset offset plus k. Before action k, verify decoded RGB SHA-256 and the matching source state index. Capture observation k+1 after physics. No future frame, score or measured force is injected.",
+  "wipe": {
+    "first": 320,
+    "last": 1070,
+    "views": [
+      "ego"
+    ],
+    "algorithm": "Detect stroke rows to start. Track the current yellow box center with filtered YZ position and velocity. Prevent downward overshoot during the upper sweep until the eraser crosses the right margin. On the return, account for the finite pad width when red strokes remain visible. A camera-derived cue changes only the lateral command. Normal contact follows the original clock and simulated pad feedback. No simulated ink feedback or future frames. Mapping and thresholds were developed on the same recording.",
+    "position_filter": [
+      0.52,
+      0.67
+    ],
+    "velocity_filter": [
+      0.69,
+      0.78
+    ],
+    "prediction": [
+      3.05,
+      4.8
+    ],
+    "scale": [
+      0.93,
+      0.78
+    ],
+    "bias_m": [
+      -0.0013,
+      -0.012
+    ],
+    "boost": [
+      1.22,
+      1.15
+    ],
+    "max_slew_m": [
+      0.011,
+      0.012
+    ],
+    "travel_limit_m": 0.008,
+    "bounds_m": [
+      [
+        -0.119,
+        -0.148
+      ],
+      [
+        0.19,
+        0.092
+      ]
+    ],
+    "sweep": {
+      "upper_floor_below_first_row_m": 0.006,
+      "right_margin_m": 0.05,
+      "half_width_m": 0.0465,
+      "max_correction_m": 0.036,
+      "red_support_fraction": 0.5,
+      "vertical_window_m": [
+        -0.09,
+        -0.065,
+        0.001,
+        0.025
+      ]
+    },
+    "red_detector": "Trace samples on the nominal plane. Within 3 px require R-G and R-B >= 35, B-G >= -15 and green black-hat response >= 19 using a 13 px square. A fraction measures visible red support and can include occlusions.",
+    "definition": "The slew and internal target limits apply before leading-edge compensation. The final per-axis Cartesian action is clipped to 8 mm using the same native environment."
+  },
+  "insert": {
+    "first": 260,
+    "last": 490,
+    "views": [
+      "head",
+      "right_wrist"
+    ],
+    "algorithm": "Keep the first ten head and right wrist observations and source right TCP for port acquisition. Track yellow marker separation in each wrist image. The first ten images define the median reference gap. Release follows a 6 px deadband and 55 px range. Hold the approach pose if release is not detected. Simulated feedback and the original insertion clock govern transport and load.",
+    "deadband_px": 6.0,
+    "span_px": 55.0
+  },
+  "intervention": "Repeat with each requested RGB image frozen at k=9 from k=10 onward. No new observations beyond the recorded window. Report source_end separately from environment timeouts.",
+  "limits": "The same recordings informed the calibration, thresholds and timing. This replay is not a hardware interaction. Per-tick feature logs enable offline re-integration without decoding the source MKVs. A raw input check requires those MKVs."
+}

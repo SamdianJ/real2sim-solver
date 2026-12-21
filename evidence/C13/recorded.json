@@ -1,0 +1,375 @@
+{
+  "run": {
+    "case": "C13",
+    "task": "insert",
+    "id": "CableInsert-v1",
+    "embodiment": "yam",
+    "carrier": "arm",
+    "seed": 0,
+    "mode": "native",
+    "randomize": false,
+    "rgb_policy_input": "recorded_continuous",
+    "reset": {
+      "shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start_m": [
+        0.516,
+        0.006999999999999992,
+        0.094
+      ],
+      "friction_multiplier": 1.0
+    },
+    "adapter": {
+      "stream.py": "8705c1ab99a5dff4c6bf83234534153fd8250591146c4aface0374167ddce0d5",
+      "stream_run.py": "1c4b6518de21fefa85318b42599b438f2146538b5e9aa5a5bd842fb050db586b",
+      "source_policy.py": "1dd3fb5f44797c064052eb60757790926b97b229ab4155cd9952ec74a5b25c77",
+      "rollout.py": "713308e1aab394e5f8c83ae1ebcef3d5e8a382aacb33e8a92c1e5bc577414353",
+      "record.py": "b08189cf867ae8e4b2f4dda2406f9089a0d93ce84ef0ebb959f8ec209319bc2a",
+      "protocols/stream.json": "ab8ca261ac82732d5c3d6fdcd5b3aacf5b4c1891b0cf23020761c49beec4282e"
+    },
+    "observation_sizes_wh": {
+      "head": [
+        640,
+        480
+      ],
+      "left_wrist": [
+        640,
+        480
+      ],
+      "right_wrist": [
+        640,
+        480
+      ],
+      "left_tactile_left": [
+        700,
+        400
+      ],
+      "left_tactile_right": [
+        700,
+        400
+      ],
+      "right_tactile_left": [
+        700,
+        400
+      ],
+      "right_tactile_right": [
+        700,
+        400
+      ]
+    },
+    "raw_views_decoded": [
+      "head",
+      "left_wrist",
+      "right_wrist",
+      "left_tactile_left",
+      "left_tactile_right",
+      "right_tactile_left",
+      "right_tactile_right"
+    ],
+    "input_rule": "Keep the first ten head and right wrist observations and source right TCP for port acquisition. Track yellow marker separation in each wrist image. The first ten images define the median reference gap. Release follows a 6 px deadband and 55 px range. Hold the approach pose if release is not detected. Simulated feedback and the original insertion clock govern transport and load.",
+    "weights": [
+      0.03426551314030509,
+      0.017599960568621256,
+      0.8585689614331788,
+      0.233232442700463
+    ],
+    "sim_time_s": 7.633333333333334,
+    "actions": 229,
+    "action_sha256": "cec6d49b020a1c08b003ad482edab9384cc56ecd5a4a5386583269d144185b33",
+    "reason": "success",
+    "success": true,
+    "metrics": {
+      "grip0_N": 0.0,
+      "grip1_N": 0.0,
+      "support_z_N": 0.0,
+      "open_m": 0.04600000283801471,
+      "slip_m": 0.07738375840341942,
+      "speed_mps": 3.8224592377977086e-07,
+      "spin_radps": 0.00021408854371636585,
+      "penetration_m": 1.3820107845854275e-06,
+      "unintended_N": 0.0,
+      "hand_load_N": 0.0,
+      "dx_m": 0.0010662237948043662,
+      "dy_m": 0.0008991079427274756,
+      "depth_m": 0.016000982939177767,
+      "yaw_rad": -0.00024935446608846565,
+      "tilt_rad": 4.1553351497019764e-05,
+      "seat_N": 0.2388454879175325,
+      "seat_peak_N": 0.23884588029555576,
+      "rim_N": 0.0,
+      "rim_peak_N": 0.0,
+      "tail_N": 0.02099719867160142,
+      "seated_held": 1.0,
+      "released": 1.0,
+      "withdrawal_m": 0.06872690165819395,
+      "reward": 9.998780969608742,
+      "return_total": 19.19743729657054,
+      "step": 229.0,
+      "sim_s": 7.633333333333334,
+      "streak_s": 0.5
+    },
+    "source_frame_inclusive": [
+      260,
+      489
+    ],
+    "source_actions_inclusive": [
+      260,
+      488
+    ],
+    "physical": {
+      "max_penetration_mm": 0.1791749438707405,
+      "max_unintended_N": 0.0,
+      "max_impulse_residual_Ns": 5.682356148210376e-06,
+      "normal_impulse_Ns": 1.3919878511399473,
+      "initial_steps": 6,
+      "object_weight_N": 0.2597688,
+      "initial_support_z_N": 0.2690084628327028,
+      "initial_grip_N": [
+        3.073158434901384,
+        3.081884033877614
+      ],
+      "events_source_frame": {
+        "enter": 338,
+        "seat_held": 439,
+        "hand_free": 461,
+        "withdrawn": 475
+      },
+      "max_tail_motion_local_mm": 85.35878403548153,
+      "max_bend_rad": 0.43774497244147154,
+      "peak_seat_N": 3.817790152036589,
+      "peak_rim_N": 0.0,
+      "peak_cable_N": 0.599135422831049,
+      "post_release_drift_mm": 0.0003579872630198652
+    },
+    "time_s_reset_through_encoder_flush": 39.71900000004098,
+    "log_hashes": {
+      "clock.csv": "ac11d608555bbe4df03cfdb6457444194892c2aef391c7f597c4bafa493036ba",
+      "commands.csv": "07a5b3101d9a8a5a6b2dea9167635270ba28dd4997fcef9273109020e2fd9d8c",
+      "metrics.csv": "f25c74c33494660ae9d737fbe7fe8e64484776a9b3992c0a9eae48e01de956ba",
+      "features.json": "409c16bc1146ec769e84b594e282a9c3419209cef693da3de606784d506b7bca",
+      "pixels.json": "a4ba5c7fc43fa30e94e71d775814d2202fa2f2327b21f3b5d68c554237113139",
+      "trajectory.npz": "1d3580ca8c3dfd0413c4aff9a5595a8a881492a09aa9d98166f5136b9b8d684e"
+    }
+  },
+  "verification": {
+    "case": "C13",
+    "embodiment": "yam",
+    "seed": 0,
+    "run_sha256": "fe2acf7ef6054f5d420f636a1e32c26b5fa481aef1cf7219704879ba66e775ab",
+    "rgb_policy_input": "recorded_continuous",
+    "action_source_frames": [
+      260,
+      488
+    ],
+    "actions_verified": 229,
+    "verified_from_raw": true,
+    "replay_exact": true,
+    "source_rgb_frames_checked": 1603,
+    "source_detections": 229,
+    "outcome": "success",
+    "intervention": {
+      "actions": 230,
+      "action_sha256": "11519f6130a426715a253edd742e14c91a9733ebd55f156c1baae33453a759e2",
+      "reason": "source_end",
+      "success": false,
+      "physical": {
+        "max_penetration_mm": 0.1791749438707405,
+        "max_unintended_N": 0.0,
+        "max_impulse_residual_Ns": 5.682356148210376e-06,
+        "normal_impulse_Ns": 2.511604605565587,
+        "initial_steps": 6,
+        "object_weight_N": 0.2597688,
+        "initial_support_z_N": 0.2690084628327028,
+        "initial_grip_N": [
+          3.073158434901384,
+          3.081884033877614
+        ],
+        "events_source_frame": {
+          "enter": 338,
+          "seat_held": 439
+        },
+        "max_tail_motion_local_mm": 85.35878403548153,
+        "max_bend_rad": 0.43774497244147154,
+        "peak_seat_N": 3.817790152036589,
+        "peak_rim_N": 0.0,
+        "peak_cable_N": 0.599135422831049,
+        "post_release_drift_mm": 0.0
+      },
+      "metrics": {
+        "grip0_N": 3.078667913112783,
+        "grip1_N": 3.0158183385832755,
+        "support_z_N": -0.9276110851095993,
+        "open_m": 0.017982204169928653,
+        "slip_m": 2.5371896076290363e-05,
+        "speed_mps": 4.035865465838994e-06,
+        "spin_radps": 0.00012764107938224425,
+        "penetration_m": 9.725781929115304e-06,
+        "unintended_N": 0.0,
+        "hand_load_N": 6.094486251696058,
+        "dx_m": 0.0010678424902225148,
+        "dy_m": 0.000903034735584049,
+        "depth_m": 0.01600478985180165,
+        "yaw_rad": -2.6325396706393348e-05,
+        "tilt_rad": 0.00020482013716855696,
+        "seat_N": 1.1663975410960785,
+        "seat_peak_N": 1.1696113717834011,
+        "rim_N": 0.0,
+        "rim_peak_N": 0.0,
+        "tail_N": 0.020964089734318975,
+        "seated_held": 1.0,
+        "released": 0.0,
+        "withdrawal_m": -2.0694782574007253e-05,
+        "reward": -0.0009053498913061944,
+        "return_total": 7.1978841250442205,
+        "step": 230.0,
+        "sim_s": 7.666666666666667,
+        "streak_s": 0.0
+      }
+    },
+    "first_changed_action": 197,
+    "changed_actions_in_common_prefix": 32,
+    "rerender_comparison": {
+      "head": {
+        "frames": 230,
+        "exact_rgb_frames": 9,
+        "total_channels": 211968000,
+        "different_channels": 4445,
+        "max_abs_uint8": 1,
+        "sum_abs_uint8": 4445
+      },
+      "left_wrist": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 211968000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "right_wrist": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 211968000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "left_tactile_left": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 193200000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "left_tactile_right": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 193200000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "right_tactile_left": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 193200000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "right_tactile_right": {
+        "frames": 230,
+        "exact_rgb_frames": 230,
+        "total_channels": 193200000,
+        "different_channels": 0,
+        "max_abs_uint8": 0,
+        "sum_abs_uint8": 0
+      },
+      "overview": {
+        "frames": 230,
+        "exact_rgb_frames": 2
+      },
+      "detail": {
+        "frames": 230,
+        "exact_rgb_frames": 185
+      }
+    },
+    "strict_rgb_match": false,
+    "preview_frames": 2070,
+    "lossless_frames": 1610
+  },
+  "alignment": {
+    "head": {
+      "model_on_source": {
+        "n": 36,
+        "mean_px": 1.143221933050703,
+        "median_px": 0.8936106002832704,
+        "p95_px": 2.6731359146759557,
+        "max_px": 3.647260565756873,
+        "rmse_px": 1.3739292819584803
+      },
+      "transferred": {
+        "n": 36,
+        "mean_px": 1.1432219330506799,
+        "median_px": 0.8936106002832309,
+        "p95_px": 2.6731359146759255,
+        "max_px": 3.647260565756873,
+        "rmse_px": 1.3739292819584636
+      }
+    },
+    "left_wrist": {
+      "model_on_source": {
+        "n": 33,
+        "mean_px": 3.0315794739776902,
+        "median_px": 1.973252451160224,
+        "p95_px": 9.956592211425749,
+        "max_px": 11.116544905779003,
+        "rmse_px": 4.175152401782915
+      },
+      "transferred": {
+        "n": 33,
+        "mean_px": 3.0315794739776782,
+        "median_px": 1.9732524511602654,
+        "p95_px": 9.95659221142581,
+        "max_px": 11.116544905779072,
+        "rmse_px": 4.1751524017829285
+      }
+    },
+    "right_wrist": {
+      "model_on_source": {
+        "n": 40,
+        "mean_px": 2.8402112416539516,
+        "median_px": 1.5564934708687188,
+        "p95_px": 8.913823929736719,
+        "max_px": 14.512017721267629,
+        "rmse_px": 4.279386533035597
+      },
+      "transferred": {
+        "n": 40,
+        "mean_px": 8.971076954241138,
+        "median_px": 8.124262253193644,
+        "p95_px": 17.517586776548168,
+        "max_px": 22.478565596018935,
+        "rmse_px": 10.426093931053991
+      }
+    },
+    "relative_to_own_port_eye_mm": {
+      "n": 230,
+      "mean": 24.93994715231112,
+      "p95": 33.26541863700484,
+      "max": 34.33410710245443
+    },
+    "optical_frame_angle_deg": {
+      "n": 230,
+      "mean": 8.345812723651628,
+      "p95": 11.373123640399484,
+      "max": 16.038972046853466
+    },
+    "source_aperture_above_0_3": 460,
+    "sim_release": 461,
+    "note": "Landmark coordinates from holdout.json were not used for fitting. All projections use measured simulation camera transforms and fitted landmark geometry. Occluded landmarks are retained. Camera centers are compared relative to their own port, without matching clocks by motion. The source opening threshold and simulated loss of contact are different event definitions."
+  }
+}

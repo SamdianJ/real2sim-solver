@@ -1,0 +1,227 @@
+{
+  "protocol_id": "C15-flex-touch-1.0",
+  "case_id": "C15",
+  "version": "1.0.0",
+  "entry": "flexwipe41:TactileWipeFlex-v0",
+  "solver": "MuJoCo 4.1.0",
+  "python": "mujoco==4.1.0",
+  "native": "mujoco-core==4.1.0",
+  "source": {
+    "repository": "OpenGraphLabs-Research/ego-tactile-manipulation",
+    "revision": "90c4e304b8e3a9578d5bb938992206358db1a660",
+    "episode": 20,
+    "fps": 30,
+    "tracking": [
+      0,
+      1411
+    ],
+    "servo": [
+      145,
+      1070
+    ],
+    "width": 1920,
+    "height": 1080,
+    "calibration": "runners/mujoco41/aligned/calibration/solution.json",
+    "reference": "evidence/sponge41/tracking/hands.npz",
+    "start": "evidence/flexwipe41/reference/145.png",
+    "clock": "Observation k at k/30 s corresponds to frame 145+k up to 1070. Action k maps observation k to k+1. Later frames have no fitted command and use the last target. Diagnostic release branches after frame 302 and has no further reference."
+  },
+  "robots": {
+    "dexumi": {
+      "mount": "UR5e + Inspire RH56, DexUMI-style software",
+      "action": 12,
+      "digits": [
+        "thumb",
+        "index",
+        "middle",
+        "ring",
+        "little"
+      ]
+    },
+    "shadow": {
+      "mount": "UR5e + Shadow Hand",
+      "action": 26,
+      "digits": [
+        "thumb",
+        "index",
+        "middle",
+        "ring",
+        "little"
+      ]
+    },
+    "yam": {
+      "mount": "YAM 4310",
+      "action": 7,
+      "digits": [
+        "right",
+        "left"
+      ]
+    }
+  },
+  "model": {
+    "body": "one free dim=3 trilinear flexcomp, grid, world frame",
+    "cells": [
+      2,
+      4,
+      2
+    ],
+    "grid": [
+      3,
+      9,
+      3
+    ],
+    "mass_kg": 0.035,
+    "outer_m": [
+      0.04,
+      0.09,
+      0.0245
+    ],
+    "rest_center_m": [
+      0.526,
+      0.151,
+      0.31925
+    ],
+    "radius_m": 0.00075,
+    "young_Pa": 118000,
+    "poisson": 0.18,
+    "damping_s": 0.003,
+    "friction": {
+      "finger": 1.25,
+      "tray": 0.3,
+      "board": 0.29
+    },
+    "integrator": "discrete",
+    "cone": "elliptic",
+    "solver": "Newton",
+    "iterations": 100,
+    "tolerance": 1e-12,
+    "ls_tolerance": 0.00001,
+    "ccd_iterations": 100,
+    "ccd_tolerance": 1e-11,
+    "impratio": 240,
+    "native_hz": 1200,
+    "refined_hz": 2400,
+    "steps_per_action": 40,
+    "ink_hz": 240,
+    "max_steps": 955
+  },
+  "feedback": {
+    "touch": "per-site scalar normal load, summed by digit",
+    "contact": "netforce in world coordinates, maxforce 24 detailed slots per digit",
+    "map": "derived bilinear 6x6 normal force in 36 mm square, no extra contact surface",
+    "metric_scope": "Observer includes robot state, optional calibrated RGB and native/derived finger signals only. True sponge and board state are confined to the judge and diagnostics."
+  },
+  "success": {
+    "support_N_gt": 0.16,
+    "both_primary_N_gt": 1,
+    "grip_on_tray_N_gt": 0.025,
+    "lift_m_gt": 0.025,
+    "tray_N_lt": 0.03,
+    "lift_steps": 6,
+    "load_N_inclusive": [
+      1,
+      12
+    ],
+    "min_pressure_Pa": 65,
+    "maximum_face_gap_m": 0.00085,
+    "minimum_local_slide_m": 0.0025,
+    "slide_speed_m_s": [
+      0.005,
+      1.65
+    ],
+    "center_limit_m_s": 1.4,
+    "each_row_fraction": 0.95,
+    "mean_row_fraction": 0.975,
+    "loaded_s": 2,
+    "travel_m": 0.34,
+    "withdraw_m": 0.016,
+    "unloaded_N_lt": 0.05,
+    "withdraw_steps": 6
+  },
+  "failure": {
+    "min_tet_J_lte": 0,
+    "penetration_m_gt": 0.0019,
+    "unintended_N_gt": 3,
+    "board_N_gt": 22,
+    "any_finger_N_gt": 24,
+    "lost_steps": 4,
+    "slip_since_grip_m_gt": 0.012,
+    "fall_m_gt": 0.045,
+    "numeric": "Raise on non-finite data, any MuJoCo warning or clock mismatch."
+  },
+  "randomization": {
+    "fixture_half_m": [
+      0.00065,
+      0.007,
+      0.001
+    ],
+    "sponge_half_m": [
+      0.0007,
+      0.002,
+      0
+    ],
+    "yaw_half_rad": 0.012,
+    "arm_half_m": [
+      0.003,
+      0.004,
+      0.003
+    ],
+    "finger_friction_multiplier": [
+      0.9,
+      1.1
+    ],
+    "law": "independent continuous uniform, Gymnasium reset RNG"
+  },
+  "evaluation": {
+    "nominal": [
+      "source",
+      "sim",
+      "compact",
+      "half-source",
+      "half-replay",
+      "open",
+      "loose",
+      "no-contact",
+      "slippery",
+      "soft",
+      "firm",
+      "no-grip-feedback",
+      "learned-source"
+    ],
+    "hands_only": [
+      "two-finger"
+    ],
+    "test": {
+      "seed_start": 410100,
+      "count": 32,
+      "modes": [
+        "test",
+        "learned-test"
+      ]
+    },
+    "paired": {
+      "seed_start": 410100,
+      "count": 8,
+      "modes": [
+        "half-test",
+        "open-test"
+      ]
+    },
+    "diagnostics": [
+      "rebound"
+    ],
+    "counting": "One fresh reset per robot, mode and seed. Trial count excludes training, development, sensor controls, rebound, repeated action verification and video capture.",
+    "scope": "Same video alignment. No hardware validation. All perturbations act inside the same simulated task."
+  },
+  "training": {
+    "algorithm": "cross-entropy search, shared parameters across the three robots",
+    "seed": 4117,
+    "train_seed_start": 412000,
+    "validation_seed_start": 413000,
+    "generations": 6,
+    "population": 10,
+    "elites": 3,
+    "budget_per_candidate": "one full rollout per embodiment in each generation",
+    "objective": "mean unmodified episodic Gymnasium return. No test seed in training or validation."
+  }
+}

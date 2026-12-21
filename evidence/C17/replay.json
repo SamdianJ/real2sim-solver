@@ -1,0 +1,54 @@
+{
+  "full": {
+    "steps": 6760,
+    "rate_hz": 1200,
+    "step_warnings": 0,
+    "ctrl_sha256_le_f64_row_major": "48df17ec3e17629b19e35c7553f75d83c7463d7f73ad02237ce40e7f9b5619d9",
+    "max_absolute_frame_delta": {
+      "qpos": 0.0,
+      "qvel": 0.0,
+      "time": 0.0,
+      "peak": 0.0
+    },
+    "limit_checks": {
+      "joint_position_outside_range": 0,
+      "control_outside_range": 0,
+      "effort_outside_range": 0
+    },
+    "contact_counts": [
+      15100,
+      41761,
+      0,
+      0,
+      0
+    ]
+  },
+  "halfstep": {
+    "steps": 13520,
+    "rate_hz": 2400,
+    "step_warnings": 0,
+    "ctrl_sha256_le_f64_row_major": "9ba13f658493d729903abc0a46c18ff66e92b9ff2a770afb5b1ac5050a9934ae",
+    "max_absolute_frame_delta": {
+      "qpos": 0.0,
+      "qvel": 0.0,
+      "time": 0.0,
+      "peak": 0.0
+    }
+  },
+  "nocontact": {
+    "steps": 6760,
+    "rate_hz": 1200,
+    "step_warnings": 0,
+    "ctrl_sha256_le_f64_row_major": "48df17ec3e17629b19e35c7553f75d83c7463d7f73ad02237ce40e7f9b5619d9",
+    "max_absolute_frame_delta": {
+      "qpos": 0.0,
+      "qvel": 0.0,
+      "time": 0.0,
+      "peak": 0.0
+    }
+  },
+  "medium_812": {
+    "max_absolute_frame_delta_qpos": 0.0,
+    "success": 0
+  }
+}

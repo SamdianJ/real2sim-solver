@@ -53,15 +53,36 @@ for (const film of document.querySelectorAll('.case-film')) {
 
 const filters = document.querySelector('#filters');
 if (filters) {
-  const cards = [...document.querySelectorAll('[data-filters]')];
+  const demo = document.querySelector('.rebound-demo');
+  const narrow = matchMedia('(max-width: 920px)');
+  demo.open = !narrow.matches;
+  narrow.onchange = () => demo.open = !narrow.matches;
+  const picker = document.querySelector('.case-picker');
+  const picks = [...picker.querySelectorAll('button')];
+  const cardFor = pick => document.getElementById(pick.getAttribute('aria-controls'));
+  function selectCase(selected) {
+    for (const pick of picks) {
+      const card = cardFor(pick);
+      pick.setAttribute('aria-pressed', String(pick === selected));
+      card.hidden = pick !== selected;
+      if (card.hidden) {
+        for (const video of card.querySelectorAll('video')) video.pause();
+      } else {
+        card.querySelector('figure:not([hidden]) video').preload = 'metadata';
+      }
+    }
+  }
+  for (const pick of picks) pick.onclick = () => selectCase(pick);
+  picker.hidden = false;
   function filter() {
     const choices = [...new FormData(filters).values()];
-    for (const card of cards) {
-      const fields = JSON.parse(card.dataset.filters);
-      card.hidden = choices.some((choice,i) => choice && ![fields[i]].flat().includes(choice));
+    for (const pick of picks) {
+      const fields = JSON.parse(cardFor(pick).dataset.filters);
+      pick.hidden = choices.some((choice,i) => choice && ![fields[i]].flat().includes(choice));
     }
-    for (const v of document.querySelectorAll('.entry[hidden] video')) v.pause();
-    const count = cards.filter(card => !card.hidden).length;
+    const matches = picks.filter(pick => !pick.hidden);
+    selectCase(matches.find(pick => !cardFor(pick).hidden) || matches[0]);
+    const count = matches.length;
     document.querySelector('#count').textContent = count ? count + (count === 1 ? ' case' : ' cases') : 'No matches. Clear filters to see all cases.';
   }
   for (const video of filters.closest('section').querySelectorAll('video')) {

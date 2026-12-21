@@ -133,7 +133,7 @@
         "recovered": null,
         "rate": null
       },
-      "thumbnail": "assets/insert.webp",
+      "thumbnail": "assets/gallery/C10.webp",
       "waivers": {},
       "candidate": "gpu-grouped",
       "target": "L1",
@@ -323,7 +323,7 @@
       "tier": null,
       "dimensions": {},
       "training": null,
-      "thumbnail": null,
+      "thumbnail": "assets/gallery/C13.webp",
       "waivers": {},
       "scores": {
         "steps": {
@@ -475,7 +475,7 @@
       "tier": null,
       "dimensions": {},
       "training": null,
-      "thumbnail": null,
+      "thumbnail": "assets/gallery/C15.webp",
       "waivers": {},
       "scores": {
         "steps": {
@@ -622,7 +622,7 @@
       "tier": null,
       "dimensions": {},
       "training": null,
-      "thumbnail": null,
+      "thumbnail": "assets/gallery/C16.webp",
       "waivers": {},
       "scores": {
         "steps": {
@@ -771,7 +771,7 @@
       "tier": null,
       "dimensions": {},
       "training": null,
-      "thumbnail": null,
+      "thumbnail": "assets/gallery/C17.webp",
       "waivers": {},
       "scores": {
         "steps": {

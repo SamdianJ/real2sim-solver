@@ -1,0 +1,268 @@
+{
+  "rubric_version": "1.0.0",
+  "cases": [
+    {
+      "id": "C10",
+      "title": "Stone · Tray opening and six-carton packing",
+      "version": "1.1.0",
+      "rubric_version": "1.0.0",
+      "mode": "reproducible",
+      "source": "https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10",
+      "task": "Packaging",
+      "mechanisms": [
+        "Folding",
+        "Friction",
+        "Compliant contact",
+        "Grasping"
+      ],
+      "solvers": [
+        "MuJoCo",
+        "Newton",
+        "MJWarp"
+      ],
+      "scope": "Dual-wrist mechanism study and monitored training. CPU references, archived films and the GPU candidate are separate configurations. Counts are auditable. The full experimental branch, weights and source recordings are unavailable.",
+      "assessor": "Codex · repository evidence review",
+      "as_of": "2026-12-21",
+      "attribution": "third_party",
+      "workflow_sha256": "95416fc0749583b6929fad82605c30ff0c29ea5879b6beb01612fcfd0d238e49",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "met",
+          "assessment": {
+            "zh": "双腕代理从折平初态完成六盒交接和撤手。真实整臂可行性待确认。",
+            "en": "The wrist proxy transfers all six cartons from folded reset and releases them. Actual full-arm feasibility is open."
+          },
+          "evidence_ids": [
+            "cpu",
+            "handoff",
+            "protocol"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "步长、接触与求解系统已有数值复核。实测载荷、末态跨度、横搭接缝仍限制适用范围。",
+            "en": "Resolution, contact and solver checks exist. Physical loads, final span and bridge join error limit use."
+          },
+          "evidence_ids": [
+            "cpu",
+            "diagnostics",
+            "optical",
+            "drives500"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "限定在现有参考动作。只驱动腕爪，要求空托自持和逐盒承重交接，保留干预及超限。策略探索仍须复查。",
+            "en": "For existing reference drives, only wrists and grippers are actuated. Require empty-tray hold and per-carton handoff. Retain interventions and violations. Repeat under exploration."
+          },
+          "evidence_ids": [
+            "protocol",
+            "controls",
+            "motion",
+            "scoring",
+            "geometry"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "有光学约束和建议试验。台架样本为零，未得到可追溯的力学后验。",
+            "en": "Optical constraints and planned tests exist. Zero bench samples and no traceable mechanical posterior."
+          },
+          "evidence_ids": [
+            "optical",
+            "form"
+          ]
+        },
+        "mechanisms": {
+          "status": "partial",
+          "assessment": {
+            "zh": "CPU 三种失败与配对干预可复现。GPU 横搭对步长敏感。缺独立真机失败样本及其频度。",
+            "en": "Three failures and matched controls reproduce on CPU. GPU bridging is step-sensitive. Independent hardware failure examples and frequencies are missing."
+          },
+          "evidence_ids": [
+            "controls",
+            "pairs",
+            "drives500",
+            "drives250"
+          ]
+        },
+        "rl": {
+          "status": "failed",
+          "assessment": {
+            "zh": "接口能更新，开盘策略有留出结果。交付候选尚未通过 L1，六盒整盘自主成功率未测。",
+            "en": "The learner updates and opening has a holdout. L1 remains unmet. No autonomous full-packing success rate has been measured."
+          },
+          "evidence_ids": [
+            "subtask",
+            "strict",
+            "hybrid"
+          ]
+        }
+      },
+      "training": {
+        "attempts": 16,
+        "finished": 11,
+        "stops": 5,
+        "seeds": 11,
+        "steps": 140800,
+        "longest": 12800,
+        "updates": 275,
+        "recovered": null,
+        "rate": null
+      },
+      "thumbnail": "assets/insert.webp",
+      "waivers": {},
+      "candidate": "gpu-grouped",
+      "target": "L1",
+      "evaluations": [
+        {
+          "id": "opening",
+          "scope": "subtask",
+          "task": {
+            "zh": "CPU 4.1 脚本接近后的双腕撑开",
+            "en": "4.1 CPU opening after scripted approach"
+          },
+          "split": {
+            "zh": "沿用冻结策略，训练种子 1200–1263，留出 7200–7263，三组起点配对。",
+            "en": "Frozen policy. Training seeds 1200–1263, held out 7200–7263. Matched starts in all arms."
+          },
+          "results": [
+            {
+              "id": "policy",
+              "role": "policy",
+              "episodes": 64,
+              "success": 59,
+              "invalid": 5
+            },
+            {
+              "id": "blind",
+              "role": "baseline",
+              "episodes": 64,
+              "success": 40,
+              "invalid": 20
+            },
+            {
+              "id": "random",
+              "role": "baseline",
+              "episodes": 64,
+              "success": 6,
+              "invalid": 25
+            }
+          ],
+          "evidence_ids": [
+            "subtask"
+          ]
+        }
+      ],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "04": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "10": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "13": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "14": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 9,
+            "total": 12,
+            "percent": 75.0
+          },
+          "Physics & Simulation": {
+            "passed": 20,
+            "total": 32,
+            "percent": 62.5
+          },
+          "Training Readiness": {
+            "passed": 9,
+            "total": 12,
+            "percent": 75.0
+          }
+        },
+        "covered": 41,
+        "total": 56
+      },
+      "url": "case-C10.html",
+      "tier_label": "L1 not qualified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "code",
+        "optical_summary",
+        "protocol",
+        "rl_result",
+        "simulation_result"
+      ]
+    }
+  ]
+}

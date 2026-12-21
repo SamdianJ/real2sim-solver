@@ -1,0 +1,97 @@
+{% extends "base.jinja" %}
+{% from "metrics.jinja" import phases as phase_scores, badges, mode %}
+{% block title %}{{item.title}} · Real2Sim Solver{% endblock %}
+{% macro citations(ids) %}
+  {% for sid in ids %}
+  {% set s = item.sources[sid] %}
+  <a class="cite" href="{{s.url}}">{{sid}} · {{s.locator}} ↗</a>
+  {% endfor %}
+{% endmacro %}
+{% block content %}
+<section class="pale"><div class="wrap block compact">
+  <p class="eyebrow"><a href="index.html#gallery">← Gallery</a> / {{mode(item)}} / {{item.id}}</p>
+  <h1>{{item.title}}</h1>
+  <p class="deck">{{item.scope}}</p>
+  <p>{{item.task}} · {{item.mechanisms|join(' · ')}} · {{item.solvers|join(', ')}}</p>
+  <p><a href="{{item.source}}">Source ↗</a> · {{item.version}} · {{item.as_of}} · {{item.assessor}} ({{'author declaration' if item.attribution=='self' else 'third-party assessment'}})</p>
+  <div class="choices">
+    <a class="cta" href="#findings">View 56 checks ↓</a>
+    {% if extra %}<a href="#exhibit">影片与专项实验 ↓</a>{% endif %}
+    <a href="evaluations/{{item.id}}.json">Assessment JSON</a>
+    {% if item.mode=='reproducible' %}
+    <a href="cases/{{item.id}}/REVIEW.en.html">Workflow review</a>
+    <a href="cases/{{item.id}}/REVIEW.zh.html">中文评审</a>
+    <a href="{{blob}}cases/{{item.id}}/REPORT.en.md">Case report ↗</a>
+    <a href="{{blob}}cases/{{item.id}}/ACCEPTANCE.en.md">Acceptance ↗</a>
+    {% endif %}
+  </div>
+  {{phase_scores(item.scores)}}{{badges(item)}}
+</div></section>
+<section class="wrap block compact" id="findings">
+  <p class="eyebrow">Review / rubric v{{rubric.version}}</p>
+  <h2>Step scores and evidence</h2>
+  <p>Select a row for the findings, sources and open work. Each pass earns 25% of a step.</p>
+  {% for group, ids in rubric.phases.items() %}
+  <h3 class="group-heading">{{group}} <small>{{item.scores.phases[group].passed}} / {{item.scores.phases[group].total}}</small></h3>
+  {% for n in ids %}
+  {% set result=item.scores.steps[n] %}
+  <details class="finding" id="score-{{n}}">
+    <summary><span>{{n}}</span><strong>{{rubric.steps[n].title}}</strong><i style="--value:{{result.percent}}%"></i><b>{{'%g'|format(result.percent)}}%</b><small>{{result.passed}}/4</small></summary>
+    <div class="choices">
+      <a href="index.html#step-{{n}}">Scoring guide ↗</a>
+      {% if item.mode=='reproducible' %}<a href="cases/{{item.id}}/REVIEW.en.html#step-{{n}}">Workflow evidence ↗</a>{% endif %}
+      {% if extra %}<a href="#{{extra.VIEWS[n]}}">Related exhibit ↓</a>{% endif %}
+    </div>
+    {% if n in item.waivers %}
+    <p>Accepted workflow waiver · Alternative evidence is assessed per check.</p>
+    {% for review in item.waivers[n] if review.verdict=='accept' %}{{citations([review.record])}}{% endfor %}
+    {% endif %}
+    {% for q,check in rubric.steps[n].questions.items() %}
+    {% set a = item.answers[q] %}
+    <article class="answer" id="q-{{q}}">
+      <h4><span class="state {{a.status}}">{{a.status|capitalize}}</span> {{q}} · {{check.question}}</h4>
+      <p class="rule">{{check.pass}}</p>
+      <p>{{a.reason or 'Awaiting review.'}}</p>
+      {% if a.action %}<p><b>Next step</b> · {{a.action}}</p>{% endif %}
+      {{citations(a.evidence_ids)}}
+    </article>
+    {% endfor %}
+  </details>
+  {% endfor %}
+  {% endfor %}
+</section>
+<section class="pale"><div class="wrap block" id="decisions">
+  <p class="eyebrow">Acceptance / independent of scores</p>
+  <h2>Technical conclusions</h2>
+  {% if item.mode=='public' %}<p>This review uses public sources. Engineering acceptance requires a versioned case and workflow archive.</p>{% endif %}
+  <div class="decisions">
+    {% for key,name in dimensions.items() %}
+    {% set verdict = item.dimensions.get(key) %}
+    <article>
+      <h3>{{{'anti_cheat':'Anti-cheating','rl':'RL readiness'}.get(key, name.en)}}</h3>
+      {% if verdict %}
+      <b class="state {{verdict.status}}">{{states[verdict.status].en}}</b>
+      <p>{{verdict.assessment.en}}</p>
+      {{citations(verdict.evidence_ids)}}
+      {% else %}<span class="state">Unverified</span>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if item.training %}
+    {% set t = item.training %}
+    <h3 class="group-heading">Training candidate · {{item.candidate}} / {{item.target}}</h3>
+    <p>{{t.attempts}} launches · {{t.finished}} finished · {{t.stops}} unexpected stops · {{'{:,}'.format(t.steps)}} completed steps · {{t.updates}} updates</p>
+  {% endif %}
+  {% for test in item.evaluations|default([]) %}
+    <h3 class="group-heading">{{test.scope|replace('_',' ')|capitalize}} · {{test.task.en}}</h3>
+    <p>{{test.split.en}}</p>
+    <table><thead><tr><th>Arm</th><th>Success / episodes</th><th>Invalid</th></tr></thead>
+      <tbody>{% for row in test.results %}<tr><td>{{row.id}}</td><td>{{row.success}} / {{row.episodes}}</td><td>{{row.invalid}}</td></tr>{% endfor %}</tbody>
+    </table>{{citations(test.evidence_ids)}}
+  {% endfor %}
+  <details class="sources"><summary>Source register · {{item.sources|length}}</summary>
+    {% for sid, s in item.sources.items() %}<div>{{s.kind|replace('_',' ')}} {{citations([sid])}}{% if s.sha256 is defined %}<code>{{s.sha256}}</code>{% endif %}</div>{% endfor %}
+  </details>
+</div></section>
+{% if extra %}{% include extra.TEMPLATE %}{% endif %}
+{% endblock %}

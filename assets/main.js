@@ -3,37 +3,6 @@
   'use strict';
   const one = selector => document.querySelector(selector);
   const list = selector => [...document.querySelectorAll(selector)];
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const menu = one('.menu');
-  const navigation = one('#navigation');
-  function showMenu(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
-    navigation.classList.toggle('open', open);
-  }
-  menu.addEventListener('click', () => showMenu(!navigation.classList.contains('open')));
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) showMenu(false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && navigation.classList.contains('open')) {
-      showMenu(false);
-      menu.focus();
-    }
-  });
-  const links = list('#navigation a');
-  const sections = links.map(a => one(a.hash));
-  function activeSection() {
-    let current = -1;
-    sections.forEach((el, i) => { if (el.getBoundingClientRect().top < 140) current = i; });
-    links.forEach((a, i) => {
-      if (i === current) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  }
-  activeSection();
-  window.addEventListener('scroll', activeSection, {passive: true});
 
   function pick(control, key, panel, value) {
     list(control).forEach(el => el.setAttribute('aria-pressed', String(el.dataset[key] === value)));
@@ -46,25 +15,6 @@
     one('.stamp b').textContent = b.dataset.note;
   }));
 
-  function openStep(id, reveal = false) {
-    const article = one('[data-detail="' + id + '"]');
-    if (!article) return;
-    list('[data-step]').forEach(a => {
-      if (a.dataset.step === id) a.setAttribute('aria-current', 'step');
-      else a.removeAttribute('aria-current');
-    });
-    list('[data-detail]').forEach(el => { el.hidden = el !== article; });
-    if (reveal && article.getBoundingClientRect().bottom > innerHeight - 12) {
-      article.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
-    }
-  }
-  list('[data-step]').forEach(a => {
-    a.addEventListener('click', e => {
-      if (e.button > 0 || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      openStep(a.dataset.step, true);
-    });
-  });
   list('[data-chapter]').forEach(b => b.addEventListener('click', () => {
     pick('[data-chapter]', 'chapter', '[data-example]', b.dataset.chapter);
   }));

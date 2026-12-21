@@ -1,6 +1,6 @@
 # Real2Sim workflow from an egocentric demonstration to an RL environment
 
-[中文](WORKFLOW.zh.md) · [Stone by team](../cases/C10/REVIEW.en.html) · [Workflow Schema](../schema/workflow.schema.json) · [Completed Stone record](../cases/C10/workflow.json) · [Stone assessment](../cases/C10/ACCEPTANCE.en.md) · [Six-section case specification](../CONTRIBUTING.md)
+[中文](WORKFLOW.zh.md) · [Stone by team](../cases/C10/REVIEW.en.html) · [Workflow Schema](../schema/workflow.schema.json) · [Completed Stone record](../cases/C10/workflow.json) · [Stone assessment](../cases/C10/ACCEPTANCE.en.md) · [Six-section case specification](../CONTRIBUTING.md) · [Gallery rubric](../schema/rubric.json)
 
 **Keep the 14 deliverables and use them to make three decisions.** Agree on the task in the workplace, determine what the simulation can explain, then qualify a specific training build. A working prototype, physical validity, training reliability and policy success each warrant their own conclusion. Downstream developers can use an unconfirmed prototype if its limitations travel with it.
 

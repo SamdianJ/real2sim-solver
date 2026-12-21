@@ -12,6 +12,7 @@ import workflow
 from build import compare, outputs
 from common import ROOT, REPO, cases, parse
 from build_site import site_files
+from supplements import EXHIBITS
 from validation import check_url, require, validate
 from workflow_model import schema
 
@@ -58,7 +59,10 @@ def main():
     pairs = cases()
     validate(pairs)
     compare(outputs(pairs))
-    compare(site_files())
+    site = site_files()
+    compare(site)
+    for path in ROOT.glob("case-*.html"):
+        require(path.name in site, f"stale Gallery page {path.name}")
     require(parse("schema/workflow.schema.json") == schema(), "stale workflow schema")
     for cid in pairs:
         data = parse(f"cases/{cid}/workflow.json")
@@ -69,28 +73,32 @@ def main():
                 for path, body in workflow.generate(data, views=True).items()
             }
         )
-    evidence = parse("evidence/stone/files.json")["files"]
-    for name, expected in evidence.items():
-        check_url(name)
-        with (ROOT / name).open("rb") as f:
-            require(
-                file_digest(f, "sha256").hexdigest() == expected,
-                f"Stone archive mismatch {name}",
-            )
+    pinned = 0
+    manifests = set(ROOT.glob("evidence/*/files.json"))
+    for (cid, batch), exhibit in EXHIBITS.items():
+        if cid in pairs and pairs[cid]["en"]["batch"] == batch:
+            require(ROOT / exhibit.MANIFEST in manifests, f"missing archive manifest for {cid}")
+    for manifest in manifests:
+        for name, expected in parse(manifest)["files"].items():
+            pinned += 1
+            check_url(name)
+            with (ROOT / name).open("rb") as f:
+                require(file_digest(f, "sha256").hexdigest() == expected, f"archive mismatch {name}")
     docs = [
         *ROOT.glob("*.md"),
         *ROOT.glob("*.html"),
         *ROOT.glob("docs/*.md"),
         *ROOT.glob("cases/*/*.md"),
         *ROOT.glob("cases/*/*.html"),
-        *ROOT.glob("runners/stone/*.md"),
+        *ROOT.glob("runners/*/*.md"),
         ROOT / "tools/figures/README.md",
-        *ROOT.glob("evidence/stone/workflow/*.md"),
+        *ROOT.glob("evidence/*/workflow/*.md"),
     ]
     for path in docs:
         check_links(path)
     print(
-        f"OK · {len(pairs)} cases · {len(evidence)} pinned files · {len(docs)} documents"
+        f"OK · {len(pairs)} engineering archives · {len(parse('gallery.json')['cases'])} reviews"
+        f" · {pinned} pinned files · {len(docs)} documents"
     )
 
 

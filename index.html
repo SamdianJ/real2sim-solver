@@ -160,41 +160,96 @@ window.addEventListener('hashchange', openLegacy);
 
     <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/tree/main/cases/C10">Source ↗</a> · MuJoCo, Newton, MJWarp · Folding / Friction / Compliant contact / Grasping</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>20 / 32</b><small>62.5%</small>
-    <meter min="0" max="32" value="20" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C10.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C10.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C10.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C10.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C10.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
-        <a href="case-C10.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
-        <a href="case-C10.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
-        <a href="case-C10.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
-        <a href="case-C10.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C10.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
-        <a href="case-C10.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
-        <a href="case-C10.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
-        <a href="case-C10.html#score-13" aria-label="Step 13, 2 of 4" title="Rollout Evaluation · 2/4"><i style="--value:50.0%"></i>13<small>2/4</small></a>
-        <a href="case-C10.html#score-14" aria-label="Step 14, 3 of 4" title="Scene Optimization · 3/4"><i style="--value:75.0%"></i>14<small>3/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>41/56 · 73.2%</b></span>
+      <summary>Scores and evidence <span>Self + AI</span></summary>
+      <table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>2026-12-21</small></th>
+    <th scope="col">AI review<small>2026-12-22</small></th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row">Task Understanding</th><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td></tr>
+    <tr><th scope="row">Physics &amp; Simulation</th><td><b>62.5%</b> <small>20/32</small>
+  <i style="--value:62.5%"></i></td><td><b>59.4%</b> <small>19/32</small>
+  <i style="--value:59.4%"></i></td></tr>
+    <tr><th scope="row">Training Readiness</th><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td></tr>
+    <tr><th scope="row">Evidence coverage</th>
+      <td><b>73.2%</b> <small>41/56</small></td>
+      <td><b>71.4%</b> <small>40/56</small></td>
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  <a href="reviews/C10/2026-12-22.json">Codex AI review ↗</a> ·
+Different findings <a href="case-C10.html#q-06.3">06.3</a></p>
+<p class="review-note">The self-assessment uses the original external submission. It does not imply author sign-off.</p><div class="outcomes">
   <span>Physical validation <b>inconclusive</b></span>
   <span>RL tier <b>L1 not qualified</b></span>
 </div>
 
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C10.html#score-01" title="Domain Expertise" aria-label="Step 01, self 3/4, AI 3/4">
+          01<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C10.html#score-02" title="Physical Mechanism Identification" aria-label="Step 02, self 4/4, AI 4/4">
+          02<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C10.html#score-03" title="Physics Modeling" aria-label="Step 03, self 2/4, AI 2/4">
+          03<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C10.html#score-04" title="Solver Capability" aria-label="Step 04, self 3/4, AI 3/4">
+          04<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C10.html#score-05" title="Parameter Identifiability" aria-label="Step 05, self 3/4, AI 3/4">
+          05<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C10.html#score-06" title="Prior &amp; Uncertainty" aria-label="Step 06, self 2/4, AI 1/4">
+          06<span><i style="--value:50.0%"></i><i style="--value:25.0%"></i></span>
+          <small>2</small><small>1</small>
+        </a>
+        <a href="case-C10.html#score-07" title="Physical Prototype" aria-label="Step 07, self 3/4, AI 3/4">
+          07<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C10.html#score-08" title="Experimental Identification" aria-label="Step 08, self 1/4, AI 1/4">
+          08<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C10.html#score-09" title="Scene &amp; Asset Modeling" aria-label="Step 09, self 1/4, AI 1/4">
+          09<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C10.html#score-10" title="Task Construction" aria-label="Step 10, self 3/4, AI 3/4">
+          10<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C10.html#score-11" title="Reference Trajectories" aria-label="Step 11, self 4/4, AI 4/4">
+          11<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C10.html#score-12" title="RL Environment" aria-label="Step 12, self 4/4, AI 4/4">
+          12<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C10.html#score-13" title="Rollout Evaluation" aria-label="Step 13, self 2/4, AI 2/4">
+          13<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C10.html#score-14" title="Scene Optimization" aria-label="Step 14, self 3/4, AI 3/4">
+          14<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+      </div>
     </details>
   </article>
   <article class="entry" id="gallery-C13" data-filters="[&#34;Cable insertion&#34;, [&#34;Frictional grasp&#34;, &#34;Rim contact&#34;, &#34;Passive cable bending&#34;, &#34;Post-release seating&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
@@ -226,41 +281,96 @@ window.addEventListener('hashchange', openLegacy);
 
     <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C13/README.md">Source ↗</a> · MuJoCo 4.1.0 · Frictional grasp / Rim contact / Passive cable bending / Post-release seating</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>10 / 12</b><small>83.3%</small>
-    <meter min="0" max="12" value="10" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>18 / 32</b><small>56.2%</small>
-    <meter min="0" max="32" value="18" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>4 / 12</b><small>33.3%</small>
-    <meter min="0" max="12" value="4" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C13.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C13.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C13.html#score-03" aria-label="Step 03, 3 of 4" title="Physics Modeling · 3/4"><i style="--value:75.0%"></i>03<small>3/4</small></a>
-        <a href="case-C13.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C13.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
-        <a href="case-C13.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
-        <a href="case-C13.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
-        <a href="case-C13.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
-        <a href="case-C13.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C13.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
-        <a href="case-C13.html#score-11" aria-label="Step 11, 3 of 4" title="Reference Trajectories · 3/4"><i style="--value:75.0%"></i>11<small>3/4</small></a>
-        <a href="case-C13.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
-        <a href="case-C13.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
-        <a href="case-C13.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>33/56 · 58.9%</b></span>
+      <summary>Scores and evidence <span>Self + AI</span></summary>
+      <table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>2026-12-21</small></th>
+    <th scope="col">AI review<small>2026-12-22</small></th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row">Task Understanding</th><td><b>83.3%</b> <small>10/12</small>
+  <i style="--value:83.3%"></i></td><td><b>83.3%</b> <small>10/12</small>
+  <i style="--value:83.3%"></i></td></tr>
+    <tr><th scope="row">Physics &amp; Simulation</th><td><b>56.2%</b> <small>18/32</small>
+  <i style="--value:56.2%"></i></td><td><b>56.2%</b> <small>18/32</small>
+  <i style="--value:56.2%"></i></td></tr>
+    <tr><th scope="row">Training Readiness</th><td><b>33.3%</b> <small>4/12</small>
+  <i style="--value:33.3%"></i></td><td><b>33.3%</b> <small>4/12</small>
+  <i style="--value:33.3%"></i></td></tr>
+    <tr><th scope="row">Evidence coverage</th>
+      <td><b>58.9%</b> <small>33/56</small></td>
+      <td><b>58.9%</b> <small>33/56</small></td>
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  <a href="reviews/C13/2026-12-22.json">Codex AI review ↗</a> ·
+All 56 findings agree.</p>
+<div class="outcomes">
   <span>Physical validation <b>unverified</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C13.html#score-01" title="Domain Expertise" aria-label="Step 01, self 3/4, AI 3/4">
+          01<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-02" title="Physical Mechanism Identification" aria-label="Step 02, self 4/4, AI 4/4">
+          02<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C13.html#score-03" title="Physics Modeling" aria-label="Step 03, self 3/4, AI 3/4">
+          03<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-04" title="Solver Capability" aria-label="Step 04, self 3/4, AI 3/4">
+          04<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-05" title="Parameter Identifiability" aria-label="Step 05, self 3/4, AI 3/4">
+          05<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-06" title="Prior &amp; Uncertainty" aria-label="Step 06, self 1/4, AI 1/4">
+          06<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C13.html#score-07" title="Physical Prototype" aria-label="Step 07, self 4/4, AI 4/4">
+          07<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C13.html#score-08" title="Experimental Identification" aria-label="Step 08, self 0/4, AI 0/4">
+          08<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C13.html#score-09" title="Scene &amp; Asset Modeling" aria-label="Step 09, self 1/4, AI 1/4">
+          09<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C13.html#score-10" title="Task Construction" aria-label="Step 10, self 3/4, AI 3/4">
+          10<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-11" title="Reference Trajectories" aria-label="Step 11, self 3/4, AI 3/4">
+          11<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C13.html#score-12" title="RL Environment" aria-label="Step 12, self 4/4, AI 4/4">
+          12<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C13.html#score-13" title="Rollout Evaluation" aria-label="Step 13, self 0/4, AI 0/4">
+          13<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C13.html#score-14" title="Scene Optimization" aria-label="Step 14, self 0/4, AI 0/4">
+          14<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+      </div>
     </details>
   </article>
   <article class="entry" id="gallery-C15" data-filters="[&#34;Whiteboard wiping&#34;, [&#34;Elastic deformation&#34;, &#34;Frictional grasp&#34;, &#34;Loaded sliding&#34;, &#34;Fingertip feedback&#34;], [&#34;MuJoCo&#34;], [&#34;asset&#34;, &#34;case&#34;, &#34;method&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
@@ -294,41 +404,96 @@ window.addEventListener('hashchange', openLegacy);
 
     <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C15/README.md">Source ↗</a> · MuJoCo · Elastic deformation / Frictional grasp / Loaded sliding / Fingertip feedback</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>21 / 32</b><small>65.6%</small>
-    <meter min="0" max="32" value="21" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>5 / 12</b><small>41.7%</small>
-    <meter min="0" max="12" value="5" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C15.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C15.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C15.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C15.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C15.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
-        <a href="case-C15.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
-        <a href="case-C15.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
-        <a href="case-C15.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
-        <a href="case-C15.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C15.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
-        <a href="case-C15.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
-        <a href="case-C15.html#score-12" aria-label="Step 12, 4 of 4" title="RL Environment · 4/4"><i style="--value:100.0%"></i>12<small>4/4</small></a>
-        <a href="case-C15.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
-        <a href="case-C15.html#score-14" aria-label="Step 14, 1 of 4" title="Scene Optimization · 1/4"><i style="--value:25.0%"></i>14<small>1/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>35/56 · 62.5%</b></span>
+      <summary>Scores and evidence <span>Self + AI</span></summary>
+      <table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>2026-12-21</small></th>
+    <th scope="col">AI review<small>2026-12-22</small></th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row">Task Understanding</th><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td><td><b>66.7%</b> <small>8/12</small>
+  <i style="--value:66.7%"></i></td></tr>
+    <tr><th scope="row">Physics &amp; Simulation</th><td><b>65.6%</b> <small>21/32</small>
+  <i style="--value:65.6%"></i></td><td><b>68.8%</b> <small>22/32</small>
+  <i style="--value:68.8%"></i></td></tr>
+    <tr><th scope="row">Training Readiness</th><td><b>41.7%</b> <small>5/12</small>
+  <i style="--value:41.7%"></i></td><td><b>41.7%</b> <small>5/12</small>
+  <i style="--value:41.7%"></i></td></tr>
+    <tr><th scope="row">Evidence coverage</th>
+      <td><b>62.5%</b> <small>35/56</small></td>
+      <td><b>62.5%</b> <small>35/56</small></td>
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  <a href="reviews/C15/2026-12-22.json">Codex AI review ↗</a> ·
+Different findings <a href="case-C15.html#q-02.4">02.4</a>, <a href="case-C15.html#q-07.3">07.3</a></p>
+<div class="outcomes">
   <span>Physical validation <b>unverified</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C15.html#score-01" title="Domain Expertise" aria-label="Step 01, self 3/4, AI 3/4">
+          01<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C15.html#score-02" title="Physical Mechanism Identification" aria-label="Step 02, self 4/4, AI 3/4">
+          02<span><i style="--value:100.0%"></i><i style="--value:75.0%"></i></span>
+          <small>4</small><small>3</small>
+        </a>
+        <a href="case-C15.html#score-03" title="Physics Modeling" aria-label="Step 03, self 2/4, AI 2/4">
+          03<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C15.html#score-04" title="Solver Capability" aria-label="Step 04, self 3/4, AI 3/4">
+          04<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C15.html#score-05" title="Parameter Identifiability" aria-label="Step 05, self 3/4, AI 3/4">
+          05<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C15.html#score-06" title="Prior &amp; Uncertainty" aria-label="Step 06, self 2/4, AI 2/4">
+          06<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C15.html#score-07" title="Physical Prototype" aria-label="Step 07, self 3/4, AI 4/4">
+          07<span><i style="--value:75.0%"></i><i style="--value:100.0%"></i></span>
+          <small>3</small><small>4</small>
+        </a>
+        <a href="case-C15.html#score-08" title="Experimental Identification" aria-label="Step 08, self 1/4, AI 1/4">
+          08<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C15.html#score-09" title="Scene &amp; Asset Modeling" aria-label="Step 09, self 1/4, AI 1/4">
+          09<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C15.html#score-10" title="Task Construction" aria-label="Step 10, self 4/4, AI 4/4">
+          10<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C15.html#score-11" title="Reference Trajectories" aria-label="Step 11, self 4/4, AI 4/4">
+          11<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C15.html#score-12" title="RL Environment" aria-label="Step 12, self 4/4, AI 4/4">
+          12<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C15.html#score-13" title="Rollout Evaluation" aria-label="Step 13, self 0/4, AI 0/4">
+          13<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C15.html#score-14" title="Scene Optimization" aria-label="Step 14, self 1/4, AI 1/4">
+          14<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+      </div>
     </details>
   </article>
   <article class="entry" id="gallery-C16" data-filters="[&#34;Bimanual parcel turn&#34;, [&#34;Sliding friction&#34;, &#34;Opposed grasp&#34;, &#34;Load transfer&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
@@ -369,41 +534,96 @@ window.addEventListener('hashchange', openLegacy);
 
     <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/README.md">Source ↗</a> · MuJoCo 4.1.0 · Sliding friction / Opposed grasp / Load transfer</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>17 / 32</b><small>53.1%</small>
-    <meter min="0" max="32" value="17" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>3 / 12</b><small>25%</small>
-    <meter min="0" max="12" value="3" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C16.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C16.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C16.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C16.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C16.html#score-05" aria-label="Step 05, 2 of 4" title="Parameter Identifiability · 2/4"><i style="--value:50.0%"></i>05<small>2/4</small></a>
-        <a href="case-C16.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
-        <a href="case-C16.html#score-07" aria-label="Step 07, 3 of 4" title="Physical Prototype · 3/4"><i style="--value:75.0%"></i>07<small>3/4</small></a>
-        <a href="case-C16.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
-        <a href="case-C16.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C16.html#score-10" aria-label="Step 10, 3 of 4" title="Task Construction · 3/4"><i style="--value:75.0%"></i>10<small>3/4</small></a>
-        <a href="case-C16.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
-        <a href="case-C16.html#score-12" aria-label="Step 12, 3 of 4" title="RL Environment · 3/4"><i style="--value:75.0%"></i>12<small>3/4</small></a>
-        <a href="case-C16.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
-        <a href="case-C16.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>30/56 · 53.6%</b></span>
+      <summary>Scores and evidence <span>Self + AI</span></summary>
+      <table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>2026-12-21</small></th>
+    <th scope="col">AI review<small>2026-12-22</small></th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row">Task Understanding</th><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td><td><b>66.7%</b> <small>8/12</small>
+  <i style="--value:66.7%"></i></td></tr>
+    <tr><th scope="row">Physics &amp; Simulation</th><td><b>53.1%</b> <small>17/32</small>
+  <i style="--value:53.1%"></i></td><td><b>56.2%</b> <small>18/32</small>
+  <i style="--value:56.2%"></i></td></tr>
+    <tr><th scope="row">Training Readiness</th><td><b>25%</b> <small>3/12</small>
+  <i style="--value:25.0%"></i></td><td><b>25%</b> <small>3/12</small>
+  <i style="--value:25.0%"></i></td></tr>
+    <tr><th scope="row">Evidence coverage</th>
+      <td><b>53.6%</b> <small>30/56</small></td>
+      <td><b>53.6%</b> <small>30/56</small></td>
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  <a href="reviews/C16/2026-12-22.json">Codex AI review ↗</a> ·
+Different findings <a href="case-C16.html#q-02.4">02.4</a>, <a href="case-C16.html#q-07.3">07.3</a></p>
+<div class="outcomes">
   <span>Physical validation <b>unverified</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C16.html#score-01" title="Domain Expertise" aria-label="Step 01, self 3/4, AI 3/4">
+          01<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C16.html#score-02" title="Physical Mechanism Identification" aria-label="Step 02, self 4/4, AI 3/4">
+          02<span><i style="--value:100.0%"></i><i style="--value:75.0%"></i></span>
+          <small>4</small><small>3</small>
+        </a>
+        <a href="case-C16.html#score-03" title="Physics Modeling" aria-label="Step 03, self 2/4, AI 2/4">
+          03<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C16.html#score-04" title="Solver Capability" aria-label="Step 04, self 3/4, AI 3/4">
+          04<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C16.html#score-05" title="Parameter Identifiability" aria-label="Step 05, self 2/4, AI 2/4">
+          05<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C16.html#score-06" title="Prior &amp; Uncertainty" aria-label="Step 06, self 1/4, AI 1/4">
+          06<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C16.html#score-07" title="Physical Prototype" aria-label="Step 07, self 3/4, AI 4/4">
+          07<span><i style="--value:75.0%"></i><i style="--value:100.0%"></i></span>
+          <small>3</small><small>4</small>
+        </a>
+        <a href="case-C16.html#score-08" title="Experimental Identification" aria-label="Step 08, self 0/4, AI 0/4">
+          08<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C16.html#score-09" title="Scene &amp; Asset Modeling" aria-label="Step 09, self 1/4, AI 1/4">
+          09<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C16.html#score-10" title="Task Construction" aria-label="Step 10, self 3/4, AI 3/4">
+          10<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C16.html#score-11" title="Reference Trajectories" aria-label="Step 11, self 4/4, AI 4/4">
+          11<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C16.html#score-12" title="RL Environment" aria-label="Step 12, self 3/4, AI 3/4">
+          12<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C16.html#score-13" title="Rollout Evaluation" aria-label="Step 13, self 0/4, AI 0/4">
+          13<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C16.html#score-14" title="Scene Optimization" aria-label="Step 14, self 0/4, AI 0/4">
+          14<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+      </div>
     </details>
   </article>
   <article class="entry" id="gallery-C17" data-filters="[&#34;Sequential cup transfer&#34;, [&#34;Thin-wall pinch&#34;, &#34;Frictional lift&#34;, &#34;Release and settling&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;case&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
@@ -445,41 +665,96 @@ window.addEventListener('hashchange', openLegacy);
 
     <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C17/README.md">Source ↗</a> · MuJoCo 4.1.0 · Thin-wall pinch / Frictional lift / Release and settling</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      <div class="phase-stats">
-  <div><span>Task Understanding</span><b>9 / 12</b><small>75%</small>
-    <meter min="0" max="12" value="9" aria-label="Task Understanding"></meter>
-  </div>
-  <div><span>Physics &amp; Simulation</span><b>19 / 32</b><small>59.4%</small>
-    <meter min="0" max="32" value="19" aria-label="Physics &amp; Simulation"></meter>
-  </div>
-  <div><span>Training Readiness</span><b>2 / 12</b><small>16.7%</small>
-    <meter min="0" max="12" value="2" aria-label="Training Readiness"></meter>
-  </div>
-</div>
-
-      <div class="mini" aria-label="Step scores">
-        <a href="case-C17.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
-        <a href="case-C17.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
-        <a href="case-C17.html#score-03" aria-label="Step 03, 2 of 4" title="Physics Modeling · 2/4"><i style="--value:50.0%"></i>03<small>2/4</small></a>
-        <a href="case-C17.html#score-04" aria-label="Step 04, 3 of 4" title="Solver Capability · 3/4"><i style="--value:75.0%"></i>04<small>3/4</small></a>
-        <a href="case-C17.html#score-05" aria-label="Step 05, 2 of 4" title="Parameter Identifiability · 2/4"><i style="--value:50.0%"></i>05<small>2/4</small></a>
-        <a href="case-C17.html#score-06" aria-label="Step 06, 1 of 4" title="Prior &amp; Uncertainty · 1/4"><i style="--value:25.0%"></i>06<small>1/4</small></a>
-        <a href="case-C17.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
-        <a href="case-C17.html#score-08" aria-label="Step 08, 0 of 4" title="Experimental Identification · 0/4"><i style="--value:0.0%"></i>08<small>0/4</small></a>
-        <a href="case-C17.html#score-09" aria-label="Step 09, 1 of 4" title="Scene &amp; Asset Modeling · 1/4"><i style="--value:25.0%"></i>09<small>1/4</small></a>
-        <a href="case-C17.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
-        <a href="case-C17.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
-        <a href="case-C17.html#score-12" aria-label="Step 12, 2 of 4" title="RL Environment · 2/4"><i style="--value:50.0%"></i>12<small>2/4</small></a>
-        <a href="case-C17.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
-        <a href="case-C17.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
-      </div>
-      <div class="outcomes">
-  <span>Evidence <b>30/56 · 53.6%</b></span>
+      <summary>Scores and evidence <span>Self + AI</span></summary>
+      <table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>2026-12-21</small></th>
+    <th scope="col">AI review<small>2026-12-22</small></th>
+  </tr></thead>
+  <tbody>
+    <tr><th scope="row">Task Understanding</th><td><b>75%</b> <small>9/12</small>
+  <i style="--value:75.0%"></i></td><td><b>66.7%</b> <small>8/12</small>
+  <i style="--value:66.7%"></i></td></tr>
+    <tr><th scope="row">Physics &amp; Simulation</th><td><b>59.4%</b> <small>19/32</small>
+  <i style="--value:59.4%"></i></td><td><b>59.4%</b> <small>19/32</small>
+  <i style="--value:59.4%"></i></td></tr>
+    <tr><th scope="row">Training Readiness</th><td><b>16.7%</b> <small>2/12</small>
+  <i style="--value:16.7%"></i></td><td><b>16.7%</b> <small>2/12</small>
+  <i style="--value:16.7%"></i></td></tr>
+    <tr><th scope="row">Evidence coverage</th>
+      <td><b>53.6%</b> <small>30/56</small></td>
+      <td><b>51.8%</b> <small>29/56</small></td>
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  <a href="reviews/C17/2026-12-22.json">Codex AI review ↗</a> ·
+Different findings <a href="case-C17.html#q-02.4">02.4</a></p>
+<div class="outcomes">
   <span>Physical validation <b>unverified</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C17.html#score-01" title="Domain Expertise" aria-label="Step 01, self 3/4, AI 3/4">
+          01<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C17.html#score-02" title="Physical Mechanism Identification" aria-label="Step 02, self 4/4, AI 3/4">
+          02<span><i style="--value:100.0%"></i><i style="--value:75.0%"></i></span>
+          <small>4</small><small>3</small>
+        </a>
+        <a href="case-C17.html#score-03" title="Physics Modeling" aria-label="Step 03, self 2/4, AI 2/4">
+          03<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C17.html#score-04" title="Solver Capability" aria-label="Step 04, self 3/4, AI 3/4">
+          04<span><i style="--value:75.0%"></i><i style="--value:75.0%"></i></span>
+          <small>3</small><small>3</small>
+        </a>
+        <a href="case-C17.html#score-05" title="Parameter Identifiability" aria-label="Step 05, self 2/4, AI 2/4">
+          05<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C17.html#score-06" title="Prior &amp; Uncertainty" aria-label="Step 06, self 1/4, AI 1/4">
+          06<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C17.html#score-07" title="Physical Prototype" aria-label="Step 07, self 4/4, AI 4/4">
+          07<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C17.html#score-08" title="Experimental Identification" aria-label="Step 08, self 0/4, AI 0/4">
+          08<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C17.html#score-09" title="Scene &amp; Asset Modeling" aria-label="Step 09, self 1/4, AI 1/4">
+          09<span><i style="--value:25.0%"></i><i style="--value:25.0%"></i></span>
+          <small>1</small><small>1</small>
+        </a>
+        <a href="case-C17.html#score-10" title="Task Construction" aria-label="Step 10, self 4/4, AI 4/4">
+          10<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C17.html#score-11" title="Reference Trajectories" aria-label="Step 11, self 4/4, AI 4/4">
+          11<span><i style="--value:100.0%"></i><i style="--value:100.0%"></i></span>
+          <small>4</small><small>4</small>
+        </a>
+        <a href="case-C17.html#score-12" title="RL Environment" aria-label="Step 12, self 2/4, AI 2/4">
+          12<span><i style="--value:50.0%"></i><i style="--value:50.0%"></i></span>
+          <small>2</small><small>2</small>
+        </a>
+        <a href="case-C17.html#score-13" title="Rollout Evaluation" aria-label="Step 13, self 0/4, AI 0/4">
+          13<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+        <a href="case-C17.html#score-14" title="Scene Optimization" aria-label="Step 14, self 0/4, AI 0/4">
+          14<span><i style="--value:0.0%"></i><i style="--value:0.0%"></i></span>
+          <small>0</small><small>0</small>
+        </a>
+      </div>
     </details>
   </article>
 </div></section>
@@ -1045,6 +1320,7 @@ window.addEventListener('hashchange', openLegacy);
 <section class="wrap block" id="schema">
   <p class="eyebrow">Evaluation / v2.1.0</p>
   <h2>How we evaluate</h2>
+  <p>The submission generates a self-assessment. Each week Codex reviews all cases against the same 56 checks, including omitted mechanisms and competing explanations. Maintainers publish the AI review by pull request. Both rounds are shown side by side, with separate evidence coverage and no combined score.</p>
   <div class="columns">
     <div>
       <h3>56 evidence requirements</h3>
@@ -1070,7 +1346,7 @@ window.addEventListener('hashchange', openLegacy);
       <p>Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness each require their own evidence. A tier alone cannot establish real-world validity or full-task learning.</p>
     </div>
   </div>
-  <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
+  <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/review.schema.json">AI review schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="https://github.com/SamdianJ/real2sim-solver/blob/main/docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
 </section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>

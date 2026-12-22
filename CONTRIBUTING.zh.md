@@ -8,6 +8,28 @@
 2. 在[证据提交页](https://samdianj.github.io/real2sim-solver/evaluate.html)导入证据包。可批量追加 JSON 文件，每个文件放一条或一组证据。也可离线准备整个 `evidence` 数组，没有证据时可留空。浏览器只保留一份本地草稿，替换前请先导出。
 3. 查看自动判定和识别提示。导出 `<ID>.json`，放入 `evaluations/` 后提 PR。维护者核对原始材料、配置和判据再发布。评分离线读取提交的 JSON，预览和已发布的播放器会加载视频地址。
 
+### 每周 AI 评审
+
+提交证据后自动完成第一轮。`attribution` 只表示材料提交者的身份，外部提交也不会自动获得第二轮评分。Stone 保留原有的外部整理记录。作者无需填写问卷，提交包不接受评审结果或百分比。
+
+本机 Codex 每周对 Gallery 全量评审，包括未更新的案例。其他维护者也可手动运行。以下以首轮日期为例，请按实际评审日期生成新草稿。
+
+```sh
+python tools/review.py --prepare work/review --date 2026-12-22
+# 完成全部评审，将带日期的文件复制到 reviews/<ID>/
+python tools/review.py --check --date 2026-12-22
+python tools/build_site.py
+python tools/check.py
+python -m unittest discover -s tests
+python tests/browser_checks.py
+```
+
+1. 基于最新 main，使用 `python tools/evaluation.py evaluations/<ID>.json` 查看 56 项自评结果。逐项对照[细则](schema/rubric.json)、原始协议、试验台账和往期记录，能复算的指标需复算。第 02 步尤其要查作者遗漏的机理与竞争性解释，说明怎样改变单个条件、观察什么信号可以区分它们。分清试验设计、仿真结果和实物验证。
+2. 每个案例填写一份[复核记录](schema/review.schema.json)，写明 14 步的复核意见。逐项检查后，同意原判填 `"confirm"`，也可确认缺证。改判需引用已登记的证据 ID、精确定位和理由。未附测量的改判记为“无”。补计通过或判实测失败时，需按原规则提供 `measurement`，由程序核查证据类型、阈值和测量值。缺少测试不能记为实测失败。见 [C16 实例](reviews/C16/2026-12-22.json)。
+3. 将当期记录加入 `reviews/<ID>/YYYY-MM-DD.json`，保留历史和原始自评。检查期间材料有变动需按最新证据重新复核。构建网站并通过上面的校验，再用 `gh pr create` 提交当周 PR。维护者核对证据原文、单位、阈值和对照条件后决定是否合并。AI 不能签核 01.3 或代替归档的训练记录，各项技术验收保持独立。
+
+[Gallery 数据](gallery.json)中 `scores` 保留提交时的自评分，`ai_review.scores` 记录 AI 复核分，两者平级。最近一次评审需匹配案例版本、评分规则，以及规范化提交、细则和自评逐项结果的 SHA-256。未评或失配时 `ai_review` 为空，历史文件可由 `review_history` 追溯。摘要只能绑定记录，外部链接的内容和评审身份仍需维护者核对。
+
 ### Gallery 视频
 
 提交 Schema 更新至 v2.2，评分规则保留 v2.1.0。公开初评和完整工程评估都需要对比视频。旧草稿提交前也需补齐该项。完整字段可参考 [Stone 清单](evaluations/C10.json)。

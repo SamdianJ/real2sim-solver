@@ -5,7 +5,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from build import compare
 from common import ROOT, REPO, encode, parse
-from evaluation import KINDS, RUBRIC, assessments, schema
+from evaluation import KINDS, RUBRIC, schema
+import review
 from supplements import supplement
 from validation import require
 from workflow_model import DIMENSIONS, LEVELS, STATES, STEPS, TEAMS
@@ -85,13 +86,14 @@ def site_files(folder=ROOT / "evaluations"):
     redirects = {}
     files = {
         "schema/evaluation.schema.json": encode(schema()),
+        "schema/review.schema.json": encode(review.schema()),
         "assets/workflow.svg": render("flow.svg.jinja", inline=False),
         "schema/evidence-template.json": encode(public_template()),
         "schema/evidence-example.json": encode(example),
         "evaluate.html": render("evaluate.jinja", page="evaluate", template=public_template(),
                                 example=example, contract=schema()),
     }
-    for item in assessments(folder):
+    for item in review.cases(folder):
         cid = item["id"]
         url = f"case-{cid}.html"
         extra = None
@@ -113,7 +115,7 @@ def site_files(folder=ROOT / "evaluations"):
         item["evidence_types"] = sorted({s["kind"] for s in item["sources"].values()})
         files[url] = render("detail.jinja", page="case", item=item, extra=extra,
                             **(extra.exhibit() if extra else {}))
-        records.append({k: v for k, v in item.items() if k not in ("sources", "findings", "diagnostics")})
+        records.append({k: v for k, v in item.items() if k not in ("sources", "findings", "diagnostics", "ai_notes")})
     files["gallery.json"] = encode({"rubric_version": RUBRIC["version"], "cases": records})
     filters = {}
     for key in ["task", "mechanisms", "solvers", "evidence_types", "tier_label"]:

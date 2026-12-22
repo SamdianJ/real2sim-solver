@@ -107,10 +107,21 @@ def check(browser, url, width):
     p.wait_for_function("Array.from(document.querySelectorAll('#filters select')).every(e => !e.value)")
     stone.locator(".score-drawer summary").click()
     assert p.locator(".mini a:visible").count() == 14
+    assert stone.locator(".phase-stats tbody tr").count() == 4
+    assert stone.locator(".phase-stats td:visible").count() == 8
+    pending = "AI pending" in stone.locator(".score-drawer summary").inner_text()
+    assert stone.locator(".mini i:visible").count() == (14 if pending else 28)
+    layout()
     p.click('.mini a[href$="#score-13"]')
     p.wait_for_selector("#score-13[open]")
     assert p.locator("#score-13 .evidence-row").count() == 4
     assert p.locator(".finding").count() == 14
+    assert p.locator(".finding .round").count() == 28
+    assert p.locator("#score-13 .verdicts .state").count() == (4 if pending else 8)
+    if p.locator('.review-note a[href^="#q-"]').count():
+        p.locator('.review-note a[href^="#q-"]').first.click()
+        p.wait_for_selector(".finding[open] .evidence-row:target .ai-note")
+        layout()
     watch_comparison()
     layout()
     p.goto(url + "#comparison")
@@ -224,6 +235,7 @@ def mixed_gallery(browser, url):
     p.goto(url)
     assert p.locator(".case-picker button:visible").count() == 2
     assert p.locator(".entry:visible").count() == 1
+    assert "AI pending" in p.inner_text(".entry:visible .score-drawer summary")
     p.click(".filter-panel summary")
     for key, value in [("task","Assembly"), ("mechanisms","Latch"), ("solvers","Unknown"),
                        ("evidence_types","measurement"), ("tier_label","Unverified")]:

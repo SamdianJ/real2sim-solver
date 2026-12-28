@@ -1,0 +1,2933 @@
+{
+  "task": "C19",
+  "protocol": "E5-1.0",
+  "engine": "4.1.0",
+  "python": "3.12.14",
+  "xml_sha256": {
+    "headless.xml": "6084b40044042fb26532644e19cbf322dfe3eb8470afe96b3f1923662fe9d363",
+    "scene.xml": "cff2642380b544f71c20af4c68a1c33ea82f6b6d5e068fa65a6de2fa7d9dcb02"
+  },
+  "model": {
+    "nq": 16,
+    "nv": 16,
+    "nu": 5,
+    "neq": 1,
+    "ngeom": 138,
+    "ntendon": 9,
+    "nsensor": 2,
+    "nmocap": 0,
+    "dt": 0.00083333333333
+  },
+  "comparisons": {
+    "half_dt_event_shift_s": [
+      0.0004166666510589797
+    ],
+    "detailed_qpos_max_abs": 0.0,
+    "detailed_cut_qpos_max_abs": 0.0,
+    "half_dt_qpos_max_abs": 0.19945421987892076,
+    "detailed_force_delta_N": 0.0,
+    "fine_force_delta_N": -0.03900585489012798
+  },
+  "arms": {
+    "reference": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.7551034599482844,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.11259253322164645,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.6883333333333335,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.720833333333334,
+        "right_pair_peak_N": 2.7319055307941866,
+        "normal_impulse_Ns": [
+          10.66243194171105,
+          9.960578081561675,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.7019437455367169,
+          "up_mat": 0.0,
+          "up_other": 0.8167514122202965
+        },
+        "last_xyz_m": [
+          -0.03319596297985819,
+          0.0,
+          0.2744043269004624
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.3008333333281301,
+          1.49666666666068,
+          1.68916666665991,
+          3.1583333333207,
+          5.04333333331316,
+          5.32083333331205,
+          7.34333333330396,
+          7.88999999996844
+        ],
+        "rupture_mm": [
+          2.5152248172904637,
+          2.516050152480683,
+          2.5068044830737497,
+          2.500022538138005,
+          2.520543713250411,
+          2.500012001731491,
+          2.506230635560776,
+          2.5111676350547554
+        ],
+        "end_lift_mm": 169.40432690046242
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        346.0249999998439
+      ],
+      "event_error_frames": [
+        1.025
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "reference",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.7987728998996317,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        5.457949586453651,
+        1.8014392551570843e-05,
+        1.035894362428735,
+        1.356536391558322,
+        1.351167215372594
+      ],
+      "peak_touch_N": [
+        1.7551034599482844,
+        1.5534676307845123
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.8014392551570843e-05,
+        1.035894362428735,
+        1.356536391558322,
+        1.351167215372594
+      ],
+      "min_servo_qpos": [
+        -0.03239702953017523,
+        -5.607254791523442e-10,
+        0.10101187681879059,
+        0.0009249653424471097,
+        0.0009256781749315838
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.480400242627601e-11,
+        0.2744407109253458,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.643463608441678,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2658,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.896666666634362,
+          "impulse_Ns": 0.04039040795491891,
+          "force_z_on_second_Ns": 0.04039040795491891,
+          "peak_point_N": 0.043857977918274026,
+          "peak_depth_mm": 0.01592699918047158
+        },
+        "carton -> paper1": {
+          "points": 35180,
+          "start_s": 0.00916666666663,
+          "last_s": 7.5424999999691495,
+          "impulse_Ns": 0.1627429663415625,
+          "force_z_on_second_Ns": 0.1627429663415625,
+          "peak_point_N": 0.04579890088526642,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32852,
+          "start_s": 0.0083333333333,
+          "last_s": 7.177499999970649,
+          "impulse_Ns": 0.14434299527959588,
+          "force_z_on_second_Ns": 0.14434299527959588,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 25060,
+          "start_s": 0.0083333333333,
+          "last_s": 6.41999999997376,
+          "impulse_Ns": 0.12308375846251643,
+          "force_z_on_second_Ns": 0.12308375846251643,
+          "peak_point_N": 0.04407273411847856,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21270,
+          "start_s": 0.0083333333333,
+          "last_s": 4.934999999979858,
+          "impulse_Ns": 0.1470861191252291,
+          "force_z_on_second_Ns": 0.1470861191252291,
+          "peak_point_N": 0.04676172701512955,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 12008,
+          "start_s": 0.0083333333333,
+          "last_s": 2.9666666666546084,
+          "impulse_Ns": 0.06459634830107021,
+          "force_z_on_second_Ns": 0.06459634830107021,
+          "peak_point_N": 0.04227086920863253,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 6830,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5449999999937802,
+          "impulse_Ns": 0.023444228304831637,
+          "force_z_on_second_Ns": 0.023444228304831637,
+          "peak_point_N": 0.0443644292919003,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 3636,
+          "start_s": 0.0083333333333,
+          "last_s": 1.369999999994499,
+          "impulse_Ns": 0.03225131038709929,
+          "force_z_on_second_Ns": 0.03225131038709929,
+          "peak_point_N": 0.0668791251952039,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 1480,
+          "start_s": 0.0083333333333,
+          "last_s": 1.2091666666618262,
+          "impulse_Ns": 0.055607888546871126,
+          "force_z_on_second_Ns": 0.055607888546871126,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 1362,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.5574999999977768,
+          "impulse_Ns": 0.03166140140534793,
+          "force_z_on_second_Ns": 0.02320538951333431,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.033201390177326276
+        },
+        "R0_0 -> paper10": {
+          "points": 37026,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.6624319416684,
+          "force_z_on_second_Ns": 10.662663702367945,
+          "peak_point_N": 0.5670110413059731,
+          "peak_depth_mm": 0.10287359254790078
+        },
+        "R1_0 -> paper10": {
+          "points": 36858,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 9.960578081521831,
+          "force_z_on_second_Ns": -9.960719956834037,
+          "peak_point_N": 0.44012892216152916,
+          "peak_depth_mm": 0.11259253322164645
+        }
+      },
+      "geometry": "headless"
+    },
+    "no_contact": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": false,
+        "far_end": true,
+        "peeled": false,
+        "progressive": false,
+        "lifted": false,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 0.0,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.07577466835839024,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 1.0034254151971391
+        },
+        "last_xyz_m": [
+          0.11856792975693062,
+          0.0,
+          0.09565627261944272
+        ],
+        "broken": 0,
+        "fraction": 0.0,
+        "break_order": [],
+        "rupture_s": [],
+        "rupture_mm": [],
+        "end_lift_mm": -9.343727380557276
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C19",
+      "arm": "no_contact",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 2.0914759999141097,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        5.457949586453651,
+        8.338163449933244e-07,
+        0.9382376582416327,
+        0.29807685680162876,
+        0.29773007836094934
+      ],
+      "peak_touch_N": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        8.338163449933244e-07,
+        0.9382376582416327,
+        0.29807685680162876,
+        0.29773007836094934
+      ],
+      "min_servo_qpos": [
+        -0.032397872173163964,
+        -3.9303989772166954e-11,
+        0.10100933774902378,
+        0.0001984911269772666,
+        0.00019855818280123863
+      ],
+      "max_servo_qpos": [
+        0.136,
+        1.5870329056879002e-11,
+        0.27445101446693054,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.701923143198371,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 380,
+        "time_s": 2.433333333333333,
+        "diagnostic": "no release of the first surface bond",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -1.0378122586464331e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "carton -> paper0": {
+          "points": 46,
+          "start_s": 0.033333333333200016,
+          "last_s": 0.05166666666646004,
+          "impulse_Ns": 0.0,
+          "force_z_on_second_Ns": 0.0,
+          "peak_point_N": 0.0,
+          "peak_depth_mm": 0.006518024879213822
+        },
+        "carton -> paper1": {
+          "points": 38780,
+          "start_s": 0.00916666666663,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.1187446851161291,
+          "force_z_on_second_Ns": 0.1187446851161291,
+          "peak_point_N": 0.02622920195106247,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 38840,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09747616712325609,
+          "force_z_on_second_Ns": 0.09747616712325609,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09526830277128763,
+          "force_z_on_second_Ns": 0.09526830277128763,
+          "peak_point_N": 0.012277466647249958,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09532465763559524,
+          "force_z_on_second_Ns": 0.09532465763559524,
+          "peak_point_N": 0.01602936055322448,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10033503769030301,
+          "force_z_on_second_Ns": 0.10033503769030301,
+          "peak_point_N": 0.016365988062462946,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 38828,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10587935198260479,
+          "force_z_on_second_Ns": 0.10587935198260479,
+          "peak_point_N": 0.01600737700974969,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 270,
+          "start_s": 0.0083333333333,
+          "last_s": 0.15249999999938943,
+          "impulse_Ns": 0.00043757701587245664,
+          "force_z_on_second_Ns": 0.00043757701587245664,
+          "peak_point_N": 0.014754416930085206,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 148,
+          "start_s": 0.0083333333333,
+          "last_s": 0.07833333333301995,
+          "impulse_Ns": 0.002725702888329561,
+          "force_z_on_second_Ns": 0.002725702888329561,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 19450,
+          "start_s": 0.020833333333250003,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.42618365321418805,
+          "force_z_on_second_Ns": 0.3872339329697475,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.02279191796183619
+        }
+      },
+      "geometry": "headless"
+    },
+    "fine": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.7543282888357166,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.1034544658881967,
+        "peak_effort_N": 5.1123840487741745,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.69,
+        "first_target_contact_s": 0.2595833333354133,
+        "right_contact_s": 7.7129166666666675,
+        "right_pair_peak_N": 2.6928996759040587,
+        "normal_impulse_Ns": [
+          10.66159363553028,
+          9.961339468666635,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.7003416252987087,
+          "up_mat": 0.0,
+          "up_other": 0.8167553645036428
+        },
+        "last_xyz_m": [
+          -0.03326325715025502,
+          0.0,
+          0.2744042230209858
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.30041666667707,
+          1.49625000001197,
+          1.6891666666801801,
+          3.15875000002527,
+          5.04291666670701,
+          5.32125000004257,
+          7.3433333333920805,
+          7.890000000063121
+        ],
+        "rupture_mm": [
+          2.5002059849947655,
+          2.502298016205327,
+          2.502880697596118,
+          2.5044195037574237,
+          2.5004649735320066,
+          2.506928477130069,
+          2.5012171500874287,
+          2.506748756330819
+        ],
+        "end_lift_mm": 169.40422302098585
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        346.0125000003121
+      ],
+      "event_error_frames": [
+        1.0125
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "fine",
+      "rate": 2400,
+      "intervals": 19440,
+      "wall_s": 4.3141334999818355,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        5.1123840487741745,
+        1.692790725246308e-05,
+        1.0078233447079583,
+        1.3564227975725291,
+        1.3506481526795044
+      ],
+      "peak_touch_N": [
+        1.7543282888357166,
+        1.5560487718611298
+      ],
+      "peak_abs_actuator": [
+        5.1123840487741745,
+        1.692790725246308e-05,
+        1.0078233447079583,
+        1.3564227975725291,
+        1.3506481526795044
+      ],
+      "min_servo_qpos": [
+        -0.032379569400529155,
+        -5.495827467601793e-10,
+        0.10101171327589803,
+        0.0009449396695421467,
+        0.000942802232166889
+      ],
+      "max_servo_qpos": [
+        0.136,
+        1.5598972226712668e-11,
+        0.27442480716841117,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 2.2382096176443156e-12,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.64357720242747,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 5168,
+          "start_s": 0.04500000000036,
+          "last_s": 7.896666666727681,
+          "impulse_Ns": 0.04053009245956684,
+          "force_z_on_second_Ns": 0.04053009245956684,
+          "peak_point_N": 0.044131935610578786,
+          "peak_depth_mm": 0.00786188650441576
+        },
+        "carton -> paper1": {
+          "points": 70234,
+          "start_s": 0.00916666666674,
+          "last_s": 7.540416666724967,
+          "impulse_Ns": 0.16206828391329856,
+          "force_z_on_second_Ns": 0.16206828391329856,
+          "peak_point_N": 0.0459126035372407,
+          "peak_depth_mm": 0.06050175693594187
+        },
+        "carton -> paper2": {
+          "points": 65774,
+          "start_s": 0.0083333333334,
+          "last_s": 7.1820833333889045,
+          "impulse_Ns": 0.1441462530372048,
+          "force_z_on_second_Ns": 0.1441462530372048,
+          "peak_point_N": 0.04593963248072246,
+          "peak_depth_mm": 0.09397241562942825
+        },
+        "carton -> paper3": {
+          "points": 50254,
+          "start_s": 0.00791666666673,
+          "last_s": 6.427083333383154,
+          "impulse_Ns": 0.12331763325657513,
+          "force_z_on_second_Ns": 0.12331763325657513,
+          "peak_point_N": 0.044161186522738434,
+          "peak_depth_mm": 0.09402881917281937
+        },
+        "carton -> paper4": {
+          "points": 42656,
+          "start_s": 0.00791666666673,
+          "last_s": 4.945000000038531,
+          "impulse_Ns": 0.147119814866858,
+          "force_z_on_second_Ns": 0.147119814866858,
+          "peak_point_N": 0.04680430093026391,
+          "peak_depth_mm": 0.08577902371505784
+        },
+        "carton -> paper5": {
+          "points": 24106,
+          "start_s": 0.00791666666673,
+          "last_s": 2.967916666690138,
+          "impulse_Ns": 0.06497207343734056,
+          "force_z_on_second_Ns": 0.06497207343734056,
+          "peak_point_N": 0.04185840531208838,
+          "peak_depth_mm": 0.09159055242261417
+        },
+        "carton -> paper6": {
+          "points": 13778,
+          "start_s": 0.0083333333334,
+          "last_s": 1.5516666666791117,
+          "impulse_Ns": 0.023380554959209404,
+          "force_z_on_second_Ns": 0.023380554959209404,
+          "peak_point_N": 0.043042161407962735,
+          "peak_depth_mm": 0.09769422172403087
+        },
+        "carton -> paper7": {
+          "points": 8126,
+          "start_s": 0.0083333333334,
+          "last_s": 1.380416666677716,
+          "impulse_Ns": 0.03493650434877551,
+          "force_z_on_second_Ns": 0.03493650434877551,
+          "peak_point_N": 0.06777588909975536,
+          "peak_depth_mm": 0.09914729542211563
+        },
+        "carton -> paper8": {
+          "points": 3960,
+          "start_s": 0.0083333333334,
+          "last_s": 1.1975000000095586,
+          "impulse_Ns": 0.09195369263369065,
+          "force_z_on_second_Ns": 0.09195369263369065,
+          "peak_point_N": 0.3138087490954129,
+          "peak_depth_mm": 0.1034544658881967
+        },
+        "carton -> paper9": {
+          "points": 3338,
+          "start_s": 0.02041666666683,
+          "last_s": 0.5550000000044408,
+          "impulse_Ns": 0.0820268907756249,
+          "force_z_on_second_Ns": -0.015669538402342528,
+          "peak_point_N": 0.3246344706406963,
+          "peak_depth_mm": 0.01625476574582639
+        },
+        "R0_0 -> paper10": {
+          "points": 74056,
+          "start_s": 0.2595833333354133,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 10.661593635615572,
+          "force_z_on_second_Ns": 10.661823305956904,
+          "peak_point_N": 0.5665591231959116,
+          "peak_depth_mm": 0.09566337159148888
+        },
+        "R1_0 -> paper10": {
+          "points": 73722,
+          "start_s": 0.4054166666699157,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 9.961339468746326,
+          "force_z_on_second_Ns": -9.961481680652593,
+          "peak_point_N": 0.5126093514905491,
+          "peak_depth_mm": 0.07800251433918699
+        }
+      },
+      "geometry": "headless"
+    },
+    "fine_cut": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": false,
+        "far_end": true,
+        "peeled": false,
+        "progressive": false,
+        "lifted": false,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 0.0,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.1034544658881967,
+        "peak_effort_N": 5.1123840487741745,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 1.0019955030443746
+        },
+        "last_xyz_m": [
+          0.1185680577638746,
+          0.0,
+          0.09565667070871459
+        ],
+        "broken": 0,
+        "fraction": 0.0,
+        "break_order": [],
+        "rupture_s": [],
+        "rupture_mm": [],
+        "end_lift_mm": -9.34332929128541
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C19",
+      "arm": "fine_cut",
+      "rate": 2400,
+      "intervals": 19440,
+      "wall_s": 4.574094800045714,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        5.1123840487741745,
+        8.310864010502172e-07,
+        0.8800595383490872,
+        0.2736347235461949,
+        0.27378125204792525
+      ],
+      "peak_touch_N": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_actuator": [
+        5.1123840487741745,
+        8.310864010502172e-07,
+        0.8800595383490872,
+        0.2736347235461949,
+        0.27378125204792525
+      ],
+      "min_servo_qpos": [
+        -0.03238041449525606,
+        -3.912651612646588e-11,
+        0.10100978060799726,
+        0.0001990767101518807,
+        0.00019905253442362974
+      ],
+      "max_servo_qpos": [
+        0.136,
+        1.590630054837537e-11,
+        0.2744350983896111,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 2.2382096176443156e-12,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.726218747952075,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 380,
+        "time_s": 2.433333333333333,
+        "diagnostic": "no release of the first surface bond",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -9.91016608286668e-09,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "carton -> paper0": {
+          "points": 40,
+          "start_s": 0.04500000000036,
+          "last_s": 0.05291666666709,
+          "impulse_Ns": 0.0,
+          "force_z_on_second_Ns": 0.0,
+          "peak_point_N": 0.0,
+          "peak_depth_mm": 0.0004722940922689616
+        },
+        "carton -> paper1": {
+          "points": 77510,
+          "start_s": 0.00916666666674,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.11787868232131894,
+          "force_z_on_second_Ns": 0.11787868232131894,
+          "peak_point_N": 0.02585122147129745,
+          "peak_depth_mm": 0.06050175693594187
+        },
+        "carton -> paper2": {
+          "points": 77682,
+          "start_s": 0.0083333333334,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.09752298565082458,
+          "force_z_on_second_Ns": 0.09752298565082458,
+          "peak_point_N": 0.0454932550717849,
+          "peak_depth_mm": 0.09397241562942825
+        },
+        "carton -> paper3": {
+          "points": 77686,
+          "start_s": 0.00791666666673,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.09530285700978199,
+          "force_z_on_second_Ns": 0.09530285700978199,
+          "peak_point_N": 0.042843600508547894,
+          "peak_depth_mm": 0.09402881917281937
+        },
+        "carton -> paper4": {
+          "points": 77688,
+          "start_s": 0.00791666666673,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.09523578825919997,
+          "force_z_on_second_Ns": 0.09523578825919997,
+          "peak_point_N": 0.014603259197435079,
+          "peak_depth_mm": 0.08577902371505784
+        },
+        "carton -> paper5": {
+          "points": 77684,
+          "start_s": 0.00791666666673,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.10033851826655107,
+          "force_z_on_second_Ns": 0.10033851826655107,
+          "peak_point_N": 0.04185840531208838,
+          "peak_depth_mm": 0.09159055242261417
+        },
+        "carton -> paper6": {
+          "points": 77670,
+          "start_s": 0.0083333333334,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.10554575797645312,
+          "force_z_on_second_Ns": 0.10554575797645312,
+          "peak_point_N": 0.016354185321432815,
+          "peak_depth_mm": 0.09769422172403087
+        },
+        "carton -> paper7": {
+          "points": 1660,
+          "start_s": 0.0083333333334,
+          "last_s": 0.21708333333507257,
+          "impulse_Ns": 0.0018571051988816537,
+          "force_z_on_second_Ns": 0.0018571051988816537,
+          "peak_point_N": 0.015973807125150046,
+          "peak_depth_mm": 0.09914729542211563
+        },
+        "carton -> paper8": {
+          "points": 1580,
+          "start_s": 0.0083333333334,
+          "last_s": 0.19708333333491224,
+          "impulse_Ns": 0.03960681373020465,
+          "force_z_on_second_Ns": 0.03960681373020465,
+          "peak_point_N": 0.3138087490954129,
+          "peak_depth_mm": 0.1034544658881967
+        },
+        "carton -> paper9": {
+          "points": 39572,
+          "start_s": 0.02041666666683,
+          "last_s": 8.100000000062563,
+          "impulse_Ns": 0.47813884683092933,
+          "force_z_on_second_Ns": 0.3487069946391746,
+          "peak_point_N": 0.3246344706406963,
+          "peak_depth_mm": 0.013757539443858158
+        }
+      },
+      "geometry": "headless"
+    },
+    "miss": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": false,
+        "far_end": true,
+        "peeled": false,
+        "progressive": false,
+        "lifted": false,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 0.0,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.07577466835839024,
+        "peak_effort_N": 0.0,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 1.0034254151971391
+        },
+        "last_xyz_m": [
+          0.11856792975693062,
+          0.0,
+          0.09565627261944272
+        ],
+        "broken": 0,
+        "fraction": 0.0,
+        "break_order": [],
+        "rupture_s": [],
+        "rupture_mm": [],
+        "end_lift_mm": -9.343727380557276
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C19",
+      "arm": "miss",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 2.0390516000334173,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak_touch_N": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_actuator": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_servo_qpos": [
+        0.136,
+        0.0,
+        0.105,
+        0.025,
+        0.025
+      ],
+      "max_servo_qpos": [
+        0.136,
+        0.0,
+        0.105,
+        0.025,
+        0.025
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 16.0,
+      "command_min": [
+        0.136,
+        0.0,
+        0.105,
+        0.025
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.105,
+        0.025
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 380,
+        "time_s": 2.433333333333333,
+        "diagnostic": "no release of the first surface bond",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -1.0378122586464331e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "carton -> paper0": {
+          "points": 46,
+          "start_s": 0.033333333333200016,
+          "last_s": 0.05166666666646004,
+          "impulse_Ns": 0.0,
+          "force_z_on_second_Ns": 0.0,
+          "peak_point_N": 0.0,
+          "peak_depth_mm": 0.006518024879213822
+        },
+        "carton -> paper1": {
+          "points": 38780,
+          "start_s": 0.00916666666663,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.1187446851161291,
+          "force_z_on_second_Ns": 0.1187446851161291,
+          "peak_point_N": 0.02622920195106247,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 38840,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09747616712325609,
+          "force_z_on_second_Ns": 0.09747616712325609,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09526830277128763,
+          "force_z_on_second_Ns": 0.09526830277128763,
+          "peak_point_N": 0.012277466647249958,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09532465763559524,
+          "force_z_on_second_Ns": 0.09532465763559524,
+          "peak_point_N": 0.01602936055322448,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10033503769030301,
+          "force_z_on_second_Ns": 0.10033503769030301,
+          "peak_point_N": 0.016365988062462946,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 38828,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10587935198260479,
+          "force_z_on_second_Ns": 0.10587935198260479,
+          "peak_point_N": 0.01600737700974969,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 270,
+          "start_s": 0.0083333333333,
+          "last_s": 0.15249999999938943,
+          "impulse_Ns": 0.00043757701587245664,
+          "force_z_on_second_Ns": 0.00043757701587245664,
+          "peak_point_N": 0.014754416930085206,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 148,
+          "start_s": 0.0083333333333,
+          "last_s": 0.07833333333301995,
+          "impulse_Ns": 0.002725702888329561,
+          "force_z_on_second_Ns": 0.002725702888329561,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 19450,
+          "start_s": 0.020833333333250003,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.42618365321418805,
+          "force_z_on_second_Ns": 0.3872339329697475,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.02279191796183619
+        }
+      },
+      "geometry": "headless"
+    },
+    "detailed": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.7551034599482844,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.11259253322164645,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.6883333333333335,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.720833333333334,
+        "right_pair_peak_N": 2.7319055307941866,
+        "normal_impulse_Ns": [
+          10.66243194171105,
+          9.960578081561675,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.7019437455367169,
+          "up_mat": 0.0,
+          "up_other": 0.8167514122202965
+        },
+        "last_xyz_m": [
+          -0.03319596297985819,
+          0.0,
+          0.2744043269004624
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.3008333333281301,
+          1.49666666666068,
+          1.68916666665991,
+          3.1583333333207,
+          5.04333333331316,
+          5.32083333331205,
+          7.34333333330396,
+          7.88999999996844
+        ],
+        "rupture_mm": [
+          2.5152248172904637,
+          2.516050152480683,
+          2.5068044830737497,
+          2.500022538138005,
+          2.520543713250411,
+          2.500012001731491,
+          2.506230635560776,
+          2.5111676350547554
+        ],
+        "end_lift_mm": 169.40432690046242
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        346.0249999998439
+      ],
+      "event_error_frames": [
+        1.025
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "detailed",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.9240866000764072,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        5.457949586453651,
+        1.8014392551570843e-05,
+        1.035894362428735,
+        1.356536391558322,
+        1.351167215372594
+      ],
+      "peak_touch_N": [
+        1.7551034599482844,
+        1.5534676307845123
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.8014392551570843e-05,
+        1.035894362428735,
+        1.356536391558322,
+        1.351167215372594
+      ],
+      "min_servo_qpos": [
+        -0.03239702953017523,
+        -5.607254791523442e-10,
+        0.10101187681879059,
+        0.0009249653424471097,
+        0.0009256781749315838
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.480400242627601e-11,
+        0.2744407109253458,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.643463608441678,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2658,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.896666666634362,
+          "impulse_Ns": 0.04039040795491891,
+          "force_z_on_second_Ns": 0.04039040795491891,
+          "peak_point_N": 0.043857977918274026,
+          "peak_depth_mm": 0.01592699918047158
+        },
+        "carton -> paper1": {
+          "points": 35180,
+          "start_s": 0.00916666666663,
+          "last_s": 7.5424999999691495,
+          "impulse_Ns": 0.1627429663415625,
+          "force_z_on_second_Ns": 0.1627429663415625,
+          "peak_point_N": 0.04579890088526642,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32852,
+          "start_s": 0.0083333333333,
+          "last_s": 7.177499999970649,
+          "impulse_Ns": 0.14434299527959588,
+          "force_z_on_second_Ns": 0.14434299527959588,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 25060,
+          "start_s": 0.0083333333333,
+          "last_s": 6.41999999997376,
+          "impulse_Ns": 0.12308375846251643,
+          "force_z_on_second_Ns": 0.12308375846251643,
+          "peak_point_N": 0.04407273411847856,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21270,
+          "start_s": 0.0083333333333,
+          "last_s": 4.934999999979858,
+          "impulse_Ns": 0.1470861191252291,
+          "force_z_on_second_Ns": 0.1470861191252291,
+          "peak_point_N": 0.04676172701512955,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 12008,
+          "start_s": 0.0083333333333,
+          "last_s": 2.9666666666546084,
+          "impulse_Ns": 0.06459634830107021,
+          "force_z_on_second_Ns": 0.06459634830107021,
+          "peak_point_N": 0.04227086920863253,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 6830,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5449999999937802,
+          "impulse_Ns": 0.023444228304831637,
+          "force_z_on_second_Ns": 0.023444228304831637,
+          "peak_point_N": 0.0443644292919003,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 3636,
+          "start_s": 0.0083333333333,
+          "last_s": 1.369999999994499,
+          "impulse_Ns": 0.03225131038709929,
+          "force_z_on_second_Ns": 0.03225131038709929,
+          "peak_point_N": 0.0668791251952039,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 1480,
+          "start_s": 0.0083333333333,
+          "last_s": 1.2091666666618262,
+          "impulse_Ns": 0.055607888546871126,
+          "force_z_on_second_Ns": 0.055607888546871126,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 1362,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.5574999999977768,
+          "impulse_Ns": 0.03166140140534793,
+          "force_z_on_second_Ns": 0.02320538951333431,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.033201390177326276
+        },
+        "R0_0 -> paper10": {
+          "points": 37026,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.6624319416684,
+          "force_z_on_second_Ns": 10.662663702367945,
+          "peak_point_N": 0.5670110413059731,
+          "peak_depth_mm": 0.10287359254790078
+        },
+        "R1_0 -> paper10": {
+          "points": 36858,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 9.960578081521831,
+          "force_z_on_second_Ns": -9.960719956834037,
+          "peak_point_N": 0.44012892216152916,
+          "peak_depth_mm": 0.11259253322164645
+        }
+      },
+      "geometry": "detailed"
+    },
+    "detailed_cut": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": false,
+        "far_end": true,
+        "peeled": false,
+        "progressive": false,
+        "lifted": false,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 0.0,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.07577466835839024,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 1.0034254151971391
+        },
+        "last_xyz_m": [
+          0.11856792975693062,
+          0.0,
+          0.09565627261944272
+        ],
+        "broken": 0,
+        "fraction": 0.0,
+        "break_order": [],
+        "rupture_s": [],
+        "rupture_mm": [],
+        "end_lift_mm": -9.343727380557276
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C19",
+      "arm": "detailed_cut",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 2.111797000048682,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        5.457949586453651,
+        8.338163449933244e-07,
+        0.9382376582416327,
+        0.29807685680162876,
+        0.29773007836094934
+      ],
+      "peak_touch_N": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        8.338163449933244e-07,
+        0.9382376582416327,
+        0.29807685680162876,
+        0.29773007836094934
+      ],
+      "min_servo_qpos": [
+        -0.032397872173163964,
+        -3.9303989772166954e-11,
+        0.10100933774902378,
+        0.0001984911269772666,
+        0.00019855818280123863
+      ],
+      "max_servo_qpos": [
+        0.136,
+        1.5870329056879002e-11,
+        0.27445101446693054,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.701923143198371,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 380,
+        "time_s": 2.433333333333333,
+        "diagnostic": "no release of the first surface bond",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -1.0378122586464331e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "carton -> paper0": {
+          "points": 46,
+          "start_s": 0.033333333333200016,
+          "last_s": 0.05166666666646004,
+          "impulse_Ns": 0.0,
+          "force_z_on_second_Ns": 0.0,
+          "peak_point_N": 0.0,
+          "peak_depth_mm": 0.006518024879213822
+        },
+        "carton -> paper1": {
+          "points": 38780,
+          "start_s": 0.00916666666663,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.1187446851161291,
+          "force_z_on_second_Ns": 0.1187446851161291,
+          "peak_point_N": 0.02622920195106247,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 38840,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09747616712325609,
+          "force_z_on_second_Ns": 0.09747616712325609,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09526830277128763,
+          "force_z_on_second_Ns": 0.09526830277128763,
+          "peak_point_N": 0.012277466647249958,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.09532465763559524,
+          "force_z_on_second_Ns": 0.09532465763559524,
+          "peak_point_N": 0.01602936055322448,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 38844,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10033503769030301,
+          "force_z_on_second_Ns": 0.10033503769030301,
+          "peak_point_N": 0.016365988062462946,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 38828,
+          "start_s": 0.0083333333333,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.10587935198260479,
+          "force_z_on_second_Ns": 0.10587935198260479,
+          "peak_point_N": 0.01600737700974969,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 270,
+          "start_s": 0.0083333333333,
+          "last_s": 0.15249999999938943,
+          "impulse_Ns": 0.00043757701587245664,
+          "force_z_on_second_Ns": 0.00043757701587245664,
+          "peak_point_N": 0.014754416930085206,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 148,
+          "start_s": 0.0083333333333,
+          "last_s": 0.07833333333301995,
+          "impulse_Ns": 0.002725702888329561,
+          "force_z_on_second_Ns": 0.002725702888329561,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 19450,
+          "start_s": 0.020833333333250003,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 0.42618365321418805,
+          "force_z_on_second_Ns": 0.3872339329697475,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.02279191796183619
+        }
+      },
+      "geometry": "detailed"
+    }
+  },
+  "sensitivity": {
+    "friction_70": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.7564051528789741,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.11189489926567522,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.690833333333334,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.701666666666667,
+        "right_pair_peak_N": 2.7255859365401873,
+        "normal_impulse_Ns": [
+          10.67097510703343,
+          9.953429021468374,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.7175913137065991,
+          "up_mat": 0.0,
+          "up_other": 0.8011458745401285
+        },
+        "last_xyz_m": [
+          -0.033167354988625955,
+          0.0,
+          0.2744043414504609
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.29916666666147,
+          1.49499999999402,
+          1.68749999999325,
+          3.1583333333207,
+          5.04333333331316,
+          5.32083333331205,
+          7.34333333330396,
+          7.88999999996844
+        ],
+        "rupture_mm": [
+          2.509095210919246,
+          2.512933223062074,
+          2.5123991066524205,
+          2.5041557156767245,
+          2.5245445817127945,
+          2.5035704029551287,
+          2.509069190652336,
+          2.5132556583040753
+        ],
+        "end_lift_mm": 169.4043414504609
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        345.9749999998441
+      ],
+      "event_error_frames": [
+        0.975
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "friction_70",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.5449177999980748,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "friction": 0.7
+      },
+      "right_effort_N": [
+        5.457949586453651,
+        1.0273556814484345e-05,
+        1.037118083801488,
+        1.3661733223325532,
+        1.3636301117329965
+      ],
+      "peak_touch_N": [
+        1.7564051528789741,
+        1.5128040159685692
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.0273556814484345e-05,
+        1.037118083801488,
+        1.3661733223325532,
+        1.3636301117329965
+      ],
+      "min_servo_qpos": [
+        -0.03239703075690081,
+        -3.28705469581547e-10,
+        0.10100995771941139,
+        0.0009383734915122749,
+        0.0009387527046021684
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.4816586456748246e-11,
+        0.2744407089092551,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.633826677667447,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2654,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.896666666634362,
+          "impulse_Ns": 0.039440534987398135,
+          "force_z_on_second_Ns": 0.039440534987398135,
+          "peak_point_N": 0.043848554193272084,
+          "peak_depth_mm": 0.0159256064120411
+        },
+        "carton -> paper1": {
+          "points": 35176,
+          "start_s": 0.00916666666663,
+          "last_s": 7.54083333330249,
+          "impulse_Ns": 0.1626512729527472,
+          "force_z_on_second_Ns": 0.1626512729527472,
+          "peak_point_N": 0.04578763162377792,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32852,
+          "start_s": 0.0083333333333,
+          "last_s": 7.1783333333039785,
+          "impulse_Ns": 0.14436568495991467,
+          "force_z_on_second_Ns": 0.14436568495991467,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 25064,
+          "start_s": 0.0083333333333,
+          "last_s": 6.423333333307079,
+          "impulse_Ns": 0.12302975266119404,
+          "force_z_on_second_Ns": 0.12302975266119404,
+          "peak_point_N": 0.04405930539106407,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21268,
+          "start_s": 0.0083333333333,
+          "last_s": 4.9341666666465285,
+          "impulse_Ns": 0.14712882657141704,
+          "force_z_on_second_Ns": 0.14712882657141704,
+          "peak_point_N": 0.04674536859299277,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 11984,
+          "start_s": 0.0083333333333,
+          "last_s": 2.963333333321289,
+          "impulse_Ns": 0.06442978024501603,
+          "force_z_on_second_Ns": 0.06442978024501603,
+          "peak_point_N": 0.04229024541243403,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 6812,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5441666666604503,
+          "impulse_Ns": 0.02361810902383797,
+          "force_z_on_second_Ns": 0.02361810902383797,
+          "peak_point_N": 0.04400223890422788,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 3448,
+          "start_s": 0.0083333333333,
+          "last_s": 1.3649999999945195,
+          "impulse_Ns": 0.030826662922139335,
+          "force_z_on_second_Ns": 0.030826662922139335,
+          "peak_point_N": 0.06966937465022689,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 1454,
+          "start_s": 0.0083333333333,
+          "last_s": 1.2049999999951766,
+          "impulse_Ns": 0.04521427792185098,
+          "force_z_on_second_Ns": 0.04521427792185098,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 1306,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.5441666666644964,
+          "impulse_Ns": 0.02873838239685047,
+          "force_z_on_second_Ns": 0.02044097229140835,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.03457419013201159
+        },
+        "R0_0 -> paper10": {
+          "points": 37068,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.670975106990747,
+          "force_z_on_second_Ns": 10.671128913387987,
+          "peak_point_N": 0.5695195971680393,
+          "peak_depth_mm": 0.11189489926567522
+        },
+        "R1_0 -> paper10": {
+          "points": 36862,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 9.95342902142856,
+          "force_z_on_second_Ns": -9.953537599684257,
+          "peak_point_N": 0.5337426338081169,
+          "peak_depth_mm": 0.08605244889321056
+        }
+      }
+    },
+    "friction_130": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.7554681041500628,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.09846733285103074,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.687500000000001,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.721666666666668,
+        "right_pair_peak_N": 2.6931431687399483,
+        "normal_impulse_Ns": [
+          10.662392652449098,
+          9.961779360473873,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.7006803426159313,
+          "up_mat": 0.0,
+          "up_other": 0.816185468394302
+        },
+        "last_xyz_m": [
+          -0.03319359193128754,
+          0.0,
+          0.27440432770583684
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.3008333333281301,
+          1.49666666666068,
+          1.68916666665991,
+          3.1583333333207,
+          5.04333333331316,
+          5.32083333331205,
+          7.34333333330396,
+          7.88999999996844
+        ],
+        "rupture_mm": [
+          2.519123941595318,
+          2.520007428654609,
+          2.5108556049271527,
+          2.5003665214696413,
+          2.520876005384392,
+          2.5003069882994327,
+          2.506465866553568,
+          2.511340668860138
+        ],
+        "end_lift_mm": 169.40432770583686
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        346.0249999998439
+      ],
+      "event_error_frames": [
+        1.025
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "friction_130",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.542059600003995,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "friction": 1.3
+      },
+      "right_effort_N": [
+        5.457949586453651,
+        1.827748002160699e-05,
+        1.0359959813476962,
+        1.3561561957585009,
+        1.3511719009919994
+      ],
+      "peak_touch_N": [
+        1.7554681041500628,
+        1.5500178775594042
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.827748002160699e-05,
+        1.0359959813476962,
+        1.3561561957585009,
+        1.3511719009919994
+      ],
+      "min_servo_qpos": [
+        -0.03239702963177105,
+        -6.227459069586336e-10,
+        0.10101285024651882,
+        0.0009448856821452383,
+        0.0009426801179155744
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.4804110771036545e-11,
+        0.2744407107582983,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.643843804241499,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2670,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.896666666634362,
+          "impulse_Ns": 0.04028161422954591,
+          "force_z_on_second_Ns": 0.04028161422954591,
+          "peak_point_N": 0.04385719686826861,
+          "peak_depth_mm": 0.015926883675933597
+        },
+        "carton -> paper1": {
+          "points": 35176,
+          "start_s": 0.00916666666663,
+          "last_s": 7.5424999999691495,
+          "impulse_Ns": 0.16256871730848307,
+          "force_z_on_second_Ns": 0.16256871730848307,
+          "peak_point_N": 0.045797965028289304,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32852,
+          "start_s": 0.0083333333333,
+          "last_s": 7.177499999970649,
+          "impulse_Ns": 0.14430324894094915,
+          "force_z_on_second_Ns": 0.14430324894094915,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 25060,
+          "start_s": 0.0083333333333,
+          "last_s": 6.4208333333070895,
+          "impulse_Ns": 0.12310911506166955,
+          "force_z_on_second_Ns": 0.12310911506166955,
+          "peak_point_N": 0.04407160627584206,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21268,
+          "start_s": 0.0083333333333,
+          "last_s": 4.934999999979858,
+          "impulse_Ns": 0.14705640884580576,
+          "force_z_on_second_Ns": 0.14705640884580576,
+          "peak_point_N": 0.04675990101489989,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 12010,
+          "start_s": 0.0083333333333,
+          "last_s": 2.9666666666546084,
+          "impulse_Ns": 0.06455295295496938,
+          "force_z_on_second_Ns": 0.06455295295496938,
+          "peak_point_N": 0.04231049536265425,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 6830,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5458333333271101,
+          "impulse_Ns": 0.023206504749635447,
+          "force_z_on_second_Ns": 0.023206504749635447,
+          "peak_point_N": 0.0443759899674432,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 3682,
+          "start_s": 0.0083333333333,
+          "last_s": 1.3716666666611588,
+          "impulse_Ns": 0.031812036299535315,
+          "force_z_on_second_Ns": 0.031812036299535315,
+          "peak_point_N": 0.0653725143771678,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 1472,
+          "start_s": 0.0083333333333,
+          "last_s": 1.2083333333284962,
+          "impulse_Ns": 0.05465282574231274,
+          "force_z_on_second_Ns": 0.05465282574231274,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06802214431439911
+        },
+        "carton -> paper9": {
+          "points": 1368,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.564166666664417,
+          "impulse_Ns": 0.033243659353863364,
+          "force_z_on_second_Ns": 0.024642044258130786,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.03605708360865552
+        },
+        "R0_0 -> paper10": {
+          "points": 36996,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.66239265240645,
+          "force_z_on_second_Ns": 10.662676514108691,
+          "peak_point_N": 0.5650533689388467,
+          "peak_depth_mm": 0.08507794755289896
+        },
+        "R1_0 -> paper10": {
+          "points": 36858,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 9.961779360434026,
+          "force_z_on_second_Ns": -9.96199617149556,
+          "peak_point_N": 0.43828759490785174,
+          "peak_depth_mm": 0.09846733285103074
+        }
+      }
+    },
+    "cohesion_70": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.636142493329372,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.11259251337370073,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.6883333333333335,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.720000000000001,
+        "right_pair_peak_N": 2.8748260512650643,
+        "normal_impulse_Ns": [
+          10.609653982875646,
+          10.013459668189892,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.5962090330511871,
+          "up_mat": 0.0,
+          "up_other": 0.8173654791096704
+        },
+        "last_xyz_m": [
+          -0.033151489153027014,
+          0.0,
+          0.2744044632398968
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.29916666666147,
+          1.49416666666069,
+          1.6849999999932601,
+          3.14749999998741,
+          5.03749999997985,
+          5.31249999997875,
+          7.333333333304,
+          7.87999999996848
+        ],
+        "rupture_mm": [
+          2.5231788910344313,
+          2.5122774056164294,
+          2.5004276676321515,
+          2.509243100035633,
+          2.5114639915076107,
+          2.504808907966463,
+          2.5120746853427987,
+          2.516754344085716
+        ],
+        "end_lift_mm": 169.40446323989684
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        345.9749999998441
+      ],
+      "event_error_frames": [
+        0.975
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "cohesion_70",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.5384825998917222,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "cohesion": 0.7
+      },
+      "right_effort_N": [
+        5.457949586453651,
+        1.8014391029366466e-05,
+        0.8717732545219405,
+        1.3677533614653294,
+        1.380383376741563
+      ],
+      "peak_touch_N": [
+        1.636142493329372,
+        1.6029562589443258
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.8014391029366466e-05,
+        0.8717732545219405,
+        1.3677533614653294,
+        1.380383376741563
+      ],
+      "min_servo_qpos": [
+        -0.03239700774431887,
+        -5.607247679362312e-10,
+        0.10101187681908964,
+        0.00092496535130956,
+        0.0009256781840223025
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.235337959207761e-11,
+        0.2744407934382474,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.619616623258437,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2614,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.886666666634403,
+          "impulse_Ns": 0.03871455516656128,
+          "force_z_on_second_Ns": 0.03871455516656128,
+          "peak_point_N": 0.040925622528937576,
+          "peak_depth_mm": 0.01565812251481106
+        },
+        "carton -> paper1": {
+          "points": 35220,
+          "start_s": 0.00916666666663,
+          "last_s": 7.469999999969447,
+          "impulse_Ns": 0.1623218415538679,
+          "force_z_on_second_Ns": 0.1623218415538679,
+          "peak_point_N": 0.0428683285184531,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32676,
+          "start_s": 0.0083333333333,
+          "last_s": 7.117499999970895,
+          "impulse_Ns": 0.14308061566382446,
+          "force_z_on_second_Ns": 0.14308061566382446,
+          "peak_point_N": 0.0460738628870864,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 24978,
+          "start_s": 0.0083333333333,
+          "last_s": 6.423333333307079,
+          "impulse_Ns": 0.12273458931814946,
+          "force_z_on_second_Ns": 0.12273458931814946,
+          "peak_point_N": 0.04153447505251265,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21232,
+          "start_s": 0.0083333333333,
+          "last_s": 4.904999999979982,
+          "impulse_Ns": 0.14613494214903355,
+          "force_z_on_second_Ns": 0.14613494214903355,
+          "peak_point_N": 0.04497310706717163,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 11928,
+          "start_s": 0.0083333333333,
+          "last_s": 2.9208333333214633,
+          "impulse_Ns": 0.0632883723476198,
+          "force_z_on_second_Ns": 0.0632883723476198,
+          "peak_point_N": 0.03464489937424265,
+          "peak_depth_mm": 0.06960415692769992
+        },
+        "carton -> paper6": {
+          "points": 6842,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5333333333271615,
+          "impulse_Ns": 0.023944955649289095,
+          "force_z_on_second_Ns": 0.023944955649289095,
+          "peak_point_N": 0.035643485675259455,
+          "peak_depth_mm": 0.0625460083748631
+        },
+        "carton -> paper7": {
+          "points": 3566,
+          "start_s": 0.0083333333333,
+          "last_s": 1.369166666661169,
+          "impulse_Ns": 0.03960676038627503,
+          "force_z_on_second_Ns": 0.03960676038627503,
+          "peak_point_N": 0.08842122671507499,
+          "peak_depth_mm": 0.05857378668023948
+        },
+        "carton -> paper8": {
+          "points": 1208,
+          "start_s": 0.0083333333333,
+          "last_s": 1.210833333328486,
+          "impulse_Ns": 0.054338021448407464,
+          "force_z_on_second_Ns": 0.054338021448407464,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.09488092275522667
+        },
+        "carton -> paper9": {
+          "points": 1362,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.5574999999977768,
+          "impulse_Ns": 0.03165703533102857,
+          "force_z_on_second_Ns": 0.02320082542337282,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.03320139266031405
+        },
+        "R0_0 -> paper10": {
+          "points": 37026,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.609653982833205,
+          "force_z_on_second_Ns": 10.609848353301873,
+          "peak_point_N": 0.5014722551806325,
+          "peak_depth_mm": 0.10287357857670355
+        },
+        "R1_0 -> paper10": {
+          "points": 36858,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.013459668149839,
+          "force_z_on_second_Ns": -10.013639320253072,
+          "peak_point_N": 0.452540631502784,
+          "peak_depth_mm": 0.11259251337370073
+        }
+      }
+    },
+    "cohesion_130": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "opposition": true,
+        "far_end": true,
+        "peeled": true,
+        "progressive": true,
+        "lifted": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 1.872377305079017,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.112592536861525,
+        "peak_effort_N": 5.457949586453651,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 7.6883333333333335,
+        "first_target_contact_s": 0.23583333333238884,
+        "right_contact_s": 7.720833333333334,
+        "right_pair_peak_N": 2.731905538373359,
+        "normal_impulse_Ns": [
+          10.712916381935296,
+          9.910266764033086,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.8028697343938879,
+          "up_mat": 0.0,
+          "up_other": 0.8133938134642991
+        },
+        "last_xyz_m": [
+          -0.03323484099709005,
+          0.0,
+          0.2744042528179071
+        ],
+        "broken": 8,
+        "fraction": 0.8888888888888888,
+        "break_order": [
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "rupture_s": [
+          1.30249999999479,
+          1.49916666666067,
+          1.69333333332656,
+          3.16499999998734,
+          5.04583333331315,
+          5.32583333331203,
+          7.34833333330394,
+          7.89499999996842
+        ],
+        "rupture_mm": [
+          2.500607990067575,
+          2.511190563814184,
+          2.507296697995925,
+          2.5080142560013114,
+          2.506435121805178,
+          2.5209084510958886,
+          2.504050267847063,
+          2.509577107644818
+        ],
+        "end_lift_mm": 169.40425281790712
+      },
+      "reference_events": [
+        345
+      ],
+      "sim_event_frames": [
+        346.0749999998437
+      ],
+      "event_error_frames": [
+        1.075
+      ],
+      "temporal_fit": true,
+      "case": "C19",
+      "arm": "cohesion_130",
+      "rate": 1200,
+      "intervals": 9720,
+      "wall_s": 1.526197199942544,
+      "solver": "4.1.0",
+      "reference_frames": [
+        307,
+        550
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "cohesion": 1.3
+      },
+      "right_effort_N": [
+        5.457949586453651,
+        1.801439269589211e-05,
+        1.206815033982366,
+        1.3608697894222272,
+        1.3528669144092222
+      ],
+      "peak_touch_N": [
+        1.872377305079017,
+        1.5390768600980562
+      ],
+      "peak_abs_actuator": [
+        5.457949586453651,
+        1.801439269589211e-05,
+        1.206815033982366,
+        1.3608697894222272,
+        1.3528669144092222
+      ],
+      "min_servo_qpos": [
+        -0.032397043924646145,
+        -5.607254873125446e-10,
+        0.10101187681873103,
+        0.0009249653405158947,
+        0.0009256781729677391
+      ],
+      "max_servo_qpos": [
+        0.136,
+        2.7006314954939796e-11,
+        0.2744406667722305,
+        0.023,
+        0.023
+      ],
+      "max_clock_error_s": 7.291944825738028e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.639130210577772,
+      "command_min": [
+        -0.033,
+        0.0,
+        0.101,
+        0.0002
+      ],
+      "command_max": [
+        0.136,
+        0.0,
+        0.275,
+        0.023
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 8.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "carton -> paper0": {
+          "points": 2666,
+          "start_s": 0.033333333333200016,
+          "last_s": 7.902499999967671,
+          "impulse_Ns": 0.04092038862018895,
+          "force_z_on_second_Ns": 0.04092038862018895,
+          "peak_point_N": 0.0458636032916432,
+          "peak_depth_mm": 0.012336862123142162
+        },
+        "carton -> paper1": {
+          "points": 35152,
+          "start_s": 0.00916666666663,
+          "last_s": 7.600833333302243,
+          "impulse_Ns": 0.16273480644071178,
+          "force_z_on_second_Ns": 0.16273480644071178,
+          "peak_point_N": 0.04779048902990873,
+          "peak_depth_mm": 0.0418792727112503
+        },
+        "carton -> paper2": {
+          "points": 32948,
+          "start_s": 0.0083333333333,
+          "last_s": 7.211666666637175,
+          "impulse_Ns": 0.14461482914491788,
+          "force_z_on_second_Ns": 0.14461482914491788,
+          "peak_point_N": 0.047949997966280695,
+          "peak_depth_mm": 0.06713884126904716
+        },
+        "carton -> paper3": {
+          "points": 25104,
+          "start_s": 0.0083333333333,
+          "last_s": 6.421666666640419,
+          "impulse_Ns": 0.12397621430762061,
+          "force_z_on_second_Ns": 0.12397621430762061,
+          "peak_point_N": 0.04557916799302772,
+          "peak_depth_mm": 0.07576979050692803
+        },
+        "carton -> paper4": {
+          "points": 21250,
+          "start_s": 0.0083333333333,
+          "last_s": 4.967499999979725,
+          "impulse_Ns": 0.14721060265168182,
+          "force_z_on_second_Ns": 0.14721060265168182,
+          "peak_point_N": 0.04789550794091804,
+          "peak_depth_mm": 0.07577466835839024
+        },
+        "carton -> paper5": {
+          "points": 12032,
+          "start_s": 0.0083333333333,
+          "last_s": 3.1733333333204263,
+          "impulse_Ns": 0.06567306025093235,
+          "force_z_on_second_Ns": 0.06567306025093235,
+          "peak_point_N": 0.04435735221277825,
+          "peak_depth_mm": 0.07307851986279254
+        },
+        "carton -> paper6": {
+          "points": 6784,
+          "start_s": 0.0083333333333,
+          "last_s": 1.5491666666604298,
+          "impulse_Ns": 0.023205582332087166,
+          "force_z_on_second_Ns": 0.023205582332087166,
+          "peak_point_N": 0.04750869496965944,
+          "peak_depth_mm": 0.06704220039581725
+        },
+        "carton -> paper7": {
+          "points": 3646,
+          "start_s": 0.0083333333333,
+          "last_s": 1.3733333333278186,
+          "impulse_Ns": 0.02770845458464565,
+          "force_z_on_second_Ns": 0.02770845458464565,
+          "peak_point_N": 0.05477536282512729,
+          "peak_depth_mm": 0.06616302226357945
+        },
+        "carton -> paper8": {
+          "points": 1638,
+          "start_s": 0.0083333333333,
+          "last_s": 1.2083333333284962,
+          "impulse_Ns": 0.05414182809049809,
+          "force_z_on_second_Ns": 0.05414182809049809,
+          "peak_point_N": 0.24920691943966822,
+          "peak_depth_mm": 0.06976102066631372
+        },
+        "carton -> paper9": {
+          "points": 1362,
+          "start_s": 0.020833333333250003,
+          "last_s": 0.5574999999977768,
+          "impulse_Ns": 0.03166385653173645,
+          "force_z_on_second_Ns": 0.02320804703776112,
+          "peak_point_N": 0.20497175243171645,
+          "peak_depth_mm": 0.03320139034581997
+        },
+        "R0_0 -> paper10": {
+          "points": 37026,
+          "start_s": 0.23583333333238884,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 10.712916381892443,
+          "force_z_on_second_Ns": 10.713227354799065,
+          "peak_point_N": 0.6382254877180336,
+          "peak_depth_mm": 0.10287359665685288
+        },
+        "R1_0 -> paper10": {
+          "points": 36858,
+          "start_s": 0.40583333333171284,
+          "last_s": 8.099999999966967,
+          "impulse_Ns": 9.910266763993445,
+          "force_z_on_second_Ns": -9.91035762040839,
+          "peak_point_N": 0.43246266366817815,
+          "peak_depth_mm": 0.112592536861525
+        }
+      }
+    }
+  },
+  "trace_sha256": "747723e44b25aea51d38e612fe151e1b6c7a0b92d663ebcb1278e3d7c8a037a7",
+  "trace_layout": "frame, {mode}_qpos, {mode}_touch_N and {mode}_cmd at 30 Hz including reset. {mode}_target_N for each integration interval, R0 R1 L0 L1. {mode}_rate in Hz. {mode}_breaks contains time, bond index and stretch in metres. Run rollout.py --out for full raw data."
+}

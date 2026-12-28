@@ -1,0 +1,31 @@
+{
+  "configuration": "E5-1.0 / native CPU / Cartesian 4310 / 1200 Hz / 30 Hz",
+  "version": "1.0.0",
+  "protocol_id": "protocol",
+  "kind": "benchmark",
+  "case": "C20",
+  "measurements": {
+    "compute_budget": {
+      "samples": 648,
+      "value": 2.511253240906323,
+      "unit": "ms/interval",
+      "min": 0,
+      "max": 33.333333333333336
+    },
+    "acceleration_regression": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    }
+  },
+  "observations": {
+    "compute_budget": "Median wall time of a 30 Hz control interval in one headless world. The budget is one control period.",
+    "acceleration_regression": {
+      "three matched CPU pairs": true,
+      "unchanged pass on both rates": true,
+      "matched control removal": true,
+      "detailed parity": true
+    }
+  },
+  "physics_id": "audit-physics"
+}

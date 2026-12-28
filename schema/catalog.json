@@ -142,6 +142,306 @@
         }
       },
       "observations": "cases/C10/observations.csv"
+    },
+    {
+      "id": "C18",
+      "source_id": "opengraph-ego-ep010-399-519",
+      "batch": "ego-five",
+      "scenario": "lid-transfer",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 11
+      },
+      "engines": [
+        {
+          "id": "mujoco41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "Newton",
+            "elliptic",
+            "native touch"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "取下透明盖并放稳",
+          "record": "cases/C18/case.zh.json",
+          "schema": "cases/C18/case.zh.schema.json",
+          "report": "cases/C18/REPORT.zh.md",
+          "signals": "cases/C18/signals.zh.csv",
+          "viewer": "cases/C18/REVIEW.zh.html",
+          "sha256": {
+            "cases/C18/case.zh.json": "43fc6146a7763a472b70fe5282096f2dac444c79f58e96e10157efd4efb63190",
+            "cases/C18/case.zh.schema.json": "d71612ff93b65877e0c72ea67c73dacb8cdb714dc6070f14b90863db7c21f224",
+            "cases/C18/REPORT.zh.md": "4ac049e0b0dc15fd541e91509a483dd546ee2b032c08ac93f423db11b738bd09",
+            "cases/C18/signals.zh.csv": "8659e40528651b1b2a50cf3f232b84405f2f3f5c1f6c8ac344b8cd36e7f16183"
+          }
+        },
+        "en": {
+          "title": "Clear lid transfer",
+          "record": "cases/C18/case.en.json",
+          "schema": "cases/C18/case.en.schema.json",
+          "report": "cases/C18/REPORT.en.md",
+          "signals": "cases/C18/signals.en.csv",
+          "viewer": "cases/C18/REVIEW.en.html",
+          "sha256": {
+            "cases/C18/case.en.json": "550b7b43c59241624419c74414e2b9d6b4892c64b6ccf8c8f3f8c779ba74e882",
+            "cases/C18/case.en.schema.json": "200e6f68673e03f2746219c004c9df5e16dda6d77353db08141ff0ad45a18de3",
+            "cases/C18/REPORT.en.md": "f4f4500f1bda18f4f9055479624688daa19a0170e62f5e51abac1ceb9bb2db98",
+            "cases/C18/signals.en.csv": "4b515e04503045489eda0aaf315ea70b180eb9bf2cd450b50b81b38ab677c6ca"
+          }
+        }
+      },
+      "observations": "cases/C18/observations.csv"
+    },
+    {
+      "id": "C19",
+      "source_id": "opengraph-ego-ep030-307-550",
+      "batch": "ego-five",
+      "scenario": "tape-peel",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 11
+      },
+      "engines": [
+        {
+          "id": "mujoco41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "Newton",
+            "elliptic",
+            "native touch"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "逐段揭开纸箱胶带",
+          "record": "cases/C19/case.zh.json",
+          "schema": "cases/C19/case.zh.schema.json",
+          "report": "cases/C19/REPORT.zh.md",
+          "signals": "cases/C19/signals.zh.csv",
+          "viewer": "cases/C19/REVIEW.zh.html",
+          "sha256": {
+            "cases/C19/case.zh.json": "f2a0535fc945d5dfa20d5d288c2240658388651272c6e234c23acda85a85b410",
+            "cases/C19/case.zh.schema.json": "4eaaabe6135f7abcd6a89193dcf7dfabccbc689ee65d6e9523345d0c0440eb8e",
+            "cases/C19/REPORT.zh.md": "f2d74b026247619956c4b0d7f5cab117d70705485ae93cfb0ffe2a2ee1d90971",
+            "cases/C19/signals.zh.csv": "fe73719b0378a2423376d8ef558a4e1562fe386b5a3e67cb11b19f421fcee6b7"
+          }
+        },
+        "en": {
+          "title": "Progressive tape peel",
+          "record": "cases/C19/case.en.json",
+          "schema": "cases/C19/case.en.schema.json",
+          "report": "cases/C19/REPORT.en.md",
+          "signals": "cases/C19/signals.en.csv",
+          "viewer": "cases/C19/REVIEW.en.html",
+          "sha256": {
+            "cases/C19/case.en.json": "cab9d56ec9468651b370ebf4bade71c7fef03989fe912bd412f63002fdc4e3c6",
+            "cases/C19/case.en.schema.json": "349a329bb4fb94ac804b9ff51746e8bb2c19002f93578d0ad3f33207d34520a0",
+            "cases/C19/REPORT.en.md": "744929572b58d9b83debbeeefa1e061ae7a440c5cb536267ede0ee62a824524f",
+            "cases/C19/signals.en.csv": "b36d0cfb68542a77d5394c20719ef1d8a27ad96647cf248fe3b634aa3f1a9fea"
+          }
+        }
+      },
+      "observations": "cases/C19/observations.csv"
+    },
+    {
+      "id": "C20",
+      "source_id": "opengraph-ego-ep032-1938-2154",
+      "batch": "ego-five",
+      "scenario": "parcel-extraction",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 11
+      },
+      "engines": [
+        {
+          "id": "mujoco41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "Newton",
+            "elliptic",
+            "native touch"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "取出气泡膜包裹",
+          "record": "cases/C20/case.zh.json",
+          "schema": "cases/C20/case.zh.schema.json",
+          "report": "cases/C20/REPORT.zh.md",
+          "signals": "cases/C20/signals.zh.csv",
+          "viewer": "cases/C20/REVIEW.zh.html",
+          "sha256": {
+            "cases/C20/case.zh.json": "9b0d1593f795e95d46e166b8f1e8ed1520683a7e1b1c72c25981b60fc1e3b4cb",
+            "cases/C20/case.zh.schema.json": "4144215e2483a42b4d6be8491a4258f2720608691b0b6a267fffc549ef27bb98",
+            "cases/C20/REPORT.zh.md": "21092b2f4ca4719c2977429b502ae144c4730750e170041e50a231de5269e4fd",
+            "cases/C20/signals.zh.csv": "37e834d7b7e2a880bd782c4c85248649259d2b1455ddbf55c15a70a428eb33ee"
+          }
+        },
+        "en": {
+          "title": "Wrapped parcel extraction",
+          "record": "cases/C20/case.en.json",
+          "schema": "cases/C20/case.en.schema.json",
+          "report": "cases/C20/REPORT.en.md",
+          "signals": "cases/C20/signals.en.csv",
+          "viewer": "cases/C20/REVIEW.en.html",
+          "sha256": {
+            "cases/C20/case.en.json": "2bbb749118a5f8eaf89ff97eb180ad22d655ab6dedf08cc626bce78880a87de9",
+            "cases/C20/case.en.schema.json": "fca258eb37a4615a685745999b9d2fa3be0176717082d7f6d0d0da7075dd2e2d",
+            "cases/C20/REPORT.en.md": "3238689ef590cc932461710697680b7fd32c666a86e63cfc900b8e4b3ae702c3",
+            "cases/C20/signals.en.csv": "280a3b5d9977e0a4e8b07ffec8c1fa3c74297c496bee9a9015d53ccab577f691"
+          }
+        }
+      },
+      "observations": "cases/C20/observations.csv"
+    },
+    {
+      "id": "C21",
+      "source_id": "opengraph-ego-ep050-437-614",
+      "batch": "ego-five",
+      "scenario": "spray-trigger",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 11
+      },
+      "engines": [
+        {
+          "id": "mujoco41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "Newton",
+            "elliptic",
+            "native touch"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "连续按压喷壶四次",
+          "record": "cases/C21/case.zh.json",
+          "schema": "cases/C21/case.zh.schema.json",
+          "report": "cases/C21/REPORT.zh.md",
+          "signals": "cases/C21/signals.zh.csv",
+          "viewer": "cases/C21/REVIEW.zh.html",
+          "sha256": {
+            "cases/C21/case.zh.json": "ae4efdb76efd9e4aaee1ab429a8dc995c175dde1bea7a068e5ba2388bffa15eb",
+            "cases/C21/case.zh.schema.json": "99fe983b15b98600d86f327cbecf456cc1801ff5db3b21922385b7b3d9df7913",
+            "cases/C21/REPORT.zh.md": "a993c3556d05b406acbb37cec8911e3b8054ca10c7117ef33aa9819553ab5fac",
+            "cases/C21/signals.zh.csv": "6ff8e3c4c4d3becc655ff43d83d0e42b89ef77e6f9be15cb2a2be59ad9d7e33a"
+          }
+        },
+        "en": {
+          "title": "Four trigger cycles",
+          "record": "cases/C21/case.en.json",
+          "schema": "cases/C21/case.en.schema.json",
+          "report": "cases/C21/REPORT.en.md",
+          "signals": "cases/C21/signals.en.csv",
+          "viewer": "cases/C21/REVIEW.en.html",
+          "sha256": {
+            "cases/C21/case.en.json": "091d3312c9cc5db2f8e862919964b9daffb979374f88dd7968b7ca815e60b2ae",
+            "cases/C21/case.en.schema.json": "dbbc97079885405d6f7e6a97ca6a339327ee59d301f2207dd94ca65b71668ec1",
+            "cases/C21/REPORT.en.md": "8bce3fa8c592763d6fd81e6c7ae221a5f7dbe6c74f04bd249efd3462eb336990",
+            "cases/C21/signals.en.csv": "76810f14600f73ee63cbd1b818757ce5c266ad5b396a5e46771a7a82abb27df2"
+          }
+        }
+      },
+      "observations": "cases/C21/observations.csv"
+    },
+    {
+      "id": "C22",
+      "source_id": "opengraph-ego-ep065-280-403",
+      "batch": "ego-five",
+      "scenario": "flip-cap",
+      "version": "1.0.0",
+      "status": {
+        "physical_validation": "inconclusive",
+        "rl": "not_tested",
+        "real_samples": 0,
+        "simulation_trials": 11
+      },
+      "engines": [
+        {
+          "id": "mujoco41",
+          "engine": "MuJoCo",
+          "version": "4.1.0",
+          "revision": null,
+          "components": [
+            "CPU",
+            "implicitfast",
+            "Newton",
+            "elliptic",
+            "native touch"
+          ],
+          "status": "tested_task"
+        }
+      ],
+      "editions": {
+        "zh": {
+          "title": "掀开调味瓶翻盖",
+          "record": "cases/C22/case.zh.json",
+          "schema": "cases/C22/case.zh.schema.json",
+          "report": "cases/C22/REPORT.zh.md",
+          "signals": "cases/C22/signals.zh.csv",
+          "viewer": "cases/C22/REVIEW.zh.html",
+          "sha256": {
+            "cases/C22/case.zh.json": "7014a0ba8d694f248912ac50ac26c72d3ecfec1c037277b84a4a1e555ef63834",
+            "cases/C22/case.zh.schema.json": "a5aae0ddb3ef5b2464092749951f47ff6a9654b047792f64050f4a39ae35f906",
+            "cases/C22/REPORT.zh.md": "f6017f6b93fa564ba3c1aac1ebbedcac583d69f1232c7208b975f9f664aa1d12",
+            "cases/C22/signals.zh.csv": "a147547006132c5bb5602c0771b42b692f165e16baac081890dfdde99312859a"
+          }
+        },
+        "en": {
+          "title": "Hinged cap opening",
+          "record": "cases/C22/case.en.json",
+          "schema": "cases/C22/case.en.schema.json",
+          "report": "cases/C22/REPORT.en.md",
+          "signals": "cases/C22/signals.en.csv",
+          "viewer": "cases/C22/REVIEW.en.html",
+          "sha256": {
+            "cases/C22/case.en.json": "fa299587df2ec46b95ae9d9de7389917198e1e1b660da7aafc42434830b334ec",
+            "cases/C22/case.en.schema.json": "7ab46dc542bb0ee9277d1ab8e8dfb69f22e044ea29ea5d0a2a5ec90400b59f2a",
+            "cases/C22/REPORT.en.md": "a49d937fa097f9e7a1b75658c47c5b292f7203e2e6a62d02b6381ee6437b909d",
+            "cases/C22/signals.en.csv": "78ba8fda94fe667a50b28d9004555b4c4ab41bf5a9ef51a8e9b7b97857a5b8a6"
+          }
+        }
+      },
+      "observations": "cases/C22/observations.csv"
     }
   ]
 }

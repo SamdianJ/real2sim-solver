@@ -1,0 +1,33 @@
+{
+  "configuration": "E5-1.0 / native CPU / Cartesian 4310 / 1200 Hz / 30 Hz",
+  "version": "1.0.0",
+  "protocol_id": "protocol",
+  "kind": "asset",
+  "case": "C22",
+  "measurements": {
+    "prototype_parameters": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    },
+    "visual_assets": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    }
+  },
+  "observations": {
+    "prototype_parameters": {
+      "model starts": true,
+      "integration parameters": true,
+      "control limits": true,
+      "parameters and SI units": true
+    },
+    "visual_assets": {
+      "robot mesh provenance": true,
+      "scene geometry and occlusion evidence": true,
+      "appearance and collision distinguished": true
+    }
+  },
+  "physics_id": "audit-physics"
+}

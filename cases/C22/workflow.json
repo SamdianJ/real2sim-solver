@@ -1,0 +1,1247 @@
+{
+  "workflow_version": "1.0.0",
+  "case": {
+    "id": "C22",
+    "version": "1.0.0",
+    "zh": "7014a0ba8d694f248912ac50ac26c72d3ecfec1c037277b84a4a1e555ef63834",
+    "en": "fa299587df2ec46b95ae9d9de7389917198e1e1b660da7aafc42434830b334ec"
+  },
+  "as_of": "2026-12-28",
+  "target": "L1",
+  "candidate": null,
+  "intended_use": {
+    "zh": "在单个 MuJoCo 4.1.0 环境中回放与头戴实拍对齐的参考动作，检验接触机理和反事实。",
+    "en": "Replay a fitted ego demonstration in one MuJoCo 4.1.0 world and check the contact mechanism with controlled interventions."
+  },
+  "evidence": [
+    {
+      "id": "en",
+      "kind": "case",
+      "label": {
+        "zh": "英语记录",
+        "en": "English case"
+      },
+      "path": "cases/C22/case.en.json",
+      "sha256": "fa299587df2ec46b95ae9d9de7389917198e1e1b660da7aafc42434830b334ec"
+    },
+    {
+      "id": "zh",
+      "kind": "case",
+      "label": {
+        "zh": "中文记录",
+        "en": "Chinese case"
+      },
+      "path": "cases/C22/case.zh.json",
+      "sha256": "7014a0ba8d694f248912ac50ac26c72d3ecfec1c037277b84a4a1e555ef63834"
+    },
+    {
+      "id": "source",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "片段与发布版本",
+        "en": "Excerpt and pinned release"
+      },
+      "path": "evidence/C22/source.json",
+      "sha256": "65cdc987c42ac145520b11909e9d7ab66117a4f205fdca72f4018f15faa780e7"
+    },
+    {
+      "id": "camera",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "相机拟合点",
+        "en": "Camera fit and pivots"
+      },
+      "path": "evidence/C22/camera.json",
+      "sha256": "d34634adcf3e4140ca9f629ec3521cdb66003d8b09386eaebf5475b0cd6d8b15"
+    },
+    {
+      "id": "timing",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "追踪与时序",
+        "en": "Tracking and timing"
+      },
+      "path": "evidence/C22/alignment.json",
+      "sha256": "8301feadd9d2ce1a5d45101b4d8653cd9c8f815bcc903c9d95007922d46cb44e"
+    },
+    {
+      "id": "frame-table",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "逐帧对照",
+        "en": "Frame table"
+      },
+      "path": "evidence/C22/alignment.csv",
+      "sha256": "60c5c6fee8550424ac626209f252e27a8dd91e8a25dd1e0bc881a964e2dbf554"
+    },
+    {
+      "id": "hands",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "手部估计与掩码",
+        "en": "Pose ensemble and masks"
+      },
+      "path": "evidence/C22/hands.npz",
+      "sha256": "5ab8f22df21f30dab8486ce043774d6580b2b795d418e1890ce4fb30880c0b9a"
+    },
+    {
+      "id": "gloves",
+      "kind": "asset",
+      "label": {
+        "zh": "原始手套和时间戳",
+        "en": "Glove signals and timestamps"
+      },
+      "path": "evidence/C22/sensors.npz",
+      "sha256": "9b6a0dd7cecc524cfdd4544e5e958b5d1c6807c0ee29e4c61126190786e18e02"
+    },
+    {
+      "id": "pixels",
+      "kind": "optical_summary",
+      "label": {
+        "zh": "原始解码帧哈希",
+        "en": "Native pixel hashes"
+      },
+      "path": "evidence/C22/decoded.json",
+      "sha256": "53618697e3495ae03535458bfb502884d993b74dc6b1cb6339fdaf50291c500e"
+    },
+    {
+      "id": "movie",
+      "kind": "asset",
+      "label": {
+        "zh": "逐帧对照视频",
+        "en": "Comparison film"
+      },
+      "path": "evidence/video/C22.mp4",
+      "sha256": "b9577500ac3e70b92851545e60754d93f382785695b21fbf6d1eb4c56be5e45c"
+    },
+    {
+      "id": "comparison",
+      "kind": "asset",
+      "label": {
+        "zh": "接触干预视频",
+        "en": "Mechanism control film"
+      },
+      "path": "evidence/video/C22-mechanism.mp4",
+      "sha256": "2e44a5f264c549836987c97f932bce1bfff882525b8eb5b454f21d6107cdc346"
+    },
+    {
+      "id": "clock",
+      "kind": "asset",
+      "label": {
+        "zh": "画面时钟",
+        "en": "Frame clock"
+      },
+      "path": "evidence/video/C22.csv",
+      "sha256": "fae63c6eeaea80a99a8b91bb01bce7f9392c2d6a140c62ce8e0a756434245681"
+    },
+    {
+      "id": "protocol",
+      "kind": "protocol",
+      "label": {
+        "zh": "任务验收协议",
+        "en": "Task gates"
+      },
+      "path": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    },
+    {
+      "id": "checks",
+      "kind": "protocol",
+      "label": {
+        "zh": "实验和回归设计",
+        "en": "Experiments and regression"
+      },
+      "path": "runners/ego5/specs/verification.md",
+      "sha256": "3a664ce8da0c5a88165f2f56ec5b0a25131a57ffba9db37e31192774ba6540bb"
+    },
+    {
+      "id": "xml",
+      "kind": "asset",
+      "label": {
+        "zh": "完整场景 XML",
+        "en": "Detailed scene XML"
+      },
+      "path": "runners/ego5/rollouts/C22/scene.xml",
+      "sha256": "295b3bc818ffc3053946eb33f7f36d8fe80adcc5b664a33e30f71083dc77a481"
+    },
+    {
+      "id": "headless",
+      "kind": "asset",
+      "label": {
+        "zh": "无渲染回放场景",
+        "en": "Headless scene"
+      },
+      "path": "runners/ego5/rollouts/C22/headless.xml",
+      "sha256": "fac0927c8c3f375203ae007afab2a7d353584c1ad6ac074beeeff120d3097810"
+    },
+    {
+      "id": "mesh-source",
+      "kind": "asset",
+      "label": {
+        "zh": "夹爪网格来源",
+        "en": "Gripper mesh provenance"
+      },
+      "path": "runners/ego5/ego5/assets/source.json",
+      "sha256": "e27b0a5b5aa68618f0dec42ea7a0d31c0f4bdd65bf132269ffb0c0f8e302b9d4"
+    },
+    {
+      "id": "engine",
+      "kind": "code",
+      "label": {
+        "zh": "步进器",
+        "en": "engine.py"
+      },
+      "path": "runners/ego5/ego5/engine.py",
+      "sha256": "35f819973448443c0c996034aacf467d9d9887f528624ab468e58432e9642951"
+    },
+    {
+      "id": "model",
+      "kind": "code",
+      "label": {
+        "zh": "模型生成",
+        "en": "model.py"
+      },
+      "path": "runners/ego5/ego5/model.py",
+      "sha256": "6f55134c5456fd7e4d74ed7283e1e02261cd6b620b649eb478692cea379dfd3f"
+    },
+    {
+      "id": "visual",
+      "kind": "code",
+      "label": {
+        "zh": "外观与相机",
+        "en": "visual.py"
+      },
+      "path": "runners/ego5/ego5/visual.py",
+      "sha256": "3b716ce2dc43422e98a4e8b850f61b41ce810f48171043fa4c551ce7c5e6c3cb"
+    },
+    {
+      "id": "tasks",
+      "kind": "code",
+      "label": {
+        "zh": "参考运动",
+        "en": "tasks.py"
+      },
+      "path": "runners/ego5/ego5/tasks.py",
+      "sha256": "120996040963a48f284ac563df1db8b4f8575b79b4c56467d7bea53bb2af6dce"
+    },
+    {
+      "id": "judge",
+      "kind": "code",
+      "label": {
+        "zh": "独立判据",
+        "en": "judge.py"
+      },
+      "path": "runners/ego5/ego5/judge.py",
+      "sha256": "a8328a6415724d47c88b3e6ec2eb7a62c9aa221ff04e8800dc3df7227b4820eb"
+    },
+    {
+      "id": "sim",
+      "kind": "simulation_result",
+      "label": {
+        "zh": "物理复核与参数扰动",
+        "en": "Mechanism tests and sensitivity"
+      },
+      "path": "evidence/C22/physics.json",
+      "sha256": "129cec1db7d0114e5c1b6f65c1ab59956e387f12dcf5f97577ec018adc0e08ea"
+    },
+    {
+      "id": "bench",
+      "kind": "benchmark",
+      "label": {
+        "zh": "三组配对耗时",
+        "en": "Three matched timing pairs"
+      },
+      "path": "evidence/C22/benchmark.json",
+      "sha256": "ef43506c3df6422ab463533071a656751ec354508c4420961f3c1201f9509d97"
+    },
+    {
+      "id": "audit-physics",
+      "kind": "simulation_result",
+      "label": {
+        "zh": "物理检查",
+        "en": "physics audit"
+      },
+      "path": "evidence/C22/audit-physics.json",
+      "sha256": "6efdca33dca966aed56bd1e1298a48c963a70025987aaf44c08453910dafa45a"
+    },
+    {
+      "id": "audit-profile",
+      "kind": "benchmark",
+      "label": {
+        "zh": "吞吐检查",
+        "en": "profile audit"
+      },
+      "path": "evidence/C22/audit-profile.json",
+      "sha256": "f21560414b067df11de32c4da21b56aa206a8b987cd0d65c4e878ab8972a99fd"
+    },
+    {
+      "id": "audit-procedure",
+      "kind": "protocol",
+      "label": {
+        "zh": "协议检查",
+        "en": "procedure audit"
+      },
+      "path": "evidence/C22/audit-procedure.json",
+      "sha256": "04bd9997ed56e15ce28d240c1cc36165f9ddff33df5f06aedd4ba694479a9932"
+    },
+    {
+      "id": "audit-asset",
+      "kind": "asset",
+      "label": {
+        "zh": "资产检查",
+        "en": "asset audit"
+      },
+      "path": "evidence/C22/audit-asset.json",
+      "sha256": "e4a14c82aa88601b30086c323ebc30c9a42583381d964dba2065b1aa01d1465c"
+    },
+    {
+      "id": "runner",
+      "kind": "code",
+      "label": {
+        "zh": "单环境回放",
+        "en": "Single-world runner"
+      },
+      "path": "runners/ego5/rollout.py",
+      "sha256": "ae01326f99f1c4d6f6729bb539899607685a771b1bfb6ac6abadd83dd5d144b7"
+    },
+    {
+      "id": "measure",
+      "kind": "code",
+      "label": {
+        "zh": "力与事件记录",
+        "en": "Contact and state recording"
+      },
+      "path": "runners/ego5/measure.py",
+      "sha256": "b314452ef6194a1e8bade4637deb5811b83cdfda47da81f072a5a4841ebe8230"
+    },
+    {
+      "id": "verify-script",
+      "kind": "code",
+      "label": {
+        "zh": "重放复查",
+        "en": "Replay checks"
+      },
+      "path": "runners/ego5/verify.py",
+      "sha256": "c4215d6833207ca323b02b1c264cc34e375445436afb893e1ebe1e144653ee1f"
+    },
+    {
+      "id": "guards",
+      "kind": "simulation_result",
+      "label": {
+        "zh": "故障隔离及静止对照",
+        "en": "Fault isolation and stationary drive"
+      },
+      "path": "evidence/C22/safeguards.json",
+      "sha256": "ab99827ad63ca85a46653302266374e46c043a005725304eedfc470507abe84e"
+    },
+    {
+      "id": "traces",
+      "kind": "simulation_result",
+      "label": {
+        "zh": "七组接触与轨迹",
+        "en": "Seven contact and motion traces"
+      },
+      "path": "runners/ego5/rollouts/C22/traces.npz",
+      "sha256": "45fa66ec3f8baed15785a623295bf1edbd20f80ee9a423b9aabe0530de72439b"
+    },
+    {
+      "id": "mesh-data",
+      "kind": "asset",
+      "label": {
+        "zh": "夹爪原始模型",
+        "en": "Source gripper description"
+      },
+      "path": "runners/ego5/ego5/assets/linear_4310.xml",
+      "sha256": "92a2eb7ad827b5567298583185109b05a16f8924524cc7f7c834281ff4dbaa9f"
+    },
+    {
+      "id": "camera-data",
+      "kind": "asset",
+      "label": {
+        "zh": "回放相机",
+        "en": "Playback cameras"
+      },
+      "path": "runners/ego5/ego5/assets/cameras.json",
+      "sha256": "cf013aab67532027d36dfdeb5908e68f821d19ee915def267d200f0e935303d0"
+    },
+    {
+      "id": "mesh-license",
+      "kind": "asset",
+      "label": {
+        "zh": "夹爪许可",
+        "en": "I2RT license"
+      },
+      "path": "runners/ego5/ego5/assets/LICENSE",
+      "sha256": "7cd0a0224a287ebd6c45703eb6623d264c7810f8958d65de8f99e87ccd9f4891"
+    },
+    {
+      "id": "attribution",
+      "kind": "asset",
+      "label": {
+        "zh": "来源与许可",
+        "en": "Sources and modifications"
+      },
+      "path": "runners/ego5/NOTICE.md",
+      "sha256": "47012aef0d1375fdb8ede1d93e70318a9e87550a6909438214842b4c29dd58c9"
+    }
+  ],
+  "steps": {
+    "01": {
+      "owner": "ego",
+      "consult": [
+        "task_rl",
+        "calibration"
+      ],
+      "handoff_to": [
+        "solver",
+        "task_rl",
+        "calibration"
+      ],
+      "status": "partial",
+      "outputs": {
+        "source": {
+          "zh": "F342 附近拇指和食指载荷显著。F353 盖子开始转动，F373 仍通过后铰链相连。第一帧为复位。帧 j 的状态对应 j/30 s，之前的 40 个积分区间提供其载荷。片段含首尾帧，同速无变速。",
+          "en": "Thumb and index loads rise near F342. The lid turns around F353 and remains attached at the rear hinge by F373. Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming."
+        },
+        "practice": {
+          "zh": "全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+          "en": "Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+        },
+        "intent": {
+          "zh": "从调味瓶翻盖前缘下方施力掀起盖子，工具退出后盖子保持开启。",
+          "en": "Engage beneath the front tab of a condiment bottle and leave the hinged cap open after withdrawal."
+        },
+        "criteria": [
+          {
+            "id": "observation",
+            "kind": "observed",
+            "claim": {
+              "zh": "F342 附近拇指和食指载荷显著。F353 盖子开始转动，F373 仍通过后铰链相连。",
+              "en": "Thumb and index loads rise near F342. The lid turns around F353 and remains attached at the rear hinge by F373."
+            },
+            "check": {
+              "zh": "拟合片段关键事件最大偏差 0.55 帧。手套与仿真接触时段 F1 为 0.604，仅作时序诊断。",
+              "en": "Maximum fitted event error was 0.55 frames. Glove and simulation contact-window F1 was 0.604, a timing diagnostic only."
+            },
+            "owner": "ego",
+            "evidence_ids": [
+              "source",
+              "timing",
+              "frame-table"
+            ]
+          },
+          {
+            "id": "delivery",
+            "kind": "project_rule",
+            "claim": {
+              "zh": "指尖与目标接触载荷超过 0.025 N 至少 30 ms，最大角度达到 100°。工具撤离后最后 0.2 s 内角度始终至少 95°。",
+              "en": "Require fingertip load above 0.025 N for 30 ms and a peak angle of at least 100°. After withdrawal retain at least 95° throughout the last 0.2 s."
+            },
+            "check": {
+              "zh": "向正 x 偏移 40 mm，F378 检查是否独立保持打开。",
+              "en": "Shift X by 40 mm and inspect retention by F378."
+            },
+            "owner": "task_rl",
+            "evidence_ids": [
+              "protocol",
+              "checks",
+              "sim"
+            ]
+          },
+          {
+            "id": "load",
+            "kind": "project_rule",
+            "claim": {
+              "zh": "全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。",
+              "en": "Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed."
+            },
+            "check": {
+              "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。",
+              "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads."
+            },
+            "owner": "solver",
+            "evidence_ids": [
+              "protocol",
+              "sim",
+              "judge"
+            ]
+          }
+        ]
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "source",
+        "timing",
+        "protocol",
+        "checks",
+        "movie",
+        "comparison",
+        "clock",
+        "gloves",
+        "hands",
+        "pixels",
+        "frame-table",
+        "attribution"
+      ],
+      "gap": {
+        "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+        "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+      },
+      "next_action": {
+        "zh": "由独立工艺人员核对阈值并签署适用范围。",
+        "en": "Seek independent review of the thresholds and operating scope."
+      },
+      "reviews": []
+    },
+    "02": {
+      "owner": "solver",
+      "consult": [
+        "ego",
+        "calibration",
+        "modeling"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "met",
+      "outputs": {
+        "materials": {
+          "zh": "硬质塑料盖，转轴有干摩擦、刚性支承、刚性夹爪和有限力伺服。",
+          "en": "Rigid polymer lid with dry hinge friction. Rigid support. Rigid jaws and bounded servos."
+        },
+        "responses": [
+          {
+            "id": "contact-chain",
+            "name": {
+              "zh": "掀开调味瓶翻盖",
+              "en": "Hinged cap opening"
+            },
+            "criterion_ids": [
+              "observation",
+              "delivery",
+              "load"
+            ],
+            "entities": [
+              "cap",
+              "bottle",
+              "tool"
+            ],
+            "stages": [
+              "phase-01",
+              "phase-02",
+              "phase-03",
+              "phase-04"
+            ],
+            "calibration": [
+              "hinge",
+              "damping",
+              "mu"
+            ],
+            "channels": [
+              "glove",
+              "normal",
+              "touch",
+              "cap_open"
+            ],
+            "force_path": {
+              "zh": "一个指尖伸入前唇下方并抬升，接触力通过力臂产生转矩。转轴摩擦抵抗起动和回落，重力继续作用。",
+              "en": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active."
+            },
+            "model": {
+              "zh": "只复现绕固定铰链的掀盖。源视频中可见盖子仍相连。没有旋开瓶颈、破密封或挤出酱汁。只有机械夹爪的笛卡尔滑台和两根联动指的有限力位置伺服器受控。工件的初始状态仅在复位时指定。",
+              "en": "Only rotation about the attached hinge is modeled. The lid stays connected in the recording. No screw motion, seal rupture or dispensing. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset."
+            },
+            "discriminator": {
+              "zh": "向正 x 偏移 40 mm，F378 检查是否独立保持打开。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+              "en": "Shift X by 40 mm and inspect retention by F378. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+            },
+            "evidence_ids": [
+              "model",
+              "xml",
+              "checks",
+              "sim"
+            ]
+          }
+        ]
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "model",
+        "xml",
+        "protocol",
+        "sim",
+        "checks"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "03": {
+      "owner": "solver",
+      "consult": [
+        "calibration",
+        "task_rl",
+        "rollout"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "rollout"
+      ],
+      "status": "met",
+      "outputs": {
+        "fidelity": {
+          "zh": "只复现绕固定铰链的掀盖。源视频中可见盖子仍相连。没有旋开瓶颈、破密封或挤出酱汁。铰链摩擦代替复杂双稳态卡扣。未测量真实开盖力矩、密封和疲劳。",
+          "en": "Only rotation about the attached hinge is modeled. The lid stays connected in the recording. No screw motion, seal rupture or dispensing. Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified."
+        },
+        "budget": {
+          "control_hz": 30,
+          "dt_ms": 0.8333333333333334,
+          "substeps": 40,
+          "hardware": "AMD Ryzen 9 8945HX / Windows x64 / Python 3.12.14",
+          "min_rtf": 1.0,
+          "min_train_steps_per_s": null,
+          "max_memory_mib": null,
+          "deadline_ms": null,
+          "min_on_time_pct": null,
+          "scope": {
+            "zh": "单 CPU 世界，关闭渲染，保留全部逐步遥测。编译和写盘时间不计。每秒至少 30 个完整控制区间。",
+            "en": "One CPU world without rendering, including full substep telemetry. Exclude compile and storage. Require at least 30 completed control intervals per second."
+          }
+        },
+        "tests": {
+          "zh": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+          "en": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "protocol",
+        "checks",
+        "headless",
+        "bench",
+        "audit-profile",
+        "audit-procedure"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "04": {
+      "owner": "solver",
+      "consult": [
+        "calibration",
+        "rollout"
+      ],
+      "handoff_to": [
+        "modeling",
+        "task_rl",
+        "rollout"
+      ],
+      "status": "met",
+      "outputs": {
+        "mechanism": {
+          "zh": "一个指尖伸入前唇下方并抬升，接触力通过力臂产生转矩。转轴摩擦抵抗起动和回落，重力继续作用。",
+          "en": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active."
+        },
+        "acceleration": {
+          "zh": "单 CPU 世界，关闭渲染，保留全部逐步遥测。编译和写盘时间不计。每秒至少 30 个完整控制区间。精简几何的中位吞吐为每秒 865.3 个控制区间，完整外观为 796.5。",
+          "en": "One CPU world without rendering, including full substep telemetry. Exclude compile and storage. Require at least 30 completed control intervals per second. Median control intervals per second were 865.3 for the headless build and 796.5 with visual assets."
+        },
+        "fallback": {
+          "zh": "若关键事件变化超过 0.10 s，先检查接触参数和离散化。不要跨步长沿用验收结论。",
+          "en": "If events shift over 0.10 s, inspect contact parameters and discretization before transferring the verdict."
+        }
+      },
+      "evidence_ids": [
+        "engine",
+        "model",
+        "xml",
+        "sim",
+        "audit-physics",
+        "audit-profile",
+        "bench",
+        "traces",
+        "runner",
+        "measure"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "05": {
+      "owner": "calibration",
+      "consult": [
+        "solver",
+        "ego"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling"
+      ],
+      "status": "partial",
+      "outputs": {
+        "identifiability": {
+          "zh": "静摩擦与卡扣滞回可能产生相似外观。手指速度影响转动阻力。视频看得到滑移，无法分离法向载荷和摩擦。",
+          "en": "Friction and a detent may look alike. Finger speed affects apparent resistance. Slip is visible. Normal force and friction remain confounded."
+        },
+        "design": {
+          "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+          "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "timing",
+        "protocol",
+        "checks",
+        "audit-procedure"
+      ],
+      "gap": {
+        "zh": "视频不能给出实物参数的可辨识范围。",
+        "en": "Identifiable physical ranges are unknown."
+      },
+      "next_action": {
+        "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+        "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip."
+      },
+      "reviews": []
+    },
+    "06": {
+      "owner": "calibration",
+      "consult": [
+        "ego",
+        "solver",
+        "modeling"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "priors": [
+          {
+            "id": "prior-hinge",
+            "calibration_id": "hinge",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "铰链干摩擦力矩的初值为 0.0048 N m。",
+              "en": "Initial hinge friction torque is 0.0048 N m."
+            },
+            "value": 0.0048,
+            "unit": "N m",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "静摩擦与卡扣滞回可能产生相似外观。",
+              "en": "Friction and a detent may look alike."
+            },
+            "evidence_ids": [
+              "xml",
+              "engine",
+              "tasks",
+              "model"
+            ]
+          },
+          {
+            "id": "prior-damping",
+            "calibration_id": "damping",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "转轴黏性阻尼的初值为 0.0014 N m s/rad。",
+              "en": "Initial rotational damping is 0.0014 N m s/rad."
+            },
+            "value": 0.0014,
+            "unit": "N m s/rad",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "手指速度影响转动阻力。",
+              "en": "Finger speed affects apparent resistance."
+            },
+            "evidence_ids": [
+              "xml",
+              "engine",
+              "tasks",
+              "model"
+            ]
+          },
+          {
+            "id": "prior-mu",
+            "calibration_id": "mu",
+            "kind": "assumption",
+            "nominal": {
+              "zh": "夹爪表面滑动摩擦的初值为 1.2 1。",
+              "en": "Initial jaw sliding friction is 1.2 1."
+            },
+            "value": 1.2,
+            "unit": "1",
+            "lower": null,
+            "upper": null,
+            "range_basis": null,
+            "confounded_with": {
+              "zh": "视频看得到滑移，无法分离法向载荷和摩擦。",
+              "en": "Slip is visible. Normal force and friction remain confounded."
+            },
+            "evidence_ids": [
+              "xml",
+              "engine",
+              "tasks",
+              "model"
+            ]
+          }
+        ],
+        "propagation": {
+          "zh": "对两个物理参数分别做 0.70 倍、1.30 倍单因素反事实。记录失败、力和任务结果。未给出实物先验支持的联合不确定度。",
+          "en": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "protocol",
+        "xml",
+        "engine",
+        "model",
+        "sim",
+        "audit-physics",
+        "tasks"
+      ],
+      "gap": {
+        "zh": "对两个物理参数分别做 0.70 倍、1.30 倍单因素反事实。记录失败、力和任务结果。未给出实物先验支持的联合不确定度。",
+        "en": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound."
+      },
+      "next_action": {
+        "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+        "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip."
+      },
+      "reviews": []
+    },
+    "07": {
+      "owner": "solver",
+      "consult": [
+        "modeling",
+        "calibration",
+        "task_rl"
+      ],
+      "handoff_to": [
+        "calibration",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "met",
+      "outputs": {
+        "fixture": {
+          "zh": "瓶体已稳定，白色翻盖平放在瓶口，右夹爪尚未接触。一个指尖伸入前唇下方并抬升，接触力通过力臂产生转矩。转轴摩擦抵抗起动和回落，重力继续作用。",
+          "en": "The bottle is steady. The white lid is seated and the right jaw is clear. One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active."
+        },
+        "controls": {
+          "zh": "向正 x 偏移 40 mm，F378 检查是否独立保持打开。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+          "en": "Shift X by 40 mm and inspect retention by F378. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "xml",
+        "headless",
+        "sim",
+        "audit-asset",
+        "audit-physics",
+        "traces",
+        "runner",
+        "measure"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "08": {
+      "owner": "calibration",
+      "consult": [
+        "ego",
+        "solver"
+      ],
+      "handoff_to": [
+        "solver",
+        "modeling",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "experiment": {
+          "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+          "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+        },
+        "posterior": {
+          "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+          "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+        },
+        "estimates": [],
+        "decision": {
+          "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+          "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "checks",
+        "protocol",
+        "audit-procedure",
+        "gloves",
+        "timing"
+      ],
+      "gap": {
+        "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+        "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+      },
+      "next_action": {
+        "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+        "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip."
+      },
+      "reviews": []
+    },
+    "09": {
+      "owner": "modeling",
+      "consult": [
+        "ego",
+        "solver",
+        "calibration"
+      ],
+      "handoff_to": [
+        "solver",
+        "task_rl"
+      ],
+      "status": "partial",
+      "outputs": {
+        "assets": {
+          "zh": "两侧为相同像素范围的裁切。按视频视场角、人工对应点和名义尺寸拟合针孔相机。像素残差只描述参与拟合的关键帧。铰链摩擦代替复杂双稳态卡扣。未测量真实开盖力矩、密封和疲劳。",
+          "en": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only. Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified."
+        },
+        "parity": {
+          "zh": "增加外观后重放正常和断接触两组轨迹，广义坐标完全一致。",
+          "en": "Decorated and headless coordinates matched on the nominal and disconnected traces."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "source",
+        "camera",
+        "mesh-source",
+        "xml",
+        "visual",
+        "sim",
+        "audit-asset",
+        "traces",
+        "runner",
+        "measure",
+        "mesh-data",
+        "camera-data",
+        "mesh-license"
+      ],
+      "gap": {
+        "zh": "两侧为相同像素范围的裁切。按视频视场角、人工对应点和名义尺寸拟合针孔相机。像素残差只描述参与拟合的关键帧。",
+        "en": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+      },
+      "next_action": {
+        "zh": "实测尺寸、相机外参、质量、惯量和接触面。",
+        "en": "Survey geometry, extrinsics, mass, inertia and contacting surfaces."
+      },
+      "reviews": []
+    },
+    "10": {
+      "owner": "task_rl",
+      "consult": [
+        "ego",
+        "modeling",
+        "solver"
+      ],
+      "handoff_to": [
+        "rollout",
+        "calibration"
+      ],
+      "status": "met",
+      "outputs": {
+        "embodiment": {
+          "zh": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。未验证完整机械臂可达性和真机力控。",
+          "en": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only. Full-arm reach and physical force control remain unverified."
+        },
+        "predicates": {
+          "zh": "指尖与目标接触载荷超过 0.025 N 至少 30 ms，最大角度达到 100°。工具撤离后最后 0.2 s 内角度始终至少 95°。全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。",
+          "en": "Require fingertip load above 0.025 N for 30 ms and a peak angle of at least 100°. After withdrawal retain at least 95° throughout the last 0.2 s. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed."
+        }
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "judge",
+        "sim",
+        "model",
+        "protocol",
+        "audit-physics",
+        "runner",
+        "measure",
+        "guards",
+        "verify-script",
+        "traces"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "11": {
+      "owner": "task_rl",
+      "consult": [
+        "ego",
+        "solver"
+      ],
+      "handoff_to": [
+        "rollout",
+        "calibration"
+      ],
+      "status": "met",
+      "outputs": {
+        "references": {
+          "zh": "第一帧为复位。帧 j 的状态对应 j/30 s，之前的 40 个积分区间提供其载荷。片段含首尾帧，同速无变速。正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 7.094 N，最大重叠 0.121 mm。",
+          "en": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm."
+        },
+        "failures": {
+          "zh": "错过唇边则盖子留在原位。只有瞬时抬起或工具仍在托举不能通过。向正 x 偏移 40 mm，F378 检查是否独立保持打开。",
+          "en": "Missing the lip leaves the cap seated. A transient lift or a tool propping it up fails. Shift X by 40 mm and inspect retention by F378."
+        },
+        "drives": [
+          {
+            "id": "positive",
+            "response_ids": [
+              "contact-chain"
+            ],
+            "target": "success",
+            "trigger": {
+              "zh": "瓶体已稳定，白色翻盖平放在瓶口，右夹爪尚未接触。",
+              "en": "The bottle is steady. The white lid is seated and the right jaw is clear."
+            },
+            "intervention": {
+              "zh": "从调味瓶翻盖前缘下方施力掀起盖子，工具退出后盖子保持开启。",
+              "en": "Engage beneath the front tab of a condiment bottle and leave the hinged cap open after withdrawal."
+            },
+            "evidence_ids": [
+              "sim",
+              "traces"
+            ]
+          },
+          {
+            "id": "disconnect",
+            "response_ids": [
+              "contact-chain"
+            ],
+            "target": "failure",
+            "trigger": {
+              "zh": "瓶体已稳定，白色翻盖平放在瓶口，右夹爪尚未接触。",
+              "en": "The bottle is steady. The white lid is seated and the right jaw is clear."
+            },
+            "intervention": {
+              "zh": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+              "en": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+            },
+            "evidence_ids": [
+              "sim",
+              "traces"
+            ]
+          },
+          {
+            "id": "miss",
+            "response_ids": [
+              "contact-chain"
+            ],
+            "target": "failure",
+            "trigger": {
+              "zh": "瓶体已稳定，白色翻盖平放在瓶口，右夹爪尚未接触。",
+              "en": "The bottle is steady. The white lid is seated and the right jaw is clear."
+            },
+            "intervention": {
+              "zh": "向正 x 偏移 40 mm，F378 检查是否独立保持打开。",
+              "en": "Shift X by 40 mm and inspect retention by F378."
+            },
+            "evidence_ids": [
+              "sim",
+              "traces"
+            ]
+          }
+        ]
+      },
+      "evidence_ids": [
+        "en",
+        "zh",
+        "sim",
+        "audit-physics",
+        "traces",
+        "runner",
+        "measure",
+        "guards",
+        "verify-script"
+      ],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "12": {
+      "owner": "task_rl",
+      "consult": [
+        "solver",
+        "rollout"
+      ],
+      "handoff_to": [
+        "rollout"
+      ],
+      "status": "pending",
+      "outputs": null,
+      "evidence_ids": [],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "13": {
+      "owner": "rollout",
+      "consult": [
+        "task_rl",
+        "solver",
+        "calibration"
+      ],
+      "handoff_to": [
+        "task_rl",
+        "solver",
+        "modeling"
+      ],
+      "status": "pending",
+      "outputs": null,
+      "evidence_ids": [],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    },
+    "14": {
+      "owner": "solver",
+      "consult": [
+        "modeling",
+        "task_rl",
+        "rollout"
+      ],
+      "handoff_to": [
+        "rollout",
+        "task_rl"
+      ],
+      "status": "pending",
+      "outputs": null,
+      "evidence_ids": [],
+      "gap": null,
+      "next_action": null,
+      "reviews": []
+    }
+  },
+  "dimensions": {
+    "task": {
+      "status": "partial",
+      "assessment": {
+        "zh": "指尖与目标接触载荷超过 0.025 N 至少 30 ms，最大角度达到 100°。工具撤离后最后 0.2 s 内角度始终至少 95°。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+        "en": "Require fingertip load above 0.025 N for 30 ms and a peak angle of at least 100°. After withdrawal retain at least 95° throughout the last 0.2 s. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+      },
+      "evidence_ids": [
+        "en",
+        "protocol",
+        "sim"
+      ]
+    },
+    "physics": {
+      "status": "partial",
+      "assessment": {
+        "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 7.094 N，最大重叠 0.121 mm。铰链摩擦代替复杂双稳态卡扣。未测量真实开盖力矩、密封和疲劳。",
+        "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm. Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified."
+      },
+      "evidence_ids": [
+        "sim",
+        "traces"
+      ]
+    },
+    "anti_cheat": {
+      "status": "met",
+      "assessment": {
+        "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+        "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+      },
+      "evidence_ids": [
+        "sim",
+        "judge",
+        "engine"
+      ]
+    },
+    "calibration": {
+      "status": "missing",
+      "assessment": {
+        "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+        "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+      },
+      "evidence_ids": [
+        "timing",
+        "checks",
+        "camera"
+      ]
+    },
+    "mechanisms": {
+      "status": "met",
+      "assessment": {
+        "zh": "一个指尖伸入前唇下方并抬升，接触力通过力臂产生转矩。转轴摩擦抵抗起动和回落，重力继续作用。向正 x 偏移 40 mm，F378 检查是否独立保持打开。",
+        "en": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active. Shift X by 40 mm and inspect retention by F378."
+      },
+      "evidence_ids": [
+        "sim",
+        "traces"
+      ]
+    },
+    "rl": {
+      "status": "pending",
+      "assessment": {
+        "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+        "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+      },
+      "evidence_ids": [
+        "protocol"
+      ]
+    }
+  },
+  "priorities": [
+    {
+      "step": "01",
+      "action": {
+        "zh": "由独立工艺人员核对阈值并签署适用范围。",
+        "en": "Seek independent review of the thresholds and operating scope."
+      },
+      "exit_test": {
+        "zh": "签字确认阈值并关闭操作范围分歧。",
+        "en": "Sign off thresholds and resolve scope differences."
+      }
+    },
+    {
+      "step": "08",
+      "action": {
+        "zh": "用恒速扭矩台做正反向全行程扫描。用两档速度测同角度阻力差。按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+        "en": "Run forward and reverse full-travel torque sweeps. Compare resistance at a fixed angle and two speeds. Apply three controlled normal loads and record shear force at first slip."
+      },
+      "exit_test": {
+        "zh": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+        "en": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+      }
+    }
+  ]
+}

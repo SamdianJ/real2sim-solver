@@ -1,0 +1,20 @@
+# E5-1.0 verification and evaluation plan
+
+This document refines the pre-fit protocol. Nominal substep and disconnect trials were prototyped before writing these detailed reporting conventions. Do not treat engineering choices as calibration.
+
+## Clock and readout
+
+Each episode starts in the first displayed frame at t = 0. For every transition the servo setpoint is interpolated linearly across 40 integration intervals, or 80 in the refinement arm. The engine is MuJoCo 4.1.0 on CPU. Record each integration interval at its ending time. MuJoCo contact, Cartesian pose and force sensors from mj_step describe the force evaluation at the start of that interval. Generalized coordinates and velocities are the integrated values at its end. At video rates use the exact end-of-interval state, with a forward pass on a separate playback data object. Frame-zero force has no elapsed impulse. Contact force is on geom2 along the contact frame normal. Sum the signed vertical component of the whole wrench's force on the target, including friction. Do not equate squeezing with support.
+
+Match the exact robot commands and initial poses at both rates. Compare elapsed time, events, pass predicates, contact force maxima, suppressed load after collision removal and final positions. Mechanism inspection is distinct from footage comparison. All comparisons use the same action samples. Refined commands and their duration are unchanged. Require all four nominal and disconnect outcomes in the design, no unexpected stop, contact removal peak on target = 0 N and absolute peak event time shift <= 0.10 s. Refinement is a local stability check. Compare the minimal and detailed builds using the same controller. Require matching gates, absolute generalized pose delta <= 1e-6 and absolute peak right-target force delta <= 0.01 N.
+
+## Diagnostic controls
+
+1. C18 and C20 leave the right gripper at 47.5 mm half-opening throughout. Expect loss of bilateral opposition by F450 or F2025 and failure to deliver. Attribute grip to lid or wrap and support to the table. Require at least 0.08 seconds of airborne opposed load on the nominal task. Average signed vertical force in flight should match body weight to within 25% when averaged over the connected flight window. For C18 retain the vessel. For C20 read shell motion relative to the payload, its recovery and the actual support transition.
+2. C19 keep jaws open at 25 mm half-opening and omit vertical and inward travel (park the wrist at start). Expect no bond release by F380. A free edge and the remote fixed end are part of the task. Fracture uses local extension over 2.5 mm. There are nine tensile links. Record rupture time, order and extension. Complete detachment violates the retained-end criterion. Separately vary cohesion and observe release order.
+3. C21 increase the trigger-jaw separation maintaining a minimum half-opening of 40 mm. Expect no complete cycle by F506. Detect press above 0.27 rad under attributed contact and release below 0.065 rad. Local maxima of paired tool force in each cycle are compared to index glove peaks. A fluid jet or nozzle pressure is outside the task.
+4. C22 move the wrist 40 mm outward throughout, without contacting the tab. Expect no retained opening by F378. Compare with the identical arc at nominal X, read tip contact at 1,200 Hz and minimum retained angle during the last 0.2 s. The hinge includes dry friction and travel limits. Opening an actual snap seal requires a separate coupon test.
+
+## Scope of this submission
+
+Use a single CPU world at a time. Compare the original and half-step integrations and the two visual builds. Timing uses three paired passes per geometry, with image generation and output excluded. Require a nominal real-time factor of at least one. Probe wrong shape, nonfinite and out-of-range inputs before stepping, then inject one isolated clock discrepancy and verify that the integration fails. After resetting, a static gripper drive must be a valid physical failure. No policy, reward function or training build is under assessment.

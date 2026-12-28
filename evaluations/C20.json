@@ -1,0 +1,26 @@
+{
+  "id": "C20",
+  "title": "Wrapped parcel extraction",
+  "mode": "reproducible",
+  "rubric_version": "2.1.0",
+  "workflow_sha256": "eaf986b53b77a9194f70ef57f18dd21f5c15ed170a96bcd38790ea419b3dcdba",
+  "source": "https://github.com/SamdianJ/real2sim-solver",
+  "version": "1.0.0",
+  "task": "EgoParcelExtract-v0",
+  "mechanisms": [
+    "Compliant wrap",
+    "Opposed extraction",
+    "Rim clearance"
+  ],
+  "solvers": [
+    "MuJoCo 4.1.0"
+  ],
+  "scope": "EgoParcelExtract-v0, OpenGraph Labs episode 32, F1938–2154. Two sprung side shells approximate the package. The payload has six free coordinates. The left-hand brace is replaced by a fixed carton. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+  "assessor": "EgoFive project self-assessment",
+  "attribution": "self",
+  "as_of": "2026-12-28",
+  "comparison_video": "evidence/video/C20.mp4",
+  "mechanism_video": "evidence/video/C20-mechanism.mp4",
+  "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 32 F1938–2154. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+  "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled."
+}

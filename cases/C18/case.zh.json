@@ -1,0 +1,349 @@
+{
+  "id": "C18",
+  "source_id": "opengraph-ego-ep010-399-519",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "ego-five",
+  "scenario": "lid-transfer",
+  "title": "取下透明盖并放稳",
+  "task": {
+    "description": "盖已旋松，双夹爪分别约束样品罐和透明盖。将盖取下，放到右侧垫面并松开。",
+    "initial": "罐底在垫面，透明圆盖靠重力落在罐顶，左右夹爪均已张开。",
+    "boundary": "罐和盖各有六自由度。未复现前段旋松、螺纹、密封或电路板的运动。只有机械夹爪的笛卡尔滑台和两根联动指的有限力位置伺服器受控。工件的初始状态仅在复位时指定。未验证完整机械臂可达性或真机力控。"
+  },
+  "entities": [
+    {
+      "id": "lid",
+      "class": "rigid",
+      "name": "透明盖",
+      "state": "世界位置、姿态、底缘高度与速度",
+      "standardization": "32 边凸体，半径 31 mm，厚 18 mm，质量 14 g",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "透明硬塑料，边缘服从库仑摩擦",
+      "unresolved": "壁厚、摩擦和实际惯量"
+    },
+    {
+      "id": "vessel",
+      "class": "rigid",
+      "name": "黑色样品罐",
+      "state": "自由位姿与倾角",
+      "standardization": "半径 28 mm，高 54 mm，质量 110 g",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "内装物与罐体合并为刚体",
+      "unresolved": "手托力、质量分布"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "两只 YAM 4310",
+      "state": "每只三根滑台轴和两个联动滑指，独立测指尖接触。",
+      "standardization": "半开度 0–47.5 mm，滑台各轴 78 N，滑指各 16 N。",
+      "geometry_evidence": "I2RT 的 STL 和惯量。分段盒近似裸指，测量区域无碰撞。",
+      "material_hypothesis": "刚性夹爪和有限力伺服。",
+      "unresolved": "未验证完整机械臂可达性或真机力控。"
+    },
+    {
+      "id": "mat",
+      "class": "rigid",
+      "name": "桌垫",
+      "state": "固定于 z = 0",
+      "standardization": "摩擦系数 0.70",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "刚性单边支承",
+      "unresolved": "实际软垫的回弹"
+    }
+  ],
+  "physics": {
+    "behavior": "两只自由刚体之间和桌垫均为单边接触。左夹爪夹住罐体，右夹爪靠侧向摩擦承重，下降后载荷交给垫面。",
+    "proposed_model": "原生 MuJoCo 4.1.0，隐式快速积分器、牛顿求解器、椭圆摩擦锥。 场景和遥测代码，未修改求解器。",
+    "omissions": "透明外观和电路板仅供识别，凸体不能检验套盖配合。实际盖沿柔度、质量和螺纹扭矩未知。"
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        0.86666667
+      ],
+      "phase": "接近松盖",
+      "command": "移到盖与罐两侧",
+      "interaction_force": "重力向下，桌面对罐向上",
+      "expected_response": "盖仍在罐上",
+      "readout": "罐盖接触和高度"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        0.86666667,
+        1.46666667
+      ],
+      "phase": "夹住外缘",
+      "command": "合拢两组手指",
+      "interaction_force": "左右指面对向夹紧",
+      "expected_response": "握紧且不倾覆",
+      "readout": "手指分对载荷和罐倾角"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        1.46666667,
+        1.9
+      ],
+      "phase": "抬升分离",
+      "command": "右侧提升，左侧稳罐",
+      "interaction_force": "摩擦力向上",
+      "expected_response": "盖与罐分离",
+      "readout": "底缘与罐顶的间距"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        1.9,
+        2.93333333
+      ],
+      "phase": "向右移放",
+      "command": "向右平移后下降",
+      "interaction_force": "先承重后转移到桌面",
+      "expected_response": "落点靠近目标",
+      "readout": "垫面法向力与平面误差"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        2.93333333,
+        4.0
+      ],
+      "phase": "松开并撤离",
+      "command": "张开右指并后撤",
+      "interaction_force": "夹持力衰减",
+      "expected_response": "盖自由静止",
+      "readout": "末段载荷和漂移"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "mass",
+      "parameter": "盖质量",
+      "unit": "kg",
+      "prior_source": "工程假设 0.014 kg，未做实物辨识。",
+      "response": "腾空支承及冲量",
+      "video_constraint": "轮廓可见，单目视频不能测质量。",
+      "additional_test": "称重并以两档加速度提起，同时采集六维力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "pot",
+      "parameter": "罐与内装物合计质量",
+      "unit": "kg",
+      "prior_source": "工程假设 0.11 kg，未做实物辨识。",
+      "response": "制动时倾角与桌面反力",
+      "video_constraint": "左手支承和惯量会互相补偿。",
+      "additional_test": "分别称空罐和装有电路板的罐，横拉到倾斜。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "mu",
+      "parameter": "夹爪表面滑动摩擦",
+      "unit": "1",
+      "prior_source": "工程假设 1.2 1，未做实物辨识。",
+      "response": "决定法向载荷能否转化为无滑移的切向力。",
+      "video_constraint": "视频看得到滑移，无法分离法向载荷和摩擦。",
+      "additional_test": "按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    }
+  ],
+  "acceptance": {
+    "task": "双侧目标法向载荷均超过 0.025 N 至少 80 ms，左侧同时稳住罐体且倾角小于 12°。抬升至少 16 mm，盖罐平距至少 65 mm。落点距目标不超过 25 mm，最后 0.2 s 有垫面支承、无工具载荷且漂移小于 4 mm。全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。",
+    "physics": {
+      "verification": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+      "validation": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+      "uncertainty_quantification": "对两个物理参数分别做 0.70 倍、1.30 倍单因素反事实。记录失败、力和任务结果。未给出实物先验支持的联合不确定度。",
+      "dynamics": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 2.929 N，最大重叠 0.223 mm。拟合片段关键事件最大偏差 3.65 帧。手套与仿真接触时段 F1 为 0.892，仅作时序诊断。"
+    },
+    "anti_cheat": [
+      {
+        "path": "给工件写状态或施加外力",
+        "check": "检查执行器归属、无焊接、无运动捕捉、外力与目标驱动力为零。"
+      },
+      {
+        "path": "把手指碰到任意表面当作目标载荷",
+        "check": "分对测量并禁用工具与目标的碰撞。"
+      },
+      {
+        "path": "只依据最后一帧宣布成功",
+        "check": "逐步检查中间事件，记录失败对照并保留无效回合。"
+      }
+    ],
+    "calibration": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "mechanisms": {
+      "success": "两只自由刚体之间和桌垫均为单边接触。左夹爪夹住罐体，右夹爪靠侧向摩擦承重，下降后载荷交给垫面。",
+      "failure": "开口过大时无法夹起，盖随罐移动或掉下。",
+      "counterfactual": "右指保持 47.5 mm 半开度，F450 检查双侧夹持。"
+    },
+    "rl": {
+      "observation": "记录关节位置、速度、控制量、指尖触觉和接触对。工件真值只供离线核验。",
+      "action": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。",
+      "reward_constraints": "无奖励函数。按力、轨迹、中间事件与终态独立判定。",
+      "evaluation": "仅比较固定输入的正常、断接触及误动作回放。未进行策略与基线的留出评测。",
+      "status": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。"
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "手套原始读数",
+      "unit": "count",
+      "instrument": "头戴视频的同步手套",
+      "proposed_min_hz": 30,
+      "definition": "每指 4×4 通道求和，增大表示相对活动增强。"
+    },
+    {
+      "key": "normal",
+      "label": "目标法向载荷",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "按指与目标分对求和，压缩为正。"
+    },
+    {
+      "key": "touch",
+      "label": "指尖载荷",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "裸指尖感知区域内所有法向接触，包含非目标物。"
+    },
+    {
+      "key": "lid_lift",
+      "label": "盖中心抬升",
+      "unit": "mm",
+      "instrument": "MuJoCo 状态，实测计划用编码器或多视角标记",
+      "proposed_min_hz": 1200,
+      "definition": "盖中心高度减 63 mm，正向朝上"
+    },
+    {
+      "key": "support",
+      "label": "竖直支承力",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "经接触坐标系转到世界系，作用于目标向上为正。"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "模型与步进器",
+      "target": "取下透明盖并放稳",
+      "change": "场景和遥测代码，未修改求解器。",
+      "regression": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。"
+    },
+    {
+      "layer": "外观",
+      "target": "无外观模型与完整外观模型的动力学一致",
+      "change": "只增加无质量、无碰撞外观。",
+      "regression": "重放参考和断接触，要求广义坐标偏差不超过 10⁻⁶。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "盖已旋松，双夹爪分别约束样品罐和透明盖。将盖取下，放到右侧垫面并松开。罐和盖各有六自由度。未复现前段旋松、螺纹、密封或电路板的运动。",
+      "result": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 2.929 N，最大重叠 0.223 mm。",
+      "local_changes": "场景和遥测代码，未修改求解器。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C18/source.json",
+      "label": "头戴视频来源",
+      "note": "F441 双手仍在罐口，F452 可见电路板和分开的透明盖，F487 右手松开。"
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C18/alignment.json",
+      "label": "参考时序",
+      "note": "拟合片段关键事件最大偏差 3.65 帧。手套与仿真接触时段 F1 为 0.892，仅作时序诊断。"
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C18/scene.xml",
+      "label": "完整场景",
+      "note": "场景和遥测代码，未修改求解器。"
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C18/physics.json",
+      "label": "接触与步长对照",
+      "note": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 2.929 N，最大重叠 0.223 mm。"
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "单环境回放",
+      "note": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。"
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "复现指南",
+      "note": "回放命令、核验步骤和记录字段。"
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C18.mp4",
+    "sha256": "fa1799f661fb513a5699cb05a29910ec955c4b3c21aeb2bc13232d1a4b2f04f7",
+    "duration_s": 4.033333333333333,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C18.csv",
+    "thumbnail": "evidence/video/C18.jpg",
+    "clock_scope": "第一帧为复位。帧 j 的状态对应 j/30 s，之前的 40 个积分区间提供其载荷。片段含首尾帧，同速无变速。",
+    "projection_scope": "两侧为相同像素范围的裁切。按视频视场角、人工对应点和名义尺寸拟合针孔相机。像素残差只描述参与拟合的关键帧。"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "精简几何的中位吞吐为每秒 255.7 个控制区间，完整外观为 243.2。",
+    "blocker": "透明外观和电路板仅供识别，凸体不能检验套盖配合。实际盖沿柔度、质量和螺纹扭矩未知。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "witness": "F441 双手仍在罐口，F452 可见电路板和分开的透明盖，F487 右手松开。",
+    "first_test": "称重并以两档加速度提起，同时采集六维力。"
+  }
+}

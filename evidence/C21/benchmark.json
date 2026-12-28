@@ -1,0 +1,90 @@
+{
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "engine": "4.1.0",
+  "python": "3.12.14",
+  "mujoco_module_sha256": "0a69d8818416280a0a5664217fcf00fcc8eeced2c5dc8f9ce7566c5d33a5b98f",
+  "workload": "One CPU world, linear command interpolation, telemetry per physical step, no rendering or archive I/O.",
+  "target_hz": 30,
+  "control_intervals": 177,
+  "pairs": 3,
+  "results": [
+    {
+      "pair": 0,
+      "mode": "headless",
+      "rate": 1200,
+      "wall_s": 0.21018209995236248,
+      "control_per_s": 842.1268987231398,
+      "render": false
+    },
+    {
+      "pair": 0,
+      "mode": "detailed",
+      "rate": 1200,
+      "wall_s": 0.25303539994638413,
+      "control_per_s": 699.50686756677,
+      "render": false
+    },
+    {
+      "pair": 0,
+      "mode": "fine",
+      "rate": 2400,
+      "wall_s": 0.41038739995565265,
+      "control_per_s": 431.2997914144708,
+      "render": false
+    },
+    {
+      "pair": 1,
+      "mode": "fine",
+      "rate": 2400,
+      "wall_s": 0.4095374000025913,
+      "control_per_s": 432.1949594808192,
+      "render": false
+    },
+    {
+      "pair": 1,
+      "mode": "detailed",
+      "rate": 1200,
+      "wall_s": 0.24989930004812777,
+      "control_per_s": 708.2852971813519,
+      "render": false
+    },
+    {
+      "pair": 1,
+      "mode": "headless",
+      "rate": 1200,
+      "wall_s": 0.21272119996137917,
+      "control_per_s": 832.0750354554949,
+      "render": false
+    },
+    {
+      "pair": 2,
+      "mode": "headless",
+      "rate": 1200,
+      "wall_s": 0.2120481999590993,
+      "control_per_s": 834.7158807956893,
+      "render": false
+    },
+    {
+      "pair": 2,
+      "mode": "detailed",
+      "rate": 1200,
+      "wall_s": 0.2571630999445915,
+      "control_per_s": 688.2791506173961,
+      "render": false
+    },
+    {
+      "pair": 2,
+      "mode": "fine",
+      "rate": 2400,
+      "wall_s": 0.49596870003733784,
+      "control_per_s": 356.8773593710147,
+      "render": false
+    }
+  ],
+  "medians": {
+    "detailed": 699.50686756677,
+    "fine": 431.2997914144708,
+    "headless": 834.7158807956893
+  }
+}

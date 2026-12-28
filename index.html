@@ -88,10 +88,10 @@ window.addEventListener('hashchange', openLegacy);
   <details class="filter-panel"><summary>Filter cases</summary>
   <form id="filters">
     <label>Task type
-      <select name="task"><option value="">All</option><option value="Bimanual parcel turn">Bimanual parcel turn</option><option value="Cable insertion">Cable insertion</option><option value="Packaging">Packaging</option><option value="Sequential cup transfer">Sequential cup transfer</option><option value="Whiteboard wiping">Whiteboard wiping</option></select>
+      <select name="task"><option value="">All</option><option value="Bimanual parcel turn">Bimanual parcel turn</option><option value="Cable insertion">Cable insertion</option><option value="EgoFlipCap-v0">EgoFlipCap-v0</option><option value="EgoLidTransfer-v0">EgoLidTransfer-v0</option><option value="EgoParcelExtract-v0">EgoParcelExtract-v0</option><option value="EgoSprayTrigger-v0">EgoSprayTrigger-v0</option><option value="EgoTapePeel-v0">EgoTapePeel-v0</option><option value="Packaging">Packaging</option><option value="Sequential cup transfer">Sequential cup transfer</option><option value="Whiteboard wiping">Whiteboard wiping</option></select>
     </label>
     <label>Mechanism
-      <select name="mechanisms"><option value="">All</option><option value="Compliant contact">Compliant contact</option><option value="Elastic deformation">Elastic deformation</option><option value="Fingertip feedback">Fingertip feedback</option><option value="Folding">Folding</option><option value="Friction">Friction</option><option value="Frictional grasp">Frictional grasp</option><option value="Frictional lift">Frictional lift</option><option value="Grasping">Grasping</option><option value="Load transfer">Load transfer</option><option value="Loaded sliding">Loaded sliding</option><option value="Opposed grasp">Opposed grasp</option><option value="Passive cable bending">Passive cable bending</option><option value="Post-release seating">Post-release seating</option><option value="Release and settling">Release and settling</option><option value="Rim contact">Rim contact</option><option value="Sliding friction">Sliding friction</option><option value="Thin-wall pinch">Thin-wall pinch</option></select>
+      <select name="mechanisms"><option value="">All</option><option value="Bending ribbon">Bending ribbon</option><option value="Bimanual load transfer">Bimanual load transfer</option><option value="Cohesive release">Cohesive release</option><option value="Compliant contact">Compliant contact</option><option value="Compliant wrap">Compliant wrap</option><option value="Contact hysteresis">Contact hysteresis</option><option value="Elastic deformation">Elastic deformation</option><option value="Fingertip feedback">Fingertip feedback</option><option value="Folding">Folding</option><option value="Free-body settling">Free-body settling</option><option value="Friction">Friction</option><option value="Frictional grasp">Frictional grasp</option><option value="Frictional lift">Frictional lift</option><option value="Frictional pinch">Frictional pinch</option><option value="Grasping">Grasping</option><option value="Lip contact">Lip contact</option><option value="Load transfer">Load transfer</option><option value="Loaded sliding">Loaded sliding</option><option value="Opposed extraction">Opposed extraction</option><option value="Opposed grasp">Opposed grasp</option><option value="Passive cable bending">Passive cable bending</option><option value="Passive hinge">Passive hinge</option><option value="Post-release seating">Post-release seating</option><option value="Release and settling">Release and settling</option><option value="Repeated actuation">Repeated actuation</option><option value="Rim clearance">Rim clearance</option><option value="Rim contact">Rim contact</option><option value="Sliding friction">Sliding friction</option><option value="Spring trigger">Spring trigger</option><option value="Thin-wall pinch">Thin-wall pinch</option><option value="Unloaded retention">Unloaded retention</option></select>
     </label>
     <label>Solver
       <select name="solvers"><option value="">All</option><option value="MJWarp">MJWarp</option><option value="MuJoCo">MuJoCo</option><option value="MuJoCo 4.1.0">MuJoCo 4.1.0</option><option value="Newton">Newton</option></select>
@@ -120,6 +120,21 @@ window.addEventListener('hashchange', openLegacy);
     </button>
     <button type="button" aria-controls="gallery-C17">
 <img src="assets/gallery/C17.webp" alt="">      <span class="pick-label"><small>C17</small>Sequential cup transfer</span>
+    </button>
+    <button type="button" aria-controls="gallery-C18">
+<img src="assets/gallery/C18.webp" alt="">      <span class="pick-label"><small>C18</small>EgoLidTransfer-v0</span>
+    </button>
+    <button type="button" aria-controls="gallery-C19">
+<img src="assets/gallery/C19.webp" alt="">      <span class="pick-label"><small>C19</small>EgoTapePeel-v0</span>
+    </button>
+    <button type="button" aria-controls="gallery-C20">
+<img src="assets/gallery/C20.webp" alt="">      <span class="pick-label"><small>C20</small>EgoParcelExtract-v0</span>
+    </button>
+    <button type="button" aria-controls="gallery-C21">
+<img src="assets/gallery/C21.webp" alt="">      <span class="pick-label"><small>C21</small>EgoSprayTrigger-v0</span>
+    </button>
+    <button type="button" aria-controls="gallery-C22">
+<img src="assets/gallery/C22.webp" alt="">      <span class="pick-label"><small>C22</small>EgoFlipCap-v0</span>
     </button>
   </div>
   <article class="entry" id="gallery-C10" data-filters="[&#34;Packaging&#34;, [&#34;Folding&#34;, &#34;Friction&#34;, &#34;Compliant contact&#34;, &#34;Grasping&#34;], [&#34;MuJoCo&#34;, &#34;Newton&#34;, &#34;MJWarp&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;rl_result&#34;, &#34;simulation_result&#34;], &#34;L1 not qualified&#34;]">
@@ -477,6 +492,356 @@ window.addEventListener('hashchange', openLegacy);
       <div class="outcomes">
   <span>Evidence <b>30/56 · 53.6%</b></span>
   <span>Physical validation <b>unverified</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C18" data-filters="[&#34;EgoLidTransfer-v0&#34;, [&#34;Opposed grasp&#34;, &#34;Bimanual load transfer&#34;, &#34;Free-body settling&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;case&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">EgoLidTransfer-v0 · C18 / 1.0.0 · Reproducible assessment</p>
+        <h3><a href="case-C18.html">Clear lid transfer</a></h3>
+      </div>
+      <a class="outline" href="case-C18.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Clear lid transfer videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C18-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C18-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C18-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C18.mp4" poster="assets/gallery/C18.webp" aria-label="Clear lid transfer · Real vs Sim" aria-describedby="note-C18-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C18-comparison">OpenGraph Labs (CC BY 4.0) episode 10 F399–519. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.</p>
+      <a href="evidence/video/C18.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C18-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C18-mechanism.mp4" aria-label="Clear lid transfer · Key mechanism" aria-describedby="note-C18-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C18-mechanism">Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.</p>
+      <a href="evidence/video/C18-mechanism.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver">Source ↗</a> · MuJoCo 4.1.0 · Opposed grasp / Bimanual load transfer / Free-body settling</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>11 / 12</b><small>91.7%</small>
+    <meter min="0" max="12" value="11" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>24 / 32</b><small>75%</small>
+    <meter min="0" max="32" value="24" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C18.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C18.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C18.html#score-03" aria-label="Step 03, 4 of 4" title="Physics Modeling · 4/4"><i style="--value:100.0%"></i>03<small>4/4</small></a>
+        <a href="case-C18.html#score-04" aria-label="Step 04, 4 of 4" title="Solver Capability · 4/4"><i style="--value:100.0%"></i>04<small>4/4</small></a>
+        <a href="case-C18.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C18.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C18.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C18.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C18.html#score-09" aria-label="Step 09, 2 of 4" title="Scene &amp; Asset Modeling · 2/4"><i style="--value:50.0%"></i>09<small>2/4</small></a>
+        <a href="case-C18.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C18.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C18.html#score-12" aria-label="Step 12, 0 of 4" title="RL Environment · 0/4"><i style="--value:0.0%"></i>12<small>0/4</small></a>
+        <a href="case-C18.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C18.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C19" data-filters="[&#34;EgoTapePeel-v0&#34;, [&#34;Bending ribbon&#34;, &#34;Cohesive release&#34;, &#34;Frictional pinch&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;case&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">EgoTapePeel-v0 · C19 / 1.0.0 · Reproducible assessment</p>
+        <h3><a href="case-C19.html">Progressive tape peel</a></h3>
+      </div>
+      <a class="outline" href="case-C19.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Progressive tape peel videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C19-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C19-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C19-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C19.mp4" poster="assets/gallery/C19.webp" aria-label="Progressive tape peel · Real vs Sim" aria-describedby="note-C19-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C19-comparison">OpenGraph Labs (CC BY 4.0) episode 30 F307–550. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.</p>
+      <a href="evidence/video/C19.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C19-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C19-mechanism.mp4" aria-label="Progressive tape peel · Key mechanism" aria-describedby="note-C19-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C19-mechanism">Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.</p>
+      <a href="evidence/video/C19-mechanism.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver">Source ↗</a> · MuJoCo 4.1.0 · Bending ribbon / Cohesive release / Frictional pinch</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>11 / 12</b><small>91.7%</small>
+    <meter min="0" max="12" value="11" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>24 / 32</b><small>75%</small>
+    <meter min="0" max="32" value="24" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C19.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C19.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C19.html#score-03" aria-label="Step 03, 4 of 4" title="Physics Modeling · 4/4"><i style="--value:100.0%"></i>03<small>4/4</small></a>
+        <a href="case-C19.html#score-04" aria-label="Step 04, 4 of 4" title="Solver Capability · 4/4"><i style="--value:100.0%"></i>04<small>4/4</small></a>
+        <a href="case-C19.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C19.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C19.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C19.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C19.html#score-09" aria-label="Step 09, 2 of 4" title="Scene &amp; Asset Modeling · 2/4"><i style="--value:50.0%"></i>09<small>2/4</small></a>
+        <a href="case-C19.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C19.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C19.html#score-12" aria-label="Step 12, 0 of 4" title="RL Environment · 0/4"><i style="--value:0.0%"></i>12<small>0/4</small></a>
+        <a href="case-C19.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C19.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C20" data-filters="[&#34;EgoParcelExtract-v0&#34;, [&#34;Compliant wrap&#34;, &#34;Opposed extraction&#34;, &#34;Rim clearance&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;case&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">EgoParcelExtract-v0 · C20 / 1.0.0 · Reproducible assessment</p>
+        <h3><a href="case-C20.html">Wrapped parcel extraction</a></h3>
+      </div>
+      <a class="outline" href="case-C20.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Wrapped parcel extraction videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C20-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C20-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C20-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C20.mp4" poster="assets/gallery/C20.webp" aria-label="Wrapped parcel extraction · Real vs Sim" aria-describedby="note-C20-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C20-comparison">OpenGraph Labs (CC BY 4.0) episode 32 F1938–2154. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.</p>
+      <a href="evidence/video/C20.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C20-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C20-mechanism.mp4" aria-label="Wrapped parcel extraction · Key mechanism" aria-describedby="note-C20-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C20-mechanism">Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.</p>
+      <a href="evidence/video/C20-mechanism.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver">Source ↗</a> · MuJoCo 4.1.0 · Compliant wrap / Opposed extraction / Rim clearance</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>11 / 12</b><small>91.7%</small>
+    <meter min="0" max="12" value="11" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>24 / 32</b><small>75%</small>
+    <meter min="0" max="32" value="24" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C20.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C20.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C20.html#score-03" aria-label="Step 03, 4 of 4" title="Physics Modeling · 4/4"><i style="--value:100.0%"></i>03<small>4/4</small></a>
+        <a href="case-C20.html#score-04" aria-label="Step 04, 4 of 4" title="Solver Capability · 4/4"><i style="--value:100.0%"></i>04<small>4/4</small></a>
+        <a href="case-C20.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C20.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C20.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C20.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C20.html#score-09" aria-label="Step 09, 2 of 4" title="Scene &amp; Asset Modeling · 2/4"><i style="--value:50.0%"></i>09<small>2/4</small></a>
+        <a href="case-C20.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C20.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C20.html#score-12" aria-label="Step 12, 0 of 4" title="RL Environment · 0/4"><i style="--value:0.0%"></i>12<small>0/4</small></a>
+        <a href="case-C20.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C20.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C21" data-filters="[&#34;EgoSprayTrigger-v0&#34;, [&#34;Spring trigger&#34;, &#34;Contact hysteresis&#34;, &#34;Repeated actuation&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;case&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">EgoSprayTrigger-v0 · C21 / 1.0.0 · Reproducible assessment</p>
+        <h3><a href="case-C21.html">Four trigger cycles</a></h3>
+      </div>
+      <a class="outline" href="case-C21.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Four trigger cycles videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C21-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C21-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C21-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C21.mp4" poster="assets/gallery/C21.webp" aria-label="Four trigger cycles · Real vs Sim" aria-describedby="note-C21-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C21-comparison">OpenGraph Labs (CC BY 4.0) episode 50 F437–614. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.</p>
+      <a href="evidence/video/C21.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C21-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C21-mechanism.mp4" aria-label="Four trigger cycles · Key mechanism" aria-describedby="note-C21-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C21-mechanism">Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.</p>
+      <a href="evidence/video/C21-mechanism.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver">Source ↗</a> · MuJoCo 4.1.0 · Spring trigger / Contact hysteresis / Repeated actuation</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>11 / 12</b><small>91.7%</small>
+    <meter min="0" max="12" value="11" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>24 / 32</b><small>75%</small>
+    <meter min="0" max="32" value="24" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C21.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C21.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C21.html#score-03" aria-label="Step 03, 4 of 4" title="Physics Modeling · 4/4"><i style="--value:100.0%"></i>03<small>4/4</small></a>
+        <a href="case-C21.html#score-04" aria-label="Step 04, 4 of 4" title="Solver Capability · 4/4"><i style="--value:100.0%"></i>04<small>4/4</small></a>
+        <a href="case-C21.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C21.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C21.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C21.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C21.html#score-09" aria-label="Step 09, 2 of 4" title="Scene &amp; Asset Modeling · 2/4"><i style="--value:50.0%"></i>09<small>2/4</small></a>
+        <a href="case-C21.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C21.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C21.html#score-12" aria-label="Step 12, 0 of 4" title="RL Environment · 0/4"><i style="--value:0.0%"></i>12<small>0/4</small></a>
+        <a href="case-C21.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C21.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
+  <span>RL tier <b>Unverified</b></span>
+</div>
+
+    </details>
+  </article>
+  <article class="entry" id="gallery-C22" data-filters="[&#34;EgoFlipCap-v0&#34;, [&#34;Lip contact&#34;, &#34;Passive hinge&#34;, &#34;Unloaded retention&#34;], [&#34;MuJoCo 4.1.0&#34;], [&#34;asset&#34;, &#34;benchmark&#34;, &#34;case&#34;, &#34;code&#34;, &#34;optical_summary&#34;, &#34;protocol&#34;, &#34;simulation_result&#34;], &#34;Unverified&#34;]">
+    <div class="entry-title">
+      <div>
+        <p class="eyebrow">EgoFlipCap-v0 · C22 / 1.0.0 · Reproducible assessment</p>
+        <h3><a href="case-C22.html">Hinged cap opening</a></h3>
+      </div>
+      <a class="outline" href="case-C22.html">Open case →</a>
+    </div>
+    <div class="case-film" role="group" aria-label="Hinged cap opening videos">
+  <div class="film-switch">
+    <button type="button" data-film-mode="comparison" aria-pressed="true" aria-controls="film-C22-comparison">Real vs Sim</button>
+    <button type="button" data-film-mode="mechanism" aria-pressed="false" aria-controls="film-C22-mechanism">Key mechanism</button>
+  </div>
+  <figure data-film-panel="comparison" id="film-C22-comparison">
+    <video playsinline controls preload="none" src="evidence/video/C22.mp4" poster="assets/gallery/C22.webp" aria-label="Hinged cap opening · Real vs Sim" aria-describedby="note-C22-comparison"></video>
+    <figcaption>
+      <p class="eyebrow">What to watch</p>
+      <p id="note-C22-comparison">OpenGraph Labs (CC BY 4.0) episode 65 F280–403. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.</p>
+      <a href="evidence/video/C22.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+  <figure data-film-panel="mechanism" id="film-C22-mechanism" hidden>
+    <video playsinline controls preload="none" src="evidence/video/C22-mechanism.mp4" aria-label="Hinged cap opening · Key mechanism" aria-describedby="note-C22-mechanism"></video>
+    <figcaption>
+      <p class="eyebrow">How it works</p>
+      <p id="note-C22-mechanism">Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.</p>
+      <a href="evidence/video/C22-mechanism.mp4" target="_blank" rel="noopener">Open video ↗</a>
+    </figcaption>
+  </figure>
+</div>
+
+    <p class="entry-meta"><a href="https://github.com/SamdianJ/real2sim-solver">Source ↗</a> · MuJoCo 4.1.0 · Lip contact / Passive hinge / Unloaded retention</p>
+    <details class="score-drawer">
+      <summary>Scores and evidence <span>14 steps</span></summary>
+      <div class="phase-stats">
+  <div><span>Task Understanding</span><b>11 / 12</b><small>91.7%</small>
+    <meter min="0" max="12" value="11" aria-label="Task Understanding"></meter>
+  </div>
+  <div><span>Physics &amp; Simulation</span><b>24 / 32</b><small>75%</small>
+    <meter min="0" max="32" value="24" aria-label="Physics &amp; Simulation"></meter>
+  </div>
+  <div><span>Training Readiness</span><b>0 / 12</b><small>0%</small>
+    <meter min="0" max="12" value="0" aria-label="Training Readiness"></meter>
+  </div>
+</div>
+
+      <div class="mini" aria-label="Step scores">
+        <a href="case-C22.html#score-01" aria-label="Step 01, 3 of 4" title="Domain Expertise · 3/4"><i style="--value:75.0%"></i>01<small>3/4</small></a>
+        <a href="case-C22.html#score-02" aria-label="Step 02, 4 of 4" title="Physical Mechanism Identification · 4/4"><i style="--value:100.0%"></i>02<small>4/4</small></a>
+        <a href="case-C22.html#score-03" aria-label="Step 03, 4 of 4" title="Physics Modeling · 4/4"><i style="--value:100.0%"></i>03<small>4/4</small></a>
+        <a href="case-C22.html#score-04" aria-label="Step 04, 4 of 4" title="Solver Capability · 4/4"><i style="--value:100.0%"></i>04<small>4/4</small></a>
+        <a href="case-C22.html#score-05" aria-label="Step 05, 3 of 4" title="Parameter Identifiability · 3/4"><i style="--value:75.0%"></i>05<small>3/4</small></a>
+        <a href="case-C22.html#score-06" aria-label="Step 06, 2 of 4" title="Prior &amp; Uncertainty · 2/4"><i style="--value:50.0%"></i>06<small>2/4</small></a>
+        <a href="case-C22.html#score-07" aria-label="Step 07, 4 of 4" title="Physical Prototype · 4/4"><i style="--value:100.0%"></i>07<small>4/4</small></a>
+        <a href="case-C22.html#score-08" aria-label="Step 08, 1 of 4" title="Experimental Identification · 1/4"><i style="--value:25.0%"></i>08<small>1/4</small></a>
+        <a href="case-C22.html#score-09" aria-label="Step 09, 2 of 4" title="Scene &amp; Asset Modeling · 2/4"><i style="--value:50.0%"></i>09<small>2/4</small></a>
+        <a href="case-C22.html#score-10" aria-label="Step 10, 4 of 4" title="Task Construction · 4/4"><i style="--value:100.0%"></i>10<small>4/4</small></a>
+        <a href="case-C22.html#score-11" aria-label="Step 11, 4 of 4" title="Reference Trajectories · 4/4"><i style="--value:100.0%"></i>11<small>4/4</small></a>
+        <a href="case-C22.html#score-12" aria-label="Step 12, 0 of 4" title="RL Environment · 0/4"><i style="--value:0.0%"></i>12<small>0/4</small></a>
+        <a href="case-C22.html#score-13" aria-label="Step 13, 0 of 4" title="Rollout Evaluation · 0/4"><i style="--value:0.0%"></i>13<small>0/4</small></a>
+        <a href="case-C22.html#score-14" aria-label="Step 14, 0 of 4" title="Scene Optimization · 0/4"><i style="--value:0.0%"></i>14<small>0/4</small></a>
+      </div>
+      <div class="outcomes">
+  <span>Evidence <b>35/56 · 62.5%</b></span>
+  <span>Physical validation <b>inconclusive</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 

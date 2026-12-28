@@ -1,0 +1,93 @@
+<mujoco model="EgoParcelExtract-v0">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="auto" meshdir="../../ego5/assets" balanceinertia="false" />
+  <option timestep="0.00083333333333" iterations="40" ls_iterations="12" tolerance="1e-09" integrator="implicitfast" solver="Newton" cone="elliptic" impratio="12" gravity="0 0 -9.81" />
+  <size memory="8M" />
+  <statistic extent="1.1" center="0 0 0.11" />
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="90" elevation="-41" />
+    <quality shadowsize="2048" offsamples="4" numslices="36" numstacks="20" />
+    <map znear="0.005" zfar="10" shadowscale="1.2" />
+    <headlight ambient="0.32 0.32 0.35" diffuse="0.34 0.34 0.34" specular="0.12 0.12 0.12" />
+  </visual>
+  <default>
+    <geom friction="0.65 0.001 0.0001" solref="0.0036 1" solimp="0.95 0.995 0.001" condim="3" />
+  </default>
+  <asset />
+  <worldbody>
+    <body name="Rstage" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.27" diaginertia="0.0006 0.0006 0.0006" />
+      <joint name="Rx" type="slide" axis="1 0 0" range="-0.36 0.36" armature="0.02" />
+      <joint name="Ry" type="slide" axis="0 1 0" range="-0.38 0.28" armature="0.02" />
+      <joint name="Rz" type="slide" axis="0 0 1" range="0.001 0.44" armature="0.02" />
+      <body name="Rwrist" pos="0.033288452835 0 0.13351269194" quat="0.99254615164 0 0.12186934341 0" gravcomp="1">
+        <inertial pos="-3.57066e-05 0.000249371 -0.0293133" quat="0.667981 0.744113 -0.00433092 0.00882801" mass="0.553219" diaginertia="0.000409686 0.000369758 0.000324415" />
+        <geom name="Rhousing" type="box" pos="0 0 -0.027" size="0.032 0.05 0.03" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" mass="0" />
+        <site name="Rtcp" pos="0 0 -0.1376" size="0.0004" rgba="0 0 0 0" />
+        <body name="R0" pos="-0.0238981 0.0450619 -0.0566829" quat="0.499998 -0.5 -0.5 -0.500002" gravcomp="1">
+          <inertial pos="-0.0224716 0.0143408 -0.0426253" quat="0.498899 0.455348 -0.0576406 0.735143" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+          <joint name="R0" type="slide" axis="0 0 -1" range="0 0.0475" armature="0.01" damping="0.35" solreflimit=".003 1" />
+          <geom name="R0_0" type="box" pos="-0.080917195592 0.023897963739 -0.046851804408" size="0.00766 0.00179 0.00914" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="0.499998 0.5 0.5 0.500002" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R0_1" type="box" pos="-0.063617195592 0.023898047179 -0.050411804408" size="0.01368 0.0028 0.00865" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="0.499998 0.5 0.5 0.500002" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R0_2" type="box" pos="-0.040317195593 0.023898159579 -0.055211804407" size="0.0187 0.0058 0.0155" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="0.499998 0.5 0.5 0.500002" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R0_3" type="box" pos="-0.015317195593 0.023898282179 -0.060861804407" size="0.031 0.0072 0.0098" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="0.499998 0.5 0.5 0.500002" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <site name="R0tip" pos="-0.080917195592 0.023897963739 -0.046851804408" size="0.0082 0.0047 0.01" rgba="0 0 0 0" type="box" quat="0.499998 0.5 0.5 0.500002" />
+        </body>
+        <body name="R1" pos="0.0238981 -0.0450619 -0.0566829" quat="0.707105 0.707108 0 0" gravcomp="1">
+          <inertial pos="-0.0143408 -0.0224716 -0.0426253" quat="0.281222 0.8726 0.16705 -0.362738" mass="0.0710042" diaginertia="6.24193e-05 6.01079e-05 2.83591e-05" />
+          <joint name="R1" type="slide" axis="0 0 -1" range="0 0.0475" armature="0.01" damping="0.35" solreflimit=".003 1" />
+          <geom name="R1_0" type="box" pos="-0.0238981 -0.080917298775 -0.046851556697" size="0.00766 0.00179 0.00914" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="-0.70710528118 0.70710828119 0 0" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R1_1" type="box" pos="-0.0238981 -0.063617313879 -0.050411630095" size="0.01368 0.0028 0.00865" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="-0.70710528118 0.70710828119 0 0" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R1_2" type="box" pos="-0.0238981 -0.040317334244 -0.055211728948" size="0.0187 0.0058 0.0155" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="-0.70710528118 0.70710828119 0 0" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <geom name="R1_3" type="box" pos="-0.0238981 -0.015317358215 -0.060861835014" size="0.031 0.0072 0.0098" rgba=".064 .076 .102 1" contype="2" conaffinity="15" group="0" quat="-0.70710528118 0.70710828119 0 0" mass="0" friction="1.2 0.003 0.0001" condim="4" />
+          <site name="R1tip" pos="-0.0238981 -0.080917298775 -0.046851556697" size="0.0082 0.0047 0.01" rgba="0 0 0 0" type="box" quat="-0.70710528118 0.70710828119 0 0" />
+        </body>
+      </body>
+    </body>
+    <geom name="mat" type="box" pos="0 0 -0.012" size="0.48 0.348 0.012" rgba=".104 .128 .171 1" contype="4" conaffinity="3" group="0" friction="0.7 0.002 0.0001" />
+    <geom name="tray" type="box" pos="0 0 0.003" size="0.096 0.08 0.003" rgba=".93 .89 .81 1" contype="4" conaffinity="3" group="0" />
+    <geom name="side-1" type="box" pos="-0.094 0 0.048" size="0.002 0.08 0.048" rgba=".92 .275 .035 1" contype="4" conaffinity="3" group="0" />
+    <geom name="wall-1" type="box" pos="0 -0.078 0.048" size="0.092 0.002 0.048" rgba=".92 .275 .035 1" contype="4" conaffinity="3" group="0" />
+    <geom name="side1" type="box" pos="0.094 0 0.048" size="0.002 0.08 0.048" rgba=".92 .275 .035 1" contype="4" conaffinity="3" group="0" />
+    <geom name="wall1" type="box" pos="0 0.078 0.048" size="0.092 0.002 0.048" rgba=".92 .275 .035 1" contype="4" conaffinity="3" group="0" />
+    <geom name="back" type="box" pos="0 0.095 0.149" size="0.095 0.0015 0.056" rgba=".93 .89 .81 1" contype="4" conaffinity="3" group="0" quat="0.98901586336 -0.14780941113 0 0" />
+    <geom name="front" type="box" pos="0 -0.098 0.103" size="0.095 0.021 0.0015" rgba=".93 .89 .81 1" contype="4" conaffinity="3" group="0" quat="0.98480775301 -0.17364817767 0 0" />
+    <geom name="west" type="box" pos="-0.118 0 0.114" size="0.03 0.07 0.0015" rgba=".93 .89 .81 1" contype="4" conaffinity="3" group="0" quat="0.95371695075 0 0.3007057995 0" />
+    <geom name="east" type="box" pos="0.118 0 0.114" size="0.03 0.07 0.0015" rgba=".93 .89 .81 1" contype="4" conaffinity="3" group="0" quat="0.95371695075 0 -0.3007057995 0" />
+    <body name="work" pos="0 0 0.0381">
+      <freejoint name="object" />
+      <geom name="payload" type="box" pos="0 0 0" size="0.049 0.027 0.032" rgba=".90 .84 .79 1" contype="1" conaffinity="15" group="0" mass="0.094" />
+      <body name="shell0" pos="0 -0.033 0">
+        <joint name="crush0" axis="0 1 0" type="slide" range="-0.0005 0.007" stiffness="960" damping="2.7" armature="0.002" />
+        <geom name="wrap0" type="box" pos="0 0 0" size="0.053 0.006 0.03" rgba=".964 .603 .667 .59" contype="1" conaffinity="15" group="0" mass="0.009" />
+      </body>
+      <body name="shell1" pos="0 0.033 0">
+        <joint name="crush1" axis="0 -1 0" type="slide" range="-0.0005 0.007" stiffness="960" damping="2.7" armature="0.002" />
+        <geom name="wrap1" type="box" pos="0 0 0" size="0.053 0.006 0.03" rgba=".964 .603 .667 .59" contype="1" conaffinity="15" group="0" mass="0.009" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="Rwrist" body2="R0" />
+    <exclude body1="Rwrist" body2="R1" />
+    <exclude body1="R0" body2="R1" />
+    <exclude body1="shell0" body2="shell1" />
+  </contact>
+  <equality>
+    <joint name="Rrack" joint1="R0" joint2="R1" polycoef="0 1 0 0 0" solref=".003 1" />
+  </equality>
+  <tendon />
+  <actuator>
+    <position name="Rx" joint="Rx" kp="12500" kv="190" ctrlrange="-0.36 0.36" forcerange="-78 78" />
+    <position name="Ry" joint="Ry" kp="12500" kv="190" ctrlrange="-0.38 0.28" forcerange="-78 78" />
+    <position name="Rz" joint="Rz" kp="12500" kv="190" ctrlrange="0.001 0.44" forcerange="-78 78" />
+    <position name="R0" joint="R0" kp="1800" kv="21" ctrlrange="0 0.0475" forcerange="-16 16" />
+    <position name="R1" joint="R1" kp="1800" kv="21" ctrlrange="0 0.0475" forcerange="-16 16" />
+  </actuator>
+  <sensor>
+    <touch name="R0" site="R0tip" />
+    <touch name="R1" site="R1tip" />
+  </sensor>
+  <keyframe>
+    <key name="episode_start" qpos="0.163 0.014 0.163 0.044 0.044 0 0 0.0381 1 0 0 0 0 0" ctrl="0.163 0.014 0.163 0.044 0.044" />
+  </keyframe>
+</mujoco>

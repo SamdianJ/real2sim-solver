@@ -1,0 +1,5 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+glove,手套原始读数,count,头戴视频的同步手套,30,每指 4×4 通道求和，增大表示相对活动增强。
+normal,目标法向载荷,N,mj_contactForce,1200,按指与目标分对求和，压缩为正。
+touch,指尖载荷,N,MuJoCo touch,1200,裸指尖感知区域内所有法向接触，包含非目标物。
+cap_open,翻盖角度,deg,MuJoCo 状态，实测计划用编码器或多视角标记,1200,转轴弧度乘以 180/π，打开为正

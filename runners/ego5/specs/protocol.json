@@ -1,0 +1,91 @@
+{
+  "protocol": "E5-1.0",
+  "status": "Single-world subset of the original design. Simulation gates are unchanged. No training or policy evaluation is claimed.",
+  "solver": "MuJoCo 4.1.0 CPU",
+  "rubric": "SamdianJ/real2sim-solver@9a0eea79b288871a1d543216a18c27771b70dc3c / 2.1.0",
+  "source": "OpenGraphLabs-Research/ego-tactile-manipulation@90c4e304b8e3a9578d5bb938992206358db1a660",
+  "fps": 30,
+  "frames": "Inclusive episode-local presentation indices. First frame is the reset state. Run the entire excerpt at 1x simulation time. No time warping.",
+  "controls": "Bounded position servos for a 4310 gripper on XYZ slides. Opposed jaws under load. No actuation, welding, teleportation or motion scripts on the workpiece. Only constitutive bond loss may change during a trial.",
+  "gates": "All event gates must hold, with finite state and no engine warnings, peak tool normal <= 40 N per digit, and maximum collision overlap <= 3.0 mm. Only load attributed to the specified target counts. Terminal success evaluated at clip end. Unspecified paths, timing and contacts are allowed within safety limits.",
+  "floor_contact_N": 0.025,
+  "hold_s": 0.2,
+  "nominal_physics_Hz": 1200,
+  "refinement_Hz": 2400,
+  "control_Hz": 30,
+  "cases": [
+    {
+      "id": "C18",
+      "env": "EgoLidTransfer-v0",
+      "title": "取下透明盖并放稳",
+      "episode": 10,
+      "first": 399,
+      "last": 519,
+      "intent": "Loose cover on a black electronics sample pot. Grip the rim with both jaws, lift >= 16 mm, put down to the right and release.",
+      "success": "Require both jaws >0.025 N simultaneously for >=0.08 s, jar braced by the other tool, lateral offset from jar >=65 mm, goal XY error <=25 mm, mat support >0.025 N and no tool load during last 0.2 s, final drift <4 mm. No thread or seal model.",
+      "event": "separation",
+      "target": 446
+    },
+    {
+      "id": "C19",
+      "env": "EgoTapePeel-v0",
+      "title": "逐段揭开纸箱胶带",
+      "episode": 30,
+      "first": 307,
+      "last": 550,
+      "intent": "Free edge already raised. Continue peeling over the top seam of the held orange box. Leave the far end attached.",
+      "success": "Require both jaws loaded >0.025 N for >=0.08 s, >=60% of initially bonded sites failed by local extension, >=3 different break instants progressing inward, distal lift >=70 mm. No timed release, cutting, motion of the carton or prescription of the peel front.",
+      "event": "first bond failure",
+      "target": 345
+    },
+    {
+      "id": "C20",
+      "env": "EgoParcelExtract-v0",
+      "title": "取出并放下气泡膜包裹",
+      "episode": 32,
+      "first": 1938,
+      "last": 2154,
+      "intent": "Open carton braced by left hand. Retrieve wrapped payload inside, clear front wall, set down toward operator, let go.",
+      "success": "Bilateral grip >0.025 N >=0.08 s, summed wrapper compression >=0.5 mm, lowest core point clears the rim by >=3 mm before crossing, goal XY error <=35 mm, mat support >0.025 N and no grip during last 0.2 s, displacement during hold <5 mm and residual compression <0.5 mm.",
+      "event": "rim clearance",
+      "target": 2030
+    },
+    {
+      "id": "C21",
+      "env": "EgoSprayTrigger-v0",
+      "title": "连续按压喷壶四次",
+      "episode": 50,
+      "first": 437,
+      "last": 614,
+      "intent": "Bottle braced, trigger released. Press and let the spring return four times.",
+      "success": "Exactly four cycles. Each requires tool load >0.025 N on the trigger and crossing 0.27 rad then returning below 0.065 rad. Final angle <0.065 rad and no trigger load during last 0.2 s. No spray or liquid volume claim.",
+      "event": "peak load",
+      "target": [
+        484,
+        517,
+        551,
+        589
+      ]
+    },
+    {
+      "id": "C22",
+      "env": "EgoFlipCap-v0",
+      "title": "掀开调味瓶翻盖",
+      "episode": 65,
+      "first": 280,
+      "last": 403,
+      "intent": "Held bottle, lid seated. Lift the front tab and leave the hinged cap open with the tool clear.",
+      "success": "Tip load >0.025 N on the lid for >=0.03 s, peak opening >=100 deg, retained >=95 deg after 0.2 s unloaded, no closed or partially latched success. No claim of opening torque for a real cap.",
+      "event": "opening past 45 degrees",
+      "target": 355
+    }
+  ],
+  "evaluation": {
+    "reference": "One fitted excerpt per task. Event offset <=15 frames on each annotated event for temporal fit. Evaluate independently of task pass. Manual coordinates are weak monocular references, not metric validation.",
+    "control": "Same initial state, robot position commands and duration with target–tool contact ablated. Require no goal and no target load. Also measure one weak or offset drive on unchanged physics.",
+    "refinement": "Halve dt without changing controller clock or action samples. Require unchanged pass, control failure and key event shift <= 0.10 s. Report load, onset and state deltas without inferring convergence.",
+    "sensitivity": "Vary friction and one passive coefficient separately at 0.70x and 1.30x nominal. Keep all outcomes and peak loads. Engineering perturbations only.",
+    "validation_plan": "A future physical test uses separate instrumented objects, at least 10 fitting and 10 held-out trials, calibrated force and pose. Reject if median peak-load error >20%, 3D event pose error >10 mm, angle error >10 degrees or median event-time error >0.15 s. No such data have been collected.",
+    "performance": "One CPU world at a time, no rendering or file I/O, per-substep telemetry. At least 30 complete control intervals per wall second on the reference hardware."
+  }
+}

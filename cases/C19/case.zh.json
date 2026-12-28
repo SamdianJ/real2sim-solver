@@ -1,0 +1,341 @@
+{
+  "id": "C19",
+  "source_id": "opengraph-ego-ep030-307-550",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "ego-five",
+  "scenario": "tape-peel",
+  "title": "逐段揭开纸箱胶带",
+  "task": {
+    "description": "从已经松开的胶带尾端开始，沿纸箱接缝逐步剥离，同时保留另一端。",
+    "initial": "箱体由固定边界代替左手支承，纸带平铺，九个表面连接完好，外侧两节已自由。",
+    "boundary": "只研究松边后的面内弯曲和逐段分离。无起边、切断、折皱、撕裂或纸箱刚体运动。只有机械夹爪的笛卡尔滑台和两根联动指的有限力位置伺服器受控。工件的初始状态仅在复位时指定。未验证完整机械臂可达性或真机力控。"
+  },
+  "entities": [
+    {
+      "id": "ribbon",
+      "class": "deformable_1d",
+      "name": "纸胶带",
+      "state": "十一段转角与端点轨迹",
+      "standardization": "每节长 20 mm、宽 45 mm、等效厚 2 mm、质量 1.2 g",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "不可伸长的离散弯曲带",
+      "unresolved": "实际厚度、阻尼、扭转及撕裂"
+    },
+    {
+      "id": "seam",
+      "class": "rigid",
+      "name": "被扶住的纸箱与粘接面",
+      "state": "固定箱体和九个不可逆损伤标志",
+      "standardization": "箱顶高 103.7 mm，胶带初始中心高 105 mm",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "仅拉伸的弹性连接，断后不重新粘合",
+      "unresolved": "实际剥离能和速率依赖"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 夹爪",
+      "state": "每只三根滑台轴和两个联动滑指，独立测指尖接触。",
+      "standardization": "半开度 0–47.5 mm，滑台各轴 78 N，滑指各 16 N。",
+      "geometry_evidence": "I2RT 的 STL 和惯量。分段盒近似裸指，测量区域无碰撞。",
+      "material_hypothesis": "刚性夹爪和有限力伺服。",
+      "unresolved": "未验证完整机械臂可达性或真机力控。"
+    }
+  ],
+  "physics": {
+    "behavior": "手指上下夹紧尾端。各关节以扭簧和阻尼抗弯。每个空间肌腱有 4 mm 松弛长度，局部伸长超过 2.5 mm 时失去刚度，断裂时刻由积分状态决定。远端始终可转动但不能平移。",
+    "proposed_model": "原生 MuJoCo 4.1.0，隐式快速积分器、牛顿求解器、椭圆摩擦锥。 自定义肌腱失效步进，无内核补丁。",
+    "omissions": "一维带没有横向变形或带间自碰。肌腱断裂是自定义材料规则，单独加载 XML 不会断裂，必须使用随附的步进器。"
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.03333333
+      ],
+      "phase": "夹住自由端",
+      "command": "从上下夹住松边",
+      "interaction_force": "法向沿竖直方向相向",
+      "expected_response": "末段被约束",
+      "readout": "末节两面载荷"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.03333333,
+        2.06666667
+      ],
+      "phase": "开始起剥",
+      "command": "小幅提起",
+      "interaction_force": "向上拉伸粘接点",
+      "expected_response": "近端率先失效",
+      "readout": "首个损伤时刻"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.06666667,
+        4.26666667
+      ],
+      "phase": "向上回拉",
+      "command": "沿缝回拉",
+      "interaction_force": "拉力朝上且向箱内",
+      "expected_response": "带材弯曲并前移",
+      "readout": "关节角与剩余连接数"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        4.26666667,
+        6.8
+      ],
+      "phase": "调整剥离方向",
+      "command": "改变回拉方向",
+      "interaction_force": "混合弯矩与张力",
+      "expected_response": "分离继续且不重新粘接",
+      "readout": "断裂顺序和长度"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        6.8,
+        8.1
+      ],
+      "phase": "保留远端连接",
+      "command": "保持远端",
+      "interaction_force": "未脱离端抵抗张力",
+      "expected_response": "箱缝露出而远端保留",
+      "readout": "尾端高度和活跃连接"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cohesion",
+      "parameter": "单点拉伸刚度",
+      "unit": "N/m",
+      "prior_source": "工程假设 260 N/m，未做实物辨识。",
+      "response": "剥离前沿和峰值力",
+      "video_constraint": "单目只能看前沿，不能区分刚度和断裂伸长。",
+      "additional_test": "做 90°、180° 恒速剥离并测力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "extension",
+      "parameter": "断裂伸长阈值",
+      "unit": "m",
+      "prior_source": "工程假设 0.0025 m，未做实物辨识。",
+      "response": "首次断裂和释放能",
+      "video_constraint": "阈值会与刚度及段长耦合。",
+      "additional_test": "放大拍摄裂纹前沿并同步法向拉力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "bend",
+      "parameter": "离散抗弯刚度",
+      "unit": "N m/rad",
+      "prior_source": "工程假设 0.0016 N m/rad，未做实物辨识。",
+      "response": "折角与剥离角",
+      "video_constraint": "手遮挡折角，弯曲与粘接力相互影响。",
+      "additional_test": "做无胶悬臂挠曲试验，测两种自由长度。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "mu",
+      "parameter": "夹爪表面滑动摩擦",
+      "unit": "1",
+      "prior_source": "工程假设 1.2 1，未做实物辨识。",
+      "response": "决定法向载荷能否转化为无滑移的切向力。",
+      "video_constraint": "视频看得到滑移，无法分离法向载荷和摩擦。",
+      "additional_test": "按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    }
+  ],
+  "acceptance": {
+    "task": "双侧夹紧至少 80 ms。九个连接中至少六个且少于九个按由近至远顺序断开，覆盖至少三个不同的时刻。末端最后高于起点至少 70 mm。全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。",
+    "physics": {
+      "verification": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+      "validation": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+      "uncertainty_quantification": "对两个物理参数分别做 0.70 倍、1.30 倍单因素反事实。记录失败、力和任务结果。未给出实物先验支持的联合不确定度。",
+      "dynamics": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 1.755 N，最大重叠 0.113 mm。拟合片段关键事件最大偏差 1.02 帧。手套与仿真接触时段 F1 为 0.911，仅作时序诊断。"
+    },
+    "anti_cheat": [
+      {
+        "path": "给工件写状态或施加外力",
+        "check": "检查执行器归属、无焊接、无运动捕捉、外力与目标驱动力为零。"
+      },
+      {
+        "path": "把手指碰到任意表面当作目标载荷",
+        "check": "分对测量并禁用工具与目标的碰撞。"
+      },
+      {
+        "path": "只依据最后一帧宣布成功",
+        "check": "逐步检查中间事件，记录失败对照并保留无效回合。"
+      }
+    ],
+    "calibration": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "mechanisms": {
+      "success": "手指上下夹紧尾端。各关节以扭簧和阻尼抗弯。每个空间肌腱有 4 mm 松弛长度，局部伸长超过 2.5 mm 时失去刚度，断裂时刻由积分状态决定。远端始终可转动但不能平移。",
+      "failure": "没有尾端夹紧则胶带留在纸箱上。拉得过远导致所有连接断开也算失败。",
+      "counterfactual": "将夹爪留在起点并保持张开，到 F380 检查第一个连接。"
+    },
+    "rl": {
+      "observation": "记录关节位置、速度、控制量、指尖触觉和接触对。工件真值只供离线核验。",
+      "action": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。",
+      "reward_constraints": "无奖励函数。按力、轨迹、中间事件与终态独立判定。",
+      "evaluation": "仅比较固定输入的正常、断接触及误动作回放。未进行策略与基线的留出评测。",
+      "status": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。"
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "手套原始读数",
+      "unit": "count",
+      "instrument": "头戴视频的同步手套",
+      "proposed_min_hz": 30,
+      "definition": "每指 4×4 通道求和，增大表示相对活动增强。"
+    },
+    {
+      "key": "normal",
+      "label": "目标法向载荷",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "按指与目标分对求和，压缩为正。"
+    },
+    {
+      "key": "touch",
+      "label": "指尖载荷",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "裸指尖感知区域内所有法向接触，包含非目标物。"
+    },
+    {
+      "key": "fraction",
+      "label": "剥离比例",
+      "unit": "1",
+      "instrument": "MuJoCo 状态，实测计划用编码器或多视角标记",
+      "proposed_min_hz": 1200,
+      "definition": "按肌腱长度阈值失效的连接数量除以九"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "模型与步进器",
+      "target": "逐段揭开纸箱胶带",
+      "change": "自定义肌腱失效步进，无内核补丁。",
+      "regression": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。"
+    },
+    {
+      "layer": "外观",
+      "target": "无外观模型与完整外观模型的动力学一致",
+      "change": "只增加无质量、无碰撞外观。",
+      "regression": "重放参考和断接触，要求广义坐标偏差不超过 10⁻⁶。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "从已经松开的胶带尾端开始，沿纸箱接缝逐步剥离，同时保留另一端。只研究松边后的面内弯曲和逐段分离。无起边、切断、折皱、撕裂或纸箱刚体运动。",
+      "result": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 1.755 N，最大重叠 0.113 mm。",
+      "local_changes": "自定义肌腱失效步进，无内核补丁。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C19/source.json",
+      "label": "头戴视频来源",
+      "note": "F314 右手握住边缘，F345 胶带翘起，F417 有明显回折，F550 露出大段箱缝。"
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C19/alignment.json",
+      "label": "参考时序",
+      "note": "拟合片段关键事件最大偏差 1.02 帧。手套与仿真接触时段 F1 为 0.911，仅作时序诊断。"
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C19/scene.xml",
+      "label": "完整场景",
+      "note": "自定义肌腱失效步进，无内核补丁。"
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C19/physics.json",
+      "label": "接触与步长对照",
+      "note": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 1.755 N，最大重叠 0.113 mm。"
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "单环境回放",
+      "note": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。"
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "复现指南",
+      "note": "回放命令、核验步骤和记录字段。"
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C19.mp4",
+    "sha256": "c65f2075b81d2009abcb570e44306eb8fa01b8609adf832265789e1e83a80f69",
+    "duration_s": 8.133333333333333,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C19.csv",
+    "thumbnail": "evidence/video/C19.jpg",
+    "clock_scope": "第一帧为复位。帧 j 的状态对应 j/30 s，之前的 40 个积分区间提供其载荷。片段含首尾帧，同速无变速。",
+    "projection_scope": "两侧为相同像素范围的裁切。按视频视场角、人工对应点和名义尺寸拟合针孔相机。像素残差只描述参与拟合的关键帧。"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "精简几何的中位吞吐为每秒 187.5 个控制区间，完整外观为 184.7。",
+    "blocker": "一维带没有横向变形或带间自碰。肌腱断裂是自定义材料规则，单独加载 XML 不会断裂，必须使用随附的步进器。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "witness": "F314 右手握住边缘，F345 胶带翘起，F417 有明显回折，F550 露出大段箱缝。",
+    "first_test": "做 90°、180° 恒速剥离并测力。"
+  }
+}

@@ -271,8 +271,8 @@
         "total": 56
       },
       "ai_review": {
-        "reviewed_on": "2026-12-22",
-        "path": "reviews/C10/2026-12-22.json",
+        "reviewed_on": "2026-12-28",
+        "path": "reviews/C10/2026-12-28.json",
         "matches": true,
         "reviewer": "Codex AI",
         "scores": {
@@ -371,8 +371,8 @@
         "changes": {
           "06.3": {
             "source": "legacy",
-            "locator": "validation.json · 3.17.0 perturbations, 96 trials. Compare workflow step 06 with the 4.1.0 CPU archive.",
-            "reason": "The cited parameter sweep covers 3.17.0. The 4.1.0 step-size and local action controls test other variables. Repeat the material and contact sweep on the assessed build and retain invalid trials.",
+            "locator": "evidence/stone/validation.json perturbations.{closed_0.01,open_0.01,stress_0.08} and cases/C10/workflow.json steps.06.outputs.propagation. Compare protocol-4.1.json environment.mujoco.",
+            "reason": "The 12 groups of eight trials belong to MuJoCo 3.17.0. Changing action channels or integration step on 4.1.0 does not repeat that parameter sweep. Repeat the friction and compliance draws on the assessed configuration, logging each input, event change and rejected run.",
             "status": "none"
           }
         }
@@ -381,6 +381,11 @@
         {
           "reviewed_on": "2026-12-22",
           "path": "reviews/C10/2026-12-22.json",
+          "matches": true
+        },
+        {
+          "reviewed_on": "2026-12-28",
+          "path": "reviews/C10/2026-12-28.json",
           "matches": true
         }
       ],
@@ -533,8 +538,8 @@
         "total": 56
       },
       "ai_review": {
-        "reviewed_on": "2026-12-22",
-        "path": "reviews/C13/2026-12-22.json",
+        "reviewed_on": "2026-12-28",
+        "path": "reviews/C13/2026-12-28.json",
         "matches": true,
         "reviewer": "Codex AI",
         "scores": {
@@ -636,6 +641,11 @@
         {
           "reviewed_on": "2026-12-22",
           "path": "reviews/C13/2026-12-22.json",
+          "matches": true
+        },
+        {
+          "reviewed_on": "2026-12-28",
+          "path": "reviews/C13/2026-12-28.json",
           "matches": true
         }
       ],
@@ -792,8 +802,8 @@
         "total": 56
       },
       "ai_review": {
-        "reviewed_on": "2026-12-22",
-        "path": "reviews/C15/2026-12-22.json",
+        "reviewed_on": "2026-12-28",
+        "path": "reviews/C15/2026-12-28.json",
         "matches": true,
         "reviewer": "Codex AI",
         "scores": {
@@ -892,14 +902,14 @@
         "changes": {
           "02.4": {
             "source": "E1",
-            "locator": "AUDIT.md 02.4 and 12.4. Compare protocol.json evaluation modes and the R1 controls in REPLAY.md.",
-            "reason": "Fingertip feedback is a named mechanism. The modulus, contact and idle tests do not distinguish feedback from replay of the fitted glove commands. The no-grip-feedback mode is listed without a discriminating readout and prediction for this release. Specify the expected change in grip load or slip with feedback disabled.",
+            "locator": "AUDIT.md 02.4 items 1–3 and 12.4 item 1, protocol.json evaluation.nominal, study.json design.selection and REPLAY.md 1–6.",
+            "reason": "The glove versus fixed-four pair changes the fitted middle-finger schedule. R1 replays commands and the parent no-grip-feedback label supplies no prediction for this controller. Apply the same load disturbance to both arms of a test, disable only fingertip feedback in one and test whether slip increases or grip-load recovery slows.",
             "status": "none"
           },
           "07.3": {
             "source": "E5",
-            "locator": "nominal.json report.max.slip_m for the four-digit command sequence. See protocol.json failure.slip_since_grip_m_gt.",
-            "reason": "The nominal replay reports maximum grip slip independently of the commands. The nonnegative slip stays below the documented 12 mm limit. This is one simulation response.",
+            "locator": "nominal.json mode glove, report.max.slip_m. Compare protocol.json failure.slip_since_grip_m_gt and trials.csv mode glove, slip_mm.",
+            "reason": "The free sponge moves in response to the archived robot commands. Peak slip is a separately observed nonnegative distance of 3.0953 mm. The protocol rejects values above 12 mm. Retain this one simulated response and repeat with instrumented specimens to test transfer.",
             "measurement": {
               "samples": 1,
               "value": 0.0030953006975163884,
@@ -915,6 +925,11 @@
         {
           "reviewed_on": "2026-12-22",
           "path": "reviews/C15/2026-12-22.json",
+          "matches": true
+        },
+        {
+          "reviewed_on": "2026-12-28",
+          "path": "reviews/C15/2026-12-28.json",
           "matches": true
         }
       ],
@@ -1066,8 +1081,8 @@
         "total": 56
       },
       "ai_review": {
-        "reviewed_on": "2026-12-22",
-        "path": "reviews/C16/2026-12-22.json",
+        "reviewed_on": "2026-12-28",
+        "path": "reviews/C16/2026-12-28.json",
         "matches": true,
         "reviewer": "Codex AI",
         "scores": {
@@ -1166,14 +1181,14 @@
         "changes": {
           "02.4": {
             "source": "E1",
-            "locator": "PROTOCOL.md 02.1–02.4 and 07.4. See README fixed control sensitivity for joint mass and friction changes.",
-            "reason": "Sliding friction is explicitly claimed. Cutting hand contact removes the drive as well as traction. Support and brace loads do not distinguish mat resistance from hand torque. Specify a mat-only friction change at fixed grip and mass with a predicted slide or yaw response.",
+            "locator": "PROTOCOL.md Document audit 02.1–02.4 and Execution audit 07.4, README.md fixed-control sweep, perturbation.csv input.table and input.fingers.",
+            "reason": "Removing robot contact eliminates the applied torque. The sweep also ties parcel and mat friction together. Neither comparison isolates the claimed sliding resistance. Vary only effective mat–parcel sliding friction, with grip, torsional friction, mass and commands fixed. Test whether higher resistance delays sliding onset and reduces travel at equal hand loading.",
             "status": "none"
           },
           "07.3": {
             "source": "E3",
-            "locator": "audit.json full.metrics.end_mm and PROTOCOL.md event gate 2, final XY error at most 8 mm.",
-            "reason": "The prescribed arm motion leaves the box free. Its independently read planar error is within the stated band, just as for the cup endpoint test. This does not clear the joint-limit failure.",
+            "locator": "audit.json full.metrics.end_mm, trace.csv full F209 x_m and y_m, model.json goal_xy_m_yaw_rad first two entries, PROTOCOL.md Event gates 2.",
+            "reason": "The Euclidean distance from the simulated free-box centre to the fitted planar target is 0.49179 mm under robot-only commands. This meets the inclusive 8 mm limit. Check the brace independently as seed 813 illustrates, and keep the joint-range violation.",
             "measurement": {
               "samples": 1,
               "value": 0.4917934498866347,
@@ -1189,6 +1204,11 @@
         {
           "reviewed_on": "2026-12-22",
           "path": "reviews/C16/2026-12-22.json",
+          "matches": true
+        },
+        {
+          "reviewed_on": "2026-12-28",
+          "path": "reviews/C16/2026-12-28.json",
           "matches": true
         }
       ],
@@ -1342,8 +1362,8 @@
         "total": 56
       },
       "ai_review": {
-        "reviewed_on": "2026-12-22",
-        "path": "reviews/C17/2026-12-22.json",
+        "reviewed_on": "2026-12-28",
+        "path": "reviews/C17/2026-12-28.json",
         "matches": true,
         "reviewer": "Codex AI",
         "scores": {
@@ -1442,8 +1462,8 @@
         "changes": {
           "02.4": {
             "source": "E1",
-            "locator": "PROTOCOL.md 02.3, 02.4 and 07.4. See the full and nocontact object traces.",
-            "reason": "The cut removes every robot–cup force. Opposing loads and clearance establish carrying, but do not isolate the claimed frictional lift from geometric engagement at the tapered wall or rim. Specify a friction-only comparison at matched pinch and track vertical tangential support.",
+            "locator": "PROTOCOL.md Document audit 02.1–02.4 and 03.1, Event gates 2 and 4, Execution audit 07.4. See audit.json full.objects and nocontact.",
+            "reason": "Cutting all cup contacts removes rim or inclined-wall support along with friction. Paired normal loads and zero mat support cannot separate them. Reduce only effective finger–wall sliding friction at fixed commands, geometry and mass. Predict less clearance and earlier slip for frictional lift. If lift persists, inspect vertical normal impulse near the rim.",
             "status": "none"
           }
         }
@@ -1452,6 +1472,11 @@
         {
           "reviewed_on": "2026-12-22",
           "path": "reviews/C17/2026-12-22.json",
+          "matches": true
+        },
+        {
+          "reviewed_on": "2026-12-28",
+          "path": "reviews/C17/2026-12-28.json",
           "matches": true
         }
       ],

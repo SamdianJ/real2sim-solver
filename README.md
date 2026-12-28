@@ -24,6 +24,12 @@ The [rubric](schema/rubric.json) specifies four checks per step. Read the [workf
 - A step shows passes out of four. A stage shows passes over its fixed denominator. Evidence coverage is the number of passes and measured failures divided by 56. RL checks always count. There is no overall score or ranking.
 - Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness have separate conclusions. The project defines L1–L3 engineering targets independently of real-world confirmation and whole-task policy success.
 
+## Two scoring rounds
+
+**Self-assessment** is calculated when evidence is submitted. **AI review** is a separate weekly reading of the original evidence by Codex. Maintainers publish the proposed reviews through a pull request. Compare both columns for every stage, step and check, including evidence coverage. Neither column takes precedence. A missing or outdated review is pending. An AI review cannot supply an operator signature, physical validation or an RL level.
+
+Each round uses the same 56 requirements. For example, a successful contact cut can show that contact is necessary without telling us whether a cup is lifted by friction or supported by its rim. The review checks whether the proposed signals can distinguish these mechanisms. See the [review procedure](CONTRIBUTING.md#weekly-ai-review) and [review schema](schema/review.schema.json).
+
 ## Gallery videos
 
 Start with [Stone's 24-second comparison](evidence/video/packing.mp4). Real footage is on the left and simulation on the right. Jump to tray opening at 0 s, the first carton at 6 s or the last carton at 14 s. **Key mechanism** shows [two simulated corner models](evidence/stone/corner.mp4). Expand **Scores and evidence** to inspect the 14 steps.
@@ -45,7 +51,7 @@ Both entry paths require a `comparison_video`. A separate `mechanism_video` is o
 
 [Inspect the 56 checks](https://samdianj.github.io/real2sim-solver/case-C10.html) · [Case manifest](evaluations/C10.json) · [Technical report](cases/C10/REPORT.en.md) · [Acceptance](cases/C10/ACCEPTANCE.en.md) · [Run instructions](runners/stone/README.md)
 
-Under v2.1, Stone passes 9/12 checks for task understanding, 20/32 for physics and simulation, and 9/12 for training readiness. The archive supports 41/56 decisions (73.2%). Of these, 38 pass and three fail. The remaining 15 stay **None**. The task definition, observed practices and acceptance boundaries are documented. Independent process sign-off is still open.
+In its v2.1 submission, Stone passes 9/12 checks for task understanding, 20/32 for physics and simulation, and 9/12 for training readiness. The archive supports 41/56 decisions (73.2%). Of these, 38 pass and three fail. The remaining 15 stay **None**. The task definition, observed practices and acceptance boundaries are documented. Independent process sign-off is still open.
 
 The three failures concern six invalid GPU interventions out of 80, a held-out optical span ratio of 1.025 outside 1.119–1.276 and five unexpected training stops. The dual-wrist packing study tests tray opening, six transfers and withdrawal. CPU references passed 15/15 checks and 12/12 local interventions. The archived videos use a separate configuration. Zero auditable mechanical bench samples leave physical validation inconclusive. The grouped GPU candidate stopped on 5 of 16 launches and missed L1. The 59/64 policy result covers opening after a scripted approach. Autonomous six-carton packing remains untested. The [archive notes](evidence/stone/workflow/README.md) identify which runs can be recounted and which implementations and weights are unavailable.
 

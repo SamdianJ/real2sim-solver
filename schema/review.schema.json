@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:real2sim:ai-review:1.0.0",
+  "$defs": {
+    "decision": {
+      "oneOf": [
+        {
+          "const": "confirm"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "measurement": {
+              "type": "object",
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "source",
+            "locator",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]*[0-9]$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "rubric_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reviewer": {
+      "const": "Codex AI"
+    },
+    "reviewed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "baseline_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "notes": {
+      "type": "object",
+      "properties": {
+        "01": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "02": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "03": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "04": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "05": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "06": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "07": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "08": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "09": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "10": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "11": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "12": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "13": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "14": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "01.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "01.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "01.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "01.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "02.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "02.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "02.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "02.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "03.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "03.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "03.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "03.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "04.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "04.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "04.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "04.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "05.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "05.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "05.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "05.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "06.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "06.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "06.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "06.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "07.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "07.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "07.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "07.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "08.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "08.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "08.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "08.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "09.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "09.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "09.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "09.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "10.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "10.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "10.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "10.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "11.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "11.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "11.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "11.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "12.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "12.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "12.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "12.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "13.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "13.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "13.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "13.4": {
+          "$ref": "#/$defs/decision"
+        },
+        "14.1": {
+          "$ref": "#/$defs/decision"
+        },
+        "14.2": {
+          "$ref": "#/$defs/decision"
+        },
+        "14.3": {
+          "$ref": "#/$defs/decision"
+        },
+        "14.4": {
+          "$ref": "#/$defs/decision"
+        }
+      },
+      "required": [
+        "01.1",
+        "01.2",
+        "01.3",
+        "01.4",
+        "02.1",
+        "02.2",
+        "02.3",
+        "02.4",
+        "03.1",
+        "03.2",
+        "03.3",
+        "03.4",
+        "04.1",
+        "04.2",
+        "04.3",
+        "04.4",
+        "05.1",
+        "05.2",
+        "05.3",
+        "05.4",
+        "06.1",
+        "06.2",
+        "06.3",
+        "06.4",
+        "07.1",
+        "07.2",
+        "07.3",
+        "07.4",
+        "08.1",
+        "08.2",
+        "08.3",
+        "08.4",
+        "09.1",
+        "09.2",
+        "09.3",
+        "09.4",
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4",
+        "12.1",
+        "12.2",
+        "12.3",
+        "12.4",
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.4",
+        "14.1",
+        "14.2",
+        "14.3",
+        "14.4"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "rubric_version",
+    "reviewer",
+    "reviewed_on",
+    "baseline_sha256",
+    "notes",
+    "checks"
+  ],
+  "additionalProperties": false
+}

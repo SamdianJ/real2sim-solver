@@ -270,6 +270,120 @@
         "covered": 41,
         "total": 56
       },
+      "ai_review": {
+        "reviewed_on": "2026-12-22",
+        "path": "reviews/C10/2026-12-22.json",
+        "matches": true,
+        "reviewer": "Codex AI",
+        "scores": {
+          "steps": {
+            "01": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "02": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "03": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "04": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "05": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "06": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "07": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "08": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "09": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "10": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "11": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "12": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "13": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "14": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            }
+          },
+          "phases": {
+            "Task Understanding": {
+              "passed": 9,
+              "total": 12,
+              "percent": 75.0
+            },
+            "Physics & Simulation": {
+              "passed": 19,
+              "total": 32,
+              "percent": 59.4
+            },
+            "Training Readiness": {
+              "passed": 9,
+              "total": 12,
+              "percent": 75.0
+            }
+          },
+          "covered": 40,
+          "total": 56
+        },
+        "changes": {
+          "06.3": {
+            "source": "legacy",
+            "locator": "validation.json · 3.17.0 perturbations, 96 trials. Compare workflow step 06 with the 4.1.0 CPU archive.",
+            "reason": "The cited parameter sweep covers 3.17.0. The 4.1.0 step-size and local action controls test other variables. Repeat the material and contact sweep on the assessed build and retain invalid trials.",
+            "status": "none"
+          }
+        }
+      },
+      "review_history": [
+        {
+          "reviewed_on": "2026-12-22",
+          "path": "reviews/C10/2026-12-22.json",
+          "matches": true
+        }
+      ],
       "url": "case-C10.html",
       "tier_label": "L1 not qualified",
       "evidence_types": [
@@ -418,6 +532,113 @@
         "covered": 33,
         "total": 56
       },
+      "ai_review": {
+        "reviewed_on": "2026-12-22",
+        "path": "reviews/C13/2026-12-22.json",
+        "matches": true,
+        "reviewer": "Codex AI",
+        "scores": {
+          "steps": {
+            "01": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "02": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "03": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "04": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "05": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "06": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "07": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "08": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "09": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "10": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "11": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "12": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "13": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "14": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            }
+          },
+          "phases": {
+            "Task Understanding": {
+              "passed": 10,
+              "total": 12,
+              "percent": 83.3
+            },
+            "Physics & Simulation": {
+              "passed": 18,
+              "total": 32,
+              "percent": 56.2
+            },
+            "Training Readiness": {
+              "passed": 4,
+              "total": 12,
+              "percent": 33.3
+            }
+          },
+          "covered": 33,
+          "total": 56
+        },
+        "changes": {}
+      },
+      "review_history": [
+        {
+          "reviewed_on": "2026-12-22",
+          "path": "reviews/C13/2026-12-22.json",
+          "matches": true
+        }
+      ],
       "url": "case-C13.html",
       "tier_label": "Unverified",
       "evidence_types": [
@@ -570,6 +791,133 @@
         "covered": 35,
         "total": 56
       },
+      "ai_review": {
+        "reviewed_on": "2026-12-22",
+        "path": "reviews/C15/2026-12-22.json",
+        "matches": true,
+        "reviewer": "Codex AI",
+        "scores": {
+          "steps": {
+            "01": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "02": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "03": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "04": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "05": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "06": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "07": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "08": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "09": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "10": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "11": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "12": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "13": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "14": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            }
+          },
+          "phases": {
+            "Task Understanding": {
+              "passed": 8,
+              "total": 12,
+              "percent": 66.7
+            },
+            "Physics & Simulation": {
+              "passed": 22,
+              "total": 32,
+              "percent": 68.8
+            },
+            "Training Readiness": {
+              "passed": 5,
+              "total": 12,
+              "percent": 41.7
+            }
+          },
+          "covered": 35,
+          "total": 56
+        },
+        "changes": {
+          "02.4": {
+            "source": "E1",
+            "locator": "AUDIT.md 02.4 and 12.4. Compare protocol.json evaluation modes and the R1 controls in REPLAY.md.",
+            "reason": "Fingertip feedback is a named mechanism. The modulus, contact and idle tests do not distinguish feedback from replay of the fitted glove commands. The no-grip-feedback mode is listed without a discriminating readout and prediction for this release. Specify the expected change in grip load or slip with feedback disabled.",
+            "status": "none"
+          },
+          "07.3": {
+            "source": "E5",
+            "locator": "nominal.json report.max.slip_m for the four-digit command sequence. See protocol.json failure.slip_since_grip_m_gt.",
+            "reason": "The nominal replay reports maximum grip slip independently of the commands. The nonnegative slip stays below the documented 12 mm limit. This is one simulation response.",
+            "measurement": {
+              "samples": 1,
+              "value": 0.0030953006975163884,
+              "unit": "m",
+              "min": 0,
+              "max": 0.012
+            },
+            "status": "pass"
+          }
+        }
+      },
+      "review_history": [
+        {
+          "reviewed_on": "2026-12-22",
+          "path": "reviews/C15/2026-12-22.json",
+          "matches": true
+        }
+      ],
       "url": "case-C15.html",
       "tier_label": "Unverified",
       "evidence_types": [
@@ -717,6 +1065,133 @@
         "covered": 30,
         "total": 56
       },
+      "ai_review": {
+        "reviewed_on": "2026-12-22",
+        "path": "reviews/C16/2026-12-22.json",
+        "matches": true,
+        "reviewer": "Codex AI",
+        "scores": {
+          "steps": {
+            "01": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "02": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "03": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "04": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "05": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "06": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "07": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "08": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "09": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "10": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "11": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "12": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "13": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "14": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            }
+          },
+          "phases": {
+            "Task Understanding": {
+              "passed": 8,
+              "total": 12,
+              "percent": 66.7
+            },
+            "Physics & Simulation": {
+              "passed": 18,
+              "total": 32,
+              "percent": 56.2
+            },
+            "Training Readiness": {
+              "passed": 3,
+              "total": 12,
+              "percent": 25.0
+            }
+          },
+          "covered": 30,
+          "total": 56
+        },
+        "changes": {
+          "02.4": {
+            "source": "E1",
+            "locator": "PROTOCOL.md 02.1–02.4 and 07.4. See README fixed control sensitivity for joint mass and friction changes.",
+            "reason": "Sliding friction is explicitly claimed. Cutting hand contact removes the drive as well as traction. Support and brace loads do not distinguish mat resistance from hand torque. Specify a mat-only friction change at fixed grip and mass with a predicted slide or yaw response.",
+            "status": "none"
+          },
+          "07.3": {
+            "source": "E3",
+            "locator": "audit.json full.metrics.end_mm and PROTOCOL.md event gate 2, final XY error at most 8 mm.",
+            "reason": "The prescribed arm motion leaves the box free. Its independently read planar error is within the stated band, just as for the cup endpoint test. This does not clear the joint-limit failure.",
+            "measurement": {
+              "samples": 1,
+              "value": 0.4917934498866347,
+              "unit": "mm",
+              "min": 0,
+              "max": 8
+            },
+            "status": "pass"
+          }
+        }
+      },
+      "review_history": [
+        {
+          "reviewed_on": "2026-12-22",
+          "path": "reviews/C16/2026-12-22.json",
+          "matches": true
+        }
+      ],
       "url": "case-C16.html",
       "tier_label": "Unverified",
       "evidence_types": [
@@ -866,6 +1341,120 @@
         "covered": 30,
         "total": 56
       },
+      "ai_review": {
+        "reviewed_on": "2026-12-22",
+        "path": "reviews/C17/2026-12-22.json",
+        "matches": true,
+        "reviewer": "Codex AI",
+        "scores": {
+          "steps": {
+            "01": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "02": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "03": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "04": {
+              "passed": 3,
+              "total": 4,
+              "percent": 75.0
+            },
+            "05": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "06": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "07": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "08": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "09": {
+              "passed": 1,
+              "total": 4,
+              "percent": 25.0
+            },
+            "10": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "11": {
+              "passed": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "12": {
+              "passed": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "13": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "14": {
+              "passed": 0,
+              "total": 4,
+              "percent": 0.0
+            }
+          },
+          "phases": {
+            "Task Understanding": {
+              "passed": 8,
+              "total": 12,
+              "percent": 66.7
+            },
+            "Physics & Simulation": {
+              "passed": 19,
+              "total": 32,
+              "percent": 59.4
+            },
+            "Training Readiness": {
+              "passed": 2,
+              "total": 12,
+              "percent": 16.7
+            }
+          },
+          "covered": 29,
+          "total": 56
+        },
+        "changes": {
+          "02.4": {
+            "source": "E1",
+            "locator": "PROTOCOL.md 02.3, 02.4 and 07.4. See the full and nocontact object traces.",
+            "reason": "The cut removes every robot–cup force. Opposing loads and clearance establish carrying, but do not isolate the claimed frictional lift from geometric engagement at the tapered wall or rim. Specify a friction-only comparison at matched pinch and track vertical tangential support.",
+            "status": "none"
+          }
+        }
+      },
+      "review_history": [
+        {
+          "reviewed_on": "2026-12-22",
+          "path": "reviews/C17/2026-12-22.json",
+          "matches": true
+        }
+      ],
       "url": "case-C17.html",
       "tier_label": "Unverified",
       "evidence_types": [

@@ -1,6 +1,6 @@
 {% extends "base.jinja" %}
 {% from "case_film.jinja" import case_film %}
-{% from "metrics.jinja" import phases, badges, mode %}
+{% from "metrics.jinja" import comparison, mode %}
 {% block head %}
 <script>
 const legacy = {{redirects|tojson}};
@@ -63,14 +63,18 @@ window.addEventListener('hashchange', openLegacy);
     {{case_film(item, preload=loop.first)}}
     <p class="entry-meta"><a href="{{item.source}}">Source ↗</a> · {{item.solvers|join(', ')}} · {{item.mechanisms|join(' / ')}}</p>
     <details class="score-drawer">
-      <summary>Scores and evidence <span>14 steps</span></summary>
-      {{phases(item.scores)}}
+      <summary>Scores and evidence <span>{{'Self + AI' if item.ai_review else 'AI pending'}}</span></summary>
+      {{comparison(item, item.url)}}
+      <p class="mini-key">Passes per step (out of 4) <b>Self</b> <b>AI</b></p>
       <div class="mini" aria-label="Step scores">
         {% for n,row in item.scores.steps.items() %}
-        <a href="{{item.url}}#score-{{n}}" aria-label="Step {{n}}, {{row.passed}} of 4" title="{{rubric.steps[n].title}} · {{row.passed}}/4"><i style="--value:{{row.percent}}%"></i>{{n}}<small>{{row.passed}}/4</small></a>
+        {% set other = item.ai_review.scores.steps[n] if item.ai_review else none %}
+        <a href="{{item.url}}#score-{{n}}" title="{{rubric.steps[n].title}}" aria-label="Step {{n}}, self {{row.passed}}/4, AI {{other.passed|string + '/4' if other else 'pending'}}">
+          {{n}}<span><i style="--value:{{row.percent}}%"></i><i style="{{'--value:' ~ other.percent ~ '%' if other else 'visibility:hidden'}}"></i></span>
+          <small>{{row.passed}}</small><small>{{other.passed if other else '—'}}</small>
+        </a>
         {% endfor %}
       </div>
-      {{badges(item)}}
     </details>
   </article>
   {% endfor %}
@@ -131,6 +135,7 @@ window.addEventListener('hashchange', openLegacy);
 <section class="wrap block" id="schema">
   <p class="eyebrow">Evaluation / v{{rubric.version}}</p>
   <h2>How we evaluate</h2>
+  <p>The submission generates a self-assessment. Each week Codex reviews all cases against the same 56 checks, including omitted mechanisms and competing explanations. Maintainers publish the AI review by pull request. Both rounds are shown side by side, with separate evidence coverage and no combined score.</p>
   <div class="columns">
     <div>
       <h3>56 evidence requirements</h3>
@@ -155,7 +160,7 @@ window.addEventListener('hashchange', openLegacy);
       <p>Task feasibility, physics and dynamics, anti-cheating, calibration, success and failure mechanisms, and RL readiness each require their own evidence. A tier alone cannot establish real-world validity or full-task learning.</p>
     </div>
   </div>
-  <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="{{blob}}docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
+  <div class="choices"><a href="schema/evaluation.schema.json">Evaluation Schema ↗</a><a href="schema/review.schema.json">AI review schema ↗</a><a href="schema/rubric.json">Scoring rubric ↗</a><a href="{{blob}}docs/WORKFLOW.en.md">Workflow guide ↗</a></div>
 </section>
 <section class="wrap block" id="docs">
   <p class="eyebrow">Contribute / Documentation</p>

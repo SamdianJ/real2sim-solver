@@ -1,17 +1,39 @@
-{% macro phases(scores) %}
-<div class="phase-stats">
-  {% for group, row in scores.phases.items() %}
-  <div><span>{{group}}</span><b>{{row.passed}} / {{row.total}}</b><small>{{'%g'|format(row.percent)}}%</small>
-    <meter min="0" max="{{row.total}}" value="{{row.passed}}" aria-label="{{group}}"></meter>
-  </div>
-  {% endfor %}
-</div>
+{% macro mode(item) %}{{'Public assessment' if item.mode=='public' else 'Reproducible assessment'}}{% endmacro %}
+
+{% macro cell(row) %}
+  {% if row %}<b>{{'%g'|format(row.percent)}}%</b> <small>{{row.passed}}/{{row.total}}</small>
+  <i style="--value:{{row.percent}}%"></i>{% else %}—{% endif %}
 {% endmacro %}
-{% macro badges(item) %}
+
+{% macro comparison(item, prefix='') %}
+{% set ai = item.ai_review %}
+<table class="phase-stats" aria-label="Self-assessment and AI review">
+  <thead><tr>
+    <th scope="col">Stage</th>
+    <th scope="col">Self-assessment<small>{{item.as_of}}</small></th>
+    <th scope="col">AI review<small>{{ai.reviewed_on if ai else 'Pending'}}</small></th>
+  </tr></thead>
+  <tbody>
+    {% for group, row in item.scores.phases.items() %}
+    <tr><th scope="row">{{group}}</th><td>{{cell(row)}}</td><td>{{cell(ai.scores.phases[group] if ai else none)}}</td></tr>
+    {% endfor %}
+    <tr><th scope="row">Evidence coverage</th>
+      {% for scores in (item.scores, ai.scores if ai else none) %}
+      <td>{% if scores %}<b>{{'%.1f'|format(scores.covered*100/56)}}%</b> <small>{{scores.covered}}/56</small>{% else %}—{% endif %}</td>
+      {% endfor %}
+    </tr>
+  </tbody>
+</table>
+<p class="review-note">
+  {% if ai %}
+  <a href="{{ai.path}}">Codex AI review ↗</a> ·
+  {% if ai.changes %}Different findings {% for q in ai.changes %}<a href="{{prefix}}#q-{{q}}">{{q}}</a>{{', ' if not loop.last}}{% endfor %}
+  {% else %}All 56 findings agree.{% endif %}
+  {% else %}AI review pending{% if item.review_history %} for the updated submission{% endif %}.{% endif %}
+</p>
+{% if item.attribution=='third_party' %}<p class="review-note">The self-assessment uses the original external submission. It does not imply author sign-off.</p>{% endif %}
 <div class="outcomes">
-  <span>Evidence <b>{{item.scores.covered}}/56 · {{'%.1f'|format(item.scores.covered*100/56)}}%</b></span>
   <span>Physical validation <b>{{item.physical}}</b></span>
   <span>RL tier <b>{{item.tier_label}}</b></span>
 </div>
 {% endmacro %}
-{% macro mode(item) %}{{'Public assessment' if item.mode=='public' else 'Reproducible assessment'}}{% endmacro %}

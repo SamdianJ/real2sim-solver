@@ -8,6 +8,28 @@
 2. [Import the bundle](https://samdianj.github.io/real2sim-solver/evaluate.html). Append as many JSON files as needed, each containing one record or a list. You can also prepare the entire `evidence` array offline. Keep it empty if there is no material. The browser keeps one local draft. Export it before replacing it.
 3. Check the computed results and recognition warnings. Export `<ID>.json` to `evaluations/` and open a PR. Maintainers verify the cited sources, scope and protocol limits before publishing the generated pages. Scoring reads the submitted JSON offline. Only a requested preview or a published player loads external video links.
 
+### Weekly AI review
+
+Submitting evidence produces round one. The attribution field describes who submitted it. Even a third-party submission starts without a second round. Stone retains its original external attribution. Do not submit reviews or percentages inside an evaluation.
+
+Codex prepares one weekly pull request covering **every** Gallery case, including unchanged ones. The commands below use the first review date as an example. The schedule runs in the maintainer’s local Codex app. A clone can run the same tools manually. Use a fresh output directory for drafts.
+
+```sh
+python tools/review.py --prepare work/review --date 2026-12-22
+# Complete the drafts and copy the dated files into reviews/<ID>/
+python tools/review.py --check --date 2026-12-22
+python tools/build_site.py
+python tools/check.py
+python -m unittest discover -s tests
+python tests/browser_checks.py
+```
+
+1. Work from current main. Check [the rubric](schema/rubric.json), the actual protocol and source records, the previous review and the 56 findings from `python tools/evaluation.py evaluations/<ID>.json`. Recount claims where possible. Identify untested mechanisms and alternatives. For step 02, state which signal and controlled change could distinguish competing explanations. Separate test design, simulation results and real measurements.
+2. Complete one [review](schema/review.schema.json) per case. Write a note for each of the 14 steps and examine each check. Use `"confirm"` for agreement, including missing evidence. A different finding needs the registered source ID, a precise locator and a reason. Without a measurement, the finding becomes **None**. To credit an overlooked measurement or record a measured failure, include `measurement` in the rubric format. The scorer uses the same evidence kinds and rules as round one. A missing test is never a measured failure. See [C16](reviews/C16/2026-12-22.json).
+3. Add dated records under `reviews/<ID>/YYYY-MM-DD.json`. Keep previous weeks and original evidence intact. Refresh the entire batch if evidence changes mid-review. Check the generated pages, then use `gh pr create`. Maintainers verify the cited passages, units, thresholds and independence of each comparison before merging. AI cannot sign 01.3 or replace the pinned training campaign. Acceptance decisions remain separate.
+
+In [gallery.json](gallery.json), `scores` retains submission results for compatibility. `ai_review.scores` is the parallel AI assessment. Neither is a primary grade. The latest review must match the case version, rubric and SHA-256 of the normalized submission, rubric and first-round findings. Otherwise `ai_review` is null. Follow `review_history` to inspect earlier reviews. A binding identifies the records under review, not the identity of a reviewer or the contents of mutable external links.
+
 ### Gallery videos
 
 The v2.2 submission schema keeps rubric v2.1.0. Both public and reproducible submissions need a comparison video, including older drafts. [Stone's manifest](evaluations/C10.json) shows all video fields.

@@ -33,7 +33,7 @@
 <section class="pale"><div class="wrap block compact">
   <p class="eyebrow">Evidence submission / Rubric v2.1.0</p>
   <h1>Submit evidence</h1>
-  <p class="deck">Add your comparison video and attach the evidence for one version of the task. The browser calculates all 56 results from the records you provide.</p>
+  <p class="deck">Add your comparison video and attach the evidence for one version of the task. The browser calculates the first round, your self-assessment, from all 56 evidence checks.</p>
   <div class="choices">
     <label class="cta file-label">Import bundle<input type="file" id="import" accept=".json,application/json"></label>
     <a href="schema/evidence-template.json" download>Blank template ↓</a>
@@ -76,7 +76,7 @@
       <details id="warnings" hidden><summary></summary><ul></ul></details>
     </section>
     <section id="results">
-      <h2>Computed results</h2>
+      <h2>Self-assessment</h2>
       <p>Missing, unreadable and inconclusive records show <b>None · 无</b>. Measured failures count toward coverage. Only verified passes earn points.</p>
       <details class="inspection" id="inspection-01">
         <summary><span>01 · Domain Expertise</span><b></b></summary>
@@ -597,6 +597,7 @@
     </section>
     <section id="submit">
       <h2>Submit for review</h2>
+      <p>Codex reviews the entire Gallery weekly. Maintainers publish the separate AI review by pull request. The two results appear side by side. Submission attribution identifies the source and cannot set an AI score.</p>
       <p>Export the bundle and add it under <code id="destination">evaluations/</code> in a GitHub pull request. A maintainer checks the cited sources. For a reproducible submission, follow the <a href="https://github.com/SamdianJ/real2sim-solver/blob/main/CONTRIBUTING.md">engineering archive guide</a>.</p>
       <div class="choices"><button class="cta" id="export">Export JSON ↓</button><a href="https://github.com/SamdianJ/real2sim-solver/upload/main/evaluations" target="_blank" rel="noopener">Add file on GitHub ↗</a></div>
     </section>

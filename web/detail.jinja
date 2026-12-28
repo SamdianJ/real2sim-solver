@@ -1,6 +1,6 @@
 {% extends "base.jinja" %}
 {% from "case_film.jinja" import case_film %}
-{% from "metrics.jinja" import phases as phase_scores, badges, mode %}
+{% from "metrics.jinja" import comparison, cell, mode %}
 {% block title %}{{item.title}} · Real2Sim Solver{% endblock %}
 {% macro citations(ids) %}
   {% for sid in ids %}
@@ -17,7 +17,7 @@
   {{case_film(item)}}
   {% if item.comparison_caption is defined %}<p class="deck">{{item.scope}}</p>{% endif %}
   <p>{{item.task}} · {{item.mechanisms|join(' · ')}} · {{item.solvers|join(', ')}}</p>
-  <p><a href="{{item.source}}">Source ↗</a> · {{item.version}} · {{item.as_of}} · {{item.assessor}} ({{'author declaration' if item.attribution=='self' else 'third-party assessment'}})</p>
+  <p><a href="{{item.source}}">Source ↗</a> · {{item.version}} · {{item.as_of}} · {{item.assessor}} ({{'author submission' if item.attribution=='self' else 'external submission'}})</p>
   <div class="choices">
     <a class="cta" href="#findings">View 56 requirements ↓</a>
     {% if extra %}<a href="#exhibit">影片与专项实验 ↓</a>{% endif %}
@@ -31,18 +31,28 @@
     <a href="{{blob}}cases/{{item.id}}/ACCEPTANCE.en.md">Acceptance ↗</a>
     {% endif %}
   </div>
-  {{phase_scores(item.scores)}}{{badges(item)}}
+  {% set ai = item.ai_review %}
+  {{comparison(item)}}
+  {% if item.review_history|length > 1 or (item.review_history and not ai) %}
+  <details class="sources"><summary>AI review history</summary>
+    {% for prior in item.review_history|reverse %}<p><a href="{{prior.path}}">{{prior.reviewed_on}}</a>{% if not prior.matches %} · Earlier evidence or rubric{% endif %}</p>{% endfor %}
+  </details>
+  {% endif %}
 </div></section>
 <section class="wrap block compact" id="findings">
   <p class="eyebrow">Review / rubric v{{rubric.version}}</p>
   <h2>Step scores and evidence</h2>
   <p>Select a row for the findings, sources and open work. Each verified pass earns 25% of a step. None means no measurable decision could be made from the submitted material.</p>
   {% for group, ids in rubric.phases.items() %}
-  <h3 class="group-heading">{{group}} <small>{{item.scores.phases[group].passed}} / {{item.scores.phases[group].total}}</small></h3>
+  <h3 class="group-heading">{{group}}</h3>
   {% for n in ids %}
   {% set result=item.scores.steps[n] %}
   <details class="finding" id="score-{{n}}">
-    <summary><span>{{n}}</span><strong>{{rubric.steps[n].title}}</strong><i style="--value:{{result.percent}}%"></i><b>{{'%g'|format(result.percent)}}%</b><small>{{result.passed}}/4</small></summary>
+    <summary><span>{{n}}</span><strong>{{rubric.steps[n].title}}</strong>
+      <span class="round">Self {{cell(result)}}</span>
+      <span class="round">AI {{cell(ai.scores.steps[n] if ai else none)}}</span>
+    </summary>
+    {% if ai %}<p class="ai-note"><b>Codex AI review</b> · {{item.ai_notes[n]}}</p>{% endif %}
     <div class="choices">
       <a href="index.html#step-{{n}}">Scoring guide ↗</a>
       {% if item.mode=='reproducible' %}<a href="cases/{{item.id}}/REVIEW.en.html#step-{{n}}">Workflow evidence ↗</a>{% endif %}
@@ -55,11 +65,24 @@
     {% for q,check in rubric.steps[n].requirements.items() %}
     {% set a = item.findings[q] %}
     <article class="evidence-row" id="q-{{q}}">
-      <h4><span class="state {{a.status}}">{{rubric.states[a.status].label}}</span> {{q}} · {{check.title}}</h4>
+      {% set change = ai.changes.get(q) if ai else none %}
+      {% set status = change.status if change else a.status %}
+      <h4>{{q}} · {{check.title}}</h4>
+      <div class="verdicts">
+        <span>Self <span class="state {{a.status}}">{{rubric.states[a.status].label}}</span></span>
+        <span>AI {% if ai %}<span class="state {{status}}">{{rubric.states[status].label}}</span>{% else %}Pending{% endif %}</span>
+      </div>
+      {% if change %}
+      <div class="ai-note">
+        <b>AI rationale</b> · {{change.reason}}
+        <p><a href="{{item.sources[change.source].url}}">{{change.source}} ↗</a> · {{change.locator}}</p>
+        {% if change.measurement is defined %}<p>{{change.measurement|items|map('join', ' = ')|join(' · ')}}</p>{% endif %}
+      </div>
+      {% endif %}
       <p class="rule"><code>{{check.metric}}</code> · {{check.criterion}}</p>
       <p class="rule">{{rubric.rules[check.rule].description}}</p>
-      {% if a.reason %}<p>{{a.reason}}</p>{% endif %}
-      {% if a.status != 'pass' %}<p><b>Required evidence</b> · {{check.evidence}}</p>{% endif %}
+      {% if a.reason %}<p><b>Submission</b> · {{a.reason}}</p>{% endif %}
+      {% if a.status != 'pass' or status != 'pass' %}<p><b>Required evidence</b> · {{check.evidence}}</p>{% endif %}
       {% if a.evidence_ids %}{{citations(a.evidence_ids)}}{% endif %}
     </article>
     {% endfor %}

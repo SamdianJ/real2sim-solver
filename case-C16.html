@@ -65,7 +65,7 @@
   <thead><tr>
     <th scope="col">Stage</th>
     <th scope="col">Self-assessment<small>2026-12-21</small></th>
-    <th scope="col">AI review<small>2026-12-22</small></th>
+    <th scope="col">AI review<small>2026-12-28</small></th>
   </tr></thead>
   <tbody>
     <tr><th scope="row">Task Understanding</th><td><b>75%</b> <small>9/12</small>
@@ -84,13 +84,15 @@
   </tbody>
 </table>
 <p class="review-note">
-  <a href="reviews/C16/2026-12-22.json">Codex AI review ↗</a> ·
+  <a href="reviews/C16/2026-12-28.json">Codex AI review ↗</a> ·
 Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
 <div class="outcomes">
   <span>Physical validation <b>unverified</b></span>
   <span>RL tier <b>Unverified</b></span>
 </div>
 
+  <details class="sources"><summary>AI review history</summary>
+<p><a href="reviews/C16/2026-12-28.json">2026-12-28</a></p><p><a href="reviews/C16/2026-12-22.json">2026-12-22</a></p>  </details>
 </div></section>
 <section class="wrap block compact" id="findings">
   <p class="eyebrow">Review / rubric v2.1.0</p>
@@ -104,7 +106,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>75%</b> <small>3/4</small>
   <i style="--value:75.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The task ends at a braced turn, before tape peeling. The observed right finger choice is optional. Surface damage limits need operator input.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · PROTOCOL.md Event gates 1–2 allow different paths and right digits. Require the turn and right brace before any peeling attempt. Get operator agreement on allowable surface damage and whether bracing must persist through the last frame.</p>    <div class="choices">
       <a href="index.html#step-01">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-01.1">
@@ -154,7 +156,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>75%</b> <small>3/4</small>
   <i style="--value:75.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The contact model connects left traction, mat support and right bracing. Suppressing all hand contact cannot identify how sliding resistance contributes to yaw.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · Document audit 02 traces left traction through a free carton to mat support and right compression. A six-frame contact count permits intermittent touches. Apply a fixed lateral pulse with and without the right brace and compare yaw recovery to test stabilization.</p>    <div class="choices">
       <a href="index.html#step-02">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-02.1">
@@ -194,8 +196,8 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
         <span>AI <span class="state none">None · 无</span></span>
       </div>
       <div class="ai-note">
-        <b>AI rationale</b> · Sliding friction is explicitly claimed. Cutting hand contact removes the drive as well as traction. Support and brace loads do not distinguish mat resistance from hand torque. Specify a mat-only friction change at fixed grip and mass with a predicted slide or yaw response.
-        <p><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#document-audit">E1 ↗</a> · PROTOCOL.md 02.1–02.4 and 07.4. See README fixed control sensitivity for joint mass and friction changes.</p>
+        <b>AI rationale</b> · Removing robot contact eliminates the applied torque. The sweep also ties parcel and mat friction together. Neither comparison isolates the claimed sliding resistance. Vary only effective mat–parcel sliding friction, with grip, torsional friction, mass and commands fixed. Test whether higher resistance delays sliding onset and reduces travel at equal hand loading.
+        <p><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/PROTOCOL.md#document-audit">E1 ↗</a> · PROTOCOL.md Document audit 02.1–02.4 and Execution audit 07.4, README.md fixed-control sweep, perturbation.csv input.table and input.fingers.</p>
       </div>
       <p class="rule"><code>response_observability</code> · Give an independent readout and a discriminating test for each critical mechanism.</p>
       <p class="rule">A complete protocol audit with zero violations. A partial audit with no violation stays unverified.</p>
@@ -209,7 +211,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>50%</b> <small>2/4</small>
   <i style="--value:50.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The free rigid box permits slide and tip but excludes denting. Both arm chains and the uncalibrated hand drives limit the claim to the fitted clip.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · model.json and protocol.json allow six box velocities and 56 robot targets. Rigid walls exclude dents and tape separation. Set throughput and memory targets and independent displacement and load tolerances before extending the clip.</p>    <div class="choices">
       <a href="index.html#step-03">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-03.1">
@@ -259,7 +261,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>75%</b> <small>3/4</small>
   <i style="--value:75.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · Full and half steps agree on the turn and brace gates. Mean support changes from 1.404 to 1.255 N, leaving force convergence unresolved.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · audit.json full and halfstep match batched positions. Mean turn support is 1.404 and 1.255 N, both above 45% of 1.648 N. Preserve event agreement and specify a separate force convergence criterion before benchmarking alternatives.</p>    <div class="choices">
       <a href="index.html#step-04">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-04.1">
@@ -309,7 +311,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>50%</b> <small>2/4</small>
   <i style="--value:50.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The nominal mass, offset and friction values are documented. Pressure and friction can trade off. No independent parameter ranges follow.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · Document audit 05 lists the 0.168 kg mass and 8 mm COM offset. The fitted 170 mm length fixes scale. Weigh the parcel, measure its balance point and drag at fixed loads with a prespecified residual limit to separate friction and preload.</p>    <div class="choices">
       <a href="index.html#step-05">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-05.1">
@@ -358,7 +360,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>25%</b> <small>1/4</small>
   <i style="--value:25.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · All 289 perturbations remain in the sweep, including 50 task failures. Uniform offsets alone cannot establish input uncertainty.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · perturbation.csv retains 239 successes and 50 failures. Of the successes, 39 have F1_object at or below 0.89, including large seed 811. Gate 3 concerns instrumented captures. Report timing separately from task verdicts and justify input distributions before estimating uncertainty.</p>    <div class="choices">
       <a href="index.html#step-06">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-06.1">
@@ -406,7 +408,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>100%</b> <small>4/4</small>
   <i style="--value:100.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The commanded turn has an independent planar endpoint readout. Its small error does not establish a successful brace.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · At F209 the free box misses the fitted XY target by 0.492 mm. replay.json gives equal command hashes for full and nocontact. The latter ends 32.456 mm away with no opposition. Add a brace-only cut to isolate the contribution of the second hand.</p>    <div class="choices">
       <a href="index.html#step-07">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-07.1">
@@ -436,8 +438,8 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
         <span>AI <span class="state pass">Pass · 通过</span></span>
       </div>
       <div class="ai-note">
-        <b>AI rationale</b> · The prescribed arm motion leaves the box free. Its independently read planar error is within the stated band, just as for the cup endpoint test. This does not clear the joint-limit failure.
-        <p><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/audit.json">E3 ↗</a> · audit.json full.metrics.end_mm and PROTOCOL.md event gate 2, final XY error at most 8 mm.</p>
+        <b>AI rationale</b> · The Euclidean distance from the simulated free-box centre to the fitted planar target is 0.49179 mm under robot-only commands. This meets the inclusive 8 mm limit. Check the brace independently as seed 813 illustrates, and keep the joint-range violation.
+        <p><a href="https://github.com/SamdianJ/real2sim-solver/blob/4198d4fc05b5bbb7f97fba458bbb688c627442d1/evidence/C16/audit.json">E3 ↗</a> · audit.json full.metrics.end_mm, trace.csv full F209 x_m and y_m, model.json goal_xy_m_yaw_rad first two entries, PROTOCOL.md Event gates 2.</p>
 <p>samples = 1 · value = 0.4917934498866347 · unit = mm · min = 0 · max = 8</p>      </div>
       <p class="rule"><code>prototype_response</code> · Obtain independent response measurements from a controlled excitation.</p>
       <p class="rule">Compare a measured value against inclusive protocol bounds in the same unit.</p>
@@ -460,7 +462,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>0%</b> <small>0/4</small>
   <i style="--value:0.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The fitted hand and object poses contain no independent specimens or instrumented grip measurements.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · source.json associates glove timing with episode 29. The same clip supplies the fitted goal. Reserve independent cartons and motion sequences, calibrate digit forces and freeze the fit before comparing support and yaw residuals.</p>    <div class="choices">
       <a href="index.html#step-08">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-08.1">
@@ -507,7 +509,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>25%</b> <small>1/4</small>
   <i style="--value:25.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The hand meshes and contact hulls have separate roles. A fitted box length cannot verify scale independently.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · PROTOCOL.md 09.2 and model.json distinguish mounted robot visuals from contact hulls. Tape moves rigidly with the carton. Survey dimensions and compare slide and missed-brace controls before replacing collision surfaces.</p>    <div class="choices">
       <a href="index.html#step-09">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-09.1">
@@ -555,7 +557,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>75%</b> <small>3/4</small>
   <i style="--value:75.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · Keep the strict joint-range failure. Five joints exceed the stated limits even though the task gates pass.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · replay.json robot_checks records 6376 joint violations over 4064 substeps across five joints. rh_LFJ5 peaks 0.00017617 rad outside range despite bounded controls and effort. Repair the drive and repeat the exact check without widening the limits.</p>    <div class="choices">
       <a href="index.html#step-10">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-10.1">
@@ -606,7 +608,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>100%</b> <small>4/4</small>
   <i style="--value:100.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · Seed 813 reaches 0.514 mm planar error but misses right bracing. The contact cut is the matched control, while this disturbance changes several inputs.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · trace.csv full has 38/38 opposed frames and 38 brace frames starting at F162. medium813 reaches 0.514 mm error but has zero brace frames. After F204 only five remain. Treat this mixed disturbance separately from the matched collision cut.</p>    <div class="choices">
       <a href="index.html#step-11">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-11.1">
@@ -658,7 +660,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>75%</b> <small>3/4</small>
   <i style="--value:75.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The three Gym episodes distinguish completion from a positive reward. Mixed instances test warning isolation. A tier plan is missing.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · replay.json gym.failure returns +125.08 despite failure after 209 steps. isolation retains the terminal observation and resets A at B step 7. Keep the event judge independent and define tier tests for each observation mode.</p>    <div class="choices">
       <a href="index.html#step-12">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-12.1">
@@ -708,7 +710,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>0%</b> <small>0/4</small>
   <i style="--value:0.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · The fixed command sweep contains no learning updates, scalable rollout campaign or held-out policy test.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · The 289 fixed-command rows and three Gym episodes supply no learner update log. Archive launches, interrupted seeds and memory use together, then compare to a baseline on unseen bracing starts.</p>    <div class="choices">
       <a href="index.html#step-13">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-13.1">
@@ -755,7 +757,7 @@ Different findings <a href="#q-02.4">02.4</a>, <a href="#q-07.3">07.3</a></p>
       <span class="round">AI <b>0%</b> <small>0/4</small>
   <i style="--value:0.0%"></i></span>
     </summary>
-<p class="ai-note"><b>Codex AI review</b> · A paired physics refinement without cost or policy measurements does not demonstrate a scene optimization.</p>    <div class="choices">
+<p class="ai-note"><b>Codex AI review</b> · The full and halfstep runs change integration cost and support. Define a matched scene budget, preserve object-specific loads during optimization and retest the failed brace and policy on the timed build.</p>    <div class="choices">
       <a href="index.html#step-14">Scoring guide ↗</a>
     </div>
     <article class="evidence-row" id="q-14.1">

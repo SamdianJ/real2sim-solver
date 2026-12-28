@@ -881,7 +881,7 @@
       "mode": "reproducible",
       "rubric_version": "2.1.0",
       "workflow_sha256": "f6ac093232750e50b7a9239b2931c975fc2c9c21bfdb444f310795ab097144a3",
-      "source": "https://github.com/SamdianJ/real2sim-solver",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C18/REPORT.en.md",
       "version": "1.0.0",
       "task": "EgoLidTransfer-v0",
       "mechanisms": [
@@ -1089,7 +1089,7 @@
       "mode": "reproducible",
       "rubric_version": "2.1.0",
       "workflow_sha256": "23fd530a1f5813feb4ebb1eff7b93436c407ecf8a3ec50686e9159590d04ea98",
-      "source": "https://github.com/SamdianJ/real2sim-solver",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C19/REPORT.en.md",
       "version": "1.0.0",
       "task": "EgoTapePeel-v0",
       "mechanisms": [
@@ -1297,7 +1297,7 @@
       "mode": "reproducible",
       "rubric_version": "2.1.0",
       "workflow_sha256": "eaf986b53b77a9194f70ef57f18dd21f5c15ed170a96bcd38790ea419b3dcdba",
-      "source": "https://github.com/SamdianJ/real2sim-solver",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C20/REPORT.en.md",
       "version": "1.0.0",
       "task": "EgoParcelExtract-v0",
       "mechanisms": [
@@ -1505,7 +1505,7 @@
       "mode": "reproducible",
       "rubric_version": "2.1.0",
       "workflow_sha256": "c2200cb509497587d576c753eda3b34a7492842eac85a366f0b37243bcda5917",
-      "source": "https://github.com/SamdianJ/real2sim-solver",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C21/REPORT.en.md",
       "version": "1.0.0",
       "task": "EgoSprayTrigger-v0",
       "mechanisms": [
@@ -1713,7 +1713,7 @@
       "mode": "reproducible",
       "rubric_version": "2.1.0",
       "workflow_sha256": "e3249b9c7226125bf9ae723d4d7413cd449036b21e96c11cc3f0158aa147c3cb",
-      "source": "https://github.com/SamdianJ/real2sim-solver",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C22/REPORT.en.md",
       "version": "1.0.0",
       "task": "EgoFlipCap-v0",
       "mechanisms": [

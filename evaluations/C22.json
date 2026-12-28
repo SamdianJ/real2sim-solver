@@ -4,7 +4,7 @@
   "mode": "reproducible",
   "rubric_version": "2.1.0",
   "workflow_sha256": "e3249b9c7226125bf9ae723d4d7413cd449036b21e96c11cc3f0158aa147c3cb",
-  "source": "https://github.com/SamdianJ/real2sim-solver",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C22/REPORT.en.md",
   "version": "1.0.0",
   "task": "EgoFlipCap-v0",
   "mechanisms": [

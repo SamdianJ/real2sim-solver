@@ -4,7 +4,7 @@
   "mode": "reproducible",
   "rubric_version": "2.1.0",
   "workflow_sha256": "f6ac093232750e50b7a9239b2931c975fc2c9c21bfdb444f310795ab097144a3",
-  "source": "https://github.com/SamdianJ/real2sim-solver",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C18/REPORT.en.md",
   "version": "1.0.0",
   "task": "EgoLidTransfer-v0",
   "mechanisms": [

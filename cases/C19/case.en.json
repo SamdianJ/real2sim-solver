@@ -1,0 +1,341 @@
+{
+  "id": "C19",
+  "source_id": "opengraph-ego-ep030-307-550",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "ego-five",
+  "scenario": "tape-peel",
+  "title": "Progressive tape peel",
+  "task": {
+    "description": "Peel a previously loosened tape tail back over the carton seam while leaving its far end attached.",
+    "initial": "The carton is fixed in place of the bracing hand. Nine surface bonds start intact and two overhanging segments are loose.",
+    "boundary": "Only in-plane bending and progressive separation after edge release. Initial picking, cutting, wrinkling, tearing and box motion are outside scope. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset. Full-arm reach and physical force control are unverified."
+  },
+  "entities": [
+    {
+      "id": "ribbon",
+      "class": "deformable_1d",
+      "name": "Paper tape",
+      "state": "Eleven joint angles and free-edge path",
+      "standardization": "Each tile is 20 mm long, 45 mm wide, 2 mm effective thickness and 1.2 g",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Inextensible segmented bending strip",
+      "unresolved": "Actual gauge, damping, torsion and tearing"
+    },
+    {
+      "id": "seam",
+      "class": "rigid",
+      "name": "Braced carton and adhesive interface",
+      "state": "Fixed body and nine irreversible damage flags",
+      "standardization": "Carton top 103.7 mm high, tape centre at 105 mm",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Tension-only springs with irreversible release",
+      "unresolved": "Physical peel energy and rate dependence"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 gripper",
+      "state": "Three stage axes and two coupled sliding jaws per tool with separate fingertip touch.",
+      "standardization": "Half-opening 0–47.5 mm. Stage effort 78 N per axis and finger effort 16 N each.",
+      "geometry_evidence": "I2RT STL and inertia with piecewise bare-jaw boxes. Sensor volumes have no collision geometry.",
+      "material_hypothesis": "Rigid jaws and bounded servos.",
+      "unresolved": "Full-arm reach and physical force control are unverified."
+    }
+  ],
+  "physics": {
+    "behavior": "The jaws pinch the tab from above and below. Torsional springs and damping resist bending. Each spatial tendon has 4 mm slack length and loses stiffness when local extension exceeds 2.5 mm. The far end pivots without translating.",
+    "proposed_model": "Native MuJoCo 4.1.0, implicitfast integration, Newton solver and elliptic friction cone. Custom tendon rupture during stepping, no kernel patch.",
+    "omissions": "A 1D strip omits transverse deformation and self-contact. Fracture is a custom material update. A standalone XML viewer cannot break the tendons without the supplied stepper."
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.03333333
+      ],
+      "phase": "Pinch the loose edge",
+      "command": "Pinch the loose edge",
+      "interaction_force": "Vertical opposed loads",
+      "expected_response": "Tool captures the tab",
+      "readout": "Opposing terminal-tile loads"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.03333333,
+        2.06666667
+      ],
+      "phase": "Initiate separation",
+      "command": "Start lifting",
+      "interaction_force": "Upward traction",
+      "expected_response": "Near bond releases first",
+      "readout": "First damage time"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.06666667,
+        4.26666667
+      ],
+      "phase": "Pull back over the seam",
+      "command": "Pull back along the seam",
+      "interaction_force": "Upward and inward traction",
+      "expected_response": "Ribbon bends and peel front advances",
+      "readout": "Angles and live bonds"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        4.26666667,
+        6.8
+      ],
+      "phase": "Change pull direction",
+      "command": "Redirect the pull",
+      "interaction_force": "Mixed bending and tension",
+      "expected_response": "Release continues without rebonding",
+      "readout": "Break order and lengths"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        6.8,
+        8.1
+      ],
+      "phase": "Keep the far end attached",
+      "command": "Leave the far bond",
+      "interaction_force": "Attached end resists tension",
+      "expected_response": "Seam exposed with far end retained",
+      "readout": "Edge height and active bonds"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cohesion",
+      "parameter": "Bond stiffness",
+      "unit": "N/m",
+      "prior_source": "Engineering assumption 260 N/m, no physical identification.",
+      "response": "Peel front and peak load",
+      "video_constraint": "The visible front cannot separate stiffness and rupture extension.",
+      "additional_test": "Run 90° and 180° constant-speed peel tests with load cells.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "extension",
+      "parameter": "Rupture extension",
+      "unit": "m",
+      "prior_source": "Engineering assumption 0.0025 m, no physical identification.",
+      "response": "First release and energy",
+      "video_constraint": "The threshold trades off against stiffness and segment length.",
+      "additional_test": "Synchronize close-up crack-front images and normal pull force.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "bend",
+      "parameter": "Segment bending stiffness",
+      "unit": "N m/rad",
+      "prior_source": "Engineering assumption 0.0016 N m/rad, no physical identification.",
+      "response": "Local curvature and peel angle",
+      "video_constraint": "Occlusion and bond load confound local curvature.",
+      "additional_test": "Perform adhesive-free cantilever tests at two free lengths.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mu",
+      "parameter": "Jaw sliding friction",
+      "unit": "1",
+      "prior_source": "Engineering assumption 1.2 1, no physical identification.",
+      "response": "Limits transferable shear at a given normal load.",
+      "video_constraint": "Slip is visible. Normal force and friction remain confounded.",
+      "additional_test": "Apply three controlled normal loads and record shear force at first slip.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    }
+  ],
+  "acceptance": {
+    "task": "Require at least 80 ms of opposed loading. Release six to eight of nine bonds from the loose side inward at three or more distinct instants. Finish with the edge elevated at least 70 mm. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed.",
+    "physics": {
+      "verification": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion.",
+      "validation": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s.",
+      "uncertainty_quantification": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound.",
+      "dynamics": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 1.755 N with maximum overlap 0.113 mm. Maximum fitted event error was 1.02 frames. Glove and simulation contact-window F1 was 0.911, a timing diagnostic only."
+    },
+    "anti_cheat": [
+      {
+        "path": "Rewrite workpiece state or apply external forces",
+        "check": "Check actuator ownership, absence of welds or mocap and zero external and target drives."
+      },
+      {
+        "path": "Credit contact with any surface",
+        "check": "Attribute contact pairs and disconnect the tool from the target."
+      },
+      {
+        "path": "Declare success from the final frame alone",
+        "check": "Audit intermediate events, retain failure controls and keep invalid episodes."
+      }
+    ],
+    "calibration": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "mechanisms": {
+      "success": "The jaws pinch the tab from above and below. Torsional springs and damping resist bending. Each spatial tendon has 4 mm slack length and loses stiffness when local extension exceeds 2.5 mm. The far end pivots without translating.",
+      "failure": "Without a tab pinch the seal stays on the box. Losing all bonds by pulling too far also fails.",
+      "counterfactual": "Park the open wrist at its start and check the first bond by F380."
+    },
+    "rl": {
+      "observation": "Records joint positions, velocities, commands, fingertip touch and contact pairs. Object state is reserved for offline checks.",
+      "action": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only.",
+      "reward_constraints": "No reward function. Loads, motion, intermediate events and terminal state determine the verdict.",
+      "evaluation": "Fixed-input reference, disconnected-contact and off-target replays only. No held-out policy or baseline evaluation in this release.",
+      "status": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "Glove counts",
+      "unit": "count",
+      "instrument": "Synchronized gloves",
+      "proposed_min_hz": 30,
+      "definition": "Sum 4×4 channels per digit. Larger values indicate stronger relative activity."
+    },
+    {
+      "key": "normal",
+      "label": "Target normal load",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Sum by digit and target, positive under compression."
+    },
+    {
+      "key": "touch",
+      "label": "Fingertip load",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "Normal loads inside distal sensor sites, including other objects."
+    },
+    {
+      "key": "fraction",
+      "label": "Released fraction",
+      "unit": "1",
+      "instrument": "MuJoCo state. Proposed validation uses encoders or tracked markers.",
+      "proposed_min_hz": 1200,
+      "definition": "Number of bonds released by local extension divided by nine"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "Model and stepper",
+      "target": "Progressive tape peel",
+      "change": "Custom tendon rupture during stepping, no kernel patch.",
+      "regression": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+    },
+    {
+      "layer": "Visual assets",
+      "target": "Dynamic parity with and without visual details",
+      "change": "Add massless collision-free decoration.",
+      "regression": "Replay reference and disconnection with coordinate differences within 1e-6."
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "Peel a previously loosened tape tail back over the carton seam while leaving its far end attached. Only in-plane bending and progressive separation after edge release. Initial picking, cutting, wrinkling, tearing and box motion are outside scope.",
+      "result": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 1.755 N with maximum overlap 0.113 mm.",
+      "local_changes": "Custom tendon rupture during stepping, no kernel patch."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C19/source.json",
+      "label": "Head-camera source",
+      "note": "The right hand holds the edge at F314. Tape rises by F345, bends back at F417 and exposes much of the seam by F550."
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C19/alignment.json",
+      "label": "Reference timing",
+      "note": "Maximum fitted event error was 1.02 frames. Glove and simulation contact-window F1 was 0.911, a timing diagnostic only."
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C19/scene.xml",
+      "label": "Detailed scene",
+      "note": "Custom tendon rupture during stepping, no kernel patch."
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C19/physics.json",
+      "label": "Contact and refinement",
+      "note": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 1.755 N with maximum overlap 0.113 mm."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "Single-world runner",
+      "note": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only."
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "Replay guide",
+      "note": "Playback commands, verification steps and recorded fields."
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C19.mp4",
+    "sha256": "c65f2075b81d2009abcb570e44306eb8fa01b8609adf832265789e1e83a80f69",
+    "duration_s": 8.133333333333333,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C19.csv",
+    "thumbnail": "evidence/video/C19.jpg",
+    "clock_scope": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming.",
+    "projection_scope": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "Median control intervals per second were 187.5 for the headless build and 184.7 with visual assets.",
+    "blocker": "A 1D strip omits transverse deformation and self-contact. Fracture is a custom material update. A standalone XML viewer cannot break the tendons without the supplied stepper. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "witness": "The right hand holds the edge at F314. Tape rises by F345, bends back at F417 and exposes much of the seam by F550.",
+    "first_test": "Run 90° and 180° constant-speed peel tests with load cells."
+  }
+}

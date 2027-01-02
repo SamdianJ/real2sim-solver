@@ -1,0 +1,164 @@
+{
+  "configuration": "E5-1.0 / native CPU / Cartesian 4310 / 1200 Hz / 30 Hz",
+  "version": "1.0.0",
+  "protocol_id": "protocol",
+  "kind": "simulation_result",
+  "case": "C20",
+  "measurements": {
+    "solver_extensions": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "numerical_validity": {
+      "planned": 5,
+      "tested": 5,
+      "violations": 0
+    },
+    "sensitivity_sweep": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    },
+    "prototype_geometry": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "prototype_response": {
+      "samples": 8640,
+      "value": 3.8928905163774976,
+      "unit": "N",
+      "min": 0.025,
+      "max": 40
+    },
+    "prototype_controls": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "asset_regression": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    },
+    "robot_feasibility": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    },
+    "control_interface": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "task_predicates": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "reset_drive": {
+      "planned": 4,
+      "tested": 4,
+      "violations": 0
+    },
+    "success_replays": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "failure_replays": {
+      "planned": 2,
+      "tested": 2,
+      "violations": 0
+    },
+    "interventions": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "shortcut_controls": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    }
+  },
+  "observations": {
+    "solver_extensions": {
+      "actual passive response": true,
+      "control removes target load": true,
+      "stepper active in finer run": true
+    },
+    "numerical_validity": {
+      "native and refined replays finite": true,
+      "native and refined removal tests finite": true,
+      "events agree within 0.1 s": true,
+      "all nominal gates match": true,
+      "both controls fail": true
+    },
+    "sensitivity_sweep": {
+      "friction_70 logged outcome, variation and force": true,
+      "friction_130 logged outcome, variation and force": true,
+      "spring_70 logged outcome, variation and force": true,
+      "spring_130 logged outcome, variation and force": true
+    },
+    "prototype_geometry": {
+      "passive states beyond robot": true,
+      "no target drive": true,
+      "visible signal responds": true
+    },
+    "prototype_response": "Maximum per-digit target load or right touch. The nominal drive must create a positive load within the protocol ceiling.",
+    "prototype_controls": {
+      "remove contact only": true,
+      "as predicted, no target load and no goal": true,
+      "positive control": true
+    },
+    "asset_regression": {
+      "detailed reference trajectory": true,
+      "control trajectory": true,
+      "force difference": true,
+      "same positive and negative outcomes": true
+    },
+    "robot_feasibility": {
+      "nominal axis command ranges": true,
+      "nominal measured slide range": true,
+      "actuator force limits": true,
+      "contact audit on Cartesian fixture": true
+    },
+    "control_interface": {
+      "opposite commands on fresh resets move the slide in order": true,
+      "per-digit touch recorded": true,
+      "command bounded": true
+    },
+    "task_predicates": {
+      "positive meets intermediate and end gates": true,
+      "physical miss fails gates": true,
+      "stationary gripper drive fails": true
+    },
+    "reset_drive": {
+      "zero external forces": true,
+      "no target actuators": true,
+      "no mocap or weld": true,
+      "source and physics clocks": true
+    },
+    "success_replays": {
+      "reference gates": true,
+      "nominal timing within 15 frames": true,
+      "complete integration": true
+    },
+    "failure_replays": {
+      "miss": true,
+      "no_contact": true
+    },
+    "interventions": {
+      "predicted removal": true,
+      "restore at identical start": true,
+      "replicate after refinement": true
+    },
+    "shortcut_controls": {
+      "invalid input refused before stepping": true,
+      "isolated clock fault detected": true,
+      "physical failure kept separate": true
+    }
+  }
+}

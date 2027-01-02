@@ -1,0 +1,6 @@
+﻿trial_id,specimen_id,condition,split,source_kind,signal,unit,time_s,value,sigma,valid,instrument_id,calibration_ref,sync_uncertainty_s
+,,,,,glove,count,,,,,,,
+,,,,,normal,N,,,,,,,
+,,,,,touch,N,,,,,,,
+,,,,,wrap_crush,mm,,,,,,,
+,,,,,support,N,,,,,,,

@@ -1,0 +1,60 @@
+{
+  "key": "C18",
+  "count": 121,
+  "source_frame_domain": [
+    399,
+    519
+  ],
+  "clock_hz": 30,
+  "counts": "right thumb and index sum",
+  "pressure_units": "raw glove counts, no physical calibration",
+  "quantile_05": 0.0,
+  "quantile_95": 17158.0,
+  "contact_timing": [
+    {
+      "threshold": 0.22,
+      "human_active": 72,
+      "sim_active": 58,
+      "both": 58,
+      "f1": 0.8923076923076924,
+      "real_range": [
+        414,
+        486
+      ],
+      "sim_range": [
+        425,
+        482
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "human_active": 69,
+      "sim_active": 58,
+      "both": 58,
+      "f1": 0.9133858267716536,
+      "real_range": [
+        415,
+        483
+      ],
+      "sim_range": [
+        425,
+        482
+      ]
+    }
+  ],
+  "mean_force_per_interval": "Right tool to target only. Time zero has no elapsed contact.",
+  "correlation": 0.8804427939695988,
+  "valid_joint_fraction": [
+    0.32585596221959856,
+    0.9338842975206612
+  ],
+  "right_thumb_index_valid_frames": 121,
+  "median_tcp_to_image_pinch_px": 99.61058888824626,
+  "pair_criterion": "Both right endpoints have median SimCC score > 0.30 and median spread under 25 px in a four-view ensemble. Missing frames are not filled.",
+  "projection_scope": "Right TCP vs detected human thumb/index midpoint is a diagnostic proxy across embodiments. Registration landmarks were used in fitting.",
+  "camera_fit_rms_px": 2.348848278036515,
+  "camera_focal_px": 710.769343748322,
+  "camera_method": "Pinhole from FOV and manually read landmarks",
+  "timing_scope": "Within excerpt. Thresholds are exploratory, not calibrated. No temporal warp or best-lag search.",
+  "tracker_sha256": "39e858936bca0f94c09847d4e70b68a51d6c0adac61f36b457fcadb54621cd29"
+}

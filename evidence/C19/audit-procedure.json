@@ -1,0 +1,32 @@
+{
+  "configuration": "E5-1.0 / native CPU / Cartesian 4310 / 1200 Hz / 30 Hz",
+  "version": "1.0.0",
+  "protocol_id": "protocol",
+  "kind": "protocol",
+  "case": "C19",
+  "measurements": {
+    "verification_plan": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    },
+    "experiment_design": {
+      "planned": 3,
+      "tested": 3,
+      "violations": 0
+    }
+  },
+  "observations": {
+    "verification_plan": {
+      "two integration settings": true,
+      "fixed input and output criteria": true,
+      "physical fit and held-out limits": true
+    },
+    "experiment_design": {
+      "named physical excitation": true,
+      "disjoint future fitting and holdout": true,
+      "limits and channels": true
+    }
+  },
+  "physics_id": "audit-physics"
+}

@@ -1,0 +1,349 @@
+{
+  "id": "C18",
+  "source_id": "opengraph-ego-ep010-399-519",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "ego-five",
+  "scenario": "lid-transfer",
+  "title": "Clear lid transfer",
+  "task": {
+    "description": "Start with a loose cover. Brace the sample jar with one gripper, remove the clear lid with the other and leave it on the mat to the right.",
+    "initial": "The jar rests on the mat. The lid rests freely on its rim. Both tools start open.",
+    "boundary": "Jar and lid each have six free coordinates. Earlier unscrewing, threads, seals and PCB motion are excluded. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset. Full-arm reach and physical force control are unverified."
+  },
+  "entities": [
+    {
+      "id": "lid",
+      "class": "rigid",
+      "name": "Clear lid",
+      "state": "World pose, lower edge height and velocity",
+      "standardization": "32-sided hull, 31 mm radius, 18 mm height, 14 g",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Clear rigid polymer with Coulomb rim friction",
+      "unresolved": "Wall thickness, friction and actual inertia"
+    },
+    {
+      "id": "vessel",
+      "class": "rigid",
+      "name": "Sample jar",
+      "state": "Free pose and tilt",
+      "standardization": "28 mm radius, 54 mm height, 110 g",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Contents lumped into rigid vessel",
+      "unresolved": "Hand support and mass distribution"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "Two YAM 4310 units",
+      "state": "Three stage axes and two coupled sliding jaws per tool with separate fingertip touch.",
+      "standardization": "Half-opening 0–47.5 mm. Stage effort 78 N per axis and finger effort 16 N each.",
+      "geometry_evidence": "I2RT STL and inertia with piecewise bare-jaw boxes. Sensor volumes have no collision geometry.",
+      "material_hypothesis": "Rigid jaws and bounded servos.",
+      "unresolved": "Full-arm reach and physical force control are unverified."
+    },
+    {
+      "id": "mat",
+      "class": "rigid",
+      "name": "Mat",
+      "state": "Fixed at z = 0",
+      "standardization": "Friction coefficient 0.70",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid unilateral support",
+      "unresolved": "Real mat restitution"
+    }
+  ],
+  "physics": {
+    "behavior": "Unilateral contacts connect two free bodies and the mat. The left tool holds the jar. Right-jaw friction supports the cover before the mat takes the load.",
+    "proposed_model": "Native MuJoCo 4.1.0, implicitfast integration, Newton solver and elliptic friction cone. Scene and telemetry code. Solver unchanged.",
+    "omissions": "Clear surfaces and PCB are visual cues. The convex proxy cannot verify nesting. Rim compliance, actual mass and thread torque are unknown."
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        0.86666667
+      ],
+      "phase": "Approach the loose lid",
+      "command": "Approach the rim and vessel",
+      "interaction_force": "Gravity down, mat reaction up",
+      "expected_response": "Lid stays seated",
+      "readout": "Lid–pot contact and height"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        0.86666667,
+        1.46666667
+      ],
+      "phase": "Pinch the rim",
+      "command": "Close both tools",
+      "interaction_force": "Opposed normal loads",
+      "expected_response": "Grip without tipping",
+      "readout": "Pair loads and jar tilt"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        1.46666667,
+        1.9
+      ],
+      "phase": "Lift clear",
+      "command": "Raise right tool and brace the jar",
+      "interaction_force": "Upward tangential support",
+      "expected_response": "Lid separates",
+      "readout": "Bottom clearance over rim"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        1.9,
+        2.93333333
+      ],
+      "phase": "Set down to the right",
+      "command": "Move right and lower",
+      "interaction_force": "Transfer weight to mat",
+      "expected_response": "Land near goal",
+      "readout": "Mat reaction and XY error"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        2.93333333,
+        4.0
+      ],
+      "phase": "Release and withdraw",
+      "command": "Open and retract",
+      "interaction_force": "Grip force decays",
+      "expected_response": "Released lid stays put",
+      "readout": "Final load and drift"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "mass",
+      "parameter": "Lid mass",
+      "unit": "kg",
+      "prior_source": "Engineering assumption 0.014 kg, no physical identification.",
+      "response": "Airborne support and impulse",
+      "video_constraint": "Visible outline does not identify mass.",
+      "additional_test": "Weigh the cover and lift at two accelerations with a six-axis transducer.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "pot",
+      "parameter": "Vessel and contents mass",
+      "unit": "kg",
+      "prior_source": "Engineering assumption 0.11 kg, no physical identification.",
+      "response": "Tilt under braking and table reaction",
+      "video_constraint": "Left-hand support trades off against inertia.",
+      "additional_test": "Weigh the empty and loaded jar and pull laterally to incipient tilt.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mu",
+      "parameter": "Jaw sliding friction",
+      "unit": "1",
+      "prior_source": "Engineering assumption 1.2 1, no physical identification.",
+      "response": "Limits transferable shear at a given normal load.",
+      "video_constraint": "Slip is visible. Normal force and friction remain confounded.",
+      "additional_test": "Apply three controlled normal loads and record shear force at first slip.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    }
+  ],
+  "acceptance": {
+    "task": "Require bilateral target loads above 0.025 N for 80 ms with the pot braced and under 12° tilt. Lift at least 16 mm and separate laterally by 65 mm. Land within 25 mm of the goal. Require mat support, released tools and under 4 mm drift for the last 0.2 s. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed.",
+    "physics": {
+      "verification": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion.",
+      "validation": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s.",
+      "uncertainty_quantification": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound.",
+      "dynamics": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 2.929 N with maximum overlap 0.223 mm. Maximum fitted event error was 3.65 frames. Glove and simulation contact-window F1 was 0.892, a timing diagnostic only."
+    },
+    "anti_cheat": [
+      {
+        "path": "Rewrite workpiece state or apply external forces",
+        "check": "Check actuator ownership, absence of welds or mocap and zero external and target drives."
+      },
+      {
+        "path": "Credit contact with any surface",
+        "check": "Attribute contact pairs and disconnect the tool from the target."
+      },
+      {
+        "path": "Declare success from the final frame alone",
+        "check": "Audit intermediate events, retain failure controls and keep invalid episodes."
+      }
+    ],
+    "calibration": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "mechanisms": {
+      "success": "Unilateral contacts connect two free bodies and the mat. The left tool holds the jar. Right-jaw friction supports the cover before the mat takes the load.",
+      "failure": "Excess opening prevents pinching. The lid rides with the vessel or falls.",
+      "counterfactual": "Hold the right half-gap at 47.5 mm and check opposition by F450."
+    },
+    "rl": {
+      "observation": "Records joint positions, velocities, commands, fingertip touch and contact pairs. Object state is reserved for offline checks.",
+      "action": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only.",
+      "reward_constraints": "No reward function. Loads, motion, intermediate events and terminal state determine the verdict.",
+      "evaluation": "Fixed-input reference, disconnected-contact and off-target replays only. No held-out policy or baseline evaluation in this release.",
+      "status": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "Glove counts",
+      "unit": "count",
+      "instrument": "Synchronized gloves",
+      "proposed_min_hz": 30,
+      "definition": "Sum 4×4 channels per digit. Larger values indicate stronger relative activity."
+    },
+    {
+      "key": "normal",
+      "label": "Target normal load",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Sum by digit and target, positive under compression."
+    },
+    {
+      "key": "touch",
+      "label": "Fingertip load",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "Normal loads inside distal sensor sites, including other objects."
+    },
+    {
+      "key": "lid_lift",
+      "label": "Lid lift",
+      "unit": "mm",
+      "instrument": "MuJoCo state. Proposed validation uses encoders or tracked markers.",
+      "proposed_min_hz": 1200,
+      "definition": "Lid centre height relative to 63 mm, upward positive"
+    },
+    {
+      "key": "support",
+      "label": "Vertical support",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Rotate each force into world coordinates, upward positive on the target."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "Model and stepper",
+      "target": "Clear lid transfer",
+      "change": "Scene and telemetry code. Solver unchanged.",
+      "regression": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+    },
+    {
+      "layer": "Visual assets",
+      "target": "Dynamic parity with and without visual details",
+      "change": "Add massless collision-free decoration.",
+      "regression": "Replay reference and disconnection with coordinate differences within 1e-6."
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "Start with a loose cover. Brace the sample jar with one gripper, remove the clear lid with the other and leave it on the mat to the right. Jar and lid each have six free coordinates. Earlier unscrewing, threads, seals and PCB motion are excluded.",
+      "result": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 2.929 N with maximum overlap 0.223 mm.",
+      "local_changes": "Scene and telemetry code. Solver unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C18/source.json",
+      "label": "Head-camera source",
+      "note": "Both hands are at the rim at F441. The board and a separate cover are visible by F452. The right hand releases near F487."
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C18/alignment.json",
+      "label": "Reference timing",
+      "note": "Maximum fitted event error was 3.65 frames. Glove and simulation contact-window F1 was 0.892, a timing diagnostic only."
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C18/scene.xml",
+      "label": "Detailed scene",
+      "note": "Scene and telemetry code. Solver unchanged."
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C18/physics.json",
+      "label": "Contact and refinement",
+      "note": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 2.929 N with maximum overlap 0.223 mm."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "Single-world runner",
+      "note": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only."
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "Replay guide",
+      "note": "Playback commands, verification steps and recorded fields."
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C18.mp4",
+    "sha256": "fa1799f661fb513a5699cb05a29910ec955c4b3c21aeb2bc13232d1a4b2f04f7",
+    "duration_s": 4.033333333333333,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C18.csv",
+    "thumbnail": "evidence/video/C18.jpg",
+    "clock_scope": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming.",
+    "projection_scope": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "Median control intervals per second were 255.7 for the headless build and 243.2 with visual assets.",
+    "blocker": "Clear surfaces and PCB are visual cues. The convex proxy cannot verify nesting. Rim compliance, actual mass and thread torque are unknown. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "witness": "Both hands are at the rim at F441. The board and a separate cover are visible by F452. The right hand releases near F487.",
+    "first_test": "Weigh the cover and lift at two accelerations with a six-axis transducer."
+  }
+}

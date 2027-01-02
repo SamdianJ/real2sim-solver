@@ -1,0 +1,343 @@
+{
+  "id": "C21",
+  "source_id": "opengraph-ego-ep050-437-614",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "ego-five",
+  "scenario": "spray-trigger",
+  "title": "Four trigger cycles",
+  "task": {
+    "description": "With the bottle braced, engage the trigger and let it return for four full cycles.",
+    "initial": "The trigger is released and the tool is open wider than the head.",
+    "boundary": "Only squeeze and return are reproduced. A fixture replaces the supporting hand. Mist, droplets, flow and watering efficacy are outside scope. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset. Full-arm reach and physical force control are unverified."
+  },
+  "entities": [
+    {
+      "id": "lever",
+      "class": "articulated",
+      "name": "Trigger",
+      "state": "Hinge angle, speed and return",
+      "standardization": "12 g, 194 mm pivot height, upper limit 0.44 rad",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid polymer lever with effective torsion spring",
+      "unresolved": "Pump load, preload and actual torque"
+    },
+    {
+      "id": "bottle",
+      "class": "rigid",
+      "name": "Bottle and pump head",
+      "state": "Fixed vessel and pivot",
+      "standardization": "46 mm body radius, nozzle points towards negative X",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid wall without internal liquid dynamics",
+      "unresolved": "Support compliance and fill level"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 gripper",
+      "state": "Three stage axes and two coupled sliding jaws per tool with separate fingertip touch.",
+      "standardization": "Half-opening 0–47.5 mm. Stage effort 78 N per axis and finger effort 16 N each.",
+      "geometry_evidence": "I2RT STL and inertia with piecewise bare-jaw boxes. Sensor volumes have no collision geometry.",
+      "material_hypothesis": "Rigid jaws and bounded servos.",
+      "unresolved": "Full-arm reach and physical force control are unverified."
+    }
+  ],
+  "physics": {
+    "behavior": "Tool contact generates positive torque. A torsion spring and damper resist compression and restore the lever. Distinct down and return thresholds suppress double counting.",
+    "proposed_model": "Native MuJoCo 4.1.0, implicitfast integration, Newton solver and elliptic friction cone. Scene and telemetry code. Solver unchanged.",
+    "omissions": "Travel is an engineering assumption. The gloves support timing alone. They do not give pump pressure or calibrated finger forces. No fluid model is used."
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.0
+      ],
+      "phase": "Align at the nozzle",
+      "command": "Align the moving jaw",
+      "interaction_force": "No trigger loading",
+      "expected_response": "Lever remains released",
+      "readout": "Initial angle"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.0,
+        2.13333333
+      ],
+      "phase": "Stroke and return 1",
+      "command": "Squeeze and release 1",
+      "interaction_force": "Jaw pushes along positive X against restoring torque",
+      "expected_response": "Cross both thresholds and complete return 1",
+      "readout": "Trigger load, angle and peak frame"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.13333333,
+        3.26666667
+      ],
+      "phase": "Stroke and return 2",
+      "command": "Squeeze and release 2",
+      "interaction_force": "Jaw pushes along positive X against restoring torque",
+      "expected_response": "Cross both thresholds and complete return 2",
+      "readout": "Trigger load, angle and peak frame"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        3.26666667,
+        4.46666667
+      ],
+      "phase": "Stroke and return 3",
+      "command": "Squeeze and release 3",
+      "interaction_force": "Jaw pushes along positive X against restoring torque",
+      "expected_response": "Cross both thresholds and complete return 3",
+      "readout": "Trigger load, angle and peak frame"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        4.46666667,
+        5.56666667
+      ],
+      "phase": "Stroke and return 4",
+      "command": "Squeeze and release 4",
+      "interaction_force": "Jaw pushes along positive X against restoring torque",
+      "expected_response": "Cross both thresholds and complete return 4",
+      "readout": "Trigger load, angle and peak frame"
+    },
+    {
+      "id": "phase-06",
+      "window_s": [
+        5.56666667,
+        5.9
+      ],
+      "phase": "Hold clear",
+      "command": "Open and wait",
+      "interaction_force": "Trigger force decays",
+      "expected_response": "No extra cycle",
+      "readout": "Final angle and load"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "spring",
+      "parameter": "Return stiffness",
+      "unit": "N m/rad",
+      "prior_source": "Engineering assumption 0.28 N m/rad, no physical identification.",
+      "response": "Trigger travel and peak reaction",
+      "video_constraint": "Spring load and pump pressure are confounded.",
+      "additional_test": "Record torque versus angle for empty and full bottles.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "damping",
+      "parameter": "Trigger damping",
+      "unit": "N m s/rad",
+      "prior_source": "Engineering assumption 0.008 N m s/rad, no physical identification.",
+      "response": "Time to return after release",
+      "video_constraint": "Glove unloading need not coincide with mechanical return.",
+      "additional_test": "Measure passive return from three initial angles at high rate.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mu",
+      "parameter": "Jaw sliding friction",
+      "unit": "1",
+      "prior_source": "Engineering assumption 1.2 1, no physical identification.",
+      "response": "Limits transferable shear at a given normal load.",
+      "video_constraint": "Slip is visible. Normal force and friction remain confounded.",
+      "additional_test": "Apply three controlled normal loads and record shear force at first slip.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    }
+  ],
+  "acceptance": {
+    "task": "Complete exactly four loaded strokes through 0.27 rad with return below 0.065 rad. Leave the trigger free of contact for 0.2 s and finish below 0.065 rad. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed.",
+    "physics": {
+      "verification": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion.",
+      "validation": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s.",
+      "uncertainty_quantification": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound.",
+      "dynamics": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 4.674 N with maximum overlap 0.133 mm. Maximum fitted event error was 1.50 frames. Glove and simulation contact-window F1 was 0.818, a timing diagnostic only."
+    },
+    "anti_cheat": [
+      {
+        "path": "Rewrite workpiece state or apply external forces",
+        "check": "Check actuator ownership, absence of welds or mocap and zero external and target drives."
+      },
+      {
+        "path": "Credit contact with any surface",
+        "check": "Attribute contact pairs and disconnect the tool from the target."
+      },
+      {
+        "path": "Declare success from the final frame alone",
+        "check": "Audit intermediate events, retain failure controls and keep invalid episodes."
+      }
+    ],
+    "calibration": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "mechanisms": {
+      "success": "Tool contact generates positive torque. A torsion spring and damper resist compression and restore the lever. Distinct down and return thresholds suppress double counting.",
+      "failure": "A light tap or sustained squeeze without return does not count as a full cycle.",
+      "counterfactual": "Enforce at least 40 mm half-opening and check the first cycle at F506."
+    },
+    "rl": {
+      "observation": "Records joint positions, velocities, commands, fingertip touch and contact pairs. Object state is reserved for offline checks.",
+      "action": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only.",
+      "reward_constraints": "No reward function. Loads, motion, intermediate events and terminal state determine the verdict.",
+      "evaluation": "Fixed-input reference, disconnected-contact and off-target replays only. No held-out policy or baseline evaluation in this release.",
+      "status": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "Glove counts",
+      "unit": "count",
+      "instrument": "Synchronized gloves",
+      "proposed_min_hz": 30,
+      "definition": "Sum 4×4 channels per digit. Larger values indicate stronger relative activity."
+    },
+    {
+      "key": "normal",
+      "label": "Target normal load",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Sum by digit and target, positive under compression."
+    },
+    {
+      "key": "touch",
+      "label": "Fingertip load",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "Normal loads inside distal sensor sites, including other objects."
+    },
+    {
+      "key": "trigger",
+      "label": "Trigger angle",
+      "unit": "rad",
+      "instrument": "MuJoCo state. Proposed validation uses encoders or tracked markers.",
+      "proposed_min_hz": 1200,
+      "definition": "Positive for a squeeze towards the neck"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "Model and stepper",
+      "target": "Four trigger cycles",
+      "change": "Scene and telemetry code. Solver unchanged.",
+      "regression": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+    },
+    {
+      "layer": "Visual assets",
+      "target": "Dynamic parity with and without visual details",
+      "change": "Add massless collision-free decoration.",
+      "regression": "Replay reference and disconnection with coordinate differences within 1e-6."
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "With the bottle braced, engage the trigger and let it return for four full cycles. Only squeeze and return are reproduced. A fixture replaces the supporting hand. Mist, droplets, flow and watering efficacy are outside scope.",
+      "result": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 4.674 N with maximum overlap 0.133 mm.",
+      "local_changes": "Scene and telemetry code. Solver unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C21/source.json",
+      "label": "Head-camera source",
+      "note": "The trigger is occluded. Four right-index glove peaks at F484, 517, 551 and 589 coincide with middle-finger activity."
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C21/alignment.json",
+      "label": "Reference timing",
+      "note": "Maximum fitted event error was 1.50 frames. Glove and simulation contact-window F1 was 0.818, a timing diagnostic only."
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C21/scene.xml",
+      "label": "Detailed scene",
+      "note": "Scene and telemetry code. Solver unchanged."
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C21/physics.json",
+      "label": "Contact and refinement",
+      "note": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 4.674 N with maximum overlap 0.133 mm."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "Single-world runner",
+      "note": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only."
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "Replay guide",
+      "note": "Playback commands, verification steps and recorded fields."
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C21.mp4",
+    "sha256": "8d318fd737ffeef8ca7bb7858ed60c5408597050f9af4761dc220efac7a481bb",
+    "duration_s": 5.933333333333334,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C21.csv",
+    "thumbnail": "evidence/video/C21.jpg",
+    "clock_scope": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming.",
+    "projection_scope": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "Median control intervals per second were 834.7 for the headless build and 699.5 with visual assets.",
+    "blocker": "Travel is an engineering assumption. The gloves support timing alone. They do not give pump pressure or calibrated finger forces. No fluid model is used. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "witness": "The trigger is occluded. Four right-index glove peaks at F484, 517, 551 and 589 coincide with middle-finger activity.",
+    "first_test": "Record torque versus angle for empty and full bottles."
+  }
+}

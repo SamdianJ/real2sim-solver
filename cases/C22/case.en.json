@@ -1,0 +1,319 @@
+{
+  "id": "C22",
+  "source_id": "opengraph-ego-ep065-280-403",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "ego-five",
+  "scenario": "flip-cap",
+  "title": "Hinged cap opening",
+  "task": {
+    "description": "Engage beneath the front tab of a condiment bottle and leave the hinged cap open after withdrawal.",
+    "initial": "The bottle is steady. The white lid is seated and the right jaw is clear.",
+    "boundary": "Only rotation about the attached hinge is modeled. The lid stays connected in the recording. No screw motion, seal rupture or dispensing. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset. Full-arm reach and physical force control are unverified."
+  },
+  "entities": [
+    {
+      "id": "cap",
+      "class": "articulated",
+      "name": "Flip lid and tab",
+      "state": "Angle and velocity about negative X",
+      "standardization": "20 mm radius and 7 g with tab",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid polymer lid with dry hinge friction",
+      "unresolved": "Real snap fit and hysteresis"
+    },
+    {
+      "id": "bottle",
+      "class": "rigid",
+      "name": "Bottle and seat",
+      "state": "Fixed seat and hinge pivot",
+      "standardization": "Pivot at y = 20 mm, height 189 mm",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid support",
+      "unresolved": "Hand support, neck compliance and sealing load"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 gripper",
+      "state": "Three stage axes and two coupled sliding jaws per tool with separate fingertip touch.",
+      "standardization": "Half-opening 0–47.5 mm. Stage effort 78 N per axis and finger effort 16 N each.",
+      "geometry_evidence": "I2RT STL and inertia with piecewise bare-jaw boxes. Sensor volumes have no collision geometry.",
+      "material_hypothesis": "Rigid jaws and bounded servos.",
+      "unresolved": "Full-arm reach and physical force control are unverified."
+    }
+  ],
+  "physics": {
+    "behavior": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active.",
+    "proposed_model": "Native MuJoCo 4.1.0, implicitfast integration, Newton solver and elliptic friction cone. Scene and telemetry code. Solver unchanged.",
+    "omissions": "Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified."
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.36666667
+      ],
+      "phase": "Approach the front tab",
+      "command": "Approach laterally",
+      "interaction_force": "No target load",
+      "expected_response": "Lid stays closed",
+      "readout": "Contact pair and angle"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.36666667,
+        2.16666667
+      ],
+      "phase": "Engage from below",
+      "command": "Enter under the lip",
+      "interaction_force": "Upward normal force",
+      "expected_response": "Break static friction",
+      "readout": "Attributed tab load"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.16666667,
+        2.96666667
+      ],
+      "phase": "Pivot the lid open",
+      "command": "Sweep upwards",
+      "interaction_force": "Moment around negative X",
+      "expected_response": "Lid passes vertical",
+      "readout": "Opening angle and load peak"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        2.96666667,
+        4.1
+      ],
+      "phase": "Withdraw and verify retention",
+      "command": "Withdraw sideways and wait",
+      "interaction_force": "Tool unloads and the hinge resists return",
+      "expected_response": "Lid stays open unaided",
+      "readout": "Minimum final angle and load"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "hinge",
+      "parameter": "Hinge friction torque",
+      "unit": "N m",
+      "prior_source": "Engineering assumption 0.0048 N m, no physical identification.",
+      "response": "Breakaway and unloaded retention",
+      "video_constraint": "Friction and a detent may look alike.",
+      "additional_test": "Run forward and reverse full-travel torque sweeps.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "damping",
+      "parameter": "Rotational damping",
+      "unit": "N m s/rad",
+      "prior_source": "Engineering assumption 0.0014 N m s/rad, no physical identification.",
+      "response": "Opening rate and post-release drift",
+      "video_constraint": "Finger speed affects apparent resistance.",
+      "additional_test": "Compare resistance at a fixed angle and two speeds.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mu",
+      "parameter": "Jaw sliding friction",
+      "unit": "1",
+      "prior_source": "Engineering assumption 1.2 1, no physical identification.",
+      "response": "Limits transferable shear at a given normal load.",
+      "video_constraint": "Slip is visible. Normal force and friction remain confounded.",
+      "additional_test": "Apply three controlled normal loads and record shear force at first slip.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    }
+  ],
+  "acceptance": {
+    "task": "Require fingertip load above 0.025 N for 30 ms and a peak angle of at least 100°. After withdrawal retain at least 95° throughout the last 0.2 s. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed.",
+    "physics": {
+      "verification": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion.",
+      "validation": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s.",
+      "uncertainty_quantification": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound.",
+      "dynamics": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm. Maximum fitted event error was 0.55 frames. Glove and simulation contact-window F1 was 0.604, a timing diagnostic only."
+    },
+    "anti_cheat": [
+      {
+        "path": "Rewrite workpiece state or apply external forces",
+        "check": "Check actuator ownership, absence of welds or mocap and zero external and target drives."
+      },
+      {
+        "path": "Credit contact with any surface",
+        "check": "Attribute contact pairs and disconnect the tool from the target."
+      },
+      {
+        "path": "Declare success from the final frame alone",
+        "check": "Audit intermediate events, retain failure controls and keep invalid episodes."
+      }
+    ],
+    "calibration": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "mechanisms": {
+      "success": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active.",
+      "failure": "Missing the lip leaves the cap seated. A transient lift or a tool propping it up fails.",
+      "counterfactual": "Shift X by 40 mm and inspect retention by F378."
+    },
+    "rl": {
+      "observation": "Records joint positions, velocities, commands, fingertip touch and contact pairs. Object state is reserved for offline checks.",
+      "action": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only.",
+      "reward_constraints": "No reward function. Loads, motion, intermediate events and terminal state determine the verdict.",
+      "evaluation": "Fixed-input reference, disconnected-contact and off-target replays only. No held-out policy or baseline evaluation in this release.",
+      "status": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "Glove counts",
+      "unit": "count",
+      "instrument": "Synchronized gloves",
+      "proposed_min_hz": 30,
+      "definition": "Sum 4×4 channels per digit. Larger values indicate stronger relative activity."
+    },
+    {
+      "key": "normal",
+      "label": "Target normal load",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Sum by digit and target, positive under compression."
+    },
+    {
+      "key": "touch",
+      "label": "Fingertip load",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "Normal loads inside distal sensor sites, including other objects."
+    },
+    {
+      "key": "cap_open",
+      "label": "Lid angle",
+      "unit": "deg",
+      "instrument": "MuJoCo state. Proposed validation uses encoders or tracked markers.",
+      "proposed_min_hz": 1200,
+      "definition": "Convert radians to degrees with opening positive"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "Model and stepper",
+      "target": "Hinged cap opening",
+      "change": "Scene and telemetry code. Solver unchanged.",
+      "regression": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+    },
+    {
+      "layer": "Visual assets",
+      "target": "Dynamic parity with and without visual details",
+      "change": "Add massless collision-free decoration.",
+      "regression": "Replay reference and disconnection with coordinate differences within 1e-6."
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "Engage beneath the front tab of a condiment bottle and leave the hinged cap open after withdrawal. Only rotation about the attached hinge is modeled. The lid stays connected in the recording. No screw motion, seal rupture or dispensing.",
+      "result": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm.",
+      "local_changes": "Scene and telemetry code. Solver unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C22/source.json",
+      "label": "Head-camera source",
+      "note": "Thumb and index loads rise near F342. The lid turns around F353 and remains attached at the rear hinge by F373."
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C22/alignment.json",
+      "label": "Reference timing",
+      "note": "Maximum fitted event error was 0.55 frames. Glove and simulation contact-window F1 was 0.604, a timing diagnostic only."
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C22/scene.xml",
+      "label": "Detailed scene",
+      "note": "Scene and telemetry code. Solver unchanged."
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C22/physics.json",
+      "label": "Contact and refinement",
+      "note": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "Single-world runner",
+      "note": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only."
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "Replay guide",
+      "note": "Playback commands, verification steps and recorded fields."
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C22.mp4",
+    "sha256": "b9577500ac3e70b92851545e60754d93f382785695b21fbf6d1eb4c56be5e45c",
+    "duration_s": 4.133333333333334,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C22.csv",
+    "thumbnail": "evidence/video/C22.jpg",
+    "clock_scope": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming.",
+    "projection_scope": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "Median control intervals per second were 865.3 for the headless build and 796.5 with visual assets.",
+    "blocker": "Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "witness": "Thumb and index loads rise near F342. The lid turns around F353 and remains attached at the rear hinge by F373.",
+    "first_test": "Run forward and reverse full-travel torque sweeps."
+  }
+}

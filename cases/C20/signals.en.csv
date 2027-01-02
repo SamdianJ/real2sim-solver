@@ -1,0 +1,6 @@
+﻿key,label,unit,instrument,proposed_min_hz,definition
+glove,Glove counts,count,Synchronized gloves,30,Sum 4×4 channels per digit. Larger values indicate stronger relative activity.
+normal,Target normal load,N,mj_contactForce,1200,"Sum by digit and target, positive under compression."
+touch,Fingertip load,N,MuJoCo touch,1200,"Normal loads inside distal sensor sites, including other objects."
+wrap_crush,Total compression,mm,MuJoCo state. Proposed validation uses encoders or tracked markers.,1200,Sum inward shell-slide displacements and multiply by 1000
+support,Vertical support,N,mj_contactForce,1200,"Rotate each force into world coordinates, upward positive on the target."

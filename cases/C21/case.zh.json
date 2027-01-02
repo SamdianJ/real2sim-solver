@@ -1,0 +1,343 @@
+{
+  "id": "C21",
+  "source_id": "opengraph-ego-ep050-437-614",
+  "version": "1.0.0",
+  "language": "zh",
+  "batch": "ego-five",
+  "scenario": "spray-trigger",
+  "title": "连续按压喷壶四次",
+  "task": {
+    "description": "在瓶体已被扶稳的条件下，接触扳机、压下并等待弹回，完整执行四个循环。",
+    "initial": "扳机处于松开状态，夹爪开口大于喷头宽度。",
+    "boundary": "只复现按压与回弹。左手扶瓶简化为固定支架，不评估水雾、液滴、流量或浇灌效果。只有机械夹爪的笛卡尔滑台和两根联动指的有限力位置伺服器受控。工件的初始状态仅在复位时指定。未验证完整机械臂可达性或真机力控。"
+  },
+  "entities": [
+    {
+      "id": "lever",
+      "class": "articulated",
+      "name": "喷壶扳机",
+      "state": "单轴角度、角速度与回弹",
+      "standardization": "12 g，转轴高 194 mm，角上限 0.44 rad",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "硬质塑料杆与等效扭簧",
+      "unresolved": "泵压、弹簧预紧和实际扭矩"
+    },
+    {
+      "id": "bottle",
+      "class": "rigid",
+      "name": "蓝色喷瓶与泵头",
+      "state": "固定瓶体与转轴",
+      "standardization": "瓶身半径 46 mm，喷嘴朝负 x",
+      "geometry_evidence": "从头戴画面读轮廓，尺度为工程估计。",
+      "material_hypothesis": "刚性瓶壁，内部液体不参与动力学",
+      "unresolved": "实际支架柔度和水量"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 夹爪",
+      "state": "每只三根滑台轴和两个联动滑指，独立测指尖接触。",
+      "standardization": "半开度 0–47.5 mm，滑台各轴 78 N，滑指各 16 N。",
+      "geometry_evidence": "I2RT 的 STL 和惯量。分段盒近似裸指，测量区域无碰撞。",
+      "material_hypothesis": "刚性夹爪和有限力伺服。",
+      "unresolved": "未验证完整机械臂可达性或真机力控。"
+    }
+  ],
+  "physics": {
+    "behavior": "手指接触把轴向位移转化为正转矩。扭簧和阻尼抵抗按压，松开后恢复。用不同的压下和回弹阈值消除重复计数。",
+    "proposed_model": "原生 MuJoCo 4.1.0，隐式快速积分器、牛顿求解器、椭圆摩擦锥。 场景和遥测代码，未修改求解器。",
+    "omissions": "扳机行程是工程假设。手套只能校验时序，无法给出泵压或手指牛顿值。没有流体或喷射模型。"
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.0
+      ],
+      "phase": "对准喷头",
+      "command": "把手指移到扳机旁",
+      "interaction_force": "无触发载荷",
+      "expected_response": "保持松开",
+      "readout": "初始角度"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.0,
+        2.13333333
+      ],
+      "phase": "第一次按压与回弹",
+      "command": "第1次收紧后放开",
+      "interaction_force": "手指向正 x 施力，弹簧回扭",
+      "expected_response": "越过双阈值并完成第1次返回",
+      "readout": "扳机接触力、角度和峰值帧"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.13333333,
+        3.26666667
+      ],
+      "phase": "第二次按压与回弹",
+      "command": "第2次收紧后放开",
+      "interaction_force": "手指向正 x 施力，弹簧回扭",
+      "expected_response": "越过双阈值并完成第2次返回",
+      "readout": "扳机接触力、角度和峰值帧"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        3.26666667,
+        4.46666667
+      ],
+      "phase": "第三次按压与回弹",
+      "command": "第3次收紧后放开",
+      "interaction_force": "手指向正 x 施力，弹簧回扭",
+      "expected_response": "越过双阈值并完成第3次返回",
+      "readout": "扳机接触力、角度和峰值帧"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        4.46666667,
+        5.56666667
+      ],
+      "phase": "第四次按压与回弹",
+      "command": "第4次收紧后放开",
+      "interaction_force": "手指向正 x 施力，弹簧回扭",
+      "expected_response": "越过双阈值并完成第4次返回",
+      "readout": "扳机接触力、角度和峰值帧"
+    },
+    {
+      "id": "phase-06",
+      "window_s": [
+        5.56666667,
+        5.9
+      ],
+      "phase": "保持松开",
+      "command": "张开并等待",
+      "interaction_force": "载荷归零",
+      "expected_response": "不发生额外循环",
+      "readout": "末段角度和载荷"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "spring",
+      "parameter": "回弹扭簧刚度",
+      "unit": "N m/rad",
+      "prior_source": "工程假设 0.28 N m/rad，未做实物辨识。",
+      "response": "触发行程和峰值压力",
+      "video_constraint": "泵压和弹簧力无法分离。",
+      "additional_test": "空瓶和满瓶各做缓慢力矩扫描，测转角。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "damping",
+      "parameter": "扳机转动阻尼",
+      "unit": "N m s/rad",
+      "prior_source": "工程假设 0.008 N m s/rad，未做实物辨识。",
+      "response": "松开到回零的时间",
+      "video_constraint": "手套松开时刻不等于机械回零。",
+      "additional_test": "从三个初始角度松开并高速采样。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    },
+    {
+      "id": "mu",
+      "parameter": "夹爪表面滑动摩擦",
+      "unit": "1",
+      "prior_source": "工程假设 1.2 1，未做实物辨识。",
+      "response": "决定法向载荷能否转化为无滑移的切向力。",
+      "video_constraint": "视频看得到滑移，无法分离法向载荷和摩擦。",
+      "additional_test": "按三档法向载荷做慢速横拉，记录首次滑动的拉力。",
+      "reject_if": "每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。"
+    }
+  ],
+  "acceptance": {
+    "task": "恰好完成四次带载压过 0.27 rad 并回到 0.065 rad 以下的循环。末段 0.2 s 不再接触扳机，最终角度小于 0.065 rad。全程要求状态有限、无警告、最大接触重叠不超过 3 mm，指尖和目标接触载荷不超过 40 N。达标路径、速度和接触时刻可以变化。",
+    "physics": {
+      "verification": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+      "validation": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。每项至少十次标定、十次独立留出。留出中位峰力偏差超过 20%、关键位置误差超过 10 mm、角度误差超过 10° 或时间偏差超过 0.15 s 则拒收。",
+      "uncertainty_quantification": "对两个物理参数分别做 0.70 倍、1.30 倍单因素反事实。记录失败、力和任务结果。未给出实物先验支持的联合不确定度。",
+      "dynamics": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 4.674 N，最大重叠 0.133 mm。拟合片段关键事件最大偏差 1.50 帧。手套与仿真接触时段 F1 为 0.818，仅作时序诊断。"
+    },
+    "anti_cheat": [
+      {
+        "path": "给工件写状态或施加外力",
+        "check": "检查执行器归属、无焊接、无运动捕捉、外力与目标驱动力为零。"
+      },
+      {
+        "path": "把手指碰到任意表面当作目标载荷",
+        "check": "分对测量并禁用工具与目标的碰撞。"
+      },
+      {
+        "path": "只依据最后一帧宣布成功",
+        "check": "逐步检查中间事件，记录失败对照并保留无效回合。"
+      }
+    ],
+    "calibration": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "mechanisms": {
+      "success": "手指接触把轴向位移转化为正转矩。扭簧和阻尼抵抗按压，松开后恢复。用不同的压下和回弹阈值消除重复计数。",
+      "failure": "只碰到但行程过短，或者连续压住而没有返回，均不计完整循环。",
+      "counterfactual": "将最小半开度限制为 40 mm，F506 检查首个循环是否完成。"
+    },
+    "rl": {
+      "observation": "记录关节位置、速度、控制量、指尖触觉和接触对。工件真值只供离线核验。",
+      "action": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。",
+      "reward_constraints": "无奖励函数。按力、轨迹、中间事件与终态独立判定。",
+      "evaluation": "仅比较固定输入的正常、断接触及误动作回放。未进行策略与基线的留出评测。",
+      "status": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。"
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "手套原始读数",
+      "unit": "count",
+      "instrument": "头戴视频的同步手套",
+      "proposed_min_hz": 30,
+      "definition": "每指 4×4 通道求和，增大表示相对活动增强。"
+    },
+    {
+      "key": "normal",
+      "label": "目标法向载荷",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "按指与目标分对求和，压缩为正。"
+    },
+    {
+      "key": "touch",
+      "label": "指尖载荷",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "裸指尖感知区域内所有法向接触，包含非目标物。"
+    },
+    {
+      "key": "trigger",
+      "label": "扳机角度",
+      "unit": "rad",
+      "instrument": "MuJoCo 状态，实测计划用编码器或多视角标记",
+      "proposed_min_hz": 1200,
+      "definition": "朝瓶颈方向压下为正"
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "模型与步进器",
+      "target": "连续按压喷壶四次",
+      "change": "场景和遥测代码，未修改求解器。",
+      "regression": "用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。"
+    },
+    {
+      "layer": "外观",
+      "target": "无外观模型与完整外观模型的动力学一致",
+      "change": "只增加无质量、无碰撞外观。",
+      "regression": "重放参考和断接触，要求广义坐标偏差不超过 10⁻⁶。"
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "在瓶体已被扶稳的条件下，接触扳机、压下并等待弹回，完整执行四个循环。只复现按压与回弹。左手扶瓶简化为固定支架，不评估水雾、液滴、流量或浇灌效果。",
+      "result": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 4.674 N，最大重叠 0.133 mm。",
+      "local_changes": "场景和遥测代码，未修改求解器。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C21/source.json",
+      "label": "头戴视频来源",
+      "note": "手指遮挡扳机，右手食指手套通道在 F484、517、551、589 附近出现四个峰，中指变化同步。"
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C21/alignment.json",
+      "label": "参考时序",
+      "note": "拟合片段关键事件最大偏差 1.50 帧。手套与仿真接触时段 F1 为 0.818，仅作时序诊断。"
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C21/scene.xml",
+      "label": "完整场景",
+      "note": "场景和遥测代码，未修改求解器。"
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C21/physics.json",
+      "label": "接触与步长对照",
+      "note": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 4.674 N，最大重叠 0.133 mm。"
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "单环境回放",
+      "note": "以 30 Hz 给每只夹爪下发以米为单位的 XYZ 与半开度绝对目标。伺服器受力限约束，目标在每个控制周期内逐步插值。工件仅在复位时初始化。"
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "复现指南",
+      "note": "回放命令、核验步骤和记录字段。"
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C21.mp4",
+    "sha256": "8d318fd737ffeef8ca7bb7858ed60c5408597050f9af4761dc220efac7a481bb",
+    "duration_s": 5.933333333333334,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C21.csv",
+    "thumbnail": "evidence/video/C21.jpg",
+    "clock_scope": "第一帧为复位。帧 j 的状态对应 j/30 s，之前的 40 个积分区间提供其载荷。片段含首尾帧，同速无变速。",
+    "projection_scope": "两侧为相同像素范围的裁切。按视频视场角、人工对应点和名义尺寸拟合针孔相机。像素残差只描述参与拟合的关键帧。"
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "精简几何的中位吞吐为每秒 834.7 个控制区间，完整外观为 699.5。",
+    "blocker": "扳机行程是工程假设。手套只能校验时序，无法给出泵压或手指牛顿值。没有流体或喷射模型。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+    "witness": "手指遮挡扳机，右手食指手套通道在 F484、517、551、589 附近出现四个峰，中指变化同步。",
+    "first_test": "空瓶和满瓶各做缓慢力矩扫描，测转角。"
+  }
+}

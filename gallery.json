@@ -1463,6 +1463,1046 @@
         "protocol",
         "simulation_result"
       ]
+    },
+    {
+      "id": "C18",
+      "title": "Clear lid transfer",
+      "mode": "reproducible",
+      "rubric_version": "2.1.0",
+      "workflow_sha256": "f6ac093232750e50b7a9239b2931c975fc2c9c21bfdb444f310795ab097144a3",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C18/REPORT.en.md",
+      "version": "1.0.0",
+      "task": "EgoLidTransfer-v0",
+      "mechanisms": [
+        "Opposed grasp",
+        "Bimanual load transfer",
+        "Free-body settling"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoLidTransfer-v0, OpenGraph Labs episode 10, F399–519. Jar and lid each have six free coordinates. Earlier unscrewing, threads, seals and PCB motion are excluded. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+      "assessor": "EgoFive project self-assessment",
+      "attribution": "self",
+      "as_of": "2026-12-28",
+      "comparison_video": "evidence/video/C18.mp4",
+      "mechanism_video": "evidence/video/C18-mechanism.mp4",
+      "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 10 F399–519. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+      "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "partial",
+          "assessment": {
+            "zh": "双侧目标法向载荷均超过 0.025 N 至少 80 ms，左侧同时稳住罐体且倾角小于 12°。抬升至少 16 mm，盖罐平距至少 65 mm。落点距目标不超过 25 mm，最后 0.2 s 有垫面支承、无工具载荷且漂移小于 4 mm。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "Require bilateral target loads above 0.025 N for 80 ms with the pot braced and under 12° tilt. Lift at least 16 mm and separate laterally by 65 mm. Land within 25 mm of the goal. Require mat support, released tools and under 4 mm drift for the last 0.2 s. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "en",
+            "protocol",
+            "sim"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 2.929 N，最大重叠 0.223 mm。透明外观和电路板仅供识别，凸体不能检验套盖配合。实际盖沿柔度、质量和螺纹扭矩未知。",
+            "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 2.929 N with maximum overlap 0.223 mm. Clear surfaces and PCB are visual cues. The convex proxy cannot verify nesting. Rim compliance, actual mass and thread torque are unknown."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+            "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+          },
+          "evidence_ids": [
+            "sim",
+            "judge",
+            "engine"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "timing",
+            "checks",
+            "camera"
+          ]
+        },
+        "mechanisms": {
+          "status": "met",
+          "assessment": {
+            "zh": "两只自由刚体之间和桌垫均为单边接触。左夹爪夹住罐体，右夹爪靠侧向摩擦承重，下降后载荷交给垫面。右指保持 47.5 mm 半开度，F450 检查双侧夹持。",
+            "en": "Unilateral contacts connect two free bodies and the mat. The left tool holds the jar. Right-jaw friction supports the cover before the mat takes the load. Hold the right half-gap at 47.5 mm and check opposition by F450."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "rl": {
+          "status": "pending",
+          "assessment": {
+            "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+            "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+          },
+          "evidence_ids": [
+            "protocol"
+          ]
+        }
+      },
+      "training": null,
+      "thumbnail": "assets/gallery/C18.webp",
+      "waivers": {},
+      "candidate": null,
+      "target": "L1",
+      "evaluations": [],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "04": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "Physics & Simulation": {
+            "passed": 24,
+            "total": 32,
+            "percent": 75.0
+          },
+          "Training Readiness": {
+            "passed": 0,
+            "total": 12,
+            "percent": 0.0
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C18.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "case",
+        "code",
+        "optical_summary",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "id": "C19",
+      "title": "Progressive tape peel",
+      "mode": "reproducible",
+      "rubric_version": "2.1.0",
+      "workflow_sha256": "23fd530a1f5813feb4ebb1eff7b93436c407ecf8a3ec50686e9159590d04ea98",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C19/REPORT.en.md",
+      "version": "1.0.0",
+      "task": "EgoTapePeel-v0",
+      "mechanisms": [
+        "Bending ribbon",
+        "Cohesive release",
+        "Frictional pinch"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoTapePeel-v0, OpenGraph Labs episode 30, F307–550. Only in-plane bending and progressive separation after edge release. Initial picking, cutting, wrinkling, tearing and box motion are outside scope. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+      "assessor": "EgoFive project self-assessment",
+      "attribution": "self",
+      "as_of": "2026-12-28",
+      "comparison_video": "evidence/video/C19.mp4",
+      "mechanism_video": "evidence/video/C19-mechanism.mp4",
+      "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 30 F307–550. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+      "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "partial",
+          "assessment": {
+            "zh": "双侧夹紧至少 80 ms。九个连接中至少六个且少于九个按由近至远顺序断开，覆盖至少三个不同的时刻。末端最后高于起点至少 70 mm。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "Require at least 80 ms of opposed loading. Release six to eight of nine bonds from the loose side inward at three or more distinct instants. Finish with the edge elevated at least 70 mm. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "en",
+            "protocol",
+            "sim"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 1.755 N，最大重叠 0.113 mm。一维带没有横向变形或带间自碰。肌腱断裂是自定义材料规则，单独加载 XML 不会断裂，必须使用随附的步进器。",
+            "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 1.755 N with maximum overlap 0.113 mm. A 1D strip omits transverse deformation and self-contact. Fracture is a custom material update. A standalone XML viewer cannot break the tendons without the supplied stepper."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+            "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+          },
+          "evidence_ids": [
+            "sim",
+            "judge",
+            "engine"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "timing",
+            "checks",
+            "camera"
+          ]
+        },
+        "mechanisms": {
+          "status": "met",
+          "assessment": {
+            "zh": "手指上下夹紧尾端。各关节以扭簧和阻尼抗弯。每个空间肌腱有 4 mm 松弛长度，局部伸长超过 2.5 mm 时失去刚度，断裂时刻由积分状态决定。远端始终可转动但不能平移。将夹爪留在起点并保持张开，到 F380 检查第一个连接。",
+            "en": "The jaws pinch the tab from above and below. Torsional springs and damping resist bending. Each spatial tendon has 4 mm slack length and loses stiffness when local extension exceeds 2.5 mm. The far end pivots without translating. Park the open wrist at its start and check the first bond by F380."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "rl": {
+          "status": "pending",
+          "assessment": {
+            "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+            "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+          },
+          "evidence_ids": [
+            "protocol"
+          ]
+        }
+      },
+      "training": null,
+      "thumbnail": "assets/gallery/C19.webp",
+      "waivers": {},
+      "candidate": null,
+      "target": "L1",
+      "evaluations": [],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "04": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "Physics & Simulation": {
+            "passed": 24,
+            "total": 32,
+            "percent": 75.0
+          },
+          "Training Readiness": {
+            "passed": 0,
+            "total": 12,
+            "percent": 0.0
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C19.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "case",
+        "code",
+        "optical_summary",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "id": "C20",
+      "title": "Wrapped parcel extraction",
+      "mode": "reproducible",
+      "rubric_version": "2.1.0",
+      "workflow_sha256": "eaf986b53b77a9194f70ef57f18dd21f5c15ed170a96bcd38790ea419b3dcdba",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C20/REPORT.en.md",
+      "version": "1.0.0",
+      "task": "EgoParcelExtract-v0",
+      "mechanisms": [
+        "Compliant wrap",
+        "Opposed extraction",
+        "Rim clearance"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoParcelExtract-v0, OpenGraph Labs episode 32, F1938–2154. Two sprung side shells approximate the package. The payload has six free coordinates. The left-hand brace is replaced by a fixed carton. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+      "assessor": "EgoFive project self-assessment",
+      "attribution": "self",
+      "as_of": "2026-12-28",
+      "comparison_video": "evidence/video/C20.mp4",
+      "mechanism_video": "evidence/video/C20-mechanism.mp4",
+      "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 32 F1938–2154. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+      "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "partial",
+          "assessment": {
+            "zh": "双侧载荷超过 0.025 N 至少 80 ms。总压缩量至少 0.5 mm，最低点越过前壁时高出 3 mm 以上。落点误差不超过 35 mm。最后 0.2 s 内有支承、无夹持，漂移小于 5 mm，残余压缩小于 0.5 mm。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "Require opposed loads above 0.025 N for 80 ms, at least 0.5 mm summed compression and over 3 mm bottom clearance when crossing the wall. Goal error cannot exceed 35 mm. The final 0.2 s must have mat support, release, drift below 5 mm and residual compression under 0.5 mm. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "en",
+            "protocol",
+            "sim"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 3.893 N，最大重叠 0.222 mm。气泡轮廓是外观细节。没有气体流动、爆裂、膜折叠、撕扯和箱壁挠曲。不能据此预测包装损伤。",
+            "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 3.893 N with maximum overlap 0.222 mm. Cell relief is decorative. Gas flow, popping, membrane folding, tearing and carton flexure are omitted. The model cannot predict damage."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+            "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+          },
+          "evidence_ids": [
+            "sim",
+            "judge",
+            "engine"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "timing",
+            "checks",
+            "camera"
+          ]
+        },
+        "mechanisms": {
+          "status": "met",
+          "assessment": {
+            "zh": "双侧法向夹持压缩两只被动滑块，切向摩擦把竖直载荷传给内装物。抬升后跨过前壁，支承由手指转移给垫面，侧面回弹。右指保持 47.5 mm 半开度，F2025 查验包裹两侧是否受力。",
+            "en": "Normal loading compresses the passive slides. Friction transmits upward force to the core. The item clears the rim and transfers its weight to the mat as the sides recover. Hold a 47.5 mm half-gap and check bilateral loading by F2025."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "rl": {
+          "status": "pending",
+          "assessment": {
+            "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+            "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+          },
+          "evidence_ids": [
+            "protocol"
+          ]
+        }
+      },
+      "training": null,
+      "thumbnail": "assets/gallery/C20.webp",
+      "waivers": {},
+      "candidate": null,
+      "target": "L1",
+      "evaluations": [],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "04": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "Physics & Simulation": {
+            "passed": 24,
+            "total": 32,
+            "percent": 75.0
+          },
+          "Training Readiness": {
+            "passed": 0,
+            "total": 12,
+            "percent": 0.0
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C20.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "case",
+        "code",
+        "optical_summary",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "id": "C21",
+      "title": "Four trigger cycles",
+      "mode": "reproducible",
+      "rubric_version": "2.1.0",
+      "workflow_sha256": "c2200cb509497587d576c753eda3b34a7492842eac85a366f0b37243bcda5917",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C21/REPORT.en.md",
+      "version": "1.0.0",
+      "task": "EgoSprayTrigger-v0",
+      "mechanisms": [
+        "Spring trigger",
+        "Contact hysteresis",
+        "Repeated actuation"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoSprayTrigger-v0, OpenGraph Labs episode 50, F437–614. Only squeeze and return are reproduced. A fixture replaces the supporting hand. Mist, droplets, flow and watering efficacy are outside scope. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+      "assessor": "EgoFive project self-assessment",
+      "attribution": "self",
+      "as_of": "2026-12-28",
+      "comparison_video": "evidence/video/C21.mp4",
+      "mechanism_video": "evidence/video/C21-mechanism.mp4",
+      "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 50 F437–614. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+      "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "partial",
+          "assessment": {
+            "zh": "恰好完成四次带载压过 0.27 rad 并回到 0.065 rad 以下的循环。末段 0.2 s 不再接触扳机，最终角度小于 0.065 rad。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "Complete exactly four loaded strokes through 0.27 rad with return below 0.065 rad. Leave the trigger free of contact for 0.2 s and finish below 0.065 rad. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "en",
+            "protocol",
+            "sim"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 4.674 N，最大重叠 0.133 mm。扳机行程是工程假设。手套只能校验时序，无法给出泵压或手指牛顿值。没有流体或喷射模型。",
+            "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 4.674 N with maximum overlap 0.133 mm. Travel is an engineering assumption. The gloves support timing alone. They do not give pump pressure or calibrated finger forces. No fluid model is used."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+            "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+          },
+          "evidence_ids": [
+            "sim",
+            "judge",
+            "engine"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "timing",
+            "checks",
+            "camera"
+          ]
+        },
+        "mechanisms": {
+          "status": "met",
+          "assessment": {
+            "zh": "手指接触把轴向位移转化为正转矩。扭簧和阻尼抵抗按压，松开后恢复。用不同的压下和回弹阈值消除重复计数。将最小半开度限制为 40 mm，F506 检查首个循环是否完成。",
+            "en": "Tool contact generates positive torque. A torsion spring and damper resist compression and restore the lever. Distinct down and return thresholds suppress double counting. Enforce at least 40 mm half-opening and check the first cycle at F506."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "rl": {
+          "status": "pending",
+          "assessment": {
+            "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+            "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+          },
+          "evidence_ids": [
+            "protocol"
+          ]
+        }
+      },
+      "training": null,
+      "thumbnail": "assets/gallery/C21.webp",
+      "waivers": {},
+      "candidate": null,
+      "target": "L1",
+      "evaluations": [],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "04": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "Physics & Simulation": {
+            "passed": 24,
+            "total": 32,
+            "percent": 75.0
+          },
+          "Training Readiness": {
+            "passed": 0,
+            "total": 12,
+            "percent": 0.0
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C21.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "case",
+        "code",
+        "optical_summary",
+        "protocol",
+        "simulation_result"
+      ]
+    },
+    {
+      "id": "C22",
+      "title": "Hinged cap opening",
+      "mode": "reproducible",
+      "rubric_version": "2.1.0",
+      "workflow_sha256": "e3249b9c7226125bf9ae723d4d7413cd449036b21e96c11cc3f0158aa147c3cb",
+      "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C22/REPORT.en.md",
+      "version": "1.0.0",
+      "task": "EgoFlipCap-v0",
+      "mechanisms": [
+        "Lip contact",
+        "Passive hinge",
+        "Unloaded retention"
+      ],
+      "solvers": [
+        "MuJoCo 4.1.0"
+      ],
+      "scope": "EgoFlipCap-v0, OpenGraph Labs episode 65, F280–403. Only rotation about the attached hinge is modeled. The lid stays connected in the recording. No screw motion, seal rupture or dispensing. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+      "assessor": "EgoFive project self-assessment",
+      "attribution": "self",
+      "as_of": "2026-12-28",
+      "comparison_video": "evidence/video/C22.mp4",
+      "mechanism_video": "evidence/video/C22-mechanism.mp4",
+      "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 65 F280–403. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+      "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled.",
+      "physical": "inconclusive",
+      "tier": null,
+      "dimensions": {
+        "task": {
+          "status": "partial",
+          "assessment": {
+            "zh": "指尖与目标接触载荷超过 0.025 N 至少 30 ms，最大角度达到 100°。工具撤离后最后 0.2 s 内角度始终至少 95°。没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "Require fingertip load above 0.025 N for 30 ms and a peak angle of at least 100°. After withdrawal retain at least 95° throughout the last 0.2 s. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "en",
+            "protocol",
+            "sim"
+          ]
+        },
+        "physics": {
+          "status": "partial",
+          "assessment": {
+            "zh": "正常与减半步长均通过，断接触和失误动作均失败。目标相关最大单指载荷及右指尖读数的较大值为 7.094 N，最大重叠 0.121 mm。铰链摩擦代替复杂双稳态卡扣。未测量真实开盖力矩、密封和疲劳。",
+            "en": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 7.094 N with maximum overlap 0.121 mm. Hinge friction approximates retention. Bistable snap mechanics, physical opening torque, sealing and fatigue are unverified."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "anti_cheat": {
+          "status": "met",
+          "assessment": {
+            "zh": "重置后逐积分区间检查时钟、速度、位置、加速度、触觉、警告和外力。记录实际控制、关节轨迹、接触双方、法向载荷、冲量和作用于目标的竖直分量。用 2,400 Hz 重放相同指令并要求任务结论一致，关键时刻差不超过 0.10 s。断开工具与目标间的碰撞后应无相应载荷且任务失败。",
+            "en": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+          },
+          "evidence_ids": [
+            "sim",
+            "judge",
+            "engine"
+          ]
+        },
+        "calibration": {
+          "status": "missing",
+          "assessment": {
+            "zh": "没有独立标定台架、实物留出试验或专家签字。视频与手套只用于参考轨迹和相对时序。",
+            "en": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing."
+          },
+          "evidence_ids": [
+            "timing",
+            "checks",
+            "camera"
+          ]
+        },
+        "mechanisms": {
+          "status": "met",
+          "assessment": {
+            "zh": "一个指尖伸入前唇下方并抬升，接触力通过力臂产生转矩。转轴摩擦抵抗起动和回落，重力继续作用。向正 x 偏移 40 mm，F378 检查是否独立保持打开。",
+            "en": "One fingertip engages below the lip. Its upward force creates a moment about the hinge. Dry friction resists opening and return while gravity stays active. Shift X by 40 mm and inspect retention by F378."
+          },
+          "evidence_ids": [
+            "sim",
+            "traces"
+          ]
+        },
+        "rl": {
+          "status": "pending",
+          "assessment": {
+            "zh": "本次只评估单环境脚本回放。未提交或评估训练配置及策略。",
+            "en": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+          },
+          "evidence_ids": [
+            "protocol"
+          ]
+        }
+      },
+      "training": null,
+      "thumbnail": "assets/gallery/C22.webp",
+      "waivers": {},
+      "candidate": null,
+      "target": "L1",
+      "evaluations": [],
+      "scores": {
+        "steps": {
+          "01": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "02": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "03": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "04": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "05": {
+            "passed": 3,
+            "total": 4,
+            "percent": 75.0
+          },
+          "06": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "07": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "08": {
+            "passed": 1,
+            "total": 4,
+            "percent": 25.0
+          },
+          "09": {
+            "passed": 2,
+            "total": 4,
+            "percent": 50.0
+          },
+          "10": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "11": {
+            "passed": 4,
+            "total": 4,
+            "percent": 100.0
+          },
+          "12": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "13": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          },
+          "14": {
+            "passed": 0,
+            "total": 4,
+            "percent": 0.0
+          }
+        },
+        "phases": {
+          "Task Understanding": {
+            "passed": 11,
+            "total": 12,
+            "percent": 91.7
+          },
+          "Physics & Simulation": {
+            "passed": 24,
+            "total": 32,
+            "percent": 75.0
+          },
+          "Training Readiness": {
+            "passed": 0,
+            "total": 12,
+            "percent": 0.0
+          }
+        },
+        "covered": 35,
+        "total": 56
+      },
+      "url": "case-C22.html",
+      "tier_label": "Unverified",
+      "evidence_types": [
+        "asset",
+        "benchmark",
+        "case",
+        "code",
+        "optical_summary",
+        "protocol",
+        "simulation_result"
+      ]
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "rejected": [
+    "shape",
+    "nan",
+    "range"
+  ],
+  "isolated_clock_fault": "MuJoCo warning, time discontinuity or nonfinite state",
+  "idle_success": false,
+  "idle_invalid": false,
+  "idle_failed_gates": [
+    "opposition",
+    "goal",
+    "supported",
+    "lift",
+    "braced",
+    "separated"
+  ],
+  "one_step_delta_x_mm": 1.130508471497628,
+  "touch_channels": 4
+}

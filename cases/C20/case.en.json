@@ -1,0 +1,369 @@
+{
+  "id": "C20",
+  "source_id": "opengraph-ego-ep032-1938-2154",
+  "version": "1.0.0",
+  "language": "en",
+  "batch": "ego-five",
+  "scenario": "parcel-extraction",
+  "title": "Wrapped parcel extraction",
+  "task": {
+    "description": "Reach into an open carton, grasp the pink wrapped item, clear the front wall and place it on the mat towards the operator.",
+    "initial": "The box and open flaps are fixed. The package rests freely on the tray and the right tool starts outside.",
+    "boundary": "Two sprung side shells approximate the package. The payload has six free coordinates. The left-hand brace is replaced by a fixed carton. Only force-limited Cartesian axes and coupled jaws receive position commands. Workpiece initialization is confined to reset. Full-arm reach and physical force control are unverified."
+  },
+  "entities": [
+    {
+      "id": "payload",
+      "class": "rigid",
+      "name": "Payload",
+      "state": "Free pose and lowest corner",
+      "standardization": "98 × 54 × 64 mm equivalent solid, 94 g",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid core with a circular visual top",
+      "unresolved": "Physical jar dimensions and slip inside the wrap"
+    },
+    {
+      "id": "shells",
+      "class": "articulated",
+      "name": "Equivalent wrap sides",
+      "state": "One passive slide per side, positive inward",
+      "standardization": "Each side is 12 mm thick and 9 g with 7 mm nominal compression travel",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Linear stiffness and viscous damping",
+      "unresolved": "Hysteresis, folds and individual cell rupture"
+    },
+    {
+      "id": "carton",
+      "class": "rigid",
+      "name": "Tray, walls and four flaps",
+      "state": "Fixed collision surfaces and clearance",
+      "standardization": "Front wall centred at y = −78 mm, rim height 96 mm",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid flaps and walls",
+      "unresolved": "Flap bending under load"
+    },
+    {
+      "id": "tool",
+      "class": "articulated",
+      "name": "YAM 4310 gripper",
+      "state": "Three stage axes and two coupled sliding jaws per tool with separate fingertip touch.",
+      "standardization": "Half-opening 0–47.5 mm. Stage effort 78 N per axis and finger effort 16 N each.",
+      "geometry_evidence": "I2RT STL and inertia with piecewise bare-jaw boxes. Sensor volumes have no collision geometry.",
+      "material_hypothesis": "Rigid jaws and bounded servos.",
+      "unresolved": "Full-arm reach and physical force control are unverified."
+    },
+    {
+      "id": "mat",
+      "class": "rigid",
+      "name": "Mat",
+      "state": "Fixed at z = 0",
+      "standardization": "Friction coefficient 0.70",
+      "geometry_evidence": "Image outlines from the head camera with assumed metric scale.",
+      "material_hypothesis": "Rigid unilateral support",
+      "unresolved": "Real mat restitution"
+    }
+  ],
+  "physics": {
+    "behavior": "Normal loading compresses the passive slides. Friction transmits upward force to the core. The item clears the rim and transfers its weight to the mat as the sides recover.",
+    "proposed_model": "Native MuJoCo 4.1.0, implicitfast integration, Newton solver and elliptic friction cone. Scene and telemetry code. Solver unchanged.",
+    "omissions": "Cell relief is decorative. Gas flow, popping, membrane folding, tearing and carton flexure are omitted. The model cannot predict damage."
+  },
+  "stages": [
+    {
+      "id": "phase-01",
+      "window_s": [
+        0.0,
+        1.4
+      ],
+      "phase": "Reach into the carton",
+      "command": "Enter with open jaws",
+      "interaction_force": "Tray reaction upward",
+      "expected_response": "Package stays seated",
+      "readout": "Tray reaction"
+    },
+    {
+      "id": "phase-02",
+      "window_s": [
+        1.4,
+        2.56666667
+      ],
+      "phase": "Compress the wrap",
+      "command": "Squeeze both sides",
+      "interaction_force": "Inward pressure along Y",
+      "expected_response": "Both shells compress",
+      "readout": "Slide positions and grip load"
+    },
+    {
+      "id": "phase-03",
+      "window_s": [
+        2.56666667,
+        3.5
+      ],
+      "phase": "Lift past the rim",
+      "command": "Raise the package",
+      "interaction_force": "Friction acts upward",
+      "expected_response": "Core clears the tray",
+      "readout": "Bottom height and vertical force"
+    },
+    {
+      "id": "phase-04",
+      "window_s": [
+        3.5,
+        4.5
+      ],
+      "phase": "Cross the front wall",
+      "command": "Move toward negative Y",
+      "interaction_force": "Grip counters inertia",
+      "expected_response": "Parcel clears the wall",
+      "readout": "Lowest point at crossing"
+    },
+    {
+      "id": "phase-05",
+      "window_s": [
+        4.5,
+        7.2
+      ],
+      "phase": "Set down and release",
+      "command": "Lower and open",
+      "interaction_force": "Weight transfers to mat",
+      "expected_response": "Shells recover at rest",
+      "readout": "Support, compression and drift"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "spring",
+      "parameter": "Effective side stiffness",
+      "unit": "N/m",
+      "prior_source": "Engineering assumption 960 N/m, no physical identification.",
+      "response": "Grip compression and support",
+      "video_constraint": "Hand occlusion confounds indentation and stiffness.",
+      "additional_test": "Measure quasi-static compression loops and displacement after release.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "damping",
+      "parameter": "Slide damping",
+      "unit": "N s/m",
+      "prior_source": "Engineering assumption 2.7 N s/m, no physical identification.",
+      "response": "Recovery after release",
+      "video_constraint": "Short return transients are unresolved at 30 Hz.",
+      "additional_test": "Vary loading speed and track for one second after removal.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mass",
+      "parameter": "Core mass",
+      "unit": "kg",
+      "prior_source": "Engineering assumption 0.094 kg, no physical identification.",
+      "response": "Load during lifting",
+      "video_constraint": "Mass is confounded with grip margin.",
+      "additional_test": "Weigh the unwrapped object and measure its centre of mass.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    },
+    {
+      "id": "mu",
+      "parameter": "Jaw sliding friction",
+      "unit": "1",
+      "prior_source": "Engineering assumption 1.2 1, no physical identification.",
+      "response": "Limits transferable shear at a given normal load.",
+      "video_constraint": "Slip is visible. Normal force and friction remain confounded.",
+      "additional_test": "Apply three controlled normal loads and record shear force at first slip.",
+      "reject_if": "Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s."
+    }
+  ],
+  "acceptance": {
+    "task": "Require opposed loads above 0.025 N for 80 ms, at least 0.5 mm summed compression and over 3 mm bottom clearance when crossing the wall. Goal error cannot exceed 35 mm. The final 0.2 s must have mat support, release, drift below 5 mm and residual compression under 0.5 mm. Require finite states, no warnings, overlap at most 3 mm and fingertip and per-digit target loads at most 40 N. Alternative paths, rates and contact times are allowed.",
+    "physics": {
+      "verification": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion.",
+      "validation": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing. Use at least ten fitting and ten independent physical holdout trials. Reject if median held-out peak-force error exceeds 20%, position error 10 mm, angle error 10° or event timing error 0.15 s.",
+      "uncertainty_quantification": "Vary each of two physical inputs individually to 0.70× and 1.30×. Record load, failures and outcome. There is no calibrated joint uncertainty bound.",
+      "dynamics": "Audit time, position, velocity, acceleration, touch, warnings and external forces per integration interval. Record drives, joints, contact pairs, normal force, impulse and signed vertical target loads. Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 3.893 N with maximum overlap 0.222 mm. Maximum fitted event error was 2.62 frames. Glove and simulation contact-window F1 was 0.931, a timing diagnostic only."
+    },
+    "anti_cheat": [
+      {
+        "path": "Rewrite workpiece state or apply external forces",
+        "check": "Check actuator ownership, absence of welds or mocap and zero external and target drives."
+      },
+      {
+        "path": "Credit contact with any surface",
+        "check": "Attribute contact pairs and disconnect the tool from the target."
+      },
+      {
+        "path": "Declare success from the final frame alone",
+        "check": "Audit intermediate events, retain failure controls and keep invalid episodes."
+      }
+    ],
+    "calibration": "There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "mechanisms": {
+      "success": "Normal loading compresses the passive slides. Friction transmits upward force to the core. The item clears the rim and transfers its weight to the mat as the sides recover.",
+      "failure": "A missed pinch leaves the package inside. Unstable placement, retained tool contact or residual compression also fail.",
+      "counterfactual": "Hold a 47.5 mm half-gap and check bilateral loading by F2025."
+    },
+    "rl": {
+      "observation": "Records joint positions, velocities, commands, fingertip touch and contact pairs. Object state is reserved for offline checks.",
+      "action": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only.",
+      "reward_constraints": "No reward function. Loads, motion, intermediate events and terminal state determine the verdict.",
+      "evaluation": "Fixed-input reference, disconnected-contact and off-target replays only. No held-out policy or baseline evaluation in this release.",
+      "status": "This release evaluates scripted single-world playback only. No training configuration or policy is submitted or assessed."
+    }
+  },
+  "channels": [
+    {
+      "key": "glove",
+      "label": "Glove counts",
+      "unit": "count",
+      "instrument": "Synchronized gloves",
+      "proposed_min_hz": 30,
+      "definition": "Sum 4×4 channels per digit. Larger values indicate stronger relative activity."
+    },
+    {
+      "key": "normal",
+      "label": "Target normal load",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Sum by digit and target, positive under compression."
+    },
+    {
+      "key": "touch",
+      "label": "Fingertip load",
+      "unit": "N",
+      "instrument": "MuJoCo touch",
+      "proposed_min_hz": 1200,
+      "definition": "Normal loads inside distal sensor sites, including other objects."
+    },
+    {
+      "key": "wrap_crush",
+      "label": "Total compression",
+      "unit": "mm",
+      "instrument": "MuJoCo state. Proposed validation uses encoders or tracked markers.",
+      "proposed_min_hz": 1200,
+      "definition": "Sum inward shell-slide displacements and multiply by 1000"
+    },
+    {
+      "key": "support",
+      "label": "Vertical support",
+      "unit": "N",
+      "instrument": "mj_contactForce",
+      "proposed_min_hz": 1200,
+      "definition": "Rotate each force into world coordinates, upward positive on the target."
+    }
+  ],
+  "protocols": [
+    {
+      "id": "E5-1.0",
+      "solver": "MuJoCo 4.1.0",
+      "href": "runners/ego5/specs/protocol.json",
+      "sha256": "b73b63e7b20b92198f8e8e6c6776834bb772e74e759685fb82f77edb07fd1cd2"
+    }
+  ],
+  "solver_plan": [
+    {
+      "layer": "Model and stepper",
+      "target": "Wrapped parcel extraction",
+      "change": "Scene and telemetry code. Solver unchanged.",
+      "regression": "Replay the same commands at 2,400 Hz. Require unchanged verdicts and event shifts within 0.10 s. Disconnecting tool–target contacts must remove their load and prevent completion."
+    },
+    {
+      "layer": "Visual assets",
+      "target": "Dynamic parity with and without visual details",
+      "change": "Add massless collision-free decoration.",
+      "regression": "Replay reference and disconnection with coordinate differences within 1e-6."
+    }
+  ],
+  "engines": [
+    {
+      "id": "mujoco41",
+      "engine": "MuJoCo",
+      "version": "4.1.0",
+      "revision": null,
+      "status": "tested_task",
+      "components": [
+        "CPU",
+        "implicitfast",
+        "Newton",
+        "elliptic",
+        "native touch"
+      ],
+      "evidence_ids": [
+        "scene",
+        "physics",
+        "code",
+        "replay-guide"
+      ],
+      "scope": "Reach into an open carton, grasp the pink wrapped item, clear the front wall and place it on the mat towards the operator. Two sprung side shells approximate the package. The payload has six free coordinates. The left-hand brace is replaced by a fixed carton.",
+      "result": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 3.893 N with maximum overlap 0.222 mm.",
+      "local_changes": "Scene and telemetry code. Solver unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "source",
+      "kind": "method_reference",
+      "href": "evidence/C20/source.json",
+      "label": "Head-camera source",
+      "note": "The hand is inside by F1998. The package clears the rim near F2030, moves forward by F2063 and is released near F2117."
+    },
+    {
+      "id": "signals",
+      "kind": "method_reference",
+      "href": "evidence/C20/alignment.json",
+      "label": "Reference timing",
+      "note": "Maximum fitted event error was 2.62 frames. Glove and simulation contact-window F1 was 0.931, a timing diagnostic only."
+    },
+    {
+      "id": "scene",
+      "kind": "simulation_source",
+      "href": "runners/ego5/rollouts/C20/scene.xml",
+      "label": "Detailed scene",
+      "note": "Scene and telemetry code. Solver unchanged."
+    },
+    {
+      "id": "physics",
+      "kind": "simulation_result",
+      "href": "evidence/C20/physics.json",
+      "label": "Contact and refinement",
+      "note": "Both timesteps passed. Disconnection and an off-target drive failed. The larger of per-digit target load and right fingertip reading peaked at 3.893 N with maximum overlap 0.222 mm."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "href": "runners/ego5/rollout.py",
+      "label": "Single-world runner",
+      "note": "At 30 Hz each gripper receives absolute XYZ and half-opening setpoints in metres. Force-limited servos interpolate targets over each control period. Workpieces are initialized at reset only."
+    },
+    {
+      "id": "replay-guide",
+      "kind": "method_reference",
+      "href": "runners/ego5/README.md",
+      "label": "Replay guide",
+      "note": "Playback commands, verification steps and recorded fields."
+    }
+  ],
+  "video": {
+    "kind": "archived_simulation",
+    "source": "evidence/video/C20.mp4",
+    "sha256": "025c9244fc5b4b9928805bc33054ee4bb6ca5fe00862d83c7ef23451876781e6",
+    "duration_s": 7.233333333333333,
+    "fps": 30,
+    "release_item": null,
+    "clock": "evidence/video/C20.csv",
+    "thumbnail": "evidence/video/C20.jpg",
+    "clock_scope": "Frame zero is reset. State j is at j/30 seconds with loads from the preceding 40 intervals. Both endpoints are included and playback is 1× without retiming.",
+    "projection_scope": "Both views use the same image crop. A pinhole camera is fitted from the source field of view, manual image correspondences and nominal dimensions. Residuals describe in-sample landmarks only."
+  },
+  "status": {
+    "physical_validation": "inconclusive",
+    "rl": "not_tested",
+    "real_samples": 0,
+    "simulation_trials": 11
+  },
+  "decision": {
+    "priority": "targeted_validation",
+    "native": "Median control intervals per second were 398.2 for the headless build and 375.4 with visual assets.",
+    "blocker": "Cell relief is decorative. Gas flow, popping, membrane folding, tearing and carton flexure are omitted. The model cannot predict damage. There is no independent calibration rig, physical holdout or expert sign-off. The recording and gloves supply trajectory cues and relative timing.",
+    "witness": "The hand is inside by F1998. The package clears the rim near F2030, moves forward by F2063 and is released near F2117.",
+    "first_test": "Measure quasi-static compression loops and displacement after release."
+  }
+}

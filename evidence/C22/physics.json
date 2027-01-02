@@ -1,0 +1,1862 @@
+{
+  "task": "C22",
+  "protocol": "E5-1.0",
+  "engine": "4.1.0",
+  "python": "3.12.14",
+  "xml_sha256": {
+    "headless.xml": "fac0927c8c3f375203ae007afab2a7d353584c1ad6ac074beeeff120d3097810",
+    "scene.xml": "295b3bc818ffc3053946eb33f7f36d8fe80adcc5b664a33e30f71083dc77a481"
+  },
+  "model": {
+    "nq": 6,
+    "nv": 6,
+    "nu": 5,
+    "neq": 1,
+    "ngeom": 197,
+    "ntendon": 0,
+    "nsensor": 2,
+    "nmocap": 0,
+    "dt": 0.00083333333333
+  },
+  "comparisons": {
+    "half_dt_event_shift_s": [
+      0.00041666669650529305
+    ],
+    "detailed_qpos_max_abs": 0.0,
+    "detailed_cut_qpos_max_abs": 0.0,
+    "half_dt_qpos_max_abs": 0.002622203238600518,
+    "detailed_force_delta_N": 0.0,
+    "fine_force_delta_N": 0.6247826730507597
+  },
+  "arms": {
+    "reference": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 7.094470226414245,
+        "peak_nontarget_pair_N": 3.303100515288563,
+        "max_overlap_mm": 0.12145301618843109,
+        "peak_effort_N": 6.346316114098585,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.6858333333333334,
+        "right_pair_peak_N": 1.6263817385568275,
+        "normal_impulse_Ns": [
+          0.0,
+          0.29136325836958044,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.23333875641771978,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.24081134741222,
+        "retained_deg": 115.23589253348085,
+        "tip_s": 0.6208333333333333
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "reference",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.2382346000522375,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        6.346316114098585,
+        2.079795766055213,
+        3.234276246315403,
+        0.8334626898018804,
+        0.8744544946145645
+      ],
+      "peak_touch_N": [
+        0.0,
+        7.094470226414245
+      ],
+      "peak_abs_actuator": [
+        6.346316114098585,
+        2.079795766055213,
+        3.234276246315403,
+        0.8334626898018804,
+        0.8744544946145645
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.017568560532880105,
+        0.01754764875959977
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.011774239598643366,
+        0.2579781610413226,
+        0.018057952547544432,
+        0.018060819988707413
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.125545505385436,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 18,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.2858333333240712,
+          "impulse_Ns": 0.016916124128690757,
+          "force_z_on_second_Ns": -0.02029934895401768,
+          "peak_point_N": 3.303100515288563,
+          "peak_depth_mm": 0.02697603356310517
+        },
+        "R1_0 -> lip": {
+          "points": 850,
+          "start_s": 2.1316666666580377,
+          "last_s": 2.6549999999892218,
+          "impulse_Ns": 0.10371166006417312,
+          "force_z_on_second_Ns": 0.14521736297344146,
+          "peak_point_N": 0.26173422945737557,
+          "peak_depth_mm": 0.0685290554272375
+        },
+        "cap -> R1_0": {
+          "points": 643,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.009166666654434,
+          "impulse_Ns": 0.1549183089393253,
+          "force_z_on_second_Ns": -0.05252088712114482,
+          "peak_point_N": 0.8342067621665581,
+          "peak_depth_mm": 0.12145301618843109
+        },
+        "cap -> R1_1": {
+          "points": 78,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.7441666666555222,
+          "impulse_Ns": 0.03273328936491653,
+          "force_z_on_second_Ns": -0.03560050632220012,
+          "peak_point_N": 1.3860543984802713,
+          "peak_depth_mm": 0.05764738298604467
+        }
+      },
+      "geometry": "headless"
+    },
+    "no_contact": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": false,
+        "open": false,
+        "retained": false,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 4.279815172354375,
+        "peak_nontarget_pair_N": 2.1399075861771877,
+        "max_overlap_mm": 0.026026382116888663,
+        "peak_effort_N": 6.352187877235707,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": -1.8683497247376897e-05,
+        "retained_deg": -0.005719737886739615,
+        "tip_s": 0.0
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C22",
+      "arm": "no_contact",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.23481439985334873,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        6.352187877235707,
+        2.0258433126873,
+        3.234276246315403,
+        0.9406120578037118,
+        1.0150378283518506
+      ],
+      "peak_touch_N": [
+        0.0,
+        4.279815172354375
+      ],
+      "peak_abs_actuator": [
+        6.352187877235707,
+        2.0258433126873,
+        3.234276246315403,
+        0.9406120578037118,
+        1.0150378283518506
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.01759374783304007,
+        0.017573397891631076
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.0117840264903292,
+        0.2579781610413226,
+        0.018001188165605607,
+        0.018001313879474522
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.98496217164815,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 378,
+        "time_s": 3.2666666666666666,
+        "diagnostic": "no unassisted open cap",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -3.260885427540243e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 102,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.102499999991491,
+          "impulse_Ns": 0.11562007424146462,
+          "force_z_on_second_Ns": -0.1387440890887452,
+          "peak_point_N": 2.1399075861771877,
+          "peak_depth_mm": 0.026026382116888663
+        }
+      },
+      "geometry": "headless"
+    },
+    "fine": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 6.355423059662283,
+        "peak_nontarget_pair_N": 3.1777115298311416,
+        "max_overlap_mm": 0.11330630837628702,
+        "peak_effort_N": 5.95335015149297,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333494574,
+        "right_contact_s": 0.7041666666666667,
+        "right_pair_peak_N": 2.2511644116075873,
+        "normal_impulse_Ns": [
+          0.0,
+          0.29237400083565884,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.23349749478197654,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.23408569814572,
+        "retained_deg": 115.22915782265406,
+        "tip_s": 0.6375000000000001
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.46250000059314
+      ],
+      "event_error_frames": [
+        -0.5375
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "fine",
+      "rate": 2400,
+      "intervals": 9840,
+      "wall_s": 0.5610223999246955,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        5.95335015149297,
+        1.94686761499662,
+        3.029500705364626,
+        0.8307998024322458,
+        0.8699674838932694
+      ],
+      "peak_touch_N": [
+        0.0,
+        6.355423059662283
+      ],
+      "peak_abs_actuator": [
+        5.95335015149297,
+        1.94686761499662,
+        3.029500705364626,
+        0.8307998024322458,
+        0.8699674838932694
+      ],
+      "min_servo_qpos": [
+        0.008999240419486357,
+        -0.074,
+        0.1750018668181547,
+        0.017569218914038832,
+        0.01754891048933935
+      ],
+      "max_servo_qpos": [
+        0.1306908673220145,
+        0.01177271866326874,
+        0.25797612838436496,
+        0.018057296469504328,
+        0.018059974376898866
+      ],
+      "max_clock_error_s": 7.052136652418994e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.13003251610673,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 34,
+          "start_s": 2.0029166666827876,
+          "last_s": 2.285833333351609,
+          "impulse_Ns": 0.013613218342967626,
+          "force_z_on_second_Ns": -0.016335862011193723,
+          "peak_point_N": 3.1777115298311416,
+          "peak_depth_mm": 0.021874586358269093
+        },
+        "R1_0 -> lip": {
+          "points": 1754,
+          "start_s": 2.1316666666837683,
+          "last_s": 2.655000000021088,
+          "impulse_Ns": 0.10385468918047612,
+          "force_z_on_second_Ns": 0.14546792723084212,
+          "peak_point_N": 0.2170940048430892,
+          "peak_depth_mm": 0.0673117447007484
+        },
+        "cap -> R1_0": {
+          "points": 1309,
+          "start_s": 2.0033333333494574,
+          "last_s": 3.0116666666904712,
+          "impulse_Ns": 0.15542956490127358,
+          "force_z_on_second_Ns": -0.052671057456635854,
+          "peak_point_N": 0.8301279330605562,
+          "peak_depth_mm": 0.11330630837628702
+        },
+        "cap -> R1_1": {
+          "points": 161,
+          "start_s": 2.655000000021088,
+          "last_s": 2.7450000000217734,
+          "impulse_Ns": 0.03308974675624814,
+          "force_z_on_second_Ns": -0.03535851009636654,
+          "peak_point_N": 2.2511644116075873,
+          "peak_depth_mm": 0.05247876735919204
+        }
+      },
+      "geometry": "headless"
+    },
+    "fine_cut": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": false,
+        "open": false,
+        "retained": false,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 4.009216414397882,
+        "peak_nontarget_pair_N": 2.004608207198941,
+        "max_overlap_mm": 0.021361445041303422,
+        "peak_effort_N": 5.958418549150366,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": -4.8355297292681845e-06,
+        "retained_deg": -0.005719737888569368,
+        "tip_s": 0.0
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C22",
+      "arm": "fine_cut",
+      "rate": 2400,
+      "intervals": 9840,
+      "wall_s": 0.5528371999971569,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        5.958418549150366,
+        1.8992160588362594,
+        3.029500705364626,
+        0.874893719832798,
+        0.9348305225252602
+      ],
+      "peak_touch_N": [
+        0.0,
+        4.009216414397882
+      ],
+      "peak_abs_actuator": [
+        5.958418549150366,
+        1.8992160588362594,
+        3.029500705364626,
+        0.874893719832798,
+        0.9348305225252602
+      ],
+      "min_servo_qpos": [
+        0.008999240419486357,
+        -0.074,
+        0.1750018668181547,
+        0.017598421576081952,
+        0.017579426853861758
+      ],
+      "max_servo_qpos": [
+        0.1306908673220145,
+        0.011782217755463604,
+        0.25797612838436496,
+        0.018000687137147083,
+        0.01800060978424034
+      ],
+      "max_clock_error_s": 7.052136652418994e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.06516947747474,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 378,
+        "time_s": 3.2666666666666666,
+        "diagnostic": "no unassisted open cap",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -8.439591485379983e-08,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 206,
+          "start_s": 2.0029166666827876,
+          "last_s": 2.106666666683578,
+          "impulse_Ns": 0.11430486309379594,
+          "force_z_on_second_Ns": -0.13716583571155322,
+          "peak_point_N": 2.004608207198941,
+          "peak_depth_mm": 0.021361445041303422
+        }
+      },
+      "geometry": "headless"
+    },
+    "miss": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": false,
+        "open": false,
+        "retained": false,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 0.0,
+        "peak_nontarget_pair_N": 0.0,
+        "max_overlap_mm": 0.0,
+        "peak_effort_N": 6.352187877235679,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": -1.8683497247376897e-05,
+        "retained_deg": -0.0057197378887521005,
+        "tip_s": 0.0
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C22",
+      "arm": "miss",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.23708719993010163,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        6.352187877235679,
+        2.0258433126873,
+        3.234276246315403,
+        0.0022815205949413553,
+        0.0022814462344697972
+      ],
+      "peak_touch_N": [
+        0.0,
+        0.0
+      ],
+      "peak_abs_actuator": [
+        6.352187877235679,
+        2.0258433126873,
+        3.234276246315403,
+        0.0022815205949413553,
+        0.0022814462344697972
+      ],
+      "min_servo_qpos": [
+        0.04899898869807801,
+        -0.074,
+        0.17500182747476603,
+        0.01799921706535822,
+        0.01799944054225227
+      ],
+      "max_servo_qpos": [
+        0.17075550078922153,
+        0.0117840264903292,
+        0.2579781610413226,
+        0.018000559467536335,
+        0.01800078290147248
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.997718479405059,
+      "command_min": [
+        0.049,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.17300000000000001,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 378,
+        "time_s": 3.2666666666666666,
+        "diagnostic": "no unassisted open cap",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -3.260885427540243e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {},
+      "geometry": "headless"
+    },
+    "detailed": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 7.094470226414245,
+        "peak_nontarget_pair_N": 3.303100515288563,
+        "max_overlap_mm": 0.12145301618843109,
+        "peak_effort_N": 6.346316114098585,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.6858333333333334,
+        "right_pair_peak_N": 1.6263817385568275,
+        "normal_impulse_Ns": [
+          0.0,
+          0.29136325836958044,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.23333875641771978,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.24081134741222,
+        "retained_deg": 115.23589253348085,
+        "tip_s": 0.6208333333333333
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "detailed",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.2855058000423014,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {},
+      "right_effort_N": [
+        6.346316114098585,
+        2.079795766055213,
+        3.234276246315403,
+        0.8334626898018804,
+        0.8744544946145645
+      ],
+      "peak_touch_N": [
+        0.0,
+        7.094470226414245
+      ],
+      "peak_abs_actuator": [
+        6.346316114098585,
+        2.079795766055213,
+        3.234276246315403,
+        0.8334626898018804,
+        0.8744544946145645
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.017568560532880105,
+        0.01754764875959977
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.011774239598643366,
+        0.2579781610413226,
+        0.018057952547544432,
+        0.018060819988707413
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.125545505385436,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 18,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.2858333333240712,
+          "impulse_Ns": 0.016916124128690757,
+          "force_z_on_second_Ns": -0.02029934895401768,
+          "peak_point_N": 3.303100515288563,
+          "peak_depth_mm": 0.02697603356310517
+        },
+        "R1_0 -> lip": {
+          "points": 850,
+          "start_s": 2.1316666666580377,
+          "last_s": 2.6549999999892218,
+          "impulse_Ns": 0.10371166006417312,
+          "force_z_on_second_Ns": 0.14521736297344146,
+          "peak_point_N": 0.26173422945737557,
+          "peak_depth_mm": 0.0685290554272375
+        },
+        "cap -> R1_0": {
+          "points": 643,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.009166666654434,
+          "impulse_Ns": 0.1549183089393253,
+          "force_z_on_second_Ns": -0.05252088712114482,
+          "peak_point_N": 0.8342067621665581,
+          "peak_depth_mm": 0.12145301618843109
+        },
+        "cap -> R1_1": {
+          "points": 78,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.7441666666555222,
+          "impulse_Ns": 0.03273328936491653,
+          "force_z_on_second_Ns": -0.03560050632220012,
+          "peak_point_N": 1.3860543984802713,
+          "peak_depth_mm": 0.05764738298604467
+        }
+      },
+      "geometry": "detailed"
+    },
+    "detailed_cut": {
+      "success": false,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": false,
+        "open": false,
+        "retained": false,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 4.279815172354375,
+        "peak_nontarget_pair_N": 2.1399075861771877,
+        "max_overlap_mm": 0.026026382116888663,
+        "peak_effort_N": 6.352187877235707,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": null,
+        "right_contact_s": 0.0,
+        "right_pair_peak_N": 0.0,
+        "normal_impulse_Ns": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.0,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": -1.8683497247376897e-05,
+        "retained_deg": -0.005719737886739615,
+        "tip_s": 0.0
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        null
+      ],
+      "event_error_frames": [
+        null
+      ],
+      "temporal_fit": false,
+      "case": "C22",
+      "arm": "detailed_cut",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.2593268998898566,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": true,
+      "variation": {},
+      "right_effort_N": [
+        6.352187877235707,
+        2.0258433126873,
+        3.234276246315403,
+        0.9406120578037118,
+        1.0150378283518506
+      ],
+      "peak_touch_N": [
+        0.0,
+        4.279815172354375
+      ],
+      "peak_abs_actuator": [
+        6.352187877235707,
+        2.0258433126873,
+        3.234276246315403,
+        0.9406120578037118,
+        1.0150378283518506
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.01759374783304007,
+        0.017573397891631076
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.0117840264903292,
+        0.2579781610413226,
+        0.018001188165605607,
+        0.018001313879474522
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.98496217164815,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "failure_at": {
+        "frame": 378,
+        "time_s": 3.2666666666666666,
+        "diagnostic": "no unassisted open cap",
+        "peak_attributed_load_N": 0.0,
+        "peak_broken": 0,
+        "peak_joint": -3.260885427540243e-07,
+        "peak_opposition_N": 0.0
+      },
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 102,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.102499999991491,
+          "impulse_Ns": 0.11562007424146462,
+          "force_z_on_second_Ns": -0.1387440890887452,
+          "peak_point_N": 2.1399075861771877,
+          "peak_depth_mm": 0.026026382116888663
+        }
+      },
+      "geometry": "detailed"
+    }
+  },
+  "sensitivity": {
+    "friction_70": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 2.6385064849670403,
+        "peak_nontarget_pair_N": 1.2037134029936567,
+        "max_overlap_mm": 0.07964948839742296,
+        "peak_effort_N": 6.347967011624462,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.7333333333333334,
+        "right_pair_peak_N": 2.072886801412601,
+        "normal_impulse_Ns": [
+          0.0,
+          0.29656226431808297,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.1960864830371195,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.2318841775835,
+        "retained_deg": 115.22696698933662,
+        "tip_s": 0.6641666666666667
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "friction_70",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.22563169989734888,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "friction": 0.7
+      },
+      "right_effort_N": [
+        6.347967011624462,
+        2.1176856841457266,
+        3.234276246315403,
+        0.8333897022367687,
+        0.8743940381058657
+      ],
+      "peak_touch_N": [
+        0.0,
+        2.6385064849670403
+      ],
+      "peak_abs_actuator": [
+        6.347967011624462,
+        2.1176856841457266,
+        3.234276246315403,
+        0.8333897022367687,
+        0.8743940381058657
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.017568482727473498,
+        0.017547565236032098
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.01177494490248413,
+        0.2579781610413226,
+        0.018040174530237714,
+        0.018042185292352526
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.125605961894134,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 18,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.0141666666585203,
+          "impulse_Ns": 0.01208280452172467,
+          "force_z_on_second_Ns": -0.010149555797985729,
+          "peak_point_N": 1.2037134029936567,
+          "peak_depth_mm": 0.02753167904886654
+        },
+        "R1_0 -> lip": {
+          "points": 930,
+          "start_s": 2.129999999991378,
+          "last_s": 2.6549999999892218,
+          "impulse_Ns": 0.10662259988889984,
+          "force_z_on_second_Ns": 0.12897748319673946,
+          "peak_point_N": 0.2268935296589478,
+          "peak_depth_mm": 0.06919418480865851
+        },
+        "cap -> R1_0": {
+          "points": 669,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.009166666654434,
+          "impulse_Ns": 0.15581055328175783,
+          "force_z_on_second_Ns": -0.042417952960634206,
+          "peak_point_N": 0.8333785252070934,
+          "peak_depth_mm": 0.07964948839742296
+        },
+        "cap -> R1_1": {
+          "points": 84,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.7441666666555222,
+          "impulse_Ns": 0.034129111146239004,
+          "force_z_on_second_Ns": -0.024691046878961478,
+          "peak_point_N": 2.072886801412601,
+          "peak_depth_mm": 0.03929934961845804
+        }
+      }
+    },
+    "friction_130": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 7.294502740697567,
+        "peak_nontarget_pair_N": 3.6472513703487834,
+        "max_overlap_mm": 0.0720770562895742,
+        "peak_effort_N": 6.344478915788471,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.6108333333333333,
+        "right_pair_peak_N": 2.710595114749851,
+        "normal_impulse_Ns": [
+          0.0,
+          0.18944396454059395,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.26156591082970587,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.23942244024153,
+        "retained_deg": 115.23450388009938,
+        "tip_s": 0.5491666666666667
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "friction_130",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.22651459998451173,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "friction": 1.3
+      },
+      "right_effort_N": [
+        6.344478915788471,
+        2.03762791577509,
+        3.694841725227434,
+        0.9770725054134104,
+        1.072916818787192
+      ],
+      "peak_touch_N": [
+        0.0,
+        7.294502740697567
+      ],
+      "peak_abs_actuator": [
+        6.344478915788471,
+        2.03762791577509,
+        3.694841725227434,
+        0.9770725054134104,
+        1.072916818787192
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.017588552282686243,
+        0.017566688190722237
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.011773740940763049,
+        0.2579781610413226,
+        0.018073366845969527,
+        0.018077154874935452
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 14.927083181212808,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 86,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.2816666666574217,
+          "impulse_Ns": 0.10856937918971306,
+          "force_z_on_second_Ns": -0.16936823153433098,
+          "peak_point_N": 3.6472513703487834,
+          "peak_depth_mm": 0.027439625282923305
+        },
+        "R1_0 -> lip": {
+          "points": 754,
+          "start_s": 2.1524999999912855,
+          "last_s": 2.653333333322562,
+          "impulse_Ns": 0.09770732861495628,
+          "force_z_on_second_Ns": 0.15704629977306273,
+          "peak_point_N": 0.24192900778391913,
+          "peak_depth_mm": 0.06304135709272427
+        },
+        "cap -> R1_0": {
+          "points": 678,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.008333333321104,
+          "impulse_Ns": 0.05527459168207438,
+          "force_z_on_second_Ns": -0.05845022243447094,
+          "peak_point_N": 0.4745387355843202,
+          "peak_depth_mm": 0.0720770562895742
+        },
+        "cap -> R1_1": {
+          "points": 74,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.7441666666555222,
+          "impulse_Ns": 0.03646204424280552,
+          "force_z_on_second_Ns": -0.04606938862112598,
+          "peak_point_N": 2.710595114749851,
+          "peak_depth_mm": 0.036374414878353474
+        }
+      }
+    },
+    "hinge_70": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 2.724608063597713,
+        "peak_nontarget_pair_N": 1.2611388559676227,
+        "max_overlap_mm": 0.10556489153644612,
+        "peak_effort_N": 6.349148093401311,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.6533333333333333,
+        "right_pair_peak_N": 1.6269092157264717,
+        "normal_impulse_Ns": [
+          0.0,
+          0.2635942276039167,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.19693240221918934,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.2254575956652,
+        "retained_deg": 115.22054157867395,
+        "tip_s": 0.5916666666666667
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "hinge_70",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.22472150006797165,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "hinge": 0.7
+      },
+      "right_effort_N": [
+        6.349148093401311,
+        2.0644884261720335,
+        3.234276246315403,
+        0.8337271902574344,
+        0.8747302459250683
+      ],
+      "peak_touch_N": [
+        0.0,
+        2.724608063597713
+      ],
+      "peak_abs_actuator": [
+        6.349148093401311,
+        2.0644884261720335,
+        3.234276246315403,
+        0.8337271902574344,
+        0.8747302459250683
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.01756842559950403,
+        0.017547506719712735
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.011777342281949911,
+        0.2579781610413226,
+        0.018048382031626096,
+        0.018050817100239522
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.125269754074932,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 16,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.0124999999918605,
+          "impulse_Ns": 0.011365289874002505,
+          "force_z_on_second_Ns": -0.013638347848434122,
+          "peak_point_N": 1.2611388559676227,
+          "peak_depth_mm": 0.026841643767008136
+        },
+        "R1_0 -> lip": {
+          "points": 802,
+          "start_s": 2.1324999999913676,
+          "last_s": 2.6549999999892218,
+          "impulse_Ns": 0.08769744607236643,
+          "force_z_on_second_Ns": 0.12298503728232801,
+          "peak_point_N": 0.20071605035456536,
+          "peak_depth_mm": 0.05800473640572272
+        },
+        "cap -> R1_0": {
+          "points": 619,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.0058333333211142,
+          "impulse_Ns": 0.14741503651837087,
+          "force_z_on_second_Ns": -0.04309287009579028,
+          "peak_point_N": 0.8343596520016532,
+          "peak_depth_mm": 0.10556489153644612
+        },
+        "cap -> R1_1": {
+          "points": 74,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.7433333333221923,
+          "impulse_Ns": 0.02848174501212501,
+          "force_z_on_second_Ns": -0.030854494840283294,
+          "peak_point_N": 1.328997117490641,
+          "peak_depth_mm": 0.05650391202935635
+        }
+      }
+    },
+    "hinge_130": {
+      "success": true,
+      "invalid": false,
+      "gates": {
+        "complete": true,
+        "valid": true,
+        "force": true,
+        "overlap": true,
+        "tip": true,
+        "open": true,
+        "retained": true,
+        "released": true,
+        "left_tip_force": true
+      },
+      "metrics": {
+        "peak_digit_N": 7.100870934060476,
+        "peak_nontarget_pair_N": 3.2931334698482795,
+        "max_overlap_mm": 0.10191647571295577,
+        "peak_effort_N": 6.346181177103716,
+        "slide_excess_mm": 0.0,
+        "right_bilateral_s": 0.0,
+        "first_target_contact_s": 2.0033333333252314,
+        "right_contact_s": 0.6716666666666667,
+        "right_pair_peak_N": 2.3021035268820884,
+        "normal_impulse_Ns": [
+          0.0,
+          0.21969664584726153,
+          0.0,
+          0.0
+        ],
+        "up_impulse_Ns": {
+          "up_tool": 0.26095531316402815,
+          "up_mat": 0.0,
+          "up_other": 0.0
+        },
+        "last_xyz_m": [
+          0.0,
+          0.02,
+          0.189
+        ],
+        "peak_deg": 115.20257040313265,
+        "retained_deg": 115.19765855415635,
+        "tip_s": 0.6041666666666667
+      },
+      "reference_events": [
+        355
+      ],
+      "sim_event_frames": [
+        354.449999999698
+      ],
+      "event_error_frames": [
+        -0.55
+      ],
+      "temporal_fit": true,
+      "case": "C22",
+      "arm": "hinge_130",
+      "rate": 1200,
+      "intervals": 4920,
+      "wall_s": 0.2294760000659153,
+      "solver": "4.1.0",
+      "reference_frames": [
+        280,
+        403
+      ],
+      "cut_target_contact": false,
+      "variation": {
+        "hinge": 1.3
+      },
+      "right_effort_N": [
+        6.346181177103716,
+        2.085687113572817,
+        3.234276246315403,
+        0.9201530108092015,
+        0.991620012963562
+      ],
+      "peak_touch_N": [
+        0.0,
+        7.100870934060476
+      ],
+      "peak_abs_actuator": [
+        6.346181177103716,
+        2.085687113572817,
+        3.234276246315403,
+        0.9201530108092015,
+        0.991620012963562
+      ],
+      "min_servo_qpos": [
+        0.008998988698078001,
+        -0.074,
+        0.17500182747476603,
+        0.017591328401122378,
+        0.01757032835224129
+      ],
+      "max_servo_qpos": [
+        0.13075550078922152,
+        0.011771448311626026,
+        0.2579781610413226,
+        0.01806527511127291,
+        0.018068634109350508
+      ],
+      "max_clock_error_s": 3.126388037344441e-13,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min_clearance_reset_mm": -0.0,
+      "peak_external": 0.0,
+      "peak_off_axis_drive": 0.0,
+      "min_effort_headroom_N": 15.008379987036438,
+      "command_min": [
+        0.009,
+        -0.074,
+        0.175,
+        0.018
+      ],
+      "command_max": [
+        0.133,
+        0.011862018848938664,
+        0.258,
+        0.018
+      ],
+      "max_cmd_violation_m": 0.0,
+      "nominal_clock": 4.1,
+      "active_state_mj_names": [
+        "Rx",
+        "Ry",
+        "Rz",
+        "R0",
+        "R1"
+      ],
+      "pairs": {
+        "base_cap -> R1_0": {
+          "points": 92,
+          "start_s": 2.0033333333252314,
+          "last_s": 2.2841666666574114,
+          "impulse_Ns": 0.11041858526308455,
+          "force_z_on_second_Ns": -0.13250230231458285,
+          "peak_point_N": 3.2931334698482795,
+          "peak_depth_mm": 0.027110423238368306
+        },
+        "R1_0 -> lip": {
+          "points": 844,
+          "start_s": 2.1524999999912855,
+          "last_s": 2.6549999999892218,
+          "impulse_Ns": 0.11498952924483044,
+          "force_z_on_second_Ns": 0.16237538066064539,
+          "peak_point_N": 0.2970588748891701,
+          "peak_depth_mm": 0.06481039698445423
+        },
+        "cap -> R1_0": {
+          "points": 723,
+          "start_s": 2.0033333333252314,
+          "last_s": 3.006666666654444,
+          "impulse_Ns": 0.06644013928684998,
+          "force_z_on_second_Ns": -0.05830722822612249,
+          "peak_point_N": 0.4533304069610837,
+          "peak_depth_mm": 0.10191647571295577
+        },
+        "cap -> R1_1": {
+          "points": 82,
+          "start_s": 2.6549999999892218,
+          "last_s": 2.744999999988852,
+          "impulse_Ns": 0.0382669773147023,
+          "force_z_on_second_Ns": -0.04027270427621638,
+          "peak_point_N": 2.3021035268820884,
+          "peak_depth_mm": 0.04853768668379227
+        }
+      }
+    }
+  },
+  "trace_sha256": "45fa66ec3f8baed15785a623295bf1edbd20f80ee9a423b9aabe0530de72439b",
+  "trace_layout": "frame, {mode}_qpos, {mode}_touch_N and {mode}_cmd at 30 Hz including reset. {mode}_target_N for each integration interval, R0 R1 L0 L1. {mode}_rate in Hz. {mode}_breaks contains time, bond index and stretch in metres. Run rollout.py --out for full raw data."
+}

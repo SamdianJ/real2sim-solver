@@ -1,0 +1,26 @@
+{
+  "id": "C18",
+  "title": "Clear lid transfer",
+  "mode": "reproducible",
+  "rubric_version": "2.1.0",
+  "workflow_sha256": "f6ac093232750e50b7a9239b2931c975fc2c9c21bfdb444f310795ab097144a3",
+  "source": "https://github.com/SamdianJ/real2sim-solver/blob/79e102f483def1eec52df9747292ed49e935ee70/cases/C18/REPORT.en.md",
+  "version": "1.0.0",
+  "task": "EgoLidTransfer-v0",
+  "mechanisms": [
+    "Opposed grasp",
+    "Bimanual load transfer",
+    "Free-body settling"
+  ],
+  "solvers": [
+    "MuJoCo 4.1.0"
+  ],
+  "scope": "EgoLidTransfer-v0, OpenGraph Labs episode 10, F399–519. Jar and lid each have six free coordinates. Earlier unscrewing, threads, seals and PCB motion are excluded. One Cartesian fixture simulation at a time. Scripted rollouts and physical interventions only. No training assessment or independent physical validation.",
+  "assessor": "EgoFive project self-assessment",
+  "attribution": "self",
+  "as_of": "2026-12-28",
+  "comparison_video": "evidence/video/C18.mp4",
+  "mechanism_video": "evidence/video/C18-mechanism.mp4",
+  "comparison_caption": "OpenGraph Labs (CC BY 4.0) episode 10 F399–519. Matched crops with continuous original clock, left ego and right fitted reference control at 1×. Camera fit is approximate.",
+  "mechanism_caption": "Simulation only at 1×. The exact robot targets are unchanged while the right view disconnects contact with the workpiece. Other contacts remain enabled."
+}
